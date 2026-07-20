@@ -440,6 +440,11 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=config_probe_args.config)
     parser.add_argument("--initial", type=Path, default=DEFAULT_INITIAL)
     parser.add_argument("--gt-csv", type=Path, default=DEFAULT_GT)
+    parser.add_argument(
+        "--no-ground-truth",
+        action="store_true",
+        help="Production mode: never open GT; generate rolling outputs without audit.",
+    )
     parser.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
     parser.add_argument("--executable", type=Path, default=DEFAULT_EXE)
     parser.add_argument("--export-script", type=Path, default=DEFAULT_EXPORT)
@@ -685,7 +690,7 @@ def main() -> int:
     run_dir = args.output_root / run_name
     run_dir.mkdir(parents=True, exist_ok=True)
 
-    gt_by_frame = read_gt(args.gt_csv, frames)
+    gt_by_frame = {} if args.no_ground_truth else read_gt(args.gt_csv, frames)
     prior_path = args.initial
     prior_frame_name = ""
     summary_rows: list[dict] = []
@@ -727,7 +732,11 @@ def main() -> int:
         "input_files": {
             "config": file_metadata(args.config),
             "initial": file_metadata(args.initial),
-            "ground_truth_audit_only": file_metadata(args.gt_csv),
+            "ground_truth_audit_only": (
+                {"accessed": False, "reason": "--no-ground-truth production mode"}
+                if args.no_ground_truth
+                else file_metadata(args.gt_csv)
+            ),
             "executable": file_metadata(args.executable),
             "rolling_script": file_metadata(Path(__file__).resolve()),
             "export_script": file_metadata(args.export_script),
@@ -1309,14 +1318,22 @@ def main() -> int:
                 )
                 return 5
 
-        gt_rows = gt_by_frame[frame]
         final_rows = read_final_summary(summary_csv)
         raw_rows = read_raw_candidates(raw_csv, args.z_scale)
         prior_rows = read_prior(prior_path, args.z_scale)
-        matches, missing, extra = greedy_match(gt_rows, final_rows, args.threshold)
+        gt_rows = [] if args.no_ground_truth else gt_by_frame[frame]
+        matches, missing, extra = (
+            ([], [], [])
+            if args.no_ground_truth
+            else greedy_match(gt_rows, final_rows, args.threshold)
+        )
         max_dist = max((item[0] for item in matches), default=0.0)
         mean_dist = sum(item[0] for item in matches) / len(matches) if matches else 0.0
-        status = "PASS" if not missing and not extra else "FAIL"
+        status = (
+            "PRODUCED"
+            if args.no_ground_truth
+            else ("PASS" if not missing and not extra else "FAIL")
+        )
         total_sec = time.perf_counter() - frame_start
         runs_csv = fine_dir / f"t{frame:03d}_fine_shape_runs.csv"
         frame_record["outputs"].update(
@@ -1350,14 +1367,22 @@ def main() -> int:
             "frame_total": total_sec,
         }
 
-        print(
-            f"f{frame:03d} {status} raw={len(raw_rows)} pred={len(final_rows)} "
-            f"gt={len(gt_rows)} match={len(matches)} miss={len(missing)} "
-            f"extra={len(extra)} max={max_dist:.2f} mean={mean_dist:.2f} "
-            f"cell={cell_sec:.2f}s bio={bio_sec:.2f}s "
-            f"future={future_probe_sec:.2f}s total={total_sec:.2f}s",
-            flush=True,
-        )
+        if args.no_ground_truth:
+            print(
+                f"f{frame:03d} BIOPHYSICAL_OUTPUT raw_candidates={len(raw_rows)} "
+                f"final_centers={len(final_rows)} high_recall={cell_sec:.2f}s "
+                f"constraints={bio_sec:.2f}s total={total_sec:.2f}s",
+                flush=True,
+            )
+        else:
+            print(
+                f"f{frame:03d} {status} raw={len(raw_rows)} pred={len(final_rows)} "
+                f"gt={len(gt_rows)} match={len(matches)} miss={len(missing)} "
+                f"extra={len(extra)} max={max_dist:.2f} mean={mean_dist:.2f} "
+                f"cell={cell_sec:.2f}s bio={bio_sec:.2f}s "
+                f"future={future_probe_sec:.2f}s total={total_sec:.2f}s",
+                flush=True,
+            )
         if missing:
             print("  missing=" + ",".join(str(row["label"]) for row in missing), flush=True)
         if extra:
@@ -1459,7 +1484,7 @@ def main() -> int:
                 failure_rows,
                 list(failure_rows[0].keys()),
             )
-        if args.stop_on_fail and status != "PASS":
+        if args.stop_on_fail and not args.no_ground_truth and status != "PASS":
             break
 
     manifest["completed_at"] = time.strftime("%Y-%m-%d %H:%M:%S %Z")

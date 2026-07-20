@@ -339,6 +339,40 @@ int main(int argc, char *argv[])
     }
 
     const std::string command = argc >= 2 ? std::string(argv[1]) : std::string();
+    if (command == "--cell-lumen-shadow" || command == "--CellLumenShadow")
+    {
+        if (argc < 5)
+        {
+            std::cerr << "Usage: celluniverse --cell-lumen-shadow <input_frame.tif> "
+                         "<output_dir> <config.yaml> [initial_prior.csv]\n";
+            return 1;
+        }
+
+        const fs::path inputFrame = argv[2];
+        const fs::path shadowOutput = argv[3];
+        const std::string configPath = argv[4];
+        BaseConfig config;
+        loadConfig(configPath, config);
+        if (argc > 5)
+        {
+            config.cellLumen.initialPriorCsvPath = argv[5];
+            config.cellLumen.initialPriorClusterCollapseEnabled = true;
+        }
+        applyRuntimeOverrides(config);
+        fs::create_directories(shadowOutput);
+        CellLumen cellLumen(config, shadowOutput);
+        const CellLumen::ShadowExportSummary summary =
+            cellLumen.exportUltrackShadowArtifactsForFrame(inputFrame);
+        std::cout << "[CellLumen Ultrack Shadow Complete] artifacts="
+                  << summary.artifactDirectory
+                  << " split_candidates=" << summary.splitCandidates
+                  << " primary_split_candidates=" << summary.primarySplitCandidates
+                  << " merged_candidates=" << summary.mergedCandidates
+                  << " ambiguous_groups=" << summary.ambiguousGroups
+                  << std::endl;
+        return 0;
+    }
+
     if (command == "--cell-lumen" || command == "--CellLumen")
     {
         if (argc < 6)

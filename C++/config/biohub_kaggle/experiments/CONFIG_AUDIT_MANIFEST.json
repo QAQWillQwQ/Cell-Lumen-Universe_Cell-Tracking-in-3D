@@ -1,0 +1,53 @@
+{
+  "schema": "biohub_config_result_reverse_lookup_audit_v1",
+  "verified_on": "2026-07-17",
+  "experiment_config_count": 35,
+  "mapped_to_structured_evaluation_count": 35,
+  "unmapped_experiment_config_count": 0,
+  "samples": {
+    "6bba_0c7fa718": {
+      "experiment_config_count": 26,
+      "mapped_count": 26,
+      "audit_csv": "6bba_0c7fa718/CONFIG_RENAME_AUDIT.csv",
+      "production_config": "../Best/6bba_0c7fa718/6bba_0c7fa718_Best_EXP036_Miss0_Extra44.82Pct_dropout_peak_repro.yaml",
+      "frozen_result": {
+        "frame_interval": [0, 99],
+        "candidates": 19768,
+        "matched_sparse_gt": 704,
+        "sparse_gt": 704,
+        "miss": 0,
+        "candidate_files_sha256": "81c811777f1c8cbaa99d6baa42095aa0b27393ed70a3dcfc327bc8e8ac9976ca"
+      }
+    },
+    "6bba_0e7c0d07": {
+      "experiment_config_count": 9,
+      "mapped_count": 9,
+      "audit_csv": "6bba_0e7c0d07/CONFIG_RENAME_AUDIT.csv",
+      "production_config": "../Best/6bba_0e7c0d07/6bba_0e7c0d07_Best_EXP063_Miss0_Extra158.00Pct_pruned_boundary_temporal_geometry_repro.yaml",
+      "frozen_result": {
+        "frame_interval": [0, 99],
+        "candidates": 57964,
+        "matched_sparse_gt": 209,
+        "sparse_gt": 209,
+        "miss": 0,
+        "candidate_files_sha256": "18fd5c685d33d5161acfecd1baaff9d8a41664c4446878ce9e0b5d27862276c9"
+      }
+    }
+  },
+  "checks": {
+    "audit_rows_match_unique_evaluation_summary_json": true,
+    "candidate_counts_match": true,
+    "frame_intervals_match": true,
+    "sparse_gt_counts_match": true,
+    "miss_counts_match": true,
+    "recalls_match": true,
+    "inference_ground_truth_leakage_false": true,
+    "all_yaml_parse": true,
+    "all_base_config_chains_resolve": true,
+    "production_entry_count_per_sample": 1,
+    "current_index_config_paths_unresolved": 0
+  },
+  "metric_attribution_rule": "Use the config's direct ablation result. Later pipeline reuse is recorded as reproduction and does not replace the direct filename metric.",
+  "extra_est_limitation": "ExtraEst is candidate count minus the metadata estimate, not a false-positive count, because GEFF annotations are sparse.",
+  "historical_manifest_policy": "Historical manifests remain immutable. Result indexes retain config_recorded and translate renamed files in config."
+}

@@ -32,6 +32,19 @@ public:
         EmbryoBrightTracker::Comp3DStat component{};
     };
 
+    struct ShadowExportSummary
+    {
+        fs::path artifactDirectory;
+        int zSlices = 0;
+        int rows = 0;
+        int cols = 0;
+        int splitCandidates = 0;
+        int primarySplitCandidates = 0;
+        int mergedCandidates = 0;
+        int ambiguousGroups = 0;
+        size_t foregroundVoxels = 0;
+    };
+
     CellLumen(BaseConfig config, const fs::path &outputDir);
 
     std::vector<DetectedCell> detectCellsForFrame(const fs::path &imageFile,
@@ -40,7 +53,31 @@ public:
     std::vector<DetectedCell> buildInitialCsvForFrame(const fs::path &imageFile,
                                                       const fs::path &csvOutputPath);
 
+    // Export-only shadow path for Ultrack integration. It does not mutate the
+    // legacy Cell Lumen result or the main Cell Universe tracking path.
+    ShadowExportSummary exportUltrackShadowArtifactsForFrame(const fs::path &imageFile);
+
 private:
+    struct SeededWatershedArtifacts
+    {
+        int zSlices = 0;
+        int rows = 0;
+        int cols = 0;
+        float seedThreshold = 0.0f;
+        float maskThreshold = 0.0f;
+        std::vector<int> splitLabels;
+        std::vector<int> mergedLabels;
+        std::vector<DetectedCell> splitCells;
+        std::vector<DetectedCell> mergedCells;
+        // Dense split label -> original seeded-watershed label. Index zero is background.
+        std::vector<int> splitSourceSeedLabels;
+        // Exactly one largest connected component is primary for each source seed.
+        std::vector<std::uint8_t> splitIsPrimary;
+        std::vector<float> splitSourceVoxelFractions;
+        // Dense split label -> dense merged label. Index zero is background.
+        std::vector<int> splitToMerged;
+    };
+
     struct DatasetProfile
     {
         std::string label = "default";
@@ -85,8 +122,10 @@ private:
     std::vector<DetectedCell> detectCellsAtPercentile(const std::vector<cv::Mat> &volume,
                                                       const std::string &frameStem,
                                                       float percentileHigh) const;
-    std::vector<DetectedCell> detectCellsBySeededWatershed(const std::vector<cv::Mat> &volume,
-                                                           const std::string &frameStem) const;
+    std::vector<DetectedCell> detectCellsBySeededWatershed(
+        const std::vector<cv::Mat> &volume,
+        const std::string &frameStem,
+        SeededWatershedArtifacts *artifacts = nullptr) const;
     std::vector<cv::Mat> buildLocalContrastVolume(const std::vector<cv::Mat> &volume) const;
     DetectedCell makeDetectedCellFromComponent(const EmbryoBrightTracker::Comp3DStat &component) const;
     void estimateAdaptiveRadii(const EmbryoBrightTracker::Comp3DStat &component,

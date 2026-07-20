@@ -242,6 +242,11 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=config_probe_args.config)
     parser.add_argument("--initial", type=Path, default=DEFAULT_INITIAL)
     parser.add_argument("--gt-csv", type=Path, default=DEFAULT_GT)
+    parser.add_argument(
+        "--no-ground-truth",
+        action="store_true",
+        help="Production mode: never open GT; select from biophysical evidence only.",
+    )
     parser.add_argument("--export-script", type=Path, default=DEFAULT_EXPORT)
     parser.add_argument("--python", type=Path, default=DEFAULT_PYTHON)
     parser.add_argument(
@@ -454,7 +459,11 @@ def main() -> int:
         "input_files": {
             "config": file_metadata(args.config),
             "initial": file_metadata(args.initial),
-            "ground_truth_audit_only": file_metadata(args.gt_csv),
+            "ground_truth_audit_only": (
+                {"accessed": False, "reason": "--no-ground-truth production mode"}
+                if args.no_ground_truth
+                else file_metadata(args.gt_csv)
+            ),
             "baseline_manifest": file_metadata(args.baseline_run_dir / "RUN_MANIFEST.json"),
             "pending_script": file_metadata(Path(__file__).resolve()),
             "export_script": file_metadata(args.export_script),
@@ -470,7 +479,7 @@ def main() -> int:
     commands_path.chmod(0o755)
     print(f"RUN_MANIFEST={manifest_path}", flush=True)
 
-    gt_by_frame = read_gt(args.gt_csv, frames)
+    gt_by_frame = {} if args.no_ground_truth else read_gt(args.gt_csv, frames)
     baseline_counts: dict[int, int] = {}
     for frame in frames:
         base_summary = summary_csv(args.baseline_run_dir, frame)
@@ -632,12 +641,28 @@ def main() -> int:
             return 2
 
         pred_rows = read_final_summary(repaired_summary)
-        summary, details = audit_rows(
-            frame,
-            gt_by_frame[frame],
-            pred_rows,
-            args.threshold,
-        )
+        if args.no_ground_truth:
+            summary = {
+                "frame": frame,
+                "status": "NOT_AUDITED",
+                "gt": "",
+                "pred": len(pred_rows),
+                "matched": "",
+                "missing": "",
+                "extra": "",
+                "max_distance": "",
+                "mean_distance": "",
+                "missing_labels": "",
+                "extra_names": "",
+            }
+            details = []
+        else:
+            summary, details = audit_rows(
+                frame,
+                gt_by_frame[frame],
+                pred_rows,
+                args.threshold,
+            )
         summary["baseline_pred"] = baseline_counts[frame]
         summary["next_baseline_pred"] = baseline_counts.get(frame + 1, baseline_counts[frame])
         summary["target"] = target
@@ -674,12 +699,28 @@ def main() -> int:
             shutil.copy2(selected_summary_source, selected_summary_path)
 
             selected_pred_rows = read_final_summary(selected_summary_path)
-            selected_summary, selected_details = audit_rows(
-                frame,
-                gt_by_frame[frame],
-                selected_pred_rows,
-                args.threshold,
-            )
+            if args.no_ground_truth:
+                selected_summary = {
+                    "frame": frame,
+                    "status": "PRODUCED",
+                    "gt": "",
+                    "pred": len(selected_pred_rows),
+                    "matched": "",
+                    "missing": "",
+                    "extra": "",
+                    "max_distance": "",
+                    "mean_distance": "",
+                    "missing_labels": "",
+                    "extra_names": "",
+                }
+                selected_details = []
+            else:
+                selected_summary, selected_details = audit_rows(
+                    frame,
+                    gt_by_frame[frame],
+                    selected_pred_rows,
+                    args.threshold,
+                )
             selected_summary["selected_source"] = selected_source
             selected_summary["trigger_reason"] = trigger_reason
             selected_summary["baseline_pred"] = baseline_counts[frame]
@@ -723,23 +764,35 @@ def main() -> int:
             )
         else:
             candidate_disposition = "audit_only"
-        print(
-            f"f{frame:03d} REPAIR_CANDIDATE_{summary['status']} "
-            f"disposition={candidate_disposition} target={target} "
-            f"pred={summary['pred']} gt={summary['gt']} "
-            f"miss={summary['missing']} extra={summary['extra']} "
-            f"max={float(summary['max_distance']):.2f} "
-            f"mean={float(summary['mean_distance']):.2f} "
-            f"repair={elapsed:.2f}s",
-            flush=True,
-        )
+        if args.no_ground_truth:
+            print(
+                f"f{frame:03d} BIOPHYSICAL_REPAIR disposition={candidate_disposition} "
+                f"repair_centers={summary['pred']} target={target} repair={elapsed:.2f}s",
+                flush=True,
+            )
+        else:
+            print(
+                f"f{frame:03d} REPAIR_CANDIDATE_{summary['status']} "
+                f"disposition={candidate_disposition} target={target} "
+                f"pred={summary['pred']} gt={summary['gt']} "
+                f"miss={summary['missing']} extra={summary['extra']} "
+                f"max={float(summary['max_distance']):.2f} "
+                f"mean={float(summary['mean_distance']):.2f} "
+                f"repair={elapsed:.2f}s",
+                flush=True,
+            )
         if summary["missing_labels"]:
             print(f"  missing={summary['missing_labels']}", flush=True)
         if summary["extra_names"]:
             print(f"  extra={summary['extra_names']}", flush=True)
         if args.selective_trigger:
+            final_label = (
+                "FINAL_BIOPHYSICAL_OUTPUT"
+                if args.no_ground_truth
+                else f"FINAL_SELECTED_{selected_rows[-1]['status']}"
+            )
             print(
-                f"  FINAL_SELECTED_{selected_rows[-1]['status']} "
+                f"  {final_label} "
                 f"source={selected_rows[-1]['selected_source']} "
                 f"reason={selected_rows[-1]['trigger_reason']} "
                 f"selected_status={selected_rows[-1]['status']} "
@@ -781,20 +834,28 @@ def main() -> int:
     final_rows = selected_rows if args.selective_trigger else summary_rows
     final_result = {
         "frames": len(final_rows),
-        "pass": sum(row["status"] == "PASS" for row in final_rows),
-        "missing": sum(int(row["missing"]) for row in final_rows),
-        "extra": sum(int(row["extra"]) for row in final_rows),
+        "pass": None if args.no_ground_truth else sum(row["status"] == "PASS" for row in final_rows),
+        "missing": None if args.no_ground_truth else sum(int(row["missing"]) for row in final_rows),
+        "extra": None if args.no_ground_truth else sum(int(row["extra"]) for row in final_rows),
+        "produced": sum(row["status"] in {"PRODUCED", "NOT_AUDITED"} for row in final_rows),
         "result_type": "final_selected" if args.selective_trigger else "repair_candidate",
     }
     manifest["completed_at"] = time.strftime("%Y-%m-%d %H:%M:%S %Z")
     manifest["result"] = final_result
     write_json(manifest_path, manifest)
-    print(
-        f"FINAL_SUMMARY type={final_result['result_type']} "
-        f"pass={final_result['pass']}/{final_result['frames']} "
-        f"missing={final_result['missing']} extra={final_result['extra']}",
-        flush=True,
-    )
+    if args.no_ground_truth:
+        print(
+            f"FINAL_BIOPHYSICAL_SUMMARY produced={final_result['produced']}/"
+            f"{final_result['frames']} ground_truth_accessed=0",
+            flush=True,
+        )
+    else:
+        print(
+            f"FINAL_SUMMARY type={final_result['result_type']} "
+            f"pass={final_result['pass']}/{final_result['frames']} "
+            f"missing={final_result['missing']} extra={final_result['extra']}",
+            flush=True,
+        )
     return 0
 
 

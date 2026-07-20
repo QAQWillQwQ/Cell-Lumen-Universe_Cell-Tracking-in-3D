@@ -505,6 +505,42 @@ void writeCellLumenTiffStack(const fs::path &path,
     }
 }
 
+void writeCellLumenNativeTiffStack(const fs::path &path,
+                                   const std::vector<cv::Mat> &stack,
+                                   int compression = 1)
+{
+    if (stack.empty())
+    {
+        throw std::runtime_error("CellLumen native TIFF export received an empty stack: " +
+                                 path.string());
+    }
+
+    std::vector<cv::Mat> output;
+    output.reserve(stack.size());
+    const cv::Size expectedSize = stack.front().size();
+    const int expectedType = stack.front().type();
+    for (const auto &slice : stack)
+    {
+        if (slice.empty() || slice.size() != expectedSize || slice.type() != expectedType ||
+            slice.channels() != 1)
+        {
+            throw std::runtime_error(
+                "CellLumen native TIFF export requires equal single-channel slices: " +
+                path.string());
+        }
+        output.push_back(slice);
+    }
+
+    const std::vector<int> params = {
+        cv::IMWRITE_TIFF_COMPRESSION, compression
+    };
+    if (!cv::imwritemulti(path.string(), output, params))
+    {
+        throw std::runtime_error("Failed to write native CellLumen TIFF stack: " +
+                                 path.string());
+    }
+}
+
 int losslessTiffCompressionOrNone(int requestedCompression)
 {
     // Keep CellLumen review previews visually identical. The value is a raw
@@ -1407,8 +1443,13 @@ std::vector<cv::Mat> CellLumen::buildLocalContrastVolume(
 
 std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
     const std::vector<cv::Mat> &volume,
-    const std::string &frameStem) const
+    const std::string &frameStem,
+    SeededWatershedArtifacts *artifacts) const
 {
+    if (artifacts != nullptr)
+    {
+        *artifacts = SeededWatershedArtifacts{};
+    }
     if (!config.cellLumen.seededWatershedEnabled || volume.empty())
     {
         return {};
@@ -1436,6 +1477,14 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
                         clampf(config.cellLumen.seededWatershedMaskPercentile / 100.0f, 0.0f, 1.0f),
                         true));
     maskThreshold = std::min(maskThreshold, seedThreshold * 0.95f);
+    if (artifacts != nullptr)
+    {
+        artifacts->zSlices = Z;
+        artifacts->rows = Y;
+        artifacts->cols = X;
+        artifacts->seedThreshold = seedThreshold;
+        artifacts->maskThreshold = maskThreshold;
+    }
 
     struct Peak
     {
@@ -1447,12 +1496,23 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
 
     std::vector<Peak> peaks;
     peaks.reserve(512);
-    for (int z = 1; z + 1 < Z; ++z)
+    const bool includeBoundaryPeaks =
+        config.cellLumen.seededWatershedIncludeBoundaryPeaksEnabled;
+    const bool includeLateralBoundaryPeaks =
+        includeBoundaryPeaks ||
+        config.cellLumen.seededWatershedIncludeLateralBoundaryPeaksEnabled;
+    const int zBegin = includeBoundaryPeaks ? 0 : 1;
+    const int zEnd = includeBoundaryPeaks ? Z : Z - 1;
+    const int yBegin = includeLateralBoundaryPeaks ? 0 : 1;
+    const int yEnd = includeLateralBoundaryPeaks ? Y : Y - 1;
+    const int xBegin = includeLateralBoundaryPeaks ? 0 : 1;
+    const int xEnd = includeLateralBoundaryPeaks ? X : X - 1;
+    for (int z = zBegin; z < zEnd; ++z)
     {
-        for (int y = 1; y + 1 < Y; ++y)
+        for (int y = yBegin; y < yEnd; ++y)
         {
             const float *row = contrast[static_cast<size_t>(z)].ptr<float>(y);
-            for (int x = 1; x + 1 < X; ++x)
+            for (int x = xBegin; x < xEnd; ++x)
             {
                 const float value = row[x];
                 if (value < seedThreshold)
@@ -1463,17 +1523,32 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
                 bool isLocalMaximum = true;
                 for (int dz = -1; dz <= 1 && isLocalMaximum; ++dz)
                 {
-                    const cv::Mat &neighborSlice = contrast[static_cast<size_t>(z + dz)];
+                    const int neighborZ = z + dz;
+                    if (neighborZ < 0 || neighborZ >= Z)
+                    {
+                        continue;
+                    }
+                    const cv::Mat &neighborSlice = contrast[static_cast<size_t>(neighborZ)];
                     for (int dy = -1; dy <= 1 && isLocalMaximum; ++dy)
                     {
-                        const float *neighborRow = neighborSlice.ptr<float>(y + dy);
+                        const int neighborY = y + dy;
+                        if (neighborY < 0 || neighborY >= Y)
+                        {
+                            continue;
+                        }
+                        const float *neighborRow = neighborSlice.ptr<float>(neighborY);
                         for (int dx = -1; dx <= 1; ++dx)
                         {
                             if (dx == 0 && dy == 0 && dz == 0)
                             {
                                 continue;
                             }
-                            if (neighborRow[x + dx] > value)
+                            const int neighborX = x + dx;
+                            if (neighborX < 0 || neighborX >= X)
+                            {
+                                continue;
+                            }
+                            if (neighborRow[neighborX] > value)
                             {
                                 isLocalMaximum = false;
                                 break;
@@ -1917,6 +1992,7 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
     }
     std::vector<DetectedCell> cells;
     cells.reserve(stats.size());
+    std::vector<std::uint8_t> qualifiedSeeds(stats.size(), 0);
     int skippedSmall = 0;
     const float centerSeedBlend = clampf(config.cellLumen.seededWatershedCenterSeedBlend, 0.0f, 1.0f);
     for (size_t i = 0; i < stats.size(); ++i)
@@ -1943,7 +2019,225 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
                                   centerSeedBlend * seedCenter.z;
             cell.zForCsv = cell.centerScaled.z / zScale;
         }
+        if (artifacts != nullptr)
+        {
+            qualifiedSeeds[i] = 1;
+        }
         cells.push_back(cell);
+    }
+
+    if (artifacts != nullptr)
+    {
+        const std::array<cv::Point3i, 6> componentNeighbors = {
+            cv::Point3i{-1, 0, 0}, cv::Point3i{1, 0, 0},
+            cv::Point3i{0, -1, 0}, cv::Point3i{0, 1, 0},
+            cv::Point3i{0, 0, -1}, cv::Point3i{0, 0, 1}
+        };
+        std::queue<size_t> componentQueue;
+
+        // The legacy path intentionally aggregates all voxels owned by one seed.
+        // A seed can nevertheless own several disconnected islands after watershed
+        // competition. Shadow candidates must each be one connected 3D mask, so
+        // relabel those islands without changing the legacy cell returned above.
+        artifacts->splitLabels.assign(voxelTotal, 0);
+        artifacts->splitSourceSeedLabels.assign(1, 0);
+        int splitLabel = 0;
+        for (size_t startIndex = 0; startIndex < voxelTotal; ++startIndex)
+        {
+            const int sourceSeedLabel = labels[startIndex];
+            if (sourceSeedLabel <= 0 ||
+                sourceSeedLabel > static_cast<int>(qualifiedSeeds.size()) ||
+                qualifiedSeeds[static_cast<size_t>(sourceSeedLabel - 1)] == 0 ||
+                artifacts->splitLabels[startIndex] != 0)
+            {
+                continue;
+            }
+
+            ++splitLabel;
+            EmbryoBrightTracker::Comp3DStat splitStat;
+            splitStat.x0 = X;
+            splitStat.y0 = Y;
+            splitStat.z0 = Z;
+            splitStat.x1 = 0;
+            splitStat.y1 = 0;
+            splitStat.z1 = 0;
+            artifacts->splitLabels[startIndex] = splitLabel;
+            componentQueue.push(startIndex);
+
+            while (!componentQueue.empty())
+            {
+                const size_t index = componentQueue.front();
+                componentQueue.pop();
+                const int x = static_cast<int>(index % static_cast<size_t>(X));
+                const size_t zy = index / static_cast<size_t>(X);
+                const int y = static_cast<int>(zy % static_cast<size_t>(Y));
+                const int z = static_cast<int>(zy / static_cast<size_t>(Y));
+
+                const float rawValue = volume[static_cast<size_t>(z)].ptr<float>(y)[x];
+                const float contrastValue = contrast[static_cast<size_t>(z)].ptr<float>(y)[x];
+                const double weight = static_cast<double>(
+                    std::max(1.0e-4f, contrastValue - maskThreshold));
+                splitStat.vox++;
+                splitStat.sumW += weight;
+                splitStat.sx += weight * static_cast<double>(x);
+                splitStat.sy += weight * static_cast<double>(y);
+                splitStat.sz += weight * static_cast<double>(z);
+                splitStat.ux += x;
+                splitStat.uy += y;
+                splitStat.uz += z;
+                splitStat.sumI += rawValue;
+                splitStat.x0 = std::min(splitStat.x0, x);
+                splitStat.x1 = std::max(splitStat.x1, x);
+                splitStat.y0 = std::min(splitStat.y0, y);
+                splitStat.y1 = std::max(splitStat.y1, y);
+                splitStat.z0 = std::min(splitStat.z0, z);
+                splitStat.z1 = std::max(splitStat.z1, z);
+
+                for (const auto &delta : componentNeighbors)
+                {
+                    const int nx = x + delta.x;
+                    const int ny = y + delta.y;
+                    const int nz = z + delta.z;
+                    if (nx < 0 || nx >= X || ny < 0 || ny >= Y || nz < 0 || nz >= Z)
+                    {
+                        continue;
+                    }
+                    const size_t neighborIndex = lin(nz, ny, nx);
+                    if (labels[neighborIndex] != sourceSeedLabel ||
+                        artifacts->splitLabels[neighborIndex] != 0)
+                    {
+                        continue;
+                    }
+                    artifacts->splitLabels[neighborIndex] = splitLabel;
+                    componentQueue.push(neighborIndex);
+                }
+            }
+
+            DetectedCell splitCell = makeDetectedCellFromComponent(splitStat);
+            splitCell.name = frameStem + "_split_" + std::to_string(splitLabel);
+            splitCell.zForCsv = splitCell.centerScaled.z / zScale;
+            artifacts->splitCells.push_back(std::move(splitCell));
+            artifacts->splitSourceSeedLabels.push_back(sourceSeedLabel);
+        }
+
+        artifacts->splitIsPrimary.assign(artifacts->splitCells.size() + 1, 0);
+        artifacts->splitSourceVoxelFractions.assign(artifacts->splitCells.size() + 1, 0.0f);
+        std::vector<int> largestComponentBySeed(stats.size() + 1, 0);
+        for (size_t label = 1; label <= artifacts->splitCells.size(); ++label)
+        {
+            const int sourceSeedLabel = artifacts->splitSourceSeedLabels[label];
+            const int sourceVoxels = stats[static_cast<size_t>(sourceSeedLabel - 1)].vox;
+            artifacts->splitSourceVoxelFractions[label] =
+                static_cast<float>(artifacts->splitCells[label - 1].voxelCount) /
+                static_cast<float>(std::max(1, sourceVoxels));
+            int &largestLabel = largestComponentBySeed[static_cast<size_t>(sourceSeedLabel)];
+            if (largestLabel == 0 ||
+                artifacts->splitCells[label - 1].voxelCount >
+                    artifacts->splitCells[static_cast<size_t>(largestLabel - 1)].voxelCount)
+            {
+                largestLabel = static_cast<int>(label);
+            }
+        }
+        for (const int label : largestComponentBySeed)
+        {
+            if (label > 0)
+            {
+                artifacts->splitIsPrimary[static_cast<size_t>(label)] = 1;
+            }
+        }
+
+        artifacts->mergedLabels.assign(voxelTotal, 0);
+        artifacts->splitToMerged.assign(artifacts->splitCells.size() + 1, 0);
+        int mergedLabel = 0;
+
+        for (size_t startIndex = 0; startIndex < voxelTotal; ++startIndex)
+        {
+            if (artifacts->splitLabels[startIndex] == 0 ||
+                artifacts->mergedLabels[startIndex] != 0)
+            {
+                continue;
+            }
+
+            ++mergedLabel;
+            EmbryoBrightTracker::Comp3DStat mergedStat;
+            mergedStat.x0 = X;
+            mergedStat.y0 = Y;
+            mergedStat.z0 = Z;
+            mergedStat.x1 = 0;
+            mergedStat.y1 = 0;
+            mergedStat.z1 = 0;
+            artifacts->mergedLabels[startIndex] = mergedLabel;
+            componentQueue.push(startIndex);
+
+            while (!componentQueue.empty())
+            {
+                const size_t index = componentQueue.front();
+                componentQueue.pop();
+                const int x = static_cast<int>(index % static_cast<size_t>(X));
+                const size_t zy = index / static_cast<size_t>(X);
+                const int y = static_cast<int>(zy % static_cast<size_t>(Y));
+                const int z = static_cast<int>(zy / static_cast<size_t>(Y));
+                const int splitLabel = artifacts->splitLabels[index];
+                if (splitLabel > 0 &&
+                    splitLabel < static_cast<int>(artifacts->splitToMerged.size()))
+                {
+                    artifacts->splitToMerged[static_cast<size_t>(splitLabel)] = mergedLabel;
+                }
+
+                const float rawValue = volume[static_cast<size_t>(z)].ptr<float>(y)[x];
+                const float contrastValue = contrast[static_cast<size_t>(z)].ptr<float>(y)[x];
+                const double weight = static_cast<double>(
+                    std::max(1.0e-4f, contrastValue - maskThreshold));
+                mergedStat.vox++;
+                mergedStat.sumW += weight;
+                mergedStat.sx += weight * static_cast<double>(x);
+                mergedStat.sy += weight * static_cast<double>(y);
+                mergedStat.sz += weight * static_cast<double>(z);
+                mergedStat.ux += x;
+                mergedStat.uy += y;
+                mergedStat.uz += z;
+                mergedStat.sumI += rawValue;
+                mergedStat.x0 = std::min(mergedStat.x0, x);
+                mergedStat.x1 = std::max(mergedStat.x1, x);
+                mergedStat.y0 = std::min(mergedStat.y0, y);
+                mergedStat.y1 = std::max(mergedStat.y1, y);
+                mergedStat.z0 = std::min(mergedStat.z0, z);
+                mergedStat.z1 = std::max(mergedStat.z1, z);
+
+                for (const auto &delta : componentNeighbors)
+                {
+                    const int nx = x + delta.x;
+                    const int ny = y + delta.y;
+                    const int nz = z + delta.z;
+                    if (nx < 0 || nx >= X || ny < 0 || ny >= Y || nz < 0 || nz >= Z)
+                    {
+                        continue;
+                    }
+                    const size_t neighborIndex = lin(nz, ny, nx);
+                    if (artifacts->splitLabels[neighborIndex] == 0 ||
+                        artifacts->mergedLabels[neighborIndex] != 0)
+                    {
+                        continue;
+                    }
+                    artifacts->mergedLabels[neighborIndex] = mergedLabel;
+                    componentQueue.push(neighborIndex);
+                }
+            }
+
+            DetectedCell mergedCell = makeDetectedCellFromComponent(mergedStat);
+            mergedCell.name = frameStem + "_merged_" + std::to_string(mergedLabel);
+            mergedCell.zForCsv = mergedCell.centerScaled.z / zScale;
+            artifacts->mergedCells.push_back(std::move(mergedCell));
+        }
+
+        for (size_t label = 1; label < artifacts->splitToMerged.size(); ++label)
+        {
+            if (artifacts->splitToMerged[label] == 0)
+            {
+                throw std::runtime_error(
+                    "CellLumen shadow invariant failed: split candidate has no merged group.");
+            }
+        }
     }
 
     cells = applyBiologicalPriors(cells, volume, "seeded_watershed");
@@ -1966,6 +2260,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
               << " min_valley_drop=" << minValleyDrop
               << " max_grow_distance=" << maxGrowDistance
               << " distance_transform=" << (distanceToBoundary.empty() ? 0 : 1)
+              << " include_boundary_peaks=" << (includeBoundaryPeaks ? 1 : 0)
+              << " include_lateral_boundary_peaks=" << (includeLateralBoundaryPeaks ? 1 : 0)
               << " center_seed_blend=" << centerSeedBlend
               << " assigned_voxels=" << assignedVoxels
               << " min_voxels=" << minVoxels
@@ -7610,6 +7906,438 @@ void CellLumen::saveFrameOutputs(const fs::path &imageFile,
               << " tiff_compression=" << tiffCompression
               << " compression_enabled=" << config.simulation.export_frame_tiff_compression_enabled
               << std::endl;
+}
+
+CellLumen::ShadowExportSummary CellLumen::exportUltrackShadowArtifactsForFrame(
+    const fs::path &imageFile)
+{
+    if (!fs::exists(imageFile))
+    {
+        throw std::runtime_error("CellLumen shadow frame file not found: " + imageFile.string());
+    }
+    if (!config.cellLumen.seededWatershedEnabled)
+    {
+        throw std::runtime_error(
+            "CellLumen shadow export requires cell_lumen.seededWatershedEnabled=true.");
+    }
+
+    activeProfile = inferDatasetProfile(imageFile);
+    config.simulation.z_scaling = effectiveZScaling();
+    PathVec discoveredInput = ImageHandler::getImageFilePaths(imageFile.string(), 0, 0, config);
+    if (discoveredInput.empty())
+    {
+        throw std::runtime_error("CellLumen shadow input discovery returned no files.");
+    }
+
+    const std::vector<cv::Mat> volume = loadCellLumenRawStack(discoveredInput.front());
+    config.simulation.z_slices = static_cast<int>(volume.size());
+    const std::string frameStem = imageFile.stem().string();
+    SeededWatershedArtifacts artifacts;
+    const std::vector<DetectedCell> legacyWatershedCells =
+        detectCellsBySeededWatershed(volume, frameStem, &artifacts);
+    if (artifacts.splitCells.empty() || artifacts.splitLabels.empty())
+    {
+        throw std::runtime_error(
+            "CellLumen shadow export produced no qualified seeded-watershed candidates.");
+    }
+    if (artifacts.splitCells.size() > std::numeric_limits<std::uint16_t>::max() ||
+        artifacts.mergedCells.size() > std::numeric_limits<std::uint16_t>::max())
+    {
+        throw std::runtime_error("CellLumen shadow label count exceeds uint16 TIFF capacity.");
+    }
+
+    const int Z = artifacts.zSlices;
+    const int Y = artifacts.rows;
+    const int X = artifacts.cols;
+    const auto lin = [Y, X](int z, int y, int x) -> size_t {
+        return (static_cast<size_t>(z) * static_cast<size_t>(Y) + static_cast<size_t>(y)) *
+                   static_cast<size_t>(X) +
+               static_cast<size_t>(x);
+    };
+    const std::array<cv::Point3i, 6> neighbors = {
+        cv::Point3i{-1, 0, 0}, cv::Point3i{1, 0, 0},
+        cv::Point3i{0, -1, 0}, cv::Point3i{0, 1, 0},
+        cv::Point3i{0, 0, -1}, cv::Point3i{0, 0, 1}
+    };
+
+    std::vector<cv::Mat> splitStack;
+    std::vector<cv::Mat> mergedStack;
+    std::vector<cv::Mat> foregroundStack;
+    std::vector<cv::Mat> contourStack;
+    splitStack.reserve(static_cast<size_t>(Z));
+    mergedStack.reserve(static_cast<size_t>(Z));
+    foregroundStack.reserve(static_cast<size_t>(Z));
+    contourStack.reserve(static_cast<size_t>(Z));
+    size_t foregroundVoxels = 0;
+
+    for (int z = 0; z < Z; ++z)
+    {
+        cv::Mat splitSlice(Y, X, CV_16U, cv::Scalar(0));
+        cv::Mat mergedSlice(Y, X, CV_16U, cv::Scalar(0));
+        cv::Mat foregroundSlice(Y, X, CV_8U, cv::Scalar(0));
+        cv::Mat contourSlice(Y, X, CV_16U, cv::Scalar(0));
+        for (int y = 0; y < Y; ++y)
+        {
+            auto *splitRow = splitSlice.ptr<std::uint16_t>(y);
+            auto *mergedRow = mergedSlice.ptr<std::uint16_t>(y);
+            auto *foregroundRow = foregroundSlice.ptr<std::uint8_t>(y);
+            auto *contourRow = contourSlice.ptr<std::uint16_t>(y);
+            for (int x = 0; x < X; ++x)
+            {
+                const size_t index = lin(z, y, x);
+                const int splitLabel = artifacts.splitLabels[index];
+                const int mergedLabel = artifacts.mergedLabels[index];
+                splitRow[x] = static_cast<std::uint16_t>(splitLabel);
+                mergedRow[x] = static_cast<std::uint16_t>(mergedLabel);
+                if (splitLabel == 0)
+                {
+                    continue;
+                }
+
+                foregroundRow[x] = 255;
+                ++foregroundVoxels;
+                bool outerBoundary = false;
+                bool splitBoundary = false;
+                for (const auto &delta : neighbors)
+                {
+                    const int nx = x + delta.x;
+                    const int ny = y + delta.y;
+                    const int nz = z + delta.z;
+                    int neighborSplit = 0;
+                    int neighborMerged = 0;
+                    if (nx >= 0 && nx < X && ny >= 0 && ny < Y && nz >= 0 && nz < Z)
+                    {
+                        const size_t neighborIndex = lin(nz, ny, nx);
+                        neighborSplit = artifacts.splitLabels[neighborIndex];
+                        neighborMerged = artifacts.mergedLabels[neighborIndex];
+                    }
+                    outerBoundary = outerBoundary || neighborMerged != mergedLabel;
+                    splitBoundary = splitBoundary || neighborSplit != splitLabel;
+                }
+                // Outer boundaries are certain. Boundaries seen only in the split
+                // hypothesis retain 0.5 confidence so Ultrack can keep both M and A+B.
+                contourRow[x] = outerBoundary
+                    ? std::numeric_limits<std::uint16_t>::max()
+                    : (splitBoundary ? static_cast<std::uint16_t>(32768) : 0);
+            }
+        }
+        splitStack.push_back(std::move(splitSlice));
+        mergedStack.push_back(std::move(mergedSlice));
+        foregroundStack.push_back(std::move(foregroundSlice));
+        contourStack.push_back(std::move(contourSlice));
+    }
+
+    const fs::path artifactDir = outputDir / "cell_lumen_shadow" / frameStem;
+    fs::create_directories(artifactDir);
+    writeCellLumenNativeTiffStack(artifactDir / "split_labels.tif", splitStack);
+    writeCellLumenNativeTiffStack(artifactDir / "merged_labels.tif", mergedStack);
+    writeCellLumenNativeTiffStack(artifactDir / "foreground.tif", foregroundStack);
+    writeCellLumenNativeTiffStack(artifactDir / "contours.tif", contourStack);
+
+    std::vector<std::vector<int>> childrenByMerged(artifacts.mergedCells.size() + 1);
+    std::vector<std::vector<int>> primaryChildrenByMerged(artifacts.mergedCells.size() + 1);
+    int primarySplitCandidates = 0;
+    for (size_t splitLabel = 1; splitLabel < artifacts.splitToMerged.size(); ++splitLabel)
+    {
+        const int mergedLabel = artifacts.splitToMerged[splitLabel];
+        if (mergedLabel > 0 && mergedLabel < static_cast<int>(childrenByMerged.size()))
+        {
+            childrenByMerged[static_cast<size_t>(mergedLabel)].push_back(
+                static_cast<int>(splitLabel));
+            if (artifacts.splitIsPrimary[splitLabel] != 0)
+            {
+                primaryChildrenByMerged[static_cast<size_t>(mergedLabel)].push_back(
+                    static_cast<int>(splitLabel));
+                ++primarySplitCandidates;
+            }
+        }
+    }
+
+    int ambiguousGroups = 0;
+    for (size_t mergedLabel = 1; mergedLabel < childrenByMerged.size(); ++mergedLabel)
+    {
+        if (primaryChildrenByMerged[mergedLabel].size() >= 2)
+        {
+            ++ambiguousGroups;
+        }
+    }
+
+    const fs::path candidatePath = artifactDir / "candidates.csv";
+    std::ofstream candidates(candidatePath);
+    if (!candidates.is_open())
+    {
+        throw std::runtime_error("Failed to open shadow candidate CSV: " + candidatePath.string());
+    }
+    candidates << "frame,hypothesis,candidate_id,source_seed_label,is_primary_component,"
+                  "source_voxel_fraction,conflict_group,name,center_x,center_y,"
+                  "center_z_voxel,center_z_scaled,major_radius,b_radius,minor_radius,"
+                  "voxel_count,total_intensity,mean_intensity,bbox_x0,bbox_y0,bbox_z0,"
+                  "bbox_x1,bbox_y1,bbox_z1\n";
+    candidates << std::setprecision(9);
+    auto writeCandidate = [&](const std::string &hypothesis,
+                              int label,
+                              int sourceSeedLabel,
+                              int isPrimaryComponent,
+                              float sourceVoxelFraction,
+                              int conflictGroup,
+                              const DetectedCell &cell) {
+        candidates << csvCell(frameStem) << ","
+                   << hypothesis << ","
+                   << label << ","
+                   << sourceSeedLabel << ","
+                   << isPrimaryComponent << ","
+                   << sourceVoxelFraction << ","
+                   << conflictGroup << ","
+                   << csvCell(cell.name) << ","
+                   << cell.centerScaled.x << ","
+                   << cell.centerScaled.y << ","
+                   << cell.zForCsv << ","
+                   << cell.centerScaled.z << ","
+                   << cell.majorRadius << ","
+                   << cell.bRadius << ","
+                   << cell.minorRadius << ","
+                   << cell.voxelCount << ","
+                   << cell.component.sumI << ","
+                   << cell.meanIntensity << ","
+                   << cell.component.x0 << ","
+                   << cell.component.y0 << ","
+                   << cell.component.z0 << ","
+                   << cell.component.x1 << ","
+                   << cell.component.y1 << ","
+                   << cell.component.z1 << "\n";
+    };
+    for (size_t i = 0; i < artifacts.splitCells.size(); ++i)
+    {
+        const int label = static_cast<int>(i) + 1;
+        writeCandidate("split", label,
+                       artifacts.splitSourceSeedLabels[static_cast<size_t>(label)],
+                       artifacts.splitIsPrimary[static_cast<size_t>(label)] != 0 ? 1 : 0,
+                       artifacts.splitSourceVoxelFractions[static_cast<size_t>(label)],
+                       artifacts.splitToMerged[static_cast<size_t>(label)],
+                       artifacts.splitCells[i]);
+    }
+    for (size_t i = 0; i < artifacts.mergedCells.size(); ++i)
+    {
+        const int label = static_cast<int>(i) + 1;
+        writeCandidate("merged", label, -1, -1, -1.0f, label, artifacts.mergedCells[i]);
+    }
+
+    const fs::path conflictPath = artifactDir / "conflicts.csv";
+    std::ofstream conflicts(conflictPath);
+    if (!conflicts.is_open())
+    {
+        throw std::runtime_error("Failed to open shadow conflict CSV: " + conflictPath.string());
+    }
+    conflicts << "frame,conflict_group,merged_candidate_id,split_candidate_id,"
+                 "is_primary_split,split_children,primary_split_children,is_ambiguous\n";
+    for (size_t mergedLabel = 1; mergedLabel < childrenByMerged.size(); ++mergedLabel)
+    {
+        const auto &children = childrenByMerged[mergedLabel];
+        for (const int splitLabel : children)
+        {
+            conflicts << csvCell(frameStem) << ","
+                      << mergedLabel << ","
+                      << mergedLabel << ","
+                      << splitLabel << ","
+                      << (artifacts.splitIsPrimary[static_cast<size_t>(splitLabel)] != 0 ? 1 : 0) << ","
+                      << children.size() << ","
+                      << primaryChildrenByMerged[mergedLabel].size() << ","
+                      << (primaryChildrenByMerged[mergedLabel].size() >= 2 ? 1 : 0) << "\n";
+        }
+    }
+
+    const fs::path rlePath = artifactDir / "candidate_rle.csv";
+    std::ofstream rle(rlePath);
+    if (!rle.is_open())
+    {
+        throw std::runtime_error("Failed to open shadow RLE CSV: " + rlePath.string());
+    }
+    rle << "frame,hypothesis,candidate_id,conflict_group,z,y,x0,x1,length\n";
+    auto writeRuns = [&](const std::string &hypothesis,
+                         const std::vector<int> &labelVolume,
+                         bool splitHypothesis) {
+        for (int z = 0; z < Z; ++z)
+        {
+            for (int y = 0; y < Y; ++y)
+            {
+                int x = 0;
+                while (x < X)
+                {
+                    const int label = labelVolume[lin(z, y, x)];
+                    if (label == 0)
+                    {
+                        ++x;
+                        continue;
+                    }
+                    const int x0 = x;
+                    while (x + 1 < X && labelVolume[lin(z, y, x + 1)] == label)
+                    {
+                        ++x;
+                    }
+                    const int x1 = x;
+                    const int conflictGroup = splitHypothesis
+                        ? artifacts.splitToMerged[static_cast<size_t>(label)]
+                        : label;
+                    rle << csvCell(frameStem) << ","
+                        << hypothesis << ","
+                        << label << ","
+                        << conflictGroup << ","
+                        << z << ","
+                        << y << ","
+                        << x0 << ","
+                        << x1 << ","
+                        << (x1 - x0 + 1) << "\n";
+                    ++x;
+                }
+            }
+        }
+    };
+    writeRuns("split", artifacts.splitLabels, true);
+    writeRuns("merged", artifacts.mergedLabels, false);
+
+    const fs::path pairPath = artifactDir / "same_frame_pair_features.csv";
+    std::ofstream pairs(pairPath);
+    if (!pairs.is_open())
+    {
+        throw std::runtime_error("Failed to open shadow pair CSV: " + pairPath.string());
+    }
+    pairs << "frame,conflict_group,merged_root_candidate_id,primary_children_in_group,"
+             "daughter_a,daughter_b,separation_scaled,separation_over_root_radius,"
+             "midpoint_root_distance,combined_volume_over_root,volume_balance,"
+             "combined_intensity_over_root,intensity_balance,bridge_min_intensity,"
+             "bridge_valley_ratio,merged_root_elongation\n";
+    pairs << std::setprecision(9);
+    size_t pairCount = 0;
+    const float zScale = effectiveZScaling();
+    for (size_t mergedLabel = 1; mergedLabel < primaryChildrenByMerged.size(); ++mergedLabel)
+    {
+        const auto &children = primaryChildrenByMerged[mergedLabel];
+        if (children.size() < 2)
+        {
+            continue;
+        }
+        const DetectedCell &mergedRoot = artifacts.mergedCells[mergedLabel - 1];
+        for (size_t i = 0; i < children.size(); ++i)
+        {
+            for (size_t j = i + 1; j < children.size(); ++j)
+            {
+                const int aLabel = children[i];
+                const int bLabel = children[j];
+                const DetectedCell &a = artifacts.splitCells[static_cast<size_t>(aLabel - 1)];
+                const DetectedCell &b = artifacts.splitCells[static_cast<size_t>(bLabel - 1)];
+                const float separation = static_cast<float>(cv::norm(a.centerScaled - b.centerScaled));
+                const cv::Point3f midpoint = (a.centerScaled + b.centerScaled) * 0.5f;
+                const float midpointDistance = static_cast<float>(
+                    cv::norm(midpoint - mergedRoot.centerScaled));
+                const float combinedVolume = static_cast<float>(a.voxelCount + b.voxelCount);
+                const float volumeDenom = std::max(
+                    1.0f, static_cast<float>(mergedRoot.voxelCount));
+                const float volumeBalance = std::abs(static_cast<float>(a.voxelCount - b.voxelCount)) /
+                                            std::max(1.0f, combinedVolume);
+                const double aIntensity = a.component.sumI;
+                const double bIntensity = b.component.sumI;
+                const double combinedIntensity = aIntensity + bIntensity;
+                const double rootIntensity = std::max(1.0e-9, mergedRoot.component.sumI);
+                const double intensityBalance = std::abs(aIntensity - bIntensity) /
+                                                std::max(1.0e-9, combinedIntensity);
+                const cv::Point3f aVoxel(a.centerScaled.x, a.centerScaled.y,
+                                         a.centerScaled.z / zScale);
+                const cv::Point3f bVoxel(b.centerScaled.x, b.centerScaled.y,
+                                         b.centerScaled.z / zScale);
+                const float bridgeMinimum = sampleLineMinimum(volume, aVoxel, bVoxel);
+                const float daughterReference = std::max(
+                    1.0e-6f, std::min(a.meanIntensity, b.meanIntensity));
+                const float bridgeRatio = bridgeMinimum / daughterReference;
+                const float rootRadius = std::max(1.0e-6f, mergedRoot.majorRadius);
+                const float rootElongation = mergedRoot.majorRadius /
+                                             std::max(1.0e-6f, mergedRoot.minorRadius);
+
+                pairs << csvCell(frameStem) << ","
+                      << mergedLabel << ","
+                      << mergedLabel << ","
+                      << children.size() << ","
+                      << aLabel << ","
+                      << bLabel << ","
+                      << separation << ","
+                      << (separation / rootRadius) << ","
+                      << midpointDistance << ","
+                      << (combinedVolume / volumeDenom) << ","
+                      << volumeBalance << ","
+                      << (combinedIntensity / rootIntensity) << ","
+                      << intensityBalance << ","
+                      << bridgeMinimum << ","
+                      << bridgeRatio << ","
+                      << rootElongation << "\n";
+                ++pairCount;
+            }
+        }
+    }
+
+    const fs::path metadataPath = artifactDir / "metadata.csv";
+    std::ofstream metadata(metadataPath);
+    if (!metadata.is_open())
+    {
+        throw std::runtime_error("Failed to open shadow metadata CSV: " + metadataPath.string());
+    }
+    metadata << "key,value\n"
+             << "schema_version,3\n"
+             << "frame," << csvCell(frameStem) << "\n"
+             << "source_file," << csvCell(discoveredInput.front().string()) << "\n"
+             << "z_slices," << Z << "\n"
+             << "rows," << Y << "\n"
+             << "cols," << X << "\n"
+             << "z_scale," << effectiveZScaling() << "\n"
+             << "seed_threshold," << artifacts.seedThreshold << "\n"
+             << "mask_threshold," << artifacts.maskThreshold << "\n"
+             << "split_candidates," << artifacts.splitCells.size() << "\n"
+             << "primary_split_candidates," << primarySplitCandidates << "\n"
+             << "merged_candidates," << artifacts.mergedCells.size() << "\n"
+             << "ambiguous_groups," << ambiguousGroups << "\n"
+             << "same_frame_pairs," << pairCount << "\n"
+             << "legacy_filtered_watershed_cells," << legacyWatershedCells.size() << "\n"
+             << "foreground_voxels," << foregroundVoxels << "\n"
+             << "coordinate_order,ZYX\n"
+             << "contour_encoding,uint16_0_to_65535\n";
+
+    const fs::path readmePath = artifactDir / "README.txt";
+    std::ofstream readme(readmePath);
+    if (!readme.is_open())
+    {
+        throw std::runtime_error("Failed to open shadow README: " + readmePath.string());
+    }
+    readme << "Cell Lumen Ultrack shadow artifacts (schema v3)\n\n"
+           << "split_labels.tif: connected seeded-watershed components; all fragments are retained.\n"
+           << "merged_labels.tif: connected foreground M candidates.\n"
+           << "foreground.tif: union foreground mask (0/255).\n"
+           << "contours.tif: 0 interior, 32768 optional split boundary, 65535 outer boundary.\n"
+           << "conflicts.csv: merged candidates and mutually exclusive split children.\n"
+           << "candidate_rle.csv: lossless per-candidate masks in row-run form.\n"
+           << "candidates.csv: source-seed mapping plus topology-derived primary-component status.\n"
+           << "same_frame_pair_features.csv: primary A+B photometric features; these are not "
+              "yet used to change tracking decisions.\n";
+
+    ShadowExportSummary summary;
+    summary.artifactDirectory = artifactDir;
+    summary.zSlices = Z;
+    summary.rows = Y;
+    summary.cols = X;
+    summary.splitCandidates = static_cast<int>(artifacts.splitCells.size());
+    summary.primarySplitCandidates = primarySplitCandidates;
+    summary.mergedCandidates = static_cast<int>(artifacts.mergedCells.size());
+    summary.ambiguousGroups = ambiguousGroups;
+    summary.foregroundVoxels = foregroundVoxels;
+    std::cout << "[CellLumen Ultrack Shadow] frame=" << frameStem
+              << " artifacts=" << artifactDir
+              << " shape=(" << Z << "," << Y << "," << X << ")"
+              << " split_candidates=" << summary.splitCandidates
+              << " primary_split_candidates=" << summary.primarySplitCandidates
+              << " merged_candidates=" << summary.mergedCandidates
+              << " ambiguous_groups=" << summary.ambiguousGroups
+              << " pair_features=" << pairCount
+              << " foreground_voxels=" << summary.foregroundVoxels
+              << " legacy_behavior_changed=0"
+              << std::endl;
+    return summary;
 }
 
 std::vector<CellLumen::DetectedCell> CellLumen::buildInitialCsvForFrame(

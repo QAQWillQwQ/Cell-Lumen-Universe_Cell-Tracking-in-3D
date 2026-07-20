@@ -1661,6 +1661,12 @@ public:
     float seededWatershedMaskPercentile = 94.0f;
     float seededWatershedSeedThresholdFloor = 0.08f;
     float seededWatershedMaskThresholdFloor = 0.025f;
+    // Optional boundary-aware peak scan. False preserves the historical
+    // interior-only 3x3x3 maximum search for every existing dataset.
+    bool seededWatershedIncludeBoundaryPeaksEnabled = false;
+    // A narrower opt-in for laterally cropped fields of view. It includes x/y
+    // edges while retaining the legacy exclusion of the first/last z slices.
+    bool seededWatershedIncludeLateralBoundaryPeaksEnabled = false;
     float seededWatershedMinSeedDistance = 18.0f;
     float seededWatershedCloseSeedMinDistance = 10.0f;
     float seededWatershedMinValleyDrop = 0.0f;
@@ -3790,6 +3796,8 @@ public:
         if (node["seededWatershedMaskPercentile"]) seededWatershedMaskPercentile = node["seededWatershedMaskPercentile"].as<float>();
         if (node["seededWatershedSeedThresholdFloor"]) seededWatershedSeedThresholdFloor = node["seededWatershedSeedThresholdFloor"].as<float>();
         if (node["seededWatershedMaskThresholdFloor"]) seededWatershedMaskThresholdFloor = node["seededWatershedMaskThresholdFloor"].as<float>();
+        if (node["seededWatershedIncludeBoundaryPeaksEnabled"]) seededWatershedIncludeBoundaryPeaksEnabled = node["seededWatershedIncludeBoundaryPeaksEnabled"].as<bool>();
+        if (node["seededWatershedIncludeLateralBoundaryPeaksEnabled"]) seededWatershedIncludeLateralBoundaryPeaksEnabled = node["seededWatershedIncludeLateralBoundaryPeaksEnabled"].as<bool>();
         if (node["seededWatershedMinSeedDistance"]) seededWatershedMinSeedDistance = node["seededWatershedMinSeedDistance"].as<float>();
         if (node["seededWatershedCloseSeedMinDistance"]) seededWatershedCloseSeedMinDistance = node["seededWatershedCloseSeedMinDistance"].as<float>();
         if (node["seededWatershedMinValleyDrop"]) seededWatershedMinValleyDrop = node["seededWatershedMinValleyDrop"].as<float>();
