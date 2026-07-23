@@ -2323,6 +2323,9 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
         artifacts->mergedLabels.assign(voxelTotal, 0);
         artifacts->splitToMerged.assign(artifacts->splitCells.size() + 1, 0);
         int mergedLabel = 0;
+        const bool autoBodyShapeEnabled =
+            config.cellLumen.seededWatershedConnectedBasinMergeEnabled &&
+            config.cellLumen.seededWatershedAutoBodyShapeEnabled;
 
         for (size_t startIndex = 0; startIndex < voxelTotal; ++startIndex)
         {
@@ -2340,6 +2343,15 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
             mergedStat.x1 = 0;
             mergedStat.y1 = 0;
             mergedStat.z1 = 0;
+            // These second moments are intentionally local to the opt-in
+            // connected-basin path. Comp3DStat is shared by many legacy
+            // component builders, so extending it would risk reading fields
+            // that older paths never initialize. The existing first moments
+            // above and these three values are sufficient for the AutoBodyShape
+            // axis ratios without storing the full voxel list.
+            double autoShapeWeightedX2 = 0.0;
+            double autoShapeWeightedY2 = 0.0;
+            double autoShapeWeightedZ2 = 0.0;
             artifacts->mergedLabels[startIndex] = mergedLabel;
             componentQueue.push(startIndex);
 
@@ -2367,6 +2379,12 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
                 mergedStat.sx += weight * static_cast<double>(x);
                 mergedStat.sy += weight * static_cast<double>(y);
                 mergedStat.sz += weight * static_cast<double>(z);
+                if (autoBodyShapeEnabled)
+                {
+                    autoShapeWeightedX2 += weight * static_cast<double>(x) * static_cast<double>(x);
+                    autoShapeWeightedY2 += weight * static_cast<double>(y) * static_cast<double>(y);
+                    autoShapeWeightedZ2 += weight * static_cast<double>(z) * static_cast<double>(z);
+                }
                 mergedStat.ux += x;
                 mergedStat.uy += y;
                 mergedStat.uz += z;
@@ -2399,6 +2417,129 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
             }
 
             DetectedCell mergedCell = makeDetectedCellFromComponent(mergedStat);
+            if (autoBodyShapeEnabled)
+            {
+                const float legacyXRadius = mergedCell.majorRadius;
+                const float legacyYRadius = mergedCell.bRadius;
+                const float legacyZRadius = mergedCell.minorRadius;
+                const int minVoxels = std::max(
+                    1, config.cellLumen.seededWatershedAutoBodyShapeMinVoxels);
+                const bool touchesVolumeBoundary =
+                    mergedStat.x0 <= 0 || mergedStat.x1 >= X - 1 ||
+                    mergedStat.y0 <= 0 || mergedStat.y1 >= Y - 1 ||
+                    mergedStat.z0 <= 0 || mergedStat.z1 >= Z - 1;
+                std::string fallbackReason;
+
+                if (mergedStat.vox < minVoxels)
+                {
+                    fallbackReason = "insufficient_voxels";
+                }
+                else if (touchesVolumeBoundary)
+                {
+                    // A cropped basin has an unknown missing volume. Retaining
+                    // the legacy bounded estimate is safer than normalizing a
+                    // new ellipsoid to an incomplete mask.
+                    fallbackReason = "cropped_component";
+                }
+                else if (!(mergedStat.sumW > 1.0e-9) || !std::isfinite(mergedStat.sumW))
+                {
+                    fallbackReason = "invalid_weight_sum";
+                }
+                else
+                {
+                    const double inverseWeight = 1.0 / mergedStat.sumW;
+                    const double meanX = mergedStat.sx * inverseWeight;
+                    const double meanY = mergedStat.sy * inverseWeight;
+                    const double meanZ = mergedStat.sz * inverseWeight;
+                    const double varianceX =
+                        autoShapeWeightedX2 * inverseWeight - meanX * meanX;
+                    const double varianceY =
+                        autoShapeWeightedY2 * inverseWeight - meanY * meanY;
+                    const double varianceZRaw =
+                        autoShapeWeightedZ2 * inverseWeight - meanZ * meanZ;
+                    const double varianceZScaled =
+                        varianceZRaw * static_cast<double>(zScale) * static_cast<double>(zScale);
+                    constexpr double varianceFloor = 1.0e-6;
+
+                    if (!std::isfinite(varianceX) || !std::isfinite(varianceY) ||
+                        !std::isfinite(varianceZScaled) ||
+                        varianceX <= varianceFloor || varianceY <= varianceFloor ||
+                        varianceZScaled <= varianceFloor)
+                    {
+                        fallbackReason = "degenerate_weighted_variance";
+                    }
+                    else
+                    {
+                        // A uniformly filled ellipsoid's axis ratios equal the
+                        // square roots of its coordinate-variance ratios. Local
+                        // contrast weights suppress dim, thin protrusions when
+                        // estimating those ratios. The common normalization
+                        // below then forces the output volume to equal the
+                        // measured foreground volume, so no manual radius or
+                        // dataset-sized maximum is needed and genuine growth is
+                        // retained from frame to frame.
+                        const double ratioX = std::sqrt(varianceX);
+                        const double ratioY = std::sqrt(varianceY);
+                        const double ratioZ = std::sqrt(varianceZScaled);
+                        const double ratioProduct = ratioX * ratioY * ratioZ;
+                        const double physicalMaskVolume =
+                            static_cast<double>(mergedStat.vox) * static_cast<double>(zScale);
+                        const double targetAxisProduct =
+                            3.0 * physicalMaskVolume /
+                            (4.0 * static_cast<double>(M_PI));
+                        const double commonScale =
+                            std::cbrt(targetAxisProduct / ratioProduct);
+                        const float radiusX = static_cast<float>(commonScale * ratioX);
+                        const float radiusY = static_cast<float>(commonScale * ratioY);
+                        const float radiusZ = static_cast<float>(commonScale * ratioZ);
+
+                        if (!std::isfinite(commonScale) || !(commonScale > 0.0) ||
+                            !std::isfinite(radiusX) || !std::isfinite(radiusY) ||
+                            !std::isfinite(radiusZ) ||
+                            !(radiusX > 0.0f) || !(radiusY > 0.0f) || !(radiusZ > 0.0f))
+                        {
+                            fallbackReason = "invalid_normalized_radii";
+                        }
+                        else
+                        {
+                            if (config.cellLumen.preserveOutputXyRadiusOrderEnabled)
+                            {
+                                mergedCell.majorRadius = radiusX;
+                                mergedCell.bRadius = radiusY;
+                            }
+                            else
+                            {
+                                // Preserve legacy zero-rotation semantics for
+                                // configs that still expect majorRadius to be
+                                // the larger equatorial value. Z is never mixed
+                                // into that historical XY ordering convention.
+                                mergedCell.majorRadius = std::max(radiusX, radiusY);
+                                mergedCell.bRadius = std::min(radiusX, radiusY);
+                            }
+                            mergedCell.minorRadius = radiusZ;
+                        }
+                    }
+                }
+
+                std::cout << "[CellLumen SeededWatershed AutoBodyShape]"
+                          << " enabled=1"
+                          << " merged_label=" << mergedLabel
+                          << " voxels=" << mergedStat.vox
+                          << " weight_sum=" << mergedStat.sumW
+                          << " physical_mask_volume="
+                          << (static_cast<double>(mergedStat.vox) * static_cast<double>(zScale))
+                          << " legacy_axes=" << legacyXRadius << "/"
+                          << legacyYRadius << "/" << legacyZRadius
+                          << " output_axes=" << mergedCell.majorRadius << "/"
+                          << mergedCell.bRadius << "/" << mergedCell.minorRadius
+                          << " selected="
+                          << (fallbackReason.empty()
+                                  ? "volume_constrained_contrast_moments"
+                                  : "legacy_fallback")
+                          << " fallback_reason="
+                          << (fallbackReason.empty() ? "none" : fallbackReason)
+                          << std::endl;
+            }
             mergedCell.name = frameStem + "_merged_" + std::to_string(mergedLabel);
             mergedCell.zForCsv = mergedCell.centerScaled.z / zScale;
             artifacts->mergedCells.push_back(std::move(mergedCell));

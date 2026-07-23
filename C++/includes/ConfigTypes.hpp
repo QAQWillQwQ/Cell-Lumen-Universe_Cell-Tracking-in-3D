@@ -1664,6 +1664,18 @@ public:
     // False preserves both the legacy per-seed result and its lower artifact
     // construction cost for every existing dataset configuration.
     bool seededWatershedConnectedBasinMergeEnabled = false;
+    // Optional image-derived shape fit for a connected watershed basin. The
+    // local-contrast weighted second moments determine only the three axis
+    // ratios; a common scale then makes the ellipsoid volume equal the basin's
+    // measured physical voxel volume. This makes thin protrusions contribute
+    // through their volume instead of letting their extreme endpoints control
+    // the radii, while a genuinely growing body still produces a larger output.
+    // It is intentionally default-off and requires the connected-basin path so
+    // every previously validated YAML retains the exact legacy radius fit.
+    bool seededWatershedAutoBodyShapeEnabled = false;
+    // Small or poorly sampled basins keep the legacy radius estimate because
+    // their weighted covariance is not a stable three-dimensional shape cue.
+    int seededWatershedAutoBodyShapeMinVoxels = 1000;
     bool seededWatershedRescueEnabled = false;
     int seededWatershedPreferBaseCountMin = -1;
     int seededWatershedPreferBaseCountMax = -1;
@@ -3811,6 +3823,8 @@ public:
         if (node["seededWatershedEnabled"]) seededWatershedEnabled = node["seededWatershedEnabled"].as<bool>();
         if (node["seededWatershedPreferOverPercentile"]) seededWatershedPreferOverPercentile = node["seededWatershedPreferOverPercentile"].as<bool>();
         if (node["seededWatershedConnectedBasinMergeEnabled"]) seededWatershedConnectedBasinMergeEnabled = node["seededWatershedConnectedBasinMergeEnabled"].as<bool>();
+        if (node["seededWatershedAutoBodyShapeEnabled"]) seededWatershedAutoBodyShapeEnabled = node["seededWatershedAutoBodyShapeEnabled"].as<bool>();
+        if (node["seededWatershedAutoBodyShapeMinVoxels"]) seededWatershedAutoBodyShapeMinVoxels = node["seededWatershedAutoBodyShapeMinVoxels"].as<int>();
         if (node["seededWatershedRescueEnabled"]) seededWatershedRescueEnabled = node["seededWatershedRescueEnabled"].as<bool>();
         if (node["seededWatershedPreferBaseCountMin"]) seededWatershedPreferBaseCountMin = node["seededWatershedPreferBaseCountMin"].as<int>();
         if (node["seededWatershedPreferBaseCountMax"]) seededWatershedPreferBaseCountMax = node["seededWatershedPreferBaseCountMax"].as<int>();
@@ -5393,6 +5407,8 @@ public:
         std::cout << "minBiologicalCenterDistance: " << minBiologicalCenterDistance << '\n';
         std::cout << "seededWatershedEnabled: " << seededWatershedEnabled << '\n';
         std::cout << "seededWatershedConnectedBasinMergeEnabled: " << seededWatershedConnectedBasinMergeEnabled << '\n';
+        std::cout << "seededWatershedAutoBodyShapeEnabled: " << seededWatershedAutoBodyShapeEnabled << '\n';
+        std::cout << "seededWatershedAutoBodyShapeMinVoxels: " << seededWatershedAutoBodyShapeMinVoxels << '\n';
         std::cout << "seededWatershedDistanceCoreCenterEnabled: " << seededWatershedDistanceCoreCenterEnabled << '\n';
         std::cout << "seededWatershedDistanceCoreFraction: " << seededWatershedDistanceCoreFraction << '\n';
         std::cout << "seededWatershedDistanceCoreCenterBlend: " << seededWatershedDistanceCoreCenterBlend << '\n';
