@@ -1608,6 +1608,13 @@ public:
 
     bool useScaledVoxelVolumeForRadius = true;
     float radiusInflationScale = 1.0f;
+    // CellLumen historically sorts the two equatorial estimates so
+    // majorRadius is always the larger value and bRadius is always the smaller.
+    // Opting in instead keeps the zero-rotation output convention explicit:
+    // majorRadius/aRadius follows image x and bRadius follows image y, including
+    // valid y-elongated shapes where bRadius > majorRadius. False preserves the
+    // established sorted-axis estimates and clamps byte-for-byte.
+    bool preserveOutputXyRadiusOrderEnabled = false;
     float zCenterOffsetScaled = 0.0f;
     float minOutputMajorRadius = -1.0f;
     float minOutputBRadius = -1.0f;
@@ -1652,6 +1659,11 @@ public:
     // frames where one global threshold either loses cells or merges them.
     bool seededWatershedEnabled = false;
     bool seededWatershedPreferOverPercentile = false;
+    // Opt-in compatibility-safe grouping for unusually large cells whose one
+    // connected foreground basin can contain several valid intensity peaks.
+    // False preserves both the legacy per-seed result and its lower artifact
+    // construction cost for every existing dataset configuration.
+    bool seededWatershedConnectedBasinMergeEnabled = false;
     bool seededWatershedRescueEnabled = false;
     int seededWatershedPreferBaseCountMin = -1;
     int seededWatershedPreferBaseCountMax = -1;
@@ -1672,6 +1684,16 @@ public:
     float seededWatershedMinValleyDrop = 0.0f;
     float seededWatershedMaxGrowDistance = 30.0f;
     bool seededWatershedUseDistanceTransform = false;
+    // Optional center estimate from the thick interior of each final watershed
+    // label. This is intentionally disabled by default so established datasets
+    // retain the exact intensity/geometric center path and its runtime cost.
+    bool seededWatershedDistanceCoreCenterEnabled = false;
+    // Keep voxels whose anisotropic distance-to-mask-boundary is at least this
+    // fraction of the maximum for their final seed label (runtime-clamped 0..1).
+    float seededWatershedDistanceCoreFraction = 0.70f;
+    // Zero preserves makeDetectedCellFromComponent's center; one replaces it
+    // with the unweighted core centroid (runtime-clamped 0..1).
+    float seededWatershedDistanceCoreCenterBlend = 1.0f;
     float seededWatershedDistancePriorityWeight = 1.0f;
     float seededWatershedContrastPriorityWeight = 1.0f;
     float seededWatershedSeedDistancePenaltyWeight = 0.01f;
@@ -3750,6 +3772,7 @@ public:
 
         if (node["useScaledVoxelVolumeForRadius"]) useScaledVoxelVolumeForRadius = node["useScaledVoxelVolumeForRadius"].as<bool>();
         if (node["radiusInflationScale"]) radiusInflationScale = node["radiusInflationScale"].as<float>();
+        if (node["preserveOutputXyRadiusOrderEnabled"]) preserveOutputXyRadiusOrderEnabled = node["preserveOutputXyRadiusOrderEnabled"].as<bool>();
         if (node["zCenterOffsetScaled"]) zCenterOffsetScaled = node["zCenterOffsetScaled"].as<float>();
         if (node["minOutputMajorRadius"]) minOutputMajorRadius = node["minOutputMajorRadius"].as<float>();
         if (node["minOutputBRadius"]) minOutputBRadius = node["minOutputBRadius"].as<float>();
@@ -3787,6 +3810,7 @@ public:
         if (node["useHighSeedCenterForSplitCells"]) useHighSeedCenterForSplitCells = node["useHighSeedCenterForSplitCells"].as<bool>();
         if (node["seededWatershedEnabled"]) seededWatershedEnabled = node["seededWatershedEnabled"].as<bool>();
         if (node["seededWatershedPreferOverPercentile"]) seededWatershedPreferOverPercentile = node["seededWatershedPreferOverPercentile"].as<bool>();
+        if (node["seededWatershedConnectedBasinMergeEnabled"]) seededWatershedConnectedBasinMergeEnabled = node["seededWatershedConnectedBasinMergeEnabled"].as<bool>();
         if (node["seededWatershedRescueEnabled"]) seededWatershedRescueEnabled = node["seededWatershedRescueEnabled"].as<bool>();
         if (node["seededWatershedPreferBaseCountMin"]) seededWatershedPreferBaseCountMin = node["seededWatershedPreferBaseCountMin"].as<int>();
         if (node["seededWatershedPreferBaseCountMax"]) seededWatershedPreferBaseCountMax = node["seededWatershedPreferBaseCountMax"].as<int>();
@@ -3803,6 +3827,9 @@ public:
         if (node["seededWatershedMinValleyDrop"]) seededWatershedMinValleyDrop = node["seededWatershedMinValleyDrop"].as<float>();
         if (node["seededWatershedMaxGrowDistance"]) seededWatershedMaxGrowDistance = node["seededWatershedMaxGrowDistance"].as<float>();
         if (node["seededWatershedUseDistanceTransform"]) seededWatershedUseDistanceTransform = node["seededWatershedUseDistanceTransform"].as<bool>();
+        if (node["seededWatershedDistanceCoreCenterEnabled"]) seededWatershedDistanceCoreCenterEnabled = node["seededWatershedDistanceCoreCenterEnabled"].as<bool>();
+        if (node["seededWatershedDistanceCoreFraction"]) seededWatershedDistanceCoreFraction = node["seededWatershedDistanceCoreFraction"].as<float>();
+        if (node["seededWatershedDistanceCoreCenterBlend"]) seededWatershedDistanceCoreCenterBlend = node["seededWatershedDistanceCoreCenterBlend"].as<float>();
         if (node["seededWatershedDistancePriorityWeight"]) seededWatershedDistancePriorityWeight = node["seededWatershedDistancePriorityWeight"].as<float>();
         if (node["seededWatershedContrastPriorityWeight"]) seededWatershedContrastPriorityWeight = node["seededWatershedContrastPriorityWeight"].as<float>();
         if (node["seededWatershedSeedDistancePenaltyWeight"]) seededWatershedSeedDistancePenaltyWeight = node["seededWatershedSeedDistancePenaltyWeight"].as<float>();
@@ -5359,11 +5386,16 @@ public:
         std::cout << "fineShapeModelSeedFallbackFraction: " << fineShapeModelSeedFallbackFraction << '\n';
         std::cout << "fineShapeModelMaxVoxelsPerCell: " << fineShapeModelMaxVoxelsPerCell << '\n';
         std::cout << "radiusInflationScale: " << radiusInflationScale << '\n';
+        std::cout << "preserveOutputXyRadiusOrderEnabled: " << preserveOutputXyRadiusOrderEnabled << '\n';
         std::cout << "signalStatsEnabled: " << signalStatsEnabled << '\n';
         std::cout << "minTop10MinusShell: " << minTop10MinusShell << '\n';
         std::cout << "smallArtifactMaxVoxels: " << smallArtifactMaxVoxels << '\n';
         std::cout << "minBiologicalCenterDistance: " << minBiologicalCenterDistance << '\n';
         std::cout << "seededWatershedEnabled: " << seededWatershedEnabled << '\n';
+        std::cout << "seededWatershedConnectedBasinMergeEnabled: " << seededWatershedConnectedBasinMergeEnabled << '\n';
+        std::cout << "seededWatershedDistanceCoreCenterEnabled: " << seededWatershedDistanceCoreCenterEnabled << '\n';
+        std::cout << "seededWatershedDistanceCoreFraction: " << seededWatershedDistanceCoreFraction << '\n';
+        std::cout << "seededWatershedDistanceCoreCenterBlend: " << seededWatershedDistanceCoreCenterBlend << '\n';
         std::cout << "fusionEnabled: " << fusionEnabled << '\n';
         std::cout << "fusionMinDistanceToExisting: " << fusionMinDistanceToExisting << '\n';
         std::cout << "fusionMaxAddedPerFrame: " << fusionMaxAddedPerFrame << '\n';

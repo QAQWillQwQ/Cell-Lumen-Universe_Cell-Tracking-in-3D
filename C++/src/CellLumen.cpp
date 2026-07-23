@@ -1108,6 +1108,12 @@ void CellLumen::estimateAdaptiveRadii(const EmbryoBrightTracker::Comp3DStat &com
     const float dz = static_cast<float>(component.z1 - component.z0 + 1) * effectiveZScaling();
     const float xyMaxRadius = 0.5f * std::max(dx, dy);
     const float xyMinRadius = 0.5f * std::min(dx, dy);
+    const bool preserveXyOrder = config.cellLumen.preserveOutputXyRadiusOrderEnabled;
+    // CellLumen emits zero-rotation ellipsoids, so aRadius is local/image x and
+    // bRadius is local/image y. The opt-in branch retains that coordinate order;
+    // the default branch deliberately keeps the historical larger/smaller sort.
+    const float xyARadius = preserveXyOrder ? 0.5f * dx : xyMaxRadius;
+    const float xyBRadius = preserveXyOrder ? 0.5f * dy : xyMinRadius;
     const float zRadius = 0.5f * dz;
     const float volumeScale = config.cellLumen.useScaledVoxelVolumeForRadius
         ? effectiveZScaling()
@@ -1136,7 +1142,8 @@ void CellLumen::estimateAdaptiveRadii(const EmbryoBrightTracker::Comp3DStat &com
         ? static_cast<float>(config.cell->maxBRadius)
         : maxMajor;
 
-    const float xySupport = clampf(xyMinRadius / std::max(equivalentRadius, 1e-3f), 0.35f, 1.0f);
+    const float xyBSupport =
+        clampf(xyBRadius / std::max(equivalentRadius, 1e-3f), 0.35f, 1.0f);
     const float zSupport = clampf(zRadius / std::max(equivalentRadius, 1e-3f), 0.10f, 1.0f);
 
     const float radiusScale = std::max(0.1f, config.cellLumen.radiusInflationScale);
@@ -1159,12 +1166,17 @@ void CellLumen::estimateAdaptiveRadii(const EmbryoBrightTracker::Comp3DStat &com
         ? config.cellLumen.maxOutputMinorRadius
         : maxMinor;
 
-    majorRadius = radiusScale * std::max(equivalentRadius, blendTowardAxis(xyMaxRadius, 1.0f));
-    bRadius = radiusScale * blendTowardAxis(xyMinRadius, xySupport);
+    majorRadius = radiusScale * std::max(equivalentRadius, blendTowardAxis(xyARadius, 1.0f));
+    bRadius = radiusScale * blendTowardAxis(xyBRadius, xyBSupport);
     minorRadius = radiusScale * blendTowardAxis(zRadius, zSupport * zSupport);
 
     majorRadius = clampf(majorRadius, outputMinMajor, outputMaxMajor);
-    bRadius = clampf(bRadius, outputMinB, std::min(outputMaxB, majorRadius));
+    // A y-elongated fixed-axis output legitimately has bRadius > aRadius.
+    // Keep the legacy a-axis ceiling unless the explicit coordinate-order
+    // switch is enabled; this makes the false branch numerically identical.
+    const float bRadiusUpperBound =
+        preserveXyOrder ? outputMaxB : std::min(outputMaxB, majorRadius);
+    bRadius = clampf(bRadius, outputMinB, bRadiusUpperBound);
     minorRadius = clampf(minorRadius, outputMinMinor, std::min(outputMaxMinor, majorRadius));
 }
 
@@ -1852,6 +1864,22 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
     std::priority_queue<GrowNode, std::vector<GrowNode>, GrowNodeCompare> frontier;
     std::vector<int> labels(voxelTotal, 0);
     std::vector<EmbryoBrightTracker::Comp3DStat> stats(seeds.size());
+    const bool distanceCoreCenterEnabled =
+        config.cellLumen.seededWatershedUseDistanceTransform &&
+        config.cellLumen.seededWatershedDistanceCoreCenterEnabled &&
+        !distanceToBoundary.empty();
+    const float distanceCoreFraction =
+        clampf(config.cellLumen.seededWatershedDistanceCoreFraction, 0.0f, 1.0f);
+    const float distanceCoreCenterBlend =
+        clampf(config.cellLumen.seededWatershedDistanceCoreCenterBlend, 0.0f, 1.0f);
+    // Maxima are accumulated during the existing grow pass. Therefore the
+    // compatibility-off path allocates nothing and performs no extra full-volume
+    // scan; the opt-in path needs only one later scan to collect its core centroid.
+    std::vector<float> maxBoundaryDistanceBySeed;
+    if (distanceCoreCenterEnabled)
+    {
+        maxBoundaryDistanceBySeed.assign(seeds.size(), -1.0f);
+    }
     for (auto &stat : stats)
     {
         stat.x0 = X;
@@ -1918,6 +1946,17 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
         labels[index] = node.seedIndex + 1;
         ++assignedVoxels;
 
+        if (distanceCoreCenterEnabled)
+        {
+            const float boundaryDistance = distanceToBoundary[index];
+            if (std::isfinite(boundaryDistance))
+            {
+                float &seedMaximum =
+                    maxBoundaryDistanceBySeed[static_cast<size_t>(node.seedIndex)];
+                seedMaximum = std::max(seedMaximum, boundaryDistance);
+            }
+        }
+
         EmbryoBrightTracker::Comp3DStat &stat = stats[static_cast<size_t>(node.seedIndex)];
         const float rawValue = volume[static_cast<size_t>(node.z)].ptr<float>(node.y)[node.x];
         const double weight = static_cast<double>(std::max(1e-4f, value - maskThreshold));
@@ -1970,6 +2009,48 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
         }
     }
 
+    std::vector<double> distanceCoreSumX;
+    std::vector<double> distanceCoreSumY;
+    std::vector<double> distanceCoreSumZ;
+    std::vector<size_t> distanceCoreVoxelCounts;
+    if (distanceCoreCenterEnabled)
+    {
+        distanceCoreSumX.assign(seeds.size(), 0.0);
+        distanceCoreSumY.assign(seeds.size(), 0.0);
+        distanceCoreSumZ.assign(seeds.size(), 0.0);
+        distanceCoreVoxelCounts.assign(seeds.size(), 0);
+
+        // Use geometry rather than intensity inside the thickest fraction of
+        // each final seed-owned mask. Thin protrusions have low boundary distance,
+        // while uneven brightness cannot pull an unweighted core centroid toward
+        // an internal hot spot. Labels are final here, after all grow competition.
+        for (size_t index = 0; index < voxelTotal; ++index)
+        {
+            const int label = labels[index];
+            if (label <= 0 || label > static_cast<int>(seeds.size()))
+            {
+                continue;
+            }
+            const size_t seedIndex = static_cast<size_t>(label - 1);
+            const float maximumDistance = maxBoundaryDistanceBySeed[seedIndex];
+            const float boundaryDistance = distanceToBoundary[index];
+            if (maximumDistance < 0.0f || !std::isfinite(boundaryDistance) ||
+                boundaryDistance < distanceCoreFraction * maximumDistance)
+            {
+                continue;
+            }
+
+            const int x = static_cast<int>(index % static_cast<size_t>(X));
+            const size_t zy = index / static_cast<size_t>(X);
+            const int y = static_cast<int>(zy % static_cast<size_t>(Y));
+            const int z = static_cast<int>(zy / static_cast<size_t>(Y));
+            distanceCoreSumX[seedIndex] += static_cast<double>(x);
+            distanceCoreSumY[seedIndex] += static_cast<double>(y);
+            distanceCoreSumZ[seedIndex] += static_cast<double>(z);
+            ++distanceCoreVoxelCounts[seedIndex];
+        }
+    }
+
     const int configuredMinVoxels = config.cellLumen.seededWatershedMinVoxels > 0
         ? config.cellLumen.seededWatershedMinVoxels
         : computeMinComponentVoxels();
@@ -1994,6 +2075,9 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
     cells.reserve(stats.size());
     std::vector<std::uint8_t> qualifiedSeeds(stats.size(), 0);
     int skippedSmall = 0;
+    int distanceCoreQualifiedLabels = 0;
+    int distanceCoreAdjustedLabels = 0;
+    size_t distanceCoreQualifiedVoxels = 0;
     const float centerSeedBlend = clampf(config.cellLumen.seededWatershedCenterSeedBlend, 0.0f, 1.0f);
     for (size_t i = 0; i < stats.size(); ++i)
     {
@@ -2004,6 +2088,37 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
             continue;
         }
         DetectedCell cell = makeDetectedCellFromComponent(stat);
+        if (distanceCoreCenterEnabled && distanceCoreVoxelCounts[i] > 0)
+        {
+            const float inverseCoreCount =
+                1.0f / static_cast<float>(distanceCoreVoxelCounts[i]);
+            const cv::Point3f coreCenter(
+                static_cast<float>(distanceCoreSumX[i]) * inverseCoreCount,
+                static_cast<float>(distanceCoreSumY[i]) * inverseCoreCount,
+                static_cast<float>(distanceCoreSumZ[i]) * inverseCoreCount * zScale +
+                    config.cellLumen.zCenterOffsetScaled);
+
+            // Blend against makeDetectedCellFromComponent's established center.
+            // The existing seed-center blend remains a later, independent policy;
+            // configurations that want a pure distance-core center should leave
+            // seededWatershedCenterSeedBlend at zero.
+            cell.centerScaled.x =
+                (1.0f - distanceCoreCenterBlend) * cell.centerScaled.x +
+                distanceCoreCenterBlend * coreCenter.x;
+            cell.centerScaled.y =
+                (1.0f - distanceCoreCenterBlend) * cell.centerScaled.y +
+                distanceCoreCenterBlend * coreCenter.y;
+            cell.centerScaled.z =
+                (1.0f - distanceCoreCenterBlend) * cell.centerScaled.z +
+                distanceCoreCenterBlend * coreCenter.z;
+            cell.zForCsv = cell.centerScaled.z / zScale;
+            ++distanceCoreQualifiedLabels;
+            distanceCoreQualifiedVoxels += distanceCoreVoxelCounts[i];
+            if (distanceCoreCenterBlend > 0.0f)
+            {
+                ++distanceCoreAdjustedLabels;
+            }
+        }
         if (centerSeedBlend > 0.0f)
         {
             const Peak &seed = seeds[i];
@@ -2024,6 +2139,65 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
             qualifiedSeeds[i] = 1;
         }
         cells.push_back(cell);
+    }
+
+    if (distanceCoreCenterEnabled)
+    {
+        int labelsWithAssignedVoxels = 0;
+        int labelsWithCoreVoxels = 0;
+        size_t totalCoreVoxels = 0;
+        size_t minCoreVoxels = std::numeric_limits<size_t>::max();
+        size_t maxCoreVoxels = 0;
+        double totalMaximumDistance = 0.0;
+        float minMaximumDistance = std::numeric_limits<float>::max();
+        float maxMaximumDistance = 0.0f;
+        for (size_t i = 0; i < stats.size(); ++i)
+        {
+            if (stats[i].vox > 0 && maxBoundaryDistanceBySeed[i] >= 0.0f)
+            {
+                ++labelsWithAssignedVoxels;
+                totalMaximumDistance += maxBoundaryDistanceBySeed[i];
+                minMaximumDistance =
+                    std::min(minMaximumDistance, maxBoundaryDistanceBySeed[i]);
+                maxMaximumDistance =
+                    std::max(maxMaximumDistance, maxBoundaryDistanceBySeed[i]);
+            }
+            if (distanceCoreVoxelCounts[i] > 0)
+            {
+                ++labelsWithCoreVoxels;
+                totalCoreVoxels += distanceCoreVoxelCounts[i];
+                minCoreVoxels = std::min(minCoreVoxels, distanceCoreVoxelCounts[i]);
+                maxCoreVoxels = std::max(maxCoreVoxels, distanceCoreVoxelCounts[i]);
+            }
+        }
+        const double meanMaximumDistance = labelsWithAssignedVoxels > 0
+            ? totalMaximumDistance / static_cast<double>(labelsWithAssignedVoxels)
+            : 0.0;
+        const double meanCoreVoxels = labelsWithCoreVoxels > 0
+            ? static_cast<double>(totalCoreVoxels) /
+                  static_cast<double>(labelsWithCoreVoxels)
+            : 0.0;
+
+        std::cout << "[CellLumen SeededWatershed DistanceCoreCenter]"
+                  << " frame=" << frameStem
+                  << " enabled=1"
+                  << " fraction=" << distanceCoreFraction
+                  << " blend=" << distanceCoreCenterBlend
+                  << " labels_with_assigned_voxels=" << labelsWithAssignedVoxels
+                  << " labels_with_core_voxels=" << labelsWithCoreVoxels
+                  << " qualified_core_labels=" << distanceCoreQualifiedLabels
+                  << " adjusted_labels=" << distanceCoreAdjustedLabels
+                  << " total_core_voxels=" << totalCoreVoxels
+                  << " qualified_core_voxels=" << distanceCoreQualifiedVoxels
+                  << " min_core_voxels="
+                  << (labelsWithCoreVoxels > 0 ? minCoreVoxels : 0)
+                  << " mean_core_voxels=" << meanCoreVoxels
+                  << " max_core_voxels=" << maxCoreVoxels
+                  << " min_max_boundary_distance="
+                  << (labelsWithAssignedVoxels > 0 ? minMaximumDistance : 0.0f)
+                  << " mean_max_boundary_distance=" << meanMaximumDistance
+                  << " max_max_boundary_distance=" << maxMaximumDistance
+                  << std::endl;
     }
 
     if (artifacts != nullptr)
@@ -5791,10 +5965,24 @@ std::vector<CellLumen::DetectedCell> CellLumen::collapseClusteredCandidates(
             const float outputMaxMinor = config.cellLumen.maxOutputMinorRadius > 0.0f
                 ? config.cellLumen.maxOutputMinorRadius
                 : maxMinor;
-            const float xyMajor = std::max(densityShape->radiusX, densityShape->radiusY);
-            const float xyMinor = std::min(densityShape->radiusX, densityShape->radiusY);
-            centroid.majorRadius = clampf(radiusScale * xyMajor, outputMinMajor, outputMaxMajor);
-            centroid.bRadius = clampf(radiusScale * xyMinor, outputMinB, std::min(outputMaxB, centroid.majorRadius));
+            const bool preserveXyOrder =
+                config.cellLumen.preserveOutputXyRadiusOrderEnabled;
+            // Density moments are measured directly in world/image x and y.
+            // Preserve them as a=x and b=y only on explicit opt-in; otherwise
+            // retain the historical larger/smaller equatorial ordering.
+            const float outputARadius = preserveXyOrder
+                ? densityShape->radiusX
+                : std::max(densityShape->radiusX, densityShape->radiusY);
+            const float outputBRadius = preserveXyOrder
+                ? densityShape->radiusY
+                : std::min(densityShape->radiusX, densityShape->radiusY);
+            centroid.majorRadius =
+                clampf(radiusScale * outputARadius, outputMinMajor, outputMaxMajor);
+            const float bRadiusUpperBound = preserveXyOrder
+                ? outputMaxB
+                : std::min(outputMaxB, centroid.majorRadius);
+            centroid.bRadius =
+                clampf(radiusScale * outputBRadius, outputMinB, bRadiusUpperBound);
             centroid.minorRadius = clampf(
                 radiusScale * densityShape->radiusZ,
                 outputMinMinor,
@@ -6410,7 +6598,54 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
     std::vector<DetectedCell> watershedRescueCandidates;
     if (config.cellLumen.seededWatershedEnabled)
     {
-        std::vector<DetectedCell> watershedCells = detectCellsBySeededWatershed(volume, frameStem);
+        std::vector<DetectedCell> watershedCells;
+        if (config.cellLumen.seededWatershedConnectedBasinMergeEnabled)
+        {
+            // Artifact construction performs additional full-volume connected-
+            // component passes. Even the artifact holder is scoped to this opt-in
+            // branch so the default path keeps the exact legacy call and avoids
+            // both the artifact work and any additional per-frame container setup.
+            SeededWatershedArtifacts watershedArtifacts;
+            watershedCells =
+                detectCellsBySeededWatershed(volume, frameStem, &watershedArtifacts);
+            const size_t legacyPerSeedCount = watershedCells.size();
+            const size_t rawConnectedBasinCount = watershedArtifacts.mergedCells.size();
+            const bool connectedBasinsAvailable = !watershedArtifacts.mergedCells.empty();
+            if (connectedBasinsAvailable)
+            {
+                // The artifact builder groups every face-connected qualified
+                // watershed region, allowing multiple internal peaks of one large
+                // cell to become one candidate. Artifacts are built before the
+                // legacy biological-prior pass, so apply exactly the same prior
+                // policy here before candidate scoring and the shared final stages.
+                watershedCells = applyBiologicalPriors(
+                    watershedArtifacts.mergedCells,
+                    volume,
+                    "seeded_watershed_connected_basin");
+                std::sort(watershedCells.begin(),
+                          watershedCells.end(),
+                          detectedCellCenterYxzLess);
+                for (size_t i = 0; i < watershedCells.size(); ++i)
+                {
+                    watershedCells[i].name = makeCellName(frameStem, static_cast<int>(i + 1));
+                    watershedCells[i].zForCsv =
+                        watershedCells[i].centerScaled.z / effectiveZScaling();
+                }
+            }
+
+            std::cout << "[CellLumen SeededWatershed ConnectedBasinMerge]"
+                      << " enabled=1"
+                      << " before_per_seed_cells=" << legacyPerSeedCount
+                      << " raw_connected_basins=" << rawConnectedBasinCount
+                      << " after_cells=" << watershedCells.size()
+                      << " selected="
+                      << (connectedBasinsAvailable ? "connected_basins" : "legacy_per_seed_fallback")
+                      << std::endl;
+        }
+        else
+        {
+            watershedCells = detectCellsBySeededWatershed(volume, frameStem);
+        }
         if (!watershedCells.empty())
         {
             int totalVoxels = 0;
@@ -6441,7 +6676,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                       << " score=" << watershedScore
                       << std::endl;
 
-            if (config.cellLumen.seededWatershedPreferOverPercentile)
+            if (config.cellLumen.seededWatershedPreferOverPercentile &&
+                !config.cellLumen.seededWatershedConnectedBasinMergeEnabled)
             {
                 return watershedCells;
             }
@@ -6521,12 +6757,34 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
         }
     }
 
+    // The connected-basin path deliberately does not use the historical early
+    // return above. Select it here, after the percentile candidates have been
+    // evaluated, so all downstream rescue, refinement, and artifact filters run
+    // through the same code path. The switch-off branch retains the legacy early
+    // return exactly, preserving established dataset behavior and performance.
+    if (config.cellLumen.seededWatershedConnectedBasinMergeEnabled &&
+        config.cellLumen.seededWatershedPreferOverPercentile &&
+        !watershedRescueCandidates.empty())
+    {
+        const size_t percentileCellCount = bestCells.size();
+        bestCells = watershedRescueCandidates;
+        std::cout << "[CellLumen SeededWatershed UnifiedSelection]"
+                  << " reason=prefer_over_percentile"
+                  << " percentile_cells=" << percentileCellCount
+                  << " watershed_cells=" << watershedRescueCandidates.size()
+                  << " selected=seeded_watershed_connected_basin"
+                  << " downstream_filters=enabled"
+                  << std::endl;
+    }
+
     if (bestCells.empty())
     {
         throw std::runtime_error("CellLumen found no valid connected components after preprocessing.");
     }
 
     if (!watershedRescueCandidates.empty() &&
+        !(config.cellLumen.seededWatershedConnectedBasinMergeEnabled &&
+          config.cellLumen.seededWatershedPreferOverPercentile) &&
         config.cellLumen.seededWatershedPreferBaseCountMin > 0 &&
         config.cellLumen.seededWatershedPreferBaseCountMax >= config.cellLumen.seededWatershedPreferBaseCountMin)
     {

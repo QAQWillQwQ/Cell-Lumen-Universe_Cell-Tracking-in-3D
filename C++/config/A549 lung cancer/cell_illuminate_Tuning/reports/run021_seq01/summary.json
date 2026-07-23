@@ -1,0 +1,207 @@
+{
+  "schema": "a549-cell-lumen-evaluation-v2",
+  "inputs": {
+    "run_dir": "/Volumes/T9/🦠Cell Universe/🟣Output/☣A549_LunCaner_AllRun 0723.2026/⚡️Cell_illuminate_A549/run_021_compatibility_seq01_final_config_20260723",
+    "sequence": "seq01",
+    "prediction_template": "{run_dir}/{sequence}/frame{frame03}.csv",
+    "tra_dir": "/Volumes/T9/🦠Cell Universe/💿Data/In_Use/A549 Lung Cancer cells embedded in a Matrigel matrix/Fluo-C3DH-A549_Training_DataSet/01_GT/TRA",
+    "seg_dir": "/Volumes/T9/🦠Cell Universe/💿Data/In_Use/A549 Lung Cancer cells embedded in a Matrigel matrix/Fluo-C3DH-A549_Training_DataSet/01_GT/SEG",
+    "manual_shape_csv": "/Users/wangyiding/CellUniverse/C++/config/A549 lung cancer/initial_A549_000_manual_shapes_scaledZ_for_CellUniverse.csv",
+    "manual_centers_used": false
+  },
+  "configuration": {
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "z_scale": 7.0,
+    "match_gate_scaled_units": 23.0,
+    "match_gate_policy": "one-to-one pairs beyond the gate remain unmatched; nearest-pair diagnostics are still reported",
+    "exact_status_definition": "zero gated misses and zero gated extras",
+    "segmentation_enabled": true,
+    "center_error_sign": "prediction minus GT",
+    "coordinate_metric": "sqrt(dx^2 + dy^2 + (dz_raw*z_scale)^2)",
+    "segmentation_shape": "axis-aligned; majorRadius=x, bRadius=y, minorRadius=scaled-z",
+    "shape_only_definition": "matched prediction radii rasterized at the corresponding SEG-label centroid and compared only with matched SEG labels",
+    "tra_centered_shape_only_definition": "auxiliary matched prediction radii rasterized at the TRA centroid"
+  },
+  "outputs": {
+    "frame_metrics_csv": "/Volumes/T9/🦠Cell Universe/🟣Output/☣A549_LunCaner_AllRun 0723.2026/⚡️Cell_illuminate_A549/run_021_compatibility_seq01_final_config_20260723/evaluation_v2_strict_gate23_20260723/frame_metrics.csv",
+    "summary_json": "/Volumes/T9/🦠Cell Universe/🟣Output/☣A549_LunCaner_AllRun 0723.2026/⚡️Cell_illuminate_A549/run_021_compatibility_seq01_final_config_20260723/evaluation_v2_strict_gate23_20260723/summary.json"
+  },
+  "detection": {
+    "frames_evaluated": 30,
+    "frames_with_prediction_csv": 30,
+    "frames_missing_prediction_csv": [],
+    "frames_exact": 30,
+    "total_detected": 30,
+    "total_gt": 30,
+    "matched": 30,
+    "extra": 0,
+    "miss": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "center_error_matched": {
+    "count": 30,
+    "mean_dx": -0.9411392211913333,
+    "mean_dy": 0.060160319010500986,
+    "mean_dz_raw": 0.5092465718587234,
+    "mean_dz_scaled": 3.5647260030110632,
+    "mean_abs_dx": 1.0051386515298675,
+    "mean_abs_dy": 0.7821177164714328,
+    "mean_abs_dz_raw": 0.5092465718587234,
+    "mean_abs_dz_scaled": 3.5647260030110632,
+    "mean_distance": 3.8724308514605905,
+    "max_distance": 6.486558840634848
+  },
+  "shape_prior": {
+    "manual_rows": 1,
+    "axis_convention": "a=x, b=y, c=scaled-z; zero rotation",
+    "aggregation_if_multiple_rows": "per-axis medians for primary metrics; median of each sorted rank for auxiliary metrics",
+    "axis_radii": [
+      52.131,
+      58.0,
+      33.6
+    ],
+    "sorted_radii": [
+      33.6,
+      52.131,
+      58.0
+    ],
+    "volume": 425551.3142365538
+  },
+  "shape_axis_matched": {
+    "count": 30,
+    "mean_predicted_axis_radii": [
+      52.1310005187988,
+      58.0,
+      33.5999984741211
+    ],
+    "mean_signed_relative_error": [
+      9.951829036003854e-09,
+      0.0,
+      -4.5413062516835064e-08
+    ],
+    "mean_absolute_relative_error_by_axis": [
+      9.951829036003854e-09,
+      0.0,
+      4.5413062516835064e-08
+    ],
+    "mean_absolute_relative_error": 1.8454963850946306e-08,
+    "max_absolute_relative_error": 4.5413062516835064e-08,
+    "mean_predicted_volume": 425551.29914597917,
+    "mean_predicted_volume_ratio": 0.9999999645387662
+  },
+  "shape_sorted_rank_auxiliary": {
+    "count": 30,
+    "mean_predicted_sorted_radii": [
+      33.5999984741211,
+      52.1310005187988,
+      58.0
+    ],
+    "mean_signed_relative_error": [
+      -4.5413062516835064e-08,
+      9.951829036003854e-09,
+      0.0
+    ],
+    "mean_absolute_relative_error_by_rank": [
+      4.5413062516835064e-08,
+      9.951829036003854e-09,
+      0.0
+    ],
+    "mean_absolute_relative_error": 1.8454963850946306e-08,
+    "max_absolute_relative_error": 4.5413062516835064e-08,
+    "mean_predicted_volume": 425551.29914597917,
+    "mean_predicted_volume_ratio": 0.9999999645387662
+  },
+  "segmentation": {
+    "available_frames": 15,
+    "frames": [
+      0,
+      2,
+      6,
+      8,
+      12,
+      13,
+      14,
+      15,
+      19,
+      22,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "micro": {
+      "gt_voxels": 1100461,
+      "pred_voxels": 913365,
+      "intersection_voxels": 831217,
+      "dice": 0.8255102476579407,
+      "iou": 0.7028671352915461,
+      "precision": 0.9100600526624076,
+      "recall": 0.7553352640393435
+    },
+    "macro": {
+      "dice": 0.8255911588401179,
+      "iou": 0.703138620533999,
+      "precision": 0.9100621051395416,
+      "recall": 0.7556241155180516,
+      "shape_only_dice": 0.8284070594768415,
+      "shape_only_frames": 15,
+      "tra_centered_shape_only_dice": 0.824970387775234
+    },
+    "shape_only_seg_centered": {
+      "frames": 15,
+      "matched_seg_labels": 15,
+      "missing_seg_labels": 0,
+      "micro": {
+        "gt_voxels": 1100461,
+        "pred_voxels": 911159,
+        "intersection_voxels": 833129,
+        "dice": 0.8283164812439725
+      },
+      "macro_dice": 0.8284070594768415
+    },
+    "shape_only_tra_centered_auxiliary": {
+      "frames": 15,
+      "micro": {
+        "gt_voxels": 1100461,
+        "pred_voxels": 911115,
+        "intersection_voxels": 829648,
+        "dice": 0.8248736314213333
+      },
+      "macro_dice": 0.824970387775234
+    }
+  }
+}
