@@ -7,6 +7,8 @@ outputs remain on the designated T9 output volume and are indexed below.
 ## Selected deliverable
 
 - Final YAML: `../A549_cell_illuminate_Best_20260723.yaml`
+- Packaging: one fully expanded YAML with no `base_config` key and no runtime
+  dependency on the preserved run1 or Shared-base files.
 - Target: A549 sequence 02, 30 frames, one large cell with external protrusions.
 - Count: 30/30 exact frames, 0 extra, 0 miss.
 - Center error: mean 2.386997, maximum 4.433373 scaled units.
@@ -48,7 +50,9 @@ Output root:
 - `run_001`--`run_015`: causal probes and sweeps; see the tuning log.
 - `run_016_probe_connected_merge_tiny_filter_full02_20260723`: selected
   numerical full run, TIFF output skipped during tuning.
-- `run_018_final_best_config_smoke_t000_20260723`: flattened-best-YAML smoke test.
+- `run_018_final_best_config_smoke_t000_20260723`: smoke test of the original
+  inherited user-facing Best candidate.  Despite its historical run name, it
+  was not yet a standalone flattened file.
 - `run_019_default_off_regression_original_t000_20260723`: byte-identical legacy
   regression proving all new switches are safe by default.
 - `run_020_FINAL_A549_cell_illuminate_Best_20260723`: final frozen result with
@@ -58,6 +62,17 @@ Output root:
   compatibility run and strict evaluation.
 - `run_022_tuning_folder_chain_smoke_t000_20260723`: byte-identical reload test
   proving the centralized intermediate YAML inheritance chain remains runnable.
+- `run_023_reference_inherited_best_t000_20260723`: final t000 reference run of
+  the old Best -> run1 -> Shared-base inheritance chain; byte-identical to the
+  frozen run020 output.
+- `run_024_STANDALONE_BEST_FULL02_20260723`: authoritative isolation test.  The
+  only configuration available beside the executable was the expanded Best
+  YAML.  All 30 frames completed and all 30 CSVs are byte-identical to run020;
+  strict evaluation remains 30/30, extra=0, miss=0.
+
+The historical run1 file remains preserved at
+`../config_A549_lung_cancer_traditional_celluniverse_run1_20260604.yaml` for
+reproducibility, but the final Best YAML does not read it.
 
 ## Reproduction command
 
