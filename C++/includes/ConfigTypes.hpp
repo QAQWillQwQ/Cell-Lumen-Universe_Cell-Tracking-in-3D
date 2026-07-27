@@ -1622,8 +1622,59 @@ public:
     float maxOutputMajorRadius = -1.0f;
     float maxOutputBRadius = -1.0f;
     float maxOutputMinorRadius = -1.0f;
+    // These optional image coordinate limits let one dataset ignore a known
+    // empty acquisition area. Negative values keep the old full frame path.
+    float minOutputCenterX = -1.0f;
+    float maxOutputCenterX = -1.0f;
+    float minOutputCenterY = -1.0f;
+    float maxOutputCenterY = -1.0f;
     float minOutputCenterZScaled = -1.0f;
     float maxOutputCenterZScaled = -1.0f;
+
+    // This switch adjusts only CellLumen size rules from the measured bright
+    // voxel fraction. It is off by default so every existing YAML keeps the
+    // same candidate thresholds and merge distances.
+    bool signalDensityAdaptationEnabled = false;
+    float signalDensityIntensityThreshold = -1.0f;
+    float signalDensityLowFraction = 0.0f;
+    float signalDensityHighFraction = 1.0f;
+    int signalDensityDenseMinVoxels = -1;
+    int signalDensityDenseLowRescueMaxAdded = -1;
+    float signalDensityDenseLowRescueMinDistance = -1.0f;
+    float signalDensityDenseLowRescueClusterDistance = -1.0f;
+    float signalDensityDenseFinalDuplicateMergeDistance = -1.0f;
+    float signalDensityDenseFinalLocalRefineRadius = -1.0f;
+    float signalDensityDensePostRefineDuplicateMergeDistance = -1.0f;
+    float signalDensityDenseClusterCollapseLinkDistance = -1.0f;
+    float signalDensityDisableLowRescueAtBlend = -1.0f;
+    float signalDensityDisableBrightPairRescueAtBlend = -1.0f;
+    float signalDensityDisableClusterCollapseAtBlend = -1.0f;
+
+    // This final image shape fit runs after the center list is complete. It
+    // changes only the three output radii and never changes a center or count.
+    // The separate Z scale avoids changing the detector's established Z scale.
+    bool finalImageShapeRefineEnabled = false;
+    float finalImageShapeOutputVoxelZScale = -1.0f;
+    float finalImageShapeMaskRadiusScale = 1.15f;
+    float finalImageShapeThresholdQuantile = 0.35f;
+    float finalImageShapeWeightExponent = 1.0f;
+    float finalImageShapeRadiusSigmaScale = 2.20f;
+    int finalImageShapeMinVoxels = 50;
+    float finalImageShapeMinRadiusRatio = 0.30f;
+    float finalImageShapeMaxRadiusRatio = 1.05f;
+
+    // This optional final count pass removes only nearly vertical candidate
+    // pairs that converge to the same smoothed image peak and have no bridge
+    // valley. It stays off unless one dataset YAML requests it.
+    bool finalAxialDuplicateMergeEnabled = false;
+    int finalAxialDuplicateMergeMinCells = 0;
+    float finalAxialDuplicateMergeMaxXyDistance = 3.0f;
+    float finalAxialDuplicateMergeMinZSlices = 2.0f;
+    float finalAxialDuplicateMergeMaxZSlices = 3.2f;
+    float finalAxialDuplicateMergeMinBridgeRatio = 0.85f;
+    float finalAxialDuplicateMergeMinEndpointBalance = 0.65f;
+    int finalAxialDuplicateMergePeakRadiusXY = 4;
+    int finalAxialDuplicateMergePeakRadiusZ = 3;
 
     bool signalStatsEnabled = false;
     float shellInnerScale = 1.05f;
@@ -3792,8 +3843,45 @@ public:
         if (node["maxOutputMajorRadius"]) maxOutputMajorRadius = node["maxOutputMajorRadius"].as<float>();
         if (node["maxOutputBRadius"]) maxOutputBRadius = node["maxOutputBRadius"].as<float>();
         if (node["maxOutputMinorRadius"]) maxOutputMinorRadius = node["maxOutputMinorRadius"].as<float>();
+        if (node["minOutputCenterX"]) minOutputCenterX = node["minOutputCenterX"].as<float>();
+        if (node["maxOutputCenterX"]) maxOutputCenterX = node["maxOutputCenterX"].as<float>();
+        if (node["minOutputCenterY"]) minOutputCenterY = node["minOutputCenterY"].as<float>();
+        if (node["maxOutputCenterY"]) maxOutputCenterY = node["maxOutputCenterY"].as<float>();
         if (node["minOutputCenterZScaled"]) minOutputCenterZScaled = node["minOutputCenterZScaled"].as<float>();
         if (node["maxOutputCenterZScaled"]) maxOutputCenterZScaled = node["maxOutputCenterZScaled"].as<float>();
+        if (node["signalDensityAdaptationEnabled"]) signalDensityAdaptationEnabled = node["signalDensityAdaptationEnabled"].as<bool>();
+        if (node["signalDensityIntensityThreshold"]) signalDensityIntensityThreshold = node["signalDensityIntensityThreshold"].as<float>();
+        if (node["signalDensityLowFraction"]) signalDensityLowFraction = node["signalDensityLowFraction"].as<float>();
+        if (node["signalDensityHighFraction"]) signalDensityHighFraction = node["signalDensityHighFraction"].as<float>();
+        if (node["signalDensityDenseMinVoxels"]) signalDensityDenseMinVoxels = node["signalDensityDenseMinVoxels"].as<int>();
+        if (node["signalDensityDenseLowRescueMaxAdded"]) signalDensityDenseLowRescueMaxAdded = node["signalDensityDenseLowRescueMaxAdded"].as<int>();
+        if (node["signalDensityDenseLowRescueMinDistance"]) signalDensityDenseLowRescueMinDistance = node["signalDensityDenseLowRescueMinDistance"].as<float>();
+        if (node["signalDensityDenseLowRescueClusterDistance"]) signalDensityDenseLowRescueClusterDistance = node["signalDensityDenseLowRescueClusterDistance"].as<float>();
+        if (node["signalDensityDenseFinalDuplicateMergeDistance"]) signalDensityDenseFinalDuplicateMergeDistance = node["signalDensityDenseFinalDuplicateMergeDistance"].as<float>();
+        if (node["signalDensityDenseFinalLocalRefineRadius"]) signalDensityDenseFinalLocalRefineRadius = node["signalDensityDenseFinalLocalRefineRadius"].as<float>();
+        if (node["signalDensityDensePostRefineDuplicateMergeDistance"]) signalDensityDensePostRefineDuplicateMergeDistance = node["signalDensityDensePostRefineDuplicateMergeDistance"].as<float>();
+        if (node["signalDensityDenseClusterCollapseLinkDistance"]) signalDensityDenseClusterCollapseLinkDistance = node["signalDensityDenseClusterCollapseLinkDistance"].as<float>();
+        if (node["signalDensityDisableLowRescueAtBlend"]) signalDensityDisableLowRescueAtBlend = node["signalDensityDisableLowRescueAtBlend"].as<float>();
+        if (node["signalDensityDisableBrightPairRescueAtBlend"]) signalDensityDisableBrightPairRescueAtBlend = node["signalDensityDisableBrightPairRescueAtBlend"].as<float>();
+        if (node["signalDensityDisableClusterCollapseAtBlend"]) signalDensityDisableClusterCollapseAtBlend = node["signalDensityDisableClusterCollapseAtBlend"].as<float>();
+        if (node["finalImageShapeRefineEnabled"]) finalImageShapeRefineEnabled = node["finalImageShapeRefineEnabled"].as<bool>();
+        if (node["finalImageShapeOutputVoxelZScale"]) finalImageShapeOutputVoxelZScale = node["finalImageShapeOutputVoxelZScale"].as<float>();
+        if (node["finalImageShapeMaskRadiusScale"]) finalImageShapeMaskRadiusScale = node["finalImageShapeMaskRadiusScale"].as<float>();
+        if (node["finalImageShapeThresholdQuantile"]) finalImageShapeThresholdQuantile = node["finalImageShapeThresholdQuantile"].as<float>();
+        if (node["finalImageShapeWeightExponent"]) finalImageShapeWeightExponent = node["finalImageShapeWeightExponent"].as<float>();
+        if (node["finalImageShapeRadiusSigmaScale"]) finalImageShapeRadiusSigmaScale = node["finalImageShapeRadiusSigmaScale"].as<float>();
+        if (node["finalImageShapeMinVoxels"]) finalImageShapeMinVoxels = node["finalImageShapeMinVoxels"].as<int>();
+        if (node["finalImageShapeMinRadiusRatio"]) finalImageShapeMinRadiusRatio = node["finalImageShapeMinRadiusRatio"].as<float>();
+        if (node["finalImageShapeMaxRadiusRatio"]) finalImageShapeMaxRadiusRatio = node["finalImageShapeMaxRadiusRatio"].as<float>();
+        if (node["finalAxialDuplicateMergeEnabled"]) finalAxialDuplicateMergeEnabled = node["finalAxialDuplicateMergeEnabled"].as<bool>();
+        if (node["finalAxialDuplicateMergeMinCells"]) finalAxialDuplicateMergeMinCells = node["finalAxialDuplicateMergeMinCells"].as<int>();
+        if (node["finalAxialDuplicateMergeMaxXyDistance"]) finalAxialDuplicateMergeMaxXyDistance = node["finalAxialDuplicateMergeMaxXyDistance"].as<float>();
+        if (node["finalAxialDuplicateMergeMinZSlices"]) finalAxialDuplicateMergeMinZSlices = node["finalAxialDuplicateMergeMinZSlices"].as<float>();
+        if (node["finalAxialDuplicateMergeMaxZSlices"]) finalAxialDuplicateMergeMaxZSlices = node["finalAxialDuplicateMergeMaxZSlices"].as<float>();
+        if (node["finalAxialDuplicateMergeMinBridgeRatio"]) finalAxialDuplicateMergeMinBridgeRatio = node["finalAxialDuplicateMergeMinBridgeRatio"].as<float>();
+        if (node["finalAxialDuplicateMergeMinEndpointBalance"]) finalAxialDuplicateMergeMinEndpointBalance = node["finalAxialDuplicateMergeMinEndpointBalance"].as<float>();
+        if (node["finalAxialDuplicateMergePeakRadiusXY"]) finalAxialDuplicateMergePeakRadiusXY = node["finalAxialDuplicateMergePeakRadiusXY"].as<int>();
+        if (node["finalAxialDuplicateMergePeakRadiusZ"]) finalAxialDuplicateMergePeakRadiusZ = node["finalAxialDuplicateMergePeakRadiusZ"].as<int>();
 
         if (node["signalStatsEnabled"]) signalStatsEnabled = node["signalStatsEnabled"].as<bool>();
         if (node["shellInnerScale"]) shellInnerScale = node["shellInnerScale"].as<float>();
@@ -5401,6 +5489,25 @@ public:
         std::cout << "fineShapeModelMaxVoxelsPerCell: " << fineShapeModelMaxVoxelsPerCell << '\n';
         std::cout << "radiusInflationScale: " << radiusInflationScale << '\n';
         std::cout << "preserveOutputXyRadiusOrderEnabled: " << preserveOutputXyRadiusOrderEnabled << '\n';
+        std::cout << "minOutputCenterX: " << minOutputCenterX << '\n';
+        std::cout << "maxOutputCenterX: " << maxOutputCenterX << '\n';
+        std::cout << "minOutputCenterY: " << minOutputCenterY << '\n';
+        std::cout << "maxOutputCenterY: " << maxOutputCenterY << '\n';
+        std::cout << "signalDensityAdaptationEnabled: " << signalDensityAdaptationEnabled << '\n';
+        std::cout << "signalDensityIntensityThreshold: " << signalDensityIntensityThreshold << '\n';
+        std::cout << "signalDensityLowFraction: " << signalDensityLowFraction << '\n';
+        std::cout << "signalDensityHighFraction: " << signalDensityHighFraction << '\n';
+        std::cout << "signalDensityDenseMinVoxels: " << signalDensityDenseMinVoxels << '\n';
+        std::cout << "finalImageShapeRefineEnabled: " << finalImageShapeRefineEnabled << '\n';
+        std::cout << "finalImageShapeOutputVoxelZScale: " << finalImageShapeOutputVoxelZScale << '\n';
+        std::cout << "finalImageShapeThresholdQuantile: " << finalImageShapeThresholdQuantile << '\n';
+        std::cout << "finalImageShapeRadiusSigmaScale: " << finalImageShapeRadiusSigmaScale << '\n';
+        std::cout << "finalAxialDuplicateMergeEnabled: " << finalAxialDuplicateMergeEnabled << '\n';
+        std::cout << "finalAxialDuplicateMergeMinCells: " << finalAxialDuplicateMergeMinCells << '\n';
+        std::cout << "finalAxialDuplicateMergeMaxXyDistance: " << finalAxialDuplicateMergeMaxXyDistance << '\n';
+        std::cout << "finalAxialDuplicateMergeMinZSlices: " << finalAxialDuplicateMergeMinZSlices << '\n';
+        std::cout << "finalAxialDuplicateMergeMaxZSlices: " << finalAxialDuplicateMergeMaxZSlices << '\n';
+        std::cout << "finalAxialDuplicateMergeMinEndpointBalance: " << finalAxialDuplicateMergeMinEndpointBalance << '\n';
         std::cout << "signalStatsEnabled: " << signalStatsEnabled << '\n';
         std::cout << "minTop10MinusShell: " << minTop10MinusShell << '\n';
         std::cout << "smallArtifactMaxVoxels: " << smallArtifactMaxVoxels << '\n';

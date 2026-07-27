@@ -182,6 +182,15 @@ private:
                                                                  const std::string &frameStem) const;
     std::vector<DetectedCell> filterLowDensityArtifacts(const std::vector<DetectedCell> &cells,
                                                         const std::string &frameStem) const;
+    std::vector<DetectedCell> filterFinalOutputCenterRange(
+        const std::vector<DetectedCell> &cells,
+        const std::string &frameStem) const;
+    std::vector<DetectedCell> mergeFinalAxialDuplicateCandidates(
+        const std::vector<cv::Mat> &volume,
+        const std::vector<DetectedCell> &cells,
+        const std::string &frameStem) const;
+    void refineFinalCellShapesFromImage(const std::vector<cv::Mat> &volume,
+                                        std::vector<DetectedCell> &cells) const;
     std::vector<DetectedCell> mergeLikelySameCellFragments(const std::vector<DetectedCell> &cells,
                                                            const std::vector<cv::Mat> &volume,
                                                            float thresholdLow,
