@@ -29,6 +29,11 @@ public:
         float shellMeanIntensity = 0.0f;
         float meanMinusShell = 0.0f;
         float top10MinusShell = 0.0f;
+        // These bookkeeping fields are internal only. They let final cleanup
+        // distinguish a measured image ellipsoid from a legacy fallback and
+        // preserve the two members of an image-proven reanchored peak pair.
+        bool finalImageShapeFitted = false;
+        int distinctPeakPairId = -1;
         EmbryoBrightTracker::Comp3DStat component{};
     };
 
@@ -127,6 +132,22 @@ private:
         const std::string &frameStem,
         SeededWatershedArtifacts *artifacts = nullptr) const;
     std::vector<cv::Mat> buildLocalContrastVolume(const std::vector<cv::Mat> &volume) const;
+    // This contrast stack is built only when a merge-protection switch is
+    // enabled. Keeping it separate from seeded-watershed contrast avoids any
+    // numerical or runtime change for existing default-off dataset configs.
+    std::vector<cv::Mat> buildFinalMergeGuardContrastVolume(
+        const std::vector<cv::Mat> &volume,
+        bool keepUnclipped = false) const;
+    bool shouldPreserveDistinctPeakPair(
+        const std::vector<cv::Mat> &contrast,
+        const DetectedCell &lhs,
+        const DetectedCell &rhs,
+        cv::Point3f *leftPeakRaw = nullptr,
+        cv::Point3f *rightPeakRaw = nullptr,
+        float *peakSeparationOut = nullptr,
+        float *peakBalanceOut = nullptr,
+        float *valleyRatioOut = nullptr,
+        float *valleyDropOut = nullptr) const;
     DetectedCell makeDetectedCellFromComponent(const EmbryoBrightTracker::Comp3DStat &component) const;
     void estimateAdaptiveRadii(const EmbryoBrightTracker::Comp3DStat &component,
                                float &majorRadius,
@@ -154,6 +175,8 @@ private:
                                                        const std::vector<DetectedCell> &cells) const;
     void refineCentersByZColumn(const std::vector<cv::Mat> &volume,
                                 std::vector<DetectedCell> &cells) const;
+    void reanchorCentersByDistinctPeaks(const std::vector<cv::Mat> &volume,
+                                        std::vector<DetectedCell> &cells) const;
     std::vector<DetectedCell> splitCellsByLocalZPeaks(const std::vector<cv::Mat> &volume,
                                                       const std::vector<DetectedCell> &cells,
                                                       const std::string &frameStem) const;
@@ -167,6 +190,9 @@ private:
                                                                  const std::vector<DetectedCell> &cells,
                                                                  const std::string &frameStem) const;
     float computeInitialPriorClusterLinkDistance(float fallbackDistance) const;
+    float computeAdaptiveFinalClusterDistance(
+        const std::vector<DetectedCell> &cells,
+        float fallbackDistance) const;
     std::optional<ClusterDensityShape> measureClusterDensityShape(
         const std::vector<cv::Mat> &volume,
         const std::vector<DetectedCell> &cells,
@@ -191,6 +217,10 @@ private:
         const std::string &frameStem) const;
     void refineFinalCellShapesFromImage(const std::vector<cv::Mat> &volume,
                                         std::vector<DetectedCell> &cells) const;
+    std::vector<DetectedCell> filterMutuallyContainedEllipsoidDuplicates(
+        const std::vector<cv::Mat> &volume,
+        const std::vector<DetectedCell> &cells,
+        const std::string &frameStem) const;
     std::vector<DetectedCell> mergeLikelySameCellFragments(const std::vector<DetectedCell> &cells,
                                                            const std::vector<cv::Mat> &volume,
                                                            float thresholdLow,

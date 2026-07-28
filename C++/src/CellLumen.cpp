@@ -13,6 +13,7 @@
 #include <iomanip>
 #include <limits>
 #include <map>
+#include <numeric>
 #include <queue>
 #include <sstream>
 
@@ -1479,6 +1480,283 @@ std::vector<cv::Mat> CellLumen::buildLocalContrastVolume(
               << " normalizer=" << normalizer
               << std::endl;
     return contrast;
+}
+
+std::vector<cv::Mat> CellLumen::buildFinalMergeGuardContrastVolume(
+    const std::vector<cv::Mat> &volume,
+    bool keepUnclipped) const
+{
+    std::vector<cv::Mat> contrast;
+    contrast.reserve(volume.size());
+    if (volume.empty())
+    {
+        return contrast;
+    }
+
+    // A difference of Gaussian signal makes a dim compact body comparable
+    // with a bright body without using any annotated center. This stack is
+    // created only behind a default-off merge guard, so established CellLumen
+    // paths do no extra work and receive exactly the same raw-volume merge
+    // decisions as before.
+    const double signalSigma =
+        std::max(0.0f, config.cellLumen.finalMergeDistinctPeakSignalSigma);
+    const double backgroundSigma = std::max(
+        signalSigma + 0.5,
+        static_cast<double>(
+            std::max(1.0f, config.cellLumen.finalMergeDistinctPeakBackgroundSigma)));
+    for (const cv::Mat &slice : volume)
+    {
+        cv::Mat signal;
+        if (signalSigma > 0.0)
+        {
+            cv::GaussianBlur(
+                slice,
+                signal,
+                cv::Size(0, 0),
+                signalSigma,
+                signalSigma,
+                cv::BORDER_REPLICATE);
+        }
+        else
+        {
+            signal = slice.clone();
+        }
+
+        cv::Mat background;
+        cv::GaussianBlur(
+            slice,
+            background,
+            cv::Size(0, 0),
+            backgroundSigma,
+            backgroundSigma,
+            cv::BORDER_REPLICATE);
+        cv::Mat local = signal - background;
+        cv::max(local, 0.0f, local);
+        contrast.push_back(local);
+    }
+
+    float normalizer = stackPercentile(contrast, 0.995f, true);
+    if (normalizer <= 1e-6f)
+    {
+        normalizer = std::max(1.0f, stackMaxValue(contrast));
+    }
+    for (cv::Mat &slice : contrast)
+    {
+        slice.convertTo(slice, CV_32F, 1.0f / normalizer);
+        if (!config.cellLumen.finalMergeDistinctPeakUnclippedContrastEnabled &&
+            !keepUnclipped)
+        {
+            cv::min(slice, 1.0f, slice);
+        }
+        cv::max(slice, 0.0f, slice);
+    }
+    return contrast;
+}
+
+bool CellLumen::shouldPreserveDistinctPeakPair(
+    const std::vector<cv::Mat> &contrast,
+    const DetectedCell &lhs,
+    const DetectedCell &rhs,
+    cv::Point3f *leftPeakRaw,
+    cv::Point3f *rightPeakRaw,
+    float *peakSeparationOut,
+    float *peakBalanceOut,
+    float *valleyRatioOut,
+    float *valleyDropOut) const
+{
+    if (contrast.empty() || contrast.front().empty())
+    {
+        return false;
+    }
+
+    struct LocalPeak
+    {
+        cv::Point3f rawPoint{};
+        float value = -std::numeric_limits<float>::infinity();
+    };
+
+    const int zCount = static_cast<int>(contrast.size());
+    const int rows = contrast.front().rows;
+    const int cols = contrast.front().cols;
+    const int radiusXY =
+        std::max(0, config.cellLumen.finalMergeDistinctPeakSearchRadiusXY);
+    const int radiusZ =
+        std::max(0, config.cellLumen.finalMergeDistinctPeakSearchRadiusZ);
+    const float zScale = effectiveZScaling();
+
+    auto candidateRawCenter = [&](const DetectedCell &cell) {
+        const float rawZ = std::isfinite(cell.zForCsv)
+            ? cell.zForCsv
+            : cell.centerScaled.z / std::max(1e-6f, zScale);
+        return cv::Point3f(cell.centerScaled.x, cell.centerScaled.y, rawZ);
+    };
+
+    const cv::Point3f leftCenterRaw = candidateRawCenter(lhs);
+    const cv::Point3f rightCenterRaw = candidateRawCenter(rhs);
+    const cv::Point3f leftCenterPhysical(
+        leftCenterRaw.x, leftCenterRaw.y, leftCenterRaw.z * zScale);
+    const cv::Point3f rightCenterPhysical(
+        rightCenterRaw.x, rightCenterRaw.y, rightCenterRaw.z * zScale);
+    const cv::Point3f pairAxis = rightCenterPhysical - leftCenterPhysical;
+    const float pairAxisLengthSq = pairAxis.dot(pairAxis);
+    if (pairAxisLengthSq <= 1e-6f)
+    {
+        return false;
+    }
+    const cv::Point3f pairMidpoint =
+        (leftCenterPhysical + rightCenterPhysical) * 0.5f;
+
+    auto findPeakNearCandidate = [&](const DetectedCell &cell,
+                                     bool selectLeftHalf) {
+        LocalPeak peak;
+        const int centerX = std::clamp(
+            static_cast<int>(std::lround(cell.centerScaled.x)), 0, cols - 1);
+        const int centerY = std::clamp(
+            static_cast<int>(std::lround(cell.centerScaled.y)), 0, rows - 1);
+        const float rawZ = candidateRawCenter(cell).z;
+        const int centerZ = std::clamp(
+            static_cast<int>(std::lround(rawZ)), 0, zCount - 1);
+        const int x0 = std::max(0, centerX - radiusXY);
+        const int x1 = std::min(cols - 1, centerX + radiusXY);
+        const int y0 = std::max(0, centerY - radiusXY);
+        const int y1 = std::min(rows - 1, centerY + radiusXY);
+        const int z0 = std::max(0, centerZ - radiusZ);
+        const int z1 = std::min(zCount - 1, centerZ + radiusZ);
+        for (int z = z0; z <= z1; ++z)
+        {
+            const cv::Mat &slice = contrast[static_cast<size_t>(z)];
+            for (int y = y0; y <= y1; ++y)
+            {
+                const float *row = slice.ptr<float>(y);
+                for (int x = x0; x <= x1; ++x)
+                {
+                    // The two candidate search boxes often overlap in a dense
+                    // frame. Independent maxima from those boxes can therefore
+                    // select the same bright voxel and incorrectly report zero
+                    // peak separation. Split physical XYZ space at the pair's
+                    // perpendicular bisector so each candidate owns one
+                    // disjoint half. The strict right-side comparison assigns
+                    // bisector voxels only to the left search, which guarantees
+                    // that the same image peak cannot satisfy both candidates.
+                    const cv::Point3f voxelPhysical(
+                        static_cast<float>(x),
+                        static_cast<float>(y),
+                        static_cast<float>(z) * zScale);
+                    const float signedPairPosition =
+                        (voxelPhysical - pairMidpoint).dot(pairAxis);
+                    if ((selectLeftHalf && signedPairPosition > 0.0f) ||
+                        (!selectLeftHalf && signedPairPosition <= 0.0f))
+                    {
+                        continue;
+                    }
+
+                    const float value = row[x];
+                    if (std::isfinite(value) && value > peak.value)
+                    {
+                        peak.value = value;
+                        peak.rawPoint = cv::Point3f(
+                            static_cast<float>(x),
+                            static_cast<float>(y),
+                            static_cast<float>(z));
+                    }
+                }
+            }
+        }
+        return peak;
+    };
+
+    const LocalPeak leftPeak = findPeakNearCandidate(lhs, true);
+    const LocalPeak rightPeak = findPeakNearCandidate(rhs, false);
+    if (!std::isfinite(leftPeak.value) || !std::isfinite(rightPeak.value) ||
+        leftPeak.value <= 1e-6f || rightPeak.value <= 1e-6f)
+    {
+        return false;
+    }
+
+    const float dx = rightPeak.rawPoint.x - leftPeak.rawPoint.x;
+    const float dy = rightPeak.rawPoint.y - leftPeak.rawPoint.y;
+    const float dz =
+        (rightPeak.rawPoint.z - leftPeak.rawPoint.z) * zScale;
+    const float peakSeparation = std::sqrt(dx * dx + dy * dy + dz * dz);
+    const bool separated = peakSeparation >=
+        std::max(0.0f, config.cellLumen.finalMergeDistinctPeakMinSeparation);
+
+    const float strongerPeak = std::max(leftPeak.value, rightPeak.value);
+    const float weakerPeak = std::min(leftPeak.value, rightPeak.value);
+    const float peakBalance = weakerPeak / std::max(1e-6f, strongerPeak);
+    const bool balanced = peakBalance >= clampf(
+        config.cellLumen.finalMergeDistinctPeakMinPeakBalance,
+        0.0f,
+        1.0f);
+
+    // Two close candidates are preserved only when the image itself contains
+    // two separated peaks and a relative brightness valley between them. The
+    // absolute drop is measured on normalized local contrast, while the ratio
+    // keeps the check useful across a large within-frame brightness range.
+    const float valley = sampleLineMinimum(
+        contrast, leftPeak.rawPoint, rightPeak.rawPoint);
+    const float valleyRatio = valley / std::max(1e-6f, weakerPeak);
+    const float valleyDrop = weakerPeak - valley;
+    const bool valleySupported =
+        valleyRatio <= clampf(
+            config.cellLumen.finalMergeDistinctPeakMaxValleyRatio,
+            0.0f,
+            1.0f) &&
+        valleyDrop >=
+            std::max(0.0f, config.cellLumen.finalMergeDistinctPeakMinValleyDrop);
+    const bool preserve = separated && balanced && valleySupported;
+
+    if (leftPeakRaw != nullptr)
+    {
+        *leftPeakRaw = leftPeak.rawPoint;
+    }
+    if (rightPeakRaw != nullptr)
+    {
+        *rightPeakRaw = rightPeak.rawPoint;
+    }
+    if (peakSeparationOut != nullptr)
+    {
+        *peakSeparationOut = peakSeparation;
+    }
+    if (peakBalanceOut != nullptr)
+    {
+        *peakBalanceOut = peakBalance;
+    }
+    if (valleyRatioOut != nullptr)
+    {
+        *valleyRatioOut = valleyRatio;
+    }
+    if (valleyDropOut != nullptr)
+    {
+        *valleyDropOut = valleyDrop;
+    }
+
+    // Detailed measurements are emitted only when the default-off peak guard
+    // is explicitly enabled. They make threshold tuning auditable from image
+    // evidence without exposing annotations or changing any merge decision.
+    std::cout << "[CellLumen DistinctPeakEvidence]"
+              << " left_center=(" << lhs.centerScaled.x
+              << "," << lhs.centerScaled.y
+              << "," << lhs.zForCsv << ")"
+              << " right_center=(" << rhs.centerScaled.x
+              << "," << rhs.centerScaled.y
+              << "," << rhs.zForCsv << ")"
+              << " left_peak=(" << leftPeak.rawPoint.x
+              << "," << leftPeak.rawPoint.y
+              << "," << leftPeak.rawPoint.z << ")"
+              << " right_peak=(" << rightPeak.rawPoint.x
+              << "," << rightPeak.rawPoint.y
+              << "," << rightPeak.rawPoint.z << ")"
+              << " peak_separation=" << peakSeparation
+              << " peak_balance=" << peakBalance
+              << " valley_ratio=" << valleyRatio
+              << " valley_drop=" << valleyDrop
+              << " separated=" << separated
+              << " balanced=" << balanced
+              << " valley_supported=" << valleySupported
+              << " preserve=" << preserve
+              << std::endl;
+    return preserve;
 }
 
 std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
@@ -3785,7 +4063,6 @@ void CellLumen::refineCentersByZColumn(const std::vector<cv::Mat> &volume,
     const int Y = volume[0].rows;
     const int X = volume[0].cols;
     const float radiusXY = std::max(1.0f, config.cellLumen.finalZColumnRefineRadiusXY);
-    const float radiusXYSq = radiusXY * radiusXY;
     const float halfWindowScaled =
         std::max(zScale, config.cellLumen.finalZColumnRefineHalfWindowScaled);
     const float quantile = clampf(config.cellLumen.finalZColumnRefineQuantile, 0.0f, 0.99f);
@@ -3795,16 +4072,157 @@ void CellLumen::refineCentersByZColumn(const std::vector<cv::Mat> &volume,
         std::max(0.0f, config.cellLumen.finalZColumnRefineMaxMoveScaled);
     const float blend = clampf(config.cellLumen.finalZColumnRefineBlend, 0.0f, 1.0f);
     const bool positiveOnly = config.cellLumen.finalZColumnRefinePositiveOnly;
-    int refinedCenters = 0;
-
-    for (DetectedCell &cell : cells)
+    const bool localLobeEnabled =
+        config.cellLumen.finalZColumnRefineLocalLobeEnabled;
+    const bool spatialOwnershipEnabled =
+        config.cellLumen.finalZColumnRefineSpatialOwnershipEnabled;
+    const bool neighborAdaptiveRadiusEnabled =
+        config.cellLumen.finalZColumnRefineNeighborAdaptiveRadiusEnabled;
+    std::vector<cv::Point3f> ownershipAnchors;
+    if (spatialOwnershipEnabled || neighborAdaptiveRadiusEnabled)
     {
-        const int minX = std::max(0, static_cast<int>(std::floor(cell.centerScaled.x - radiusXY)));
-        const int maxX = std::min(X - 1, static_cast<int>(std::ceil(cell.centerScaled.x + radiusXY)));
-        const int minY = std::max(0, static_cast<int>(std::floor(cell.centerScaled.y - radiusXY)));
-        const int maxY = std::min(Y - 1, static_cast<int>(std::ceil(cell.centerScaled.y + radiusXY)));
+        ownershipAnchors.reserve(cells.size());
+        for (const DetectedCell &candidate : cells)
+        {
+            ownershipAnchors.push_back(candidate.centerScaled);
+        }
+    }
+    int refinedCenters = 0;
+    int localLobeSelections = 0;
+    int ownershipRejectedVoxels = 0;
+    int neighborAdaptedCenters = 0;
+
+    for (size_t cellIndex = 0; cellIndex < cells.size(); ++cellIndex)
+    {
+        DetectedCell &cell = cells[cellIndex];
+        float cellRadiusXY = radiusXY;
+        float cellHalfWindowScaled = halfWindowScaled;
+        float cellMaxMoveScaled = maxMoveScaled;
+        if (neighborAdaptiveRadiusEnabled)
+        {
+            const float maxNeighborXY = std::max(
+                0.0f,
+                config.cellLumen.finalZColumnRefineNeighborMaxXYDistance);
+            const float minNeighborZ = std::max(
+                0.0f,
+                config.cellLumen.finalZColumnRefineNeighborMinZSeparationScaled);
+            const float maxNeighborZ = std::max(
+                minNeighborZ,
+                config.cellLumen.finalZColumnRefineNeighborMaxZSeparationScaled);
+            const float minRadiusRatio = std::max(
+                0.0f,
+                config.cellLumen.finalZColumnRefineNeighborMinXYRadiusRatio);
+            const float maxRadiusRatio = std::max(
+                minRadiusRatio,
+                config.cellLumen.finalZColumnRefineNeighborMaxXYRadiusRatio);
+            std::optional<size_t> selectedNeighbor;
+            float selectedNeighborXY = std::numeric_limits<float>::max();
+            float selectedNeighborZ = 0.0f;
+            float selectedRadiusRatio = 0.0f;
+            for (size_t otherIndex = 0;
+                 otherIndex < ownershipAnchors.size();
+                 ++otherIndex)
+            {
+                if (otherIndex == cellIndex)
+                {
+                    continue;
+                }
+                const float neighborDx =
+                    ownershipAnchors[otherIndex].x - ownershipAnchors[cellIndex].x;
+                const float neighborDy =
+                    ownershipAnchors[otherIndex].y - ownershipAnchors[cellIndex].y;
+                const float neighborXY = std::sqrt(
+                    neighborDx * neighborDx + neighborDy * neighborDy);
+                const float neighborZ = std::abs(
+                    ownershipAnchors[otherIndex].z - ownershipAnchors[cellIndex].z);
+                const float currentLateralRadius = std::max(
+                    1.0f,
+                    std::min(cell.majorRadius, cell.bRadius));
+                const float otherLateralRadius = std::max(
+                    1.0f,
+                    std::min(
+                        cells[otherIndex].majorRadius,
+                        cells[otherIndex].bRadius));
+                const float radiusRatio = neighborXY / std::max(
+                    1.0f,
+                    std::min(currentLateralRadius, otherLateralRadius));
+                if (neighborXY <= maxNeighborXY &&
+                    radiusRatio >= minRadiusRatio &&
+                    radiusRatio <= maxRadiusRatio &&
+                    neighborZ >= minNeighborZ &&
+                    neighborZ <= maxNeighborZ)
+                {
+                    if (!selectedNeighbor ||
+                        neighborXY < selectedNeighborXY - 1e-4f)
+                    {
+                        selectedNeighbor = otherIndex;
+                        selectedNeighborXY = neighborXY;
+                        selectedNeighborZ = neighborZ;
+                        selectedRadiusRatio = radiusRatio;
+                    }
+                }
+            }
+            if (selectedNeighbor)
+            {
+                // Derive both dimensions from the measured candidate pair.
+                // A fixed smaller aperture harms isolated cells that need a
+                // wide Z search, while this pair-local scale preserves the
+                // original values everywhere the overlap geometry is absent.
+                const float adaptiveRadiusScale = std::max(
+                    0.0f,
+                    config.cellLumen.finalZColumnRefineNeighborAdaptiveRadiusScale);
+                float adaptiveRadius = std::max(
+                    1.0f,
+                    selectedNeighborXY * adaptiveRadiusScale);
+                const float adaptiveRadiusCap =
+                    config.cellLumen.finalZColumnRefineNeighborAdaptiveRadiusXY;
+                if (adaptiveRadiusCap > 0.0f)
+                {
+                    adaptiveRadius = std::min(
+                        adaptiveRadius,
+                        adaptiveRadiusCap);
+                }
+                cellRadiusXY = std::min(cellRadiusXY, adaptiveRadius);
+
+                const float halfWindowScale = std::max(
+                    0.0f,
+                    config.cellLumen.finalZColumnRefineNeighborAdaptiveHalfWindowScale);
+                cellHalfWindowScaled = std::min(
+                    cellHalfWindowScaled,
+                    std::max(zScale, selectedNeighborZ * halfWindowScale));
+                cellMaxMoveScaled = std::min(
+                    cellMaxMoveScaled,
+                    cellHalfWindowScaled);
+                neighborAdaptedCenters++;
+                std::cout << "[CellLumen NeighborAdaptiveZ]"
+                          << " center=(" << ownershipAnchors[cellIndex].x
+                          << "," << ownershipAnchors[cellIndex].y
+                          << "," << ownershipAnchors[cellIndex].z / zScale
+                          << ")"
+                          << " neighbor=("
+                          << ownershipAnchors[*selectedNeighbor].x
+                          << "," << ownershipAnchors[*selectedNeighbor].y
+                          << ","
+                          << ownershipAnchors[*selectedNeighbor].z / zScale
+                          << ")"
+                          << " xy_distance=" << selectedNeighborXY
+                          << " z_distance_scaled=" << selectedNeighborZ
+                          << " xy_radius_ratio=" << selectedRadiusRatio
+                          << " radius_xy=" << cellRadiusXY
+                          << " half_window_scaled=" << cellHalfWindowScaled
+                          << " max_move_scaled=" << cellMaxMoveScaled
+                          << std::endl;
+            }
+        }
+        const float cellRadiusXYSq = cellRadiusXY * cellRadiusXY;
+        const int minX = std::max(0, static_cast<int>(std::floor(cell.centerScaled.x - cellRadiusXY)));
+        const int maxX = std::min(X - 1, static_cast<int>(std::ceil(cell.centerScaled.x + cellRadiusXY)));
+        const int minY = std::max(0, static_cast<int>(std::floor(cell.centerScaled.y - cellRadiusXY)));
+        const int maxY = std::min(Y - 1, static_cast<int>(std::ceil(cell.centerScaled.y + cellRadiusXY)));
         const int centerZRaw = static_cast<int>(std::lround(cell.centerScaled.z / zScale));
-        const int zWindow = std::max(1, static_cast<int>(std::ceil(halfWindowScaled / zScale)));
+        const int zWindow = std::max(
+            1,
+            static_cast<int>(std::ceil(cellHalfWindowScaled / zScale)));
         const int minZ = std::max(0, centerZRaw - zWindow);
         const int maxZ = std::min(Z - 1, centerZRaw + zWindow);
 
@@ -3832,11 +4250,50 @@ void CellLumen::refineCentersByZColumn(const std::vector<cv::Mat> &volume,
                 {
                     const float dx = static_cast<float>(x) - cell.centerScaled.x;
                     const float value = row[x];
-                    if (dx * dx + dy * dy <= radiusXYSq &&
-                        std::isfinite(value))
+                    if (dx * dx + dy * dy > cellRadiusXYSq ||
+                        !std::isfinite(value))
                     {
-                        values.push_back(value);
+                        continue;
                     }
+
+                    bool ownedByCurrentCell = true;
+                    if (spatialOwnershipEnabled)
+                    {
+                        const cv::Point3f voxelScaled(
+                            static_cast<float>(x),
+                            static_cast<float>(y),
+                            static_cast<float>(z) * zScale);
+                        const cv::Point3f ownDelta =
+                            voxelScaled - ownershipAnchors[cellIndex];
+                        const float ownDistanceSq = ownDelta.dot(ownDelta);
+                        for (size_t otherIndex = 0;
+                             otherIndex < ownershipAnchors.size();
+                             ++otherIndex)
+                        {
+                            if (otherIndex == cellIndex)
+                            {
+                                continue;
+                            }
+                            const cv::Point3f otherDelta =
+                                voxelScaled - ownershipAnchors[otherIndex];
+                            const float otherDistanceSq =
+                                otherDelta.dot(otherDelta);
+                            if (otherDistanceSq < ownDistanceSq - 1e-4f ||
+                                (std::abs(otherDistanceSq - ownDistanceSq) <=
+                                     1e-4f &&
+                                 otherIndex < cellIndex))
+                            {
+                                ownedByCurrentCell = false;
+                                break;
+                            }
+                        }
+                    }
+                    if (!ownedByCurrentCell)
+                    {
+                        ownershipRejectedVoxels++;
+                        continue;
+                    }
+                    values.push_back(value);
                 }
             }
 
@@ -3876,8 +4333,127 @@ void CellLumen::refineCentersByZColumn(const std::vector<cv::Mat> &volume,
         const float scoreFloor = bestScore * minScoreFraction;
         double weightedZ = 0.0;
         double totalWeight = 0.0;
-        for (const SliceScore &sliceScore : sliceScores)
+        size_t weightedBegin = 0;
+        size_t weightedEnd = sliceScores.size() - 1;
+        if (localLobeEnabled)
         {
+            std::vector<size_t> qualifiedPeakIndices;
+            for (size_t i = 0; i < sliceScores.size(); ++i)
+            {
+                const float leftScore = i > 0
+                    ? sliceScores[i - 1].score
+                    : -std::numeric_limits<float>::infinity();
+                const float rightScore = i + 1 < sliceScores.size()
+                    ? sliceScores[i + 1].score
+                    : -std::numeric_limits<float>::infinity();
+                if (sliceScores[i].score >= scoreFloor &&
+                    sliceScores[i].score >= leftScore &&
+                    sliceScores[i].score >= rightScore)
+                {
+                    qualifiedPeakIndices.push_back(i);
+                }
+            }
+
+            if (qualifiedPeakIndices.size() >= 2)
+            {
+                // Restrict the weighted support only when the measured
+                // column actually contains multiple qualified axial lobes.
+                // With zero or one qualified peak the full legacy support is
+                // retained, so enabling this optional mode cannot change an
+                // ordinary single-lobe candidate merely by narrowing its
+                // brightness profile around the sole maximum.
+                size_t selectedPeak = qualifiedPeakIndices.front();
+                for (size_t peakIndex : qualifiedPeakIndices)
+                {
+                    const float selectedDistance = std::abs(
+                        sliceScores[selectedPeak].zScaled - cell.centerScaled.z);
+                    const float candidateDistance = std::abs(
+                        sliceScores[peakIndex].zScaled - cell.centerScaled.z);
+                    if (candidateDistance < selectedDistance - 1e-4f ||
+                        (std::abs(candidateDistance - selectedDistance) <= 1e-4f &&
+                         sliceScores[peakIndex].score >
+                             sliceScores[selectedPeak].score))
+                    {
+                        selectedPeak = peakIndex;
+                    }
+                }
+
+                weightedBegin = selectedPeak;
+                while (weightedBegin > 0 &&
+                       sliceScores[weightedBegin - 1].score >= scoreFloor &&
+                       sliceScores[weightedBegin].zScaled -
+                               sliceScores[weightedBegin - 1].zScaled <=
+                           1.5f * zScale)
+                {
+                    --weightedBegin;
+                }
+                weightedEnd = selectedPeak;
+                while (weightedEnd + 1 < sliceScores.size() &&
+                       sliceScores[weightedEnd + 1].score >= scoreFloor &&
+                       sliceScores[weightedEnd + 1].zScaled -
+                               sliceScores[weightedEnd].zScaled <=
+                           1.5f * zScale)
+                {
+                    ++weightedEnd;
+                }
+
+                // If two qualified peaks share an above-floor plateau, split
+                // their supports at the lowest intervening slice. This keeps
+                // the weighted average on one continuous brightness lobe even
+                // when the valley is shallow in a low-contrast stack.
+                std::optional<size_t> leftPeak;
+                std::optional<size_t> rightPeak;
+                for (size_t peakIndex : qualifiedPeakIndices)
+                {
+                    if (peakIndex < selectedPeak && peakIndex >= weightedBegin)
+                    {
+                        if (!leftPeak || peakIndex > *leftPeak)
+                        {
+                            leftPeak = peakIndex;
+                        }
+                    }
+                    if (peakIndex > selectedPeak && peakIndex <= weightedEnd)
+                    {
+                        if (!rightPeak || peakIndex < *rightPeak)
+                        {
+                            rightPeak = peakIndex;
+                        }
+                    }
+                }
+                if (leftPeak && selectedPeak > *leftPeak + 1)
+                {
+                    size_t valleyIndex = *leftPeak + 1;
+                    for (size_t i = *leftPeak + 2; i < selectedPeak; ++i)
+                    {
+                        if (sliceScores[i].score < sliceScores[valleyIndex].score)
+                        {
+                            valleyIndex = i;
+                        }
+                    }
+                    weightedBegin = std::max(weightedBegin, valleyIndex + 1);
+                }
+                if (rightPeak && *rightPeak > selectedPeak + 1)
+                {
+                    size_t valleyIndex = selectedPeak + 1;
+                    for (size_t i = selectedPeak + 2; i < *rightPeak; ++i)
+                    {
+                        if (sliceScores[i].score < sliceScores[valleyIndex].score)
+                        {
+                            valleyIndex = i;
+                        }
+                    }
+                    if (valleyIndex > 0)
+                    {
+                        weightedEnd = std::min(weightedEnd, valleyIndex - 1);
+                    }
+                }
+                localLobeSelections++;
+            }
+        }
+
+        for (size_t i = weightedBegin; i <= weightedEnd; ++i)
+        {
+            const SliceScore &sliceScore = sliceScores[i];
             if (sliceScore.score < scoreFloor)
             {
                 continue;
@@ -3898,7 +4474,7 @@ void CellLumen::refineCentersByZColumn(const std::vector<cv::Mat> &volume,
         {
             continue;
         }
-        if (std::abs(deltaZ) > maxMoveScaled)
+        if (std::abs(deltaZ) > cellMaxMoveScaled)
         {
             continue;
         }
@@ -3925,6 +4501,271 @@ void CellLumen::refineCentersByZColumn(const std::vector<cv::Mat> &volume,
               << " blend=" << blend
               << " positive_only=" << positiveOnly
               << " refined_centers=" << refinedCenters
+              << " final_cells=" << cells.size();
+    if (localLobeEnabled)
+    {
+        std::cout << " local_lobe=1"
+                  << " local_lobe_selections=" << localLobeSelections;
+    }
+    if (spatialOwnershipEnabled)
+    {
+        std::cout << " spatial_ownership=1"
+                  << " ownership_rejected_voxels="
+                  << ownershipRejectedVoxels;
+    }
+    if (neighborAdaptiveRadiusEnabled)
+    {
+        std::cout << " neighbor_adaptive_radius=1"
+                  << " neighbor_adapted_centers="
+                  << neighborAdaptedCenters;
+    }
+    std::cout << std::endl;
+}
+
+void CellLumen::reanchorCentersByDistinctPeaks(
+    const std::vector<cv::Mat> &volume,
+    std::vector<DetectedCell> &cells) const
+{
+    if (!config.cellLumen.finalDistinctPeakReanchorEnabled ||
+        volume.empty() ||
+        cells.size() < 2)
+    {
+        return;
+    }
+
+    const std::vector<cv::Mat> contrast =
+        buildFinalMergeGuardContrastVolume(
+            volume,
+            config.cellLumen.finalDistinctPeakReanchorUnclippedContrastEnabled);
+    if (contrast.empty())
+    {
+        return;
+    }
+
+    // Reanchoring is evaluated once per final candidate set. Reset stale copy
+    // metadata so only image evidence measured in this pass can protect a pair
+    // during the later duplicate cleanup stage.
+    for (DetectedCell &cell : cells)
+    {
+        cell.distinctPeakPairId = -1;
+    }
+
+    const float zScale = effectiveZScaling();
+    const float maxCandidateDistance = std::max(
+        0.0f,
+        config.cellLumen.finalDistinctPeakReanchorMaxCandidateDistance);
+    const float minPeakSeparation = std::max(
+        0.0f,
+        config.cellLumen.finalDistinctPeakReanchorMinPeakSeparation);
+    const float minSeparationGain = std::max(
+        1.0f,
+        config.cellLumen.finalDistinctPeakReanchorMinSeparationGain);
+    const float minPeakBalance = clampf(
+        config.cellLumen.finalDistinctPeakReanchorMinPeakBalance,
+        0.0f,
+        1.0f);
+    const float maxValleyRatio = clampf(
+        config.cellLumen.finalDistinctPeakReanchorMaxValleyRatio,
+        0.0f,
+        1.0f);
+    const float hardMaxMove =
+        config.cellLumen.finalDistinctPeakReanchorMaxMoveScaled > 0.0f
+            ? config.cellLumen.finalDistinctPeakReanchorMaxMoveScaled
+            : std::numeric_limits<float>::max();
+    const float radiusMoveScale = std::max(
+        0.0f,
+        config.cellLumen.finalDistinctPeakReanchorMaxMoveRadiusScale);
+    const float minOtherDistance = std::max(
+        0.0f,
+        config.cellLumen.finalDistinctPeakReanchorMinOtherDistance);
+    const float blend = clampf(
+        config.cellLumen.finalDistinctPeakReanchorBlend,
+        0.0f,
+        1.0f);
+
+    std::vector<int> nearestIndex(cells.size(), -1);
+    std::vector<float> nearestDistance(
+        cells.size(),
+        std::numeric_limits<float>::max());
+    for (size_t i = 0; i < cells.size(); ++i)
+    {
+        for (size_t j = 0; j < cells.size(); ++j)
+        {
+            if (i == j)
+            {
+                continue;
+            }
+            const float distance = std::sqrt(
+                squaredDistance(cells[i].centerScaled, cells[j].centerScaled));
+            if (distance < nearestDistance[i])
+            {
+                nearestDistance[i] = distance;
+                nearestIndex[i] = static_cast<int>(j);
+            }
+        }
+    }
+
+    int mutualPairs = 0;
+    int evidencePairs = 0;
+    int reanchoredPairs = 0;
+    int rejectedByMove = 0;
+    int rejectedByThirdCandidate = 0;
+    int nextDistinctPeakPairId = 0;
+    for (size_t i = 0; i < cells.size(); ++i)
+    {
+        const int jSigned = nearestIndex[i];
+        if (jSigned < 0)
+        {
+            continue;
+        }
+        const size_t j = static_cast<size_t>(jSigned);
+        if (j <= i || nearestIndex[j] != static_cast<int>(i))
+        {
+            continue;
+        }
+        const float candidateDistance = nearestDistance[i];
+        if (candidateDistance > maxCandidateDistance ||
+            candidateDistance <= 1e-4f)
+        {
+            continue;
+        }
+        mutualPairs++;
+
+        cv::Point3f leftPeakRaw{};
+        cv::Point3f rightPeakRaw{};
+        float peakSeparation = 0.0f;
+        float peakBalance = 0.0f;
+        float valleyRatio = 1.0f;
+        float valleyDrop = 0.0f;
+        if (!shouldPreserveDistinctPeakPair(
+                contrast,
+                cells[i],
+                cells[j],
+                &leftPeakRaw,
+                &rightPeakRaw,
+                &peakSeparation,
+                &peakBalance,
+                &valleyRatio,
+                &valleyDrop) ||
+            peakSeparation < minPeakSeparation ||
+            peakSeparation < candidateDistance * minSeparationGain ||
+            peakBalance < minPeakBalance ||
+            valleyRatio > maxValleyRatio)
+        {
+            continue;
+        }
+        evidencePairs++;
+
+        const cv::Point3f leftPeakScaled(
+            leftPeakRaw.x,
+            leftPeakRaw.y,
+            leftPeakRaw.z * zScale);
+        const cv::Point3f rightPeakScaled(
+            rightPeakRaw.x,
+            rightPeakRaw.y,
+            rightPeakRaw.z * zScale);
+        const float leftMove = std::sqrt(
+            squaredDistance(cells[i].centerScaled, leftPeakScaled));
+        const float rightMove = std::sqrt(
+            squaredDistance(cells[j].centerScaled, rightPeakScaled));
+        const float leftEquivalentRadius = std::cbrt(std::max(
+            1.0f,
+            cells[i].majorRadius * cells[i].bRadius * cells[i].minorRadius));
+        const float rightEquivalentRadius = std::cbrt(std::max(
+            1.0f,
+            cells[j].majorRadius * cells[j].bRadius * cells[j].minorRadius));
+        float pairMoveLimit = hardMaxMove;
+        if (radiusMoveScale > 0.0f)
+        {
+            pairMoveLimit = std::min(
+                pairMoveLimit,
+                radiusMoveScale *
+                    std::min(leftEquivalentRadius, rightEquivalentRadius));
+        }
+        if (leftMove > pairMoveLimit || rightMove > pairMoveLimit)
+        {
+            rejectedByMove++;
+            continue;
+        }
+
+        bool thirdCandidateConflict = false;
+        if (minOtherDistance > 0.0f)
+        {
+            const float minOtherDistanceSq =
+                minOtherDistance * minOtherDistance;
+            for (size_t k = 0; k < cells.size(); ++k)
+            {
+                if (k == i || k == j)
+                {
+                    continue;
+                }
+                if (squaredDistance(cells[k].centerScaled, leftPeakScaled) <
+                        minOtherDistanceSq ||
+                    squaredDistance(cells[k].centerScaled, rightPeakScaled) <
+                        minOtherDistanceSq)
+                {
+                    thirdCandidateConflict = true;
+                    break;
+                }
+            }
+        }
+        if (thirdCandidateConflict)
+        {
+            rejectedByThirdCandidate++;
+            continue;
+        }
+
+        // Update the pair simultaneously. The measured peaks come only from
+        // the TIFF contrast stack; no annotation, expected coordinate, frame
+        // number, or expected cell count participates in this decision.
+        const cv::Point3f leftOriginal = cells[i].centerScaled;
+        const cv::Point3f rightOriginal = cells[j].centerScaled;
+        cells[i].centerScaled =
+            leftOriginal + blend * (leftPeakScaled - leftOriginal);
+        cells[j].centerScaled =
+            rightOriginal + blend * (rightPeakScaled - rightOriginal);
+        cells[i].zForCsv = cells[i].centerScaled.z / zScale;
+        cells[j].zForCsv = cells[j].centerScaled.z / zScale;
+        cells[i].distinctPeakPairId = nextDistinctPeakPairId;
+        cells[j].distinctPeakPairId = nextDistinctPeakPairId;
+        nextDistinctPeakPairId++;
+        annotateSignalStats(volume, cells[i]);
+        annotateSignalStats(volume, cells[j]);
+        reanchoredPairs++;
+
+        std::cout << "[CellLumen DistinctPeakReanchor]"
+                  << " left_before=(" << leftOriginal.x
+                  << "," << leftOriginal.y
+                  << "," << leftOriginal.z / zScale << ")"
+                  << " right_before=(" << rightOriginal.x
+                  << "," << rightOriginal.y
+                  << "," << rightOriginal.z / zScale << ")"
+                  << " left_peak=(" << leftPeakRaw.x
+                  << "," << leftPeakRaw.y
+                  << "," << leftPeakRaw.z << ")"
+                  << " right_peak=(" << rightPeakRaw.x
+                  << "," << rightPeakRaw.y
+                  << "," << rightPeakRaw.z << ")"
+                  << " candidate_distance=" << candidateDistance
+                  << " peak_separation=" << peakSeparation
+                  << " peak_balance=" << peakBalance
+                  << " valley_ratio=" << valleyRatio
+                  << " valley_drop=" << valleyDrop
+                  << " left_move=" << leftMove
+                  << " right_move=" << rightMove
+                  << " move_limit=" << pairMoveLimit
+                  << " blend=" << blend
+                  << std::endl;
+    }
+
+    std::cout << "[CellLumen DistinctPeakReanchor]"
+              << " enabled=1"
+              << " mutual_pairs=" << mutualPairs
+              << " evidence_pairs=" << evidencePairs
+              << " reanchored_pairs=" << reanchoredPairs
+              << " rejected_by_move=" << rejectedByMove
+              << " rejected_by_third_candidate="
+              << rejectedByThirdCandidate
               << " final_cells=" << cells.size()
               << std::endl;
 }
@@ -5407,6 +6248,172 @@ float CellLumen::computeInitialPriorClusterLinkDistance(float fallbackDistance) 
     }
 }
 
+float CellLumen::computeAdaptiveFinalClusterDistance(
+    const std::vector<DetectedCell> &cells,
+    float fallbackDistance) const
+{
+    if (!config.cellLumen.finalAdaptiveClusterDistanceEnabled || cells.size() < 2)
+    {
+        return fallbackDistance;
+    }
+
+    // The current image-derived candidates supply both pieces of scale
+    // evidence. Equivalent ellipsoid radius describes candidate size, while
+    // nearest-neighbor distance describes candidate spacing. No frame number,
+    // expected cell count, or annotation enters this calculation.
+    std::vector<float> equivalentRadii;
+    equivalentRadii.reserve(cells.size());
+    for (const DetectedCell &cell : cells)
+    {
+        if (std::isfinite(cell.majorRadius) && cell.majorRadius > 0.0f &&
+            std::isfinite(cell.bRadius) && cell.bRadius > 0.0f &&
+            std::isfinite(cell.minorRadius) && cell.minorRadius > 0.0f)
+        {
+            equivalentRadii.push_back(std::cbrt(
+                cell.majorRadius * cell.bRadius * cell.minorRadius));
+        }
+    }
+
+    std::vector<float> nearestDistances;
+    nearestDistances.reserve(cells.size());
+    for (size_t i = 0; i < cells.size(); ++i)
+    {
+        float nearest = std::numeric_limits<float>::max();
+        for (size_t j = 0; j < cells.size(); ++j)
+        {
+            if (i == j)
+            {
+                continue;
+            }
+            nearest = std::min(
+                nearest,
+                std::sqrt(squaredDistance(
+                    cells[i].centerScaled, cells[j].centerScaled)));
+        }
+        if (std::isfinite(nearest))
+        {
+            nearestDistances.push_back(nearest);
+        }
+    }
+
+    float medianEquivalentRadius = -1.0f;
+    if (!equivalentRadii.empty())
+    {
+        medianEquivalentRadius = percentileFromValues(equivalentRadii, 0.50f);
+    }
+
+    // A nearest-neighbor list measured directly from detector candidates is
+    // often contaminated by duplicate basins belonging to one cell. Distances
+    // no larger than 1.15 equivalent radii are therefore excluded from the
+    // spacing estimate when radius evidence is available. This threshold is
+    // intentionally used only for estimating frame scale; it does not itself
+    // merge or delete any candidate.
+    const float duplicateSpacingCutoff = medianEquivalentRadius > 0.0f
+        ? 1.15f * medianEquivalentRadius
+        : -1.0f;
+    std::vector<float> nonDuplicateNearestDistances;
+    nonDuplicateNearestDistances.reserve(nearestDistances.size());
+    if (duplicateSpacingCutoff > 0.0f)
+    {
+        for (float distance : nearestDistances)
+        {
+            if (distance > duplicateSpacingCutoff)
+            {
+                nonDuplicateNearestDistances.push_back(distance);
+            }
+        }
+    }
+
+    const float rawMedianNearestDistance = nearestDistances.empty()
+        ? -1.0f
+        : percentileFromValues(nearestDistances, 0.50f);
+    float robustSpacing = -1.0f;
+    std::string spacingSource = "unavailable";
+    if (!nearestDistances.empty())
+    {
+        // Require a modest fraction of the frame to survive duplicate
+        // filtering before trusting its median. If too few samples survive,
+        // the upper quartile of all nearest-neighbor distances is a stable
+        // fallback that is less dominated by duplicate basins than the raw
+        // median. Small frames automatically reduce the required count.
+        const size_t minimumReliableFilteredCount = std::min(
+            nearestDistances.size(),
+            std::max<size_t>(
+                3,
+                (nearestDistances.size() + static_cast<size_t>(3)) /
+                    static_cast<size_t>(4)));
+        if (duplicateSpacingCutoff > 0.0f &&
+            nonDuplicateNearestDistances.size() >= minimumReliableFilteredCount)
+        {
+            robustSpacing = percentileFromValues(
+                nonDuplicateNearestDistances, 0.50f);
+            spacingSource = "filtered_median";
+        }
+        else
+        {
+            robustSpacing = percentileFromValues(nearestDistances, 0.75f);
+            spacingSource = duplicateSpacingCutoff > 0.0f
+                ? "all_q75_filtered_too_small"
+                : "all_q75_no_radius";
+        }
+    }
+
+    std::vector<float> distanceEstimates;
+    if (medianEquivalentRadius > 0.0f)
+    {
+        distanceEstimates.push_back(
+            medianEquivalentRadius *
+            std::max(0.0f, config.cellLumen.finalAdaptiveClusterDistanceRadiusScale));
+    }
+    if (robustSpacing > 0.0f)
+    {
+        distanceEstimates.push_back(
+            robustSpacing *
+            std::max(
+                0.0f,
+                config.cellLumen.finalAdaptiveClusterDistanceNearestNeighborScale));
+    }
+    if (distanceEstimates.empty())
+    {
+        return fallbackDistance;
+    }
+
+    // D = min(R * size scale, S * spacing scale). The smaller estimate is
+    // deliberately conservative: a final collapse is allowed only at a
+    // distance supported by both candidate size and non-duplicate spacing
+    // when both measurements exist. YAML still owns the hard safety limits.
+    const float estimatedDistance = *std::min_element(
+        distanceEstimates.begin(), distanceEstimates.end());
+    const float minDistance =
+        std::max(1.0f, config.cellLumen.finalAdaptiveClusterDistanceMin);
+    const float maxDistance = std::max(
+        minDistance, config.cellLumen.finalAdaptiveClusterDistanceMax);
+    const float adaptiveDistance =
+        clampf(estimatedDistance, minDistance, maxDistance);
+
+    std::cout << "[CellLumen AdaptiveClusterDistance]"
+              << " enabled=1"
+              << " candidates=" << cells.size()
+              << " median_equivalent_radius=" << medianEquivalentRadius
+              << " duplicate_spacing_cutoff=" << duplicateSpacingCutoff
+              << " raw_median_nearest_distance=" << rawMedianNearestDistance
+              << " filtered_spacing_samples="
+              << nonDuplicateNearestDistances.size()
+              << " total_spacing_samples=" << nearestDistances.size()
+              << " robust_spacing=" << robustSpacing
+              << " spacing_source=" << spacingSource
+              << " radius_scale="
+              << config.cellLumen.finalAdaptiveClusterDistanceRadiusScale
+              << " nearest_neighbor_scale="
+              << config.cellLumen.finalAdaptiveClusterDistanceNearestNeighborScale
+              << " estimated_distance=" << estimatedDistance
+              << " min_distance=" << minDistance
+              << " max_distance=" << maxDistance
+              << " link_distance=" << adaptiveDistance
+              << std::endl;
+    return adaptiveDistance;
+}
+
 std::optional<CellLumen::ClusterDensityShape> CellLumen::measureClusterDensityShape(
     const std::vector<cv::Mat> &volume,
     const std::vector<DetectedCell> &cells,
@@ -5701,9 +6708,16 @@ std::vector<CellLumen::DetectedCell> CellLumen::collapseClusteredCandidates(
 
     const float configuredLinkDistance =
         std::max(1.0f, config.cellLumen.finalClusterCentroidCollapseLinkDistance);
-    const float linkDistance = initialPriorMode
+    float linkDistance = initialPriorMode
         ? computeInitialPriorClusterLinkDistance(configuredLinkDistance)
         : configuredLinkDistance;
+    if (!initialPriorMode && config.cellLumen.finalAdaptiveClusterDistanceEnabled)
+    {
+        // This opt-in path responds only to candidates in the current image.
+        // Existing configs still use the exact fixed distance.
+        linkDistance = computeAdaptiveFinalClusterDistance(
+            annotated, configuredLinkDistance);
+    }
     const float linkDistanceSq = linkDistance * linkDistance;
     const int minClusterSize = std::max(
         2,
@@ -5766,6 +6780,14 @@ std::vector<CellLumen::DetectedCell> CellLumen::collapseClusteredCandidates(
          cellCount >= config.cellLumen.initialPriorClusterCollapseAmbiguousAddbackMinCells) &&
         (config.cellLumen.initialPriorClusterCollapseAmbiguousAddbackMaxCells <= 0 ||
          cellCount <= config.cellLumen.initialPriorClusterCollapseAmbiguousAddbackMaxCells);
+    const bool finalDistinctPeakGuardEnabled =
+        !initialPriorMode &&
+        config.cellLumen.finalClusterCollapseDistinctPeakGuardEnabled &&
+        !volume.empty();
+    const std::vector<cv::Mat> finalMergeGuardContrast =
+        finalDistinctPeakGuardEnabled
+            ? buildFinalMergeGuardContrastVolume(volume)
+            : std::vector<cv::Mat>{};
     const float zScale = effectiveZScaling();
     int slabValleyGuardedPairs = 0;
     auto hasBlockingValley = [&](const DetectedCell &lhs, const DetectedCell &rhs) {
@@ -5810,6 +6832,7 @@ std::vector<CellLumen::DetectedCell> CellLumen::collapseClusteredCandidates(
         return q20Ratio <= valleyMaxQ20Ratio && valleyDrop >= valleyMinDrop;
     };
     int valleyGuardedPairs = 0;
+    int finalDistinctPeakGuardedPairs = 0;
 
     std::vector<int> parent(annotated.size());
     for (size_t i = 0; i < parent.size(); ++i)
@@ -5823,6 +6846,16 @@ std::vector<CellLumen::DetectedCell> CellLumen::collapseClusteredCandidates(
             if (squaredDistance(annotated[i].centerScaled,
                                 annotated[j].centerScaled) <= linkDistanceSq)
             {
+                if (finalDistinctPeakGuardEnabled &&
+                    shouldPreserveDistinctPeakPair(
+                        finalMergeGuardContrast, annotated[i], annotated[j]))
+                {
+                    // A final cluster edge is rejected when the image contains
+                    // two genuine lobes. This prevents a single-link chain from
+                    // immediately deleting a dim neighboring cell.
+                    finalDistinctPeakGuardedPairs++;
+                    continue;
+                }
                 if ((valleyGuardEnabled || slabValleyGuardEnabled) &&
                     hasBlockingValley(annotated[i], annotated[j]))
                 {
@@ -6304,8 +7337,18 @@ std::vector<CellLumen::DetectedCell> CellLumen::collapseClusteredCandidates(
               << " max_group_diameter=" << maxGroupDiameter
               << " min_cluster_size=" << minClusterSize
               << " radius_scale=" << radiusScale
-              << " signal_weights=" << useSignalWeights
-              << std::endl;
+              << " signal_weights=" << useSignalWeights;
+    if (!initialPriorMode &&
+        (config.cellLumen.finalAdaptiveClusterDistanceEnabled ||
+         finalDistinctPeakGuardEnabled))
+    {
+        std::cout << " adaptive_distance="
+                  << config.cellLumen.finalAdaptiveClusterDistanceEnabled
+                  << " distinct_peak_guard=" << finalDistinctPeakGuardEnabled
+                  << " distinct_peak_guarded_pairs="
+                  << finalDistinctPeakGuardedPairs;
+    }
+    std::cout << std::endl;
 
     return collapsed;
 }
@@ -7229,6 +8272,7 @@ void CellLumen::refineFinalCellShapesFromImage(
     for (size_t cellIndex = 0; cellIndex < cells.size(); ++cellIndex)
     {
         DetectedCell &cell = cells[cellIndex];
+        cell.finalImageShapeFitted = false;
         const float oldA = std::max(0.01f, cell.majorRadius);
         const float oldB = std::max(0.01f, cell.bRadius);
         const float oldC = std::max(0.01f, cell.minorRadius);
@@ -7410,6 +8454,7 @@ void CellLumen::refineFinalCellShapesFromImage(
             fittedC,
             oldC * minRadiusRatio,
             oldC * maxRadiusRatio);
+        cell.finalImageShapeFitted = true;
         const float oldVolumeProduct = oldA * oldB * oldC;
         if (oldVolumeProduct > 0.0f)
         {
@@ -7435,6 +8480,366 @@ void CellLumen::refineFinalCellShapesFromImage(
               << " mode=axis_aligned_brightness_covariance"
               << " centers_changed=0"
               << std::endl;
+}
+
+std::vector<CellLumen::DetectedCell> CellLumen::filterMutuallyContainedEllipsoidDuplicates(
+    const std::vector<cv::Mat> &volume,
+    const std::vector<DetectedCell> &cells,
+    const std::string &frameStem) const
+{
+    if (!config.cellLumen.finalMutualEllipsoidDuplicateFilterEnabled ||
+        cells.size() < 2)
+    {
+        return cells;
+    }
+
+    const int cellCount = static_cast<int>(cells.size());
+    if ((config.cellLumen.finalMutualEllipsoidDuplicateFilterMinCells > 0 &&
+         cellCount < config.cellLumen.finalMutualEllipsoidDuplicateFilterMinCells) ||
+        (config.cellLumen.finalMutualEllipsoidDuplicateFilterMaxCells > 0 &&
+         cellCount > config.cellLumen.finalMutualEllipsoidDuplicateFilterMaxCells))
+    {
+        std::cout << "[CellLumen MutualEllipsoidDuplicateFilter]"
+                  << " enabled=1"
+                  << " skipped=count_gate"
+                  << " cells=" << cellCount
+                  << " min_cells="
+                  << config.cellLumen.finalMutualEllipsoidDuplicateFilterMinCells
+                  << " max_cells="
+                  << config.cellLumen.finalMutualEllipsoidDuplicateFilterMaxCells
+                  << std::endl;
+        return cells;
+    }
+
+    const float maxContainment = std::max(
+        0.0f,
+        config.cellLumen.finalMutualEllipsoidDuplicateMaxContainment);
+    const float outputZScale =
+        config.cellLumen.finalMutualEllipsoidDuplicateOutputVoxelZScale > 0.0f
+        ? config.cellLumen.finalMutualEllipsoidDuplicateOutputVoxelZScale
+        : (config.cellLumen.finalImageShapeOutputVoxelZScale > 0.0f
+               ? config.cellLumen.finalImageShapeOutputVoxelZScale
+               : effectiveZScaling());
+
+    auto containmentFromCenter = [outputZScale](const DetectedCell &container,
+                                                 const DetectedCell &pointCell) {
+        const float radiusX = std::max(1.0e-3f, container.majorRadius);
+        const float radiusY = std::max(1.0e-3f, container.bRadius);
+        const float radiusZ = std::max(1.0e-3f, container.minorRadius);
+        const float dx = (pointCell.centerScaled.x - container.centerScaled.x) / radiusX;
+        const float dy = (pointCell.centerScaled.y - container.centerScaled.y) / radiusY;
+        // zForCsv remains in raw TIFF slice units, while the fitted Z radius is
+        // expressed in the configured output coordinate system.
+        const float dz =
+            ((pointCell.zForCsv - container.zForCsv) * outputZScale) / radiusZ;
+        return std::sqrt(dx * dx + dy * dy + dz * dz);
+    };
+
+    const bool requireImageFitted =
+        config.cellLumen.finalMutualEllipsoidDuplicateRequireImageFitted;
+    const bool preserveReanchoredPairs =
+        config.cellLumen.finalMutualEllipsoidDuplicatePreserveReanchoredPairs;
+    const bool distinctPeakGuardEnabled =
+        config.cellLumen.finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled &&
+        !volume.empty();
+    const std::vector<cv::Mat> contrast = distinctPeakGuardEnabled
+        ? buildFinalMergeGuardContrastVolume(
+              volume,
+              config.cellLumen.finalMutualEllipsoidDuplicateUnclippedContrastEnabled)
+        : std::vector<cv::Mat>{};
+
+    std::map<int, int> reanchoredPairOccurrences;
+    if (preserveReanchoredPairs)
+    {
+        for (const DetectedCell &cell : cells)
+        {
+            if (cell.distinctPeakPairId >= 0)
+            {
+                reanchoredPairOccurrences[cell.distinctPeakPairId]++;
+            }
+        }
+    }
+
+    // Cache every geometric decision once. The same table is reused for the
+    // survivor edge and all complete-link checks, so group membership cannot
+    // depend on candidate iteration order or repeated image peak searches.
+    std::vector<std::vector<std::uint8_t>> eligible(
+        cells.size(),
+        std::vector<std::uint8_t>(cells.size(), 0));
+    int evaluatedPairs = 0;
+    int containedPairs = 0;
+    int invalidPairs = 0;
+    int skippedUnfittedPairs = 0;
+    int protectedReanchoredPairs = 0;
+    int protectedDistinctPeakPairs = 0;
+    for (size_t i = 0; i < cells.size(); ++i)
+    {
+        for (size_t j = i + 1; j < cells.size(); ++j)
+        {
+            evaluatedPairs++;
+            if (requireImageFitted &&
+                (!cells[i].finalImageShapeFitted || !cells[j].finalImageShapeFitted))
+            {
+                skippedUnfittedPairs++;
+                continue;
+            }
+
+            const float mutualContainment = std::max(
+                containmentFromCenter(cells[i], cells[j]),
+                containmentFromCenter(cells[j], cells[i]));
+            if (!std::isfinite(mutualContainment))
+            {
+                invalidPairs++;
+                continue;
+            }
+            if (mutualContainment > maxContainment)
+            {
+                continue;
+            }
+            containedPairs++;
+
+            const int pairId = cells[i].distinctPeakPairId;
+            if (preserveReanchoredPairs &&
+                pairId >= 0 &&
+                pairId == cells[j].distinctPeakPairId)
+            {
+                const auto occurrence = reanchoredPairOccurrences.find(pairId);
+                if (occurrence != reanchoredPairOccurrences.end() &&
+                    occurrence->second == 2)
+                {
+                    protectedReanchoredPairs++;
+                    continue;
+                }
+            }
+
+            bool preserveDistinctPeakPair = false;
+            if (distinctPeakGuardEnabled)
+            {
+                cv::Point3f leftPeakRaw{};
+                cv::Point3f rightPeakRaw{};
+                float peakSeparation = 0.0f;
+                float peakBalance = 0.0f;
+                float valleyRatio = 1.0f;
+                float valleyDrop = 0.0f;
+                const bool basePeakEvidence = shouldPreserveDistinctPeakPair(
+                    contrast,
+                    cells[i],
+                    cells[j],
+                    &leftPeakRaw,
+                    &rightPeakRaw,
+                    &peakSeparation,
+                    &peakBalance,
+                    &valleyRatio,
+                    &valleyDrop);
+                preserveDistinctPeakPair =
+                    basePeakEvidence &&
+                    peakSeparation >= std::max(
+                        0.0f,
+                        config.cellLumen
+                            .finalMutualEllipsoidDuplicateDistinctPeakMinSeparation) &&
+                    peakBalance >= clampf(
+                        config.cellLumen
+                            .finalMutualEllipsoidDuplicateDistinctPeakMinBalance,
+                        0.0f,
+                        1.0f) &&
+                    valleyRatio <= clampf(
+                        config.cellLumen
+                            .finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio,
+                        0.0f,
+                        1.0f) &&
+                    valleyDrop >= std::max(
+                        0.0f,
+                        config.cellLumen
+                            .finalMutualEllipsoidDuplicateDistinctPeakMinValleyDrop);
+
+                // A pair cannot claim a peak that already has a third final
+                // candidate sitting on it. This local ownership check prevents
+                // two duplicate basins from borrowing a neighboring cell's
+                // peak merely because their search boxes overlap.
+                const float minOtherDistance = std::max(
+                    0.0f,
+                    config.cellLumen
+                        .finalMutualEllipsoidDuplicateDistinctPeakMinOtherDistance);
+                if (preserveDistinctPeakPair && minOtherDistance > 0.0f)
+                {
+                    const float zScale = effectiveZScaling();
+                    const cv::Point3f leftPeakScaled(
+                        leftPeakRaw.x,
+                        leftPeakRaw.y,
+                        leftPeakRaw.z * zScale);
+                    const cv::Point3f rightPeakScaled(
+                        rightPeakRaw.x,
+                        rightPeakRaw.y,
+                        rightPeakRaw.z * zScale);
+                    const float minOtherDistanceSq =
+                        minOtherDistance * minOtherDistance;
+                    for (size_t k = 0; k < cells.size(); ++k)
+                    {
+                        if (k == i || k == j)
+                        {
+                            continue;
+                        }
+                        if (squaredDistance(cells[k].centerScaled, leftPeakScaled) <
+                                minOtherDistanceSq ||
+                            squaredDistance(cells[k].centerScaled, rightPeakScaled) <
+                                minOtherDistanceSq)
+                        {
+                            preserveDistinctPeakPair = false;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (preserveDistinctPeakPair)
+            {
+                protectedDistinctPeakPairs++;
+                continue;
+            }
+
+            eligible[i][j] = 1;
+            eligible[j][i] = 1;
+        }
+    }
+
+    // Rank complete candidates first, then let each survivor remove only lower
+    // ranked candidates. In safe complete-link mode, every additional loser
+    // must also overlap every earlier loser in that survivor group. A broad
+    // midpoint can therefore never delete two real neighbors unless those real
+    // neighbors themselves satisfy the same strict mutual containment rule.
+    std::vector<size_t> rank(cells.size());
+    std::iota(rank.begin(), rank.end(), 0);
+    std::stable_sort(rank.begin(), rank.end(), [&cells](size_t lhs, size_t rhs) {
+        const DetectedCell &left = cells[lhs];
+        const DetectedCell &right = cells[rhs];
+        const float leftMean = std::isfinite(left.meanIntensity)
+            ? left.meanIntensity
+            : -std::numeric_limits<float>::infinity();
+        const float rightMean = std::isfinite(right.meanIntensity)
+            ? right.meanIntensity
+            : -std::numeric_limits<float>::infinity();
+        if (std::abs(leftMean - rightMean) > 1.0e-5f)
+        {
+            return leftMean > rightMean;
+        }
+        const float leftTop = std::isfinite(left.top10MinusShell)
+            ? left.top10MinusShell
+            : -std::numeric_limits<float>::infinity();
+        const float rightTop = std::isfinite(right.top10MinusShell)
+            ? right.top10MinusShell
+            : -std::numeric_limits<float>::infinity();
+        if (std::abs(leftTop - rightTop) > 1.0e-5f)
+        {
+            return leftTop > rightTop;
+        }
+        if (left.voxelCount != right.voxelCount)
+        {
+            return left.voxelCount > right.voxelCount;
+        }
+        return lhs < rhs;
+    });
+
+    std::vector<bool> rejected(cells.size(), false);
+    int removed = 0;
+    const bool completeLinkEnabled =
+        config.cellLumen.finalMutualEllipsoidDuplicateCompleteLinkEnabled;
+    for (size_t survivorRank = 0; survivorRank < rank.size(); ++survivorRank)
+    {
+        const size_t survivorIndex = rank[survivorRank];
+        if (rejected[survivorIndex])
+        {
+            continue;
+        }
+
+        std::vector<size_t> survivorGroup{survivorIndex};
+        for (size_t candidateRank = survivorRank + 1;
+             candidateRank < rank.size();
+             ++candidateRank)
+        {
+            const size_t candidateIndex = rank[candidateRank];
+            if (rejected[candidateIndex] || !eligible[survivorIndex][candidateIndex])
+            {
+                continue;
+            }
+
+            bool completeLinkAccepted = true;
+            if (completeLinkEnabled)
+            {
+                for (size_t memberIndex : survivorGroup)
+                {
+                    if (!eligible[memberIndex][candidateIndex])
+                    {
+                        completeLinkAccepted = false;
+                        break;
+                    }
+                }
+            }
+            if (!completeLinkAccepted)
+            {
+                continue;
+            }
+
+            rejected[candidateIndex] = true;
+            survivorGroup.push_back(candidateIndex);
+            removed++;
+        }
+    }
+
+    if (removed == 0)
+    {
+        std::cout << "[CellLumen MutualEllipsoidDuplicateFilter]"
+                  << " enabled=1"
+                  << " frame=" << frameStem
+                  << " before=" << cells.size()
+                  << " after=" << cells.size()
+                  << " removed=0"
+                  << " evaluated_pairs=" << evaluatedPairs
+                  << " contained_pairs=" << containedPairs
+                  << " invalid_pairs=" << invalidPairs
+                  << " skipped_unfitted_pairs=" << skippedUnfittedPairs
+                  << " protected_reanchored_pairs=" << protectedReanchoredPairs
+                  << " protected_distinct_peak_pairs=" << protectedDistinctPeakPairs
+                  << " max_containment=" << maxContainment
+                  << " output_z_scale=" << outputZScale
+                  << std::endl;
+        return cells;
+    }
+
+    std::vector<DetectedCell> filtered;
+    filtered.reserve(cells.size() - static_cast<size_t>(removed));
+    for (size_t i = 0; i < cells.size(); ++i)
+    {
+        if (!rejected[i])
+        {
+            filtered.push_back(cells[i]);
+        }
+    }
+    std::sort(filtered.begin(), filtered.end(), detectedCellCenterYxzLess);
+    for (size_t i = 0; i < filtered.size(); ++i)
+    {
+        filtered[i].name = makeCellName(frameStem, static_cast<int>(i + 1));
+        filtered[i].zForCsv = filtered[i].centerScaled.z / effectiveZScaling();
+    }
+
+    std::cout << "[CellLumen MutualEllipsoidDuplicateFilter]"
+              << " enabled=1"
+              << " frame=" << frameStem
+              << " before=" << cells.size()
+              << " after=" << filtered.size()
+              << " removed=" << removed
+              << " evaluated_pairs=" << evaluatedPairs
+              << " contained_pairs=" << containedPairs
+              << " invalid_pairs=" << invalidPairs
+              << " skipped_unfitted_pairs=" << skippedUnfittedPairs
+              << " protected_reanchored_pairs=" << protectedReanchoredPairs
+              << " protected_distinct_peak_pairs=" << protectedDistinctPeakPairs
+              << " max_containment=" << maxContainment
+              << " output_z_scale=" << outputZScale
+              << " mode="
+              << (completeLinkEnabled
+                      ? "greedy_complete_link_survivor"
+                      : "greedy_non_transitive_survivor")
+              << std::endl;
+    return filtered;
 }
 
 std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
@@ -8284,9 +9689,17 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
         bestCells.size() >= 2)
     {
         const float mergeDistance = config.cellLumen.finalDuplicateMergeDistance;
+        const bool distinctPeakGuardEnabled =
+            config.cellLumen.finalMergeDistinctPeakGuardEnabled &&
+            !volume.empty();
+        const std::vector<cv::Mat> mergeGuardContrast =
+            distinctPeakGuardEnabled
+                ? buildFinalMergeGuardContrastVolume(volume)
+                : std::vector<cv::Mat>{};
         std::vector<DetectedCell> merged;
         merged.reserve(bestCells.size());
         int mergedPairs = 0;
+        int distinctPeakGuardedPairs = 0;
         for (DetectedCell cell : bestCells)
         {
             bool absorbed = false;
@@ -8295,6 +9708,17 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                 if (squaredDistance(cell.centerScaled, existing.centerScaled) >
                     mergeDistance * mergeDistance)
                 {
+                    continue;
+                }
+
+                if (distinctPeakGuardEnabled &&
+                    shouldPreserveDistinctPeakPair(
+                        mergeGuardContrast, existing, cell))
+                {
+                    // Two dim real cells can lie inside the historical
+                    // duplicate radius. Keep both when local contrast shows two
+                    // separated lobes; default-off configs never enter here.
+                    distinctPeakGuardedPairs++;
                     continue;
                 }
 
@@ -8352,8 +9776,14 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
         std::cout << "[CellLumen FinalDuplicateMerge]"
                   << " distance=" << mergeDistance
                   << " merged_pairs=" << mergedPairs
-                  << " final_cells=" << bestCells.size()
-                  << std::endl;
+                  << " final_cells=" << bestCells.size();
+        if (distinctPeakGuardEnabled)
+        {
+            std::cout << " distinct_peak_guard=1"
+                      << " distinct_peak_guarded_pairs="
+                      << distinctPeakGuardedPairs;
+        }
+        std::cout << std::endl;
     }
 
     if (config.cellLumen.finalLocalRefineEnabled &&
@@ -8468,11 +9898,19 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
         }
 
         int postRefineMergedPairs = 0;
+        int postRefineDistinctPeakGuardedPairs = 0;
         if (config.cellLumen.finalPostRefineDuplicateMergeDistance > 0.0f &&
             bestCells.size() >= 2)
         {
             const float mergeDistance = config.cellLumen.finalPostRefineDuplicateMergeDistance;
             const float mergeDistanceSq = mergeDistance * mergeDistance;
+            const bool distinctPeakGuardEnabled =
+                config.cellLumen.finalMergeDistinctPeakGuardEnabled &&
+                !volume.empty();
+            const std::vector<cv::Mat> mergeGuardContrast =
+                distinctPeakGuardEnabled
+                    ? buildFinalMergeGuardContrastVolume(volume)
+                    : std::vector<cv::Mat>{};
             std::vector<DetectedCell> merged;
             merged.reserve(bestCells.size());
             for (DetectedCell cell : bestCells)
@@ -8482,6 +9920,17 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                 {
                     if (squaredDistance(cell.centerScaled, existing.centerScaled) > mergeDistanceSq)
                     {
+                        continue;
+                    }
+
+                    if (distinctPeakGuardEnabled &&
+                        shouldPreserveDistinctPeakPair(
+                            mergeGuardContrast, existing, cell))
+                    {
+                        // Local refinement can move two real dim centers closer
+                        // together. Recheck the image before the second merge
+                        // instead of trusting distance alone.
+                        postRefineDistinctPeakGuardedPairs++;
                         continue;
                     }
 
@@ -8530,14 +9979,23 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                   << " z_blend=" << zBlend
                   << " refined_centers=" << refinedCenters
                   << " post_refine_merged_pairs=" << postRefineMergedPairs
-                  << " final_cells=" << bestCells.size()
-                  << std::endl;
+                  << " final_cells=" << bestCells.size();
+        if (config.cellLumen.finalMergeDistinctPeakGuardEnabled &&
+            !volume.empty())
+        {
+            std::cout << " distinct_peak_guard=1"
+                      << " post_refine_distinct_peak_guarded_pairs="
+                      << postRefineDistinctPeakGuardedPairs;
+        }
+        std::cout << std::endl;
     }
 
     if (config.cellLumen.finalZColumnRefineBeforeCollapseEnabled)
     {
         refineCentersByZColumn(volume, bestCells);
     }
+
+    reanchorCentersByDistinctPeaks(volume, bestCells);
 
     const size_t beforeZPeakSplit = bestCells.size();
     if (config.cellLumen.finalZPeakSplitBeforeCollapseEnabled)
@@ -8786,6 +10244,7 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
     bestCells = filterFinalOutputCenterRange(bestCells, frameStem);
     bestCells = mergeFinalAxialDuplicateCandidates(volume, bestCells, frameStem);
     refineFinalCellShapesFromImage(volume, bestCells);
+    bestCells = filterMutuallyContainedEllipsoidDuplicates(volume, bestCells, frameStem);
     return bestCells;
 }
 

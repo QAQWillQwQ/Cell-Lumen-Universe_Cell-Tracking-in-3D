@@ -1786,6 +1786,45 @@ public:
     int seededWatershedLowRescueMinBaseCells = -1;
     int seededWatershedLowRescueMaxBaseCells = -1;
     float finalDuplicateMergeDistance = -1.0f;
+    // Real dim neighboring cells can be closer than the historical final merge
+    // distance. This default-off guard checks the image for two separate local
+    // contrast peaks and a valley before either final duplicate merge deletes
+    // one candidate. Leaving it false preserves the exact merge decisions used
+    // by every existing dataset YAML.
+    bool finalMergeDistinctPeakGuardEnabled = false;
+    // Cluster collapse is a separate cleanup stage, so it receives its own
+    // default-off switch. An opt-in YAML can protect cluster links without
+    // changing the two ordinary final duplicate merge stages.
+    bool finalClusterCollapseDistinctPeakGuardEnabled = false;
+    // Very bright compact cores can both exceed the global contrast
+    // normalizer. The historical clipping then turns their peaks and the
+    // intervening halo into one flat plateau. This separate default-off option
+    // retains values above one only for the opt-in merge evidence stack, so
+    // existing dataset configs keep the previous guard measurements exactly.
+    bool finalMergeDistinctPeakUnclippedContrastEnabled = false;
+    float finalMergeDistinctPeakSignalSigma = 1.5f;
+    float finalMergeDistinctPeakBackgroundSigma = 8.0f;
+    int finalMergeDistinctPeakSearchRadiusXY = 6;
+    int finalMergeDistinctPeakSearchRadiusZ = 2;
+    float finalMergeDistinctPeakMinSeparation = 6.0f;
+    float finalMergeDistinctPeakMinPeakBalance = 0.05f;
+    float finalMergeDistinctPeakMaxValleyRatio = 0.75f;
+    float finalMergeDistinctPeakMinValleyDrop = 0.02f;
+    // Preserving two candidates is not enough when both watershed centroids
+    // remain between two real compact cores. This separate default-off step
+    // can move a mutual-nearest pair back to the two peaks already measured by
+    // the image guard, but only under stricter valley and bounded-move tests.
+    bool finalDistinctPeakReanchorEnabled = false;
+    bool finalDistinctPeakReanchorUnclippedContrastEnabled = false;
+    float finalDistinctPeakReanchorMaxCandidateDistance = 6.0f;
+    float finalDistinctPeakReanchorMinPeakSeparation = 8.0f;
+    float finalDistinctPeakReanchorMinSeparationGain = 1.5f;
+    float finalDistinctPeakReanchorMinPeakBalance = 0.20f;
+    float finalDistinctPeakReanchorMaxValleyRatio = 0.50f;
+    float finalDistinctPeakReanchorMaxMoveScaled = 12.0f;
+    float finalDistinctPeakReanchorMaxMoveRadiusScale = 0.75f;
+    float finalDistinctPeakReanchorMinOtherDistance = 4.0f;
+    float finalDistinctPeakReanchorBlend = 1.0f;
     bool finalLocalRefineEnabled = false;
     float finalLocalRefineRadius = 24.0f;
     float finalLocalRefineQuantile = 0.75f;
@@ -1806,6 +1845,32 @@ public:
     // embryos sometimes only need upward z recovery; enabling this skips
     // downward z moves that can collapse a real upper z peak into a lower one.
     bool finalZColumnRefinePositiveOnly = false;
+    // Low-contrast stacks can place two axial brightness lobes inside one
+    // refinement window. This default-off mode selects the qualified local
+    // peak nearest the current candidate and averages only that peak's
+    // continuous lobe instead of averaging slices across an inter-cell valley.
+    bool finalZColumnRefineLocalLobeEnabled = false;
+    // Nearby cells can share the same XY refinement aperture even though their
+    // original watershed anchors occupy separate 3D brightness lobes. This
+    // default-off mode assigns each sampled voxel to its nearest pre-refine
+    // anchor before measuring Z, preventing one neighbor from pulling another
+    // toward a false axial midpoint. The snapshot also avoids order-dependent
+    // ownership as centers are refined one by one.
+    bool finalZColumnRefineSpatialOwnershipEnabled = false;
+    // A full-size XY aperture is still useful for isolated dim cells, but it
+    // can mix two candidates whose projections overlap while their watershed
+    // anchors occupy different Z lobes. This default-off mode shrinks the
+    // aperture only for that measured neighbor geometry instead of imposing a
+    // smaller radius on the whole frame.
+    bool finalZColumnRefineNeighborAdaptiveRadiusEnabled = false;
+    float finalZColumnRefineNeighborAdaptiveRadiusXY = 8.0f;
+    float finalZColumnRefineNeighborAdaptiveRadiusScale = 0.75f;
+    float finalZColumnRefineNeighborAdaptiveHalfWindowScale = 0.45f;
+    float finalZColumnRefineNeighborMaxXYDistance = 14.0f;
+    float finalZColumnRefineNeighborMinXYRadiusRatio = 0.55f;
+    float finalZColumnRefineNeighborMaxXYRadiusRatio = 0.90f;
+    float finalZColumnRefineNeighborMinZSeparationScaled = 21.0f;
+    float finalZColumnRefineNeighborMaxZSeparationScaled = 84.0f;
     int finalZColumnRefineMinCells = -1;
     int finalZColumnRefineMaxCells = -1;
     // Default behavior keeps the original pre-collapse z refine stage. Some
@@ -1899,6 +1964,16 @@ public:
     float finalClusterCentroidCollapseLinkDistance = 34.0f;
     float finalClusterCentroidCollapseRadiusScale = 1.0f;
     bool finalClusterCentroidCollapseUseSignalWeights = false;
+    // This opt-in path derives one frame-local cluster distance from the
+    // current candidates' equivalent ellipsoid radius and robust non-duplicate
+    // spacing. It does not use a frame number or expected cell count. The
+    // default remains false, so verified fixed-distance YAMLs keep their exact
+    // historical cluster behavior.
+    bool finalAdaptiveClusterDistanceEnabled = false;
+    float finalAdaptiveClusterDistanceMin = 8.0f;
+    float finalAdaptiveClusterDistanceMax = 30.0f;
+    float finalAdaptiveClusterDistanceRadiusScale = 1.0f;
+    float finalAdaptiveClusterDistanceNearestNeighborScale = 0.65f;
     // Default-off early embryo safety path. Sparse C. elegans frames often show
     // several bright sub-peaks inside one large nucleus, so a pure local-peak
     // detector can over split one real cell into many candidates. When enabled,
@@ -1984,6 +2059,28 @@ public:
     float finalDominatedDuplicateFilterMinRadiusRatio = 1.25f;
     float finalDominatedDuplicateFilterMaxLoserTop10MinusShell = -1.0f;
     bool finalDominatedDuplicateFilterRequireTwoSignals = true;
+    // Default-off, size-normalized duplicate cleanup. A fixed pixel distance
+    // cannot represent both large early cells and small crowded late cells.
+    // This filter instead asks whether each fitted ellipsoid center lies deep
+    // inside the other fitted ellipsoid. It keeps the strongest survivor and
+    // never builds transitive clusters, so a weak bridge cannot merge two
+    // otherwise separate cells. Existing datasets retain the old path unless
+    // their YAML explicitly enables this stage.
+    bool finalMutualEllipsoidDuplicateFilterEnabled = false;
+    int finalMutualEllipsoidDuplicateFilterMinCells = -1;
+    int finalMutualEllipsoidDuplicateFilterMaxCells = -1;
+    float finalMutualEllipsoidDuplicateMaxContainment = 0.90f;
+    float finalMutualEllipsoidDuplicateOutputVoxelZScale = -1.0f;
+    bool finalMutualEllipsoidDuplicateCompleteLinkEnabled = true;
+    bool finalMutualEllipsoidDuplicateRequireImageFitted = true;
+    bool finalMutualEllipsoidDuplicatePreserveReanchoredPairs = true;
+    bool finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled = true;
+    bool finalMutualEllipsoidDuplicateUnclippedContrastEnabled = false;
+    float finalMutualEllipsoidDuplicateDistinctPeakMinSeparation = 8.0f;
+    float finalMutualEllipsoidDuplicateDistinctPeakMinBalance = 0.20f;
+    float finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio = 0.30f;
+    float finalMutualEllipsoidDuplicateDistinctPeakMinValleyDrop = 0.0f;
+    float finalMutualEllipsoidDuplicateDistinctPeakMinOtherDistance = 4.0f;
     // Default-off final cleanup for early sparse frames. Some C. elegans input
     // stacks contain persistent floating bright dust spots. After shape fitting
     // these artifacts can have a normal-looking radius, so this filter uses
@@ -3961,6 +4058,28 @@ public:
         if (node["seededWatershedLowRescueMinBaseCells"]) seededWatershedLowRescueMinBaseCells = node["seededWatershedLowRescueMinBaseCells"].as<int>();
         if (node["seededWatershedLowRescueMaxBaseCells"]) seededWatershedLowRescueMaxBaseCells = node["seededWatershedLowRescueMaxBaseCells"].as<int>();
         if (node["finalDuplicateMergeDistance"]) finalDuplicateMergeDistance = node["finalDuplicateMergeDistance"].as<float>();
+        if (node["finalMergeDistinctPeakGuardEnabled"]) finalMergeDistinctPeakGuardEnabled = node["finalMergeDistinctPeakGuardEnabled"].as<bool>();
+        if (node["finalClusterCollapseDistinctPeakGuardEnabled"]) finalClusterCollapseDistinctPeakGuardEnabled = node["finalClusterCollapseDistinctPeakGuardEnabled"].as<bool>();
+        if (node["finalMergeDistinctPeakUnclippedContrastEnabled"]) finalMergeDistinctPeakUnclippedContrastEnabled = node["finalMergeDistinctPeakUnclippedContrastEnabled"].as<bool>();
+        if (node["finalMergeDistinctPeakSignalSigma"]) finalMergeDistinctPeakSignalSigma = node["finalMergeDistinctPeakSignalSigma"].as<float>();
+        if (node["finalMergeDistinctPeakBackgroundSigma"]) finalMergeDistinctPeakBackgroundSigma = node["finalMergeDistinctPeakBackgroundSigma"].as<float>();
+        if (node["finalMergeDistinctPeakSearchRadiusXY"]) finalMergeDistinctPeakSearchRadiusXY = node["finalMergeDistinctPeakSearchRadiusXY"].as<int>();
+        if (node["finalMergeDistinctPeakSearchRadiusZ"]) finalMergeDistinctPeakSearchRadiusZ = node["finalMergeDistinctPeakSearchRadiusZ"].as<int>();
+        if (node["finalMergeDistinctPeakMinSeparation"]) finalMergeDistinctPeakMinSeparation = node["finalMergeDistinctPeakMinSeparation"].as<float>();
+        if (node["finalMergeDistinctPeakMinPeakBalance"]) finalMergeDistinctPeakMinPeakBalance = node["finalMergeDistinctPeakMinPeakBalance"].as<float>();
+        if (node["finalMergeDistinctPeakMaxValleyRatio"]) finalMergeDistinctPeakMaxValleyRatio = node["finalMergeDistinctPeakMaxValleyRatio"].as<float>();
+        if (node["finalMergeDistinctPeakMinValleyDrop"]) finalMergeDistinctPeakMinValleyDrop = node["finalMergeDistinctPeakMinValleyDrop"].as<float>();
+        if (node["finalDistinctPeakReanchorEnabled"]) finalDistinctPeakReanchorEnabled = node["finalDistinctPeakReanchorEnabled"].as<bool>();
+        if (node["finalDistinctPeakReanchorUnclippedContrastEnabled"]) finalDistinctPeakReanchorUnclippedContrastEnabled = node["finalDistinctPeakReanchorUnclippedContrastEnabled"].as<bool>();
+        if (node["finalDistinctPeakReanchorMaxCandidateDistance"]) finalDistinctPeakReanchorMaxCandidateDistance = node["finalDistinctPeakReanchorMaxCandidateDistance"].as<float>();
+        if (node["finalDistinctPeakReanchorMinPeakSeparation"]) finalDistinctPeakReanchorMinPeakSeparation = node["finalDistinctPeakReanchorMinPeakSeparation"].as<float>();
+        if (node["finalDistinctPeakReanchorMinSeparationGain"]) finalDistinctPeakReanchorMinSeparationGain = node["finalDistinctPeakReanchorMinSeparationGain"].as<float>();
+        if (node["finalDistinctPeakReanchorMinPeakBalance"]) finalDistinctPeakReanchorMinPeakBalance = node["finalDistinctPeakReanchorMinPeakBalance"].as<float>();
+        if (node["finalDistinctPeakReanchorMaxValleyRatio"]) finalDistinctPeakReanchorMaxValleyRatio = node["finalDistinctPeakReanchorMaxValleyRatio"].as<float>();
+        if (node["finalDistinctPeakReanchorMaxMoveScaled"]) finalDistinctPeakReanchorMaxMoveScaled = node["finalDistinctPeakReanchorMaxMoveScaled"].as<float>();
+        if (node["finalDistinctPeakReanchorMaxMoveRadiusScale"]) finalDistinctPeakReanchorMaxMoveRadiusScale = node["finalDistinctPeakReanchorMaxMoveRadiusScale"].as<float>();
+        if (node["finalDistinctPeakReanchorMinOtherDistance"]) finalDistinctPeakReanchorMinOtherDistance = node["finalDistinctPeakReanchorMinOtherDistance"].as<float>();
+        if (node["finalDistinctPeakReanchorBlend"]) finalDistinctPeakReanchorBlend = node["finalDistinctPeakReanchorBlend"].as<float>();
         if (node["finalLocalRefineEnabled"]) finalLocalRefineEnabled = node["finalLocalRefineEnabled"].as<bool>();
         if (node["finalLocalRefineRadius"]) finalLocalRefineRadius = node["finalLocalRefineRadius"].as<float>();
         if (node["finalLocalRefineQuantile"]) finalLocalRefineQuantile = node["finalLocalRefineQuantile"].as<float>();
@@ -3974,6 +4093,17 @@ public:
         if (node["finalZColumnRefineMaxMoveScaled"]) finalZColumnRefineMaxMoveScaled = node["finalZColumnRefineMaxMoveScaled"].as<float>();
         if (node["finalZColumnRefineBlend"]) finalZColumnRefineBlend = node["finalZColumnRefineBlend"].as<float>();
         if (node["finalZColumnRefinePositiveOnly"]) finalZColumnRefinePositiveOnly = node["finalZColumnRefinePositiveOnly"].as<bool>();
+        if (node["finalZColumnRefineLocalLobeEnabled"]) finalZColumnRefineLocalLobeEnabled = node["finalZColumnRefineLocalLobeEnabled"].as<bool>();
+        if (node["finalZColumnRefineSpatialOwnershipEnabled"]) finalZColumnRefineSpatialOwnershipEnabled = node["finalZColumnRefineSpatialOwnershipEnabled"].as<bool>();
+        if (node["finalZColumnRefineNeighborAdaptiveRadiusEnabled"]) finalZColumnRefineNeighborAdaptiveRadiusEnabled = node["finalZColumnRefineNeighborAdaptiveRadiusEnabled"].as<bool>();
+        if (node["finalZColumnRefineNeighborAdaptiveRadiusXY"]) finalZColumnRefineNeighborAdaptiveRadiusXY = node["finalZColumnRefineNeighborAdaptiveRadiusXY"].as<float>();
+        if (node["finalZColumnRefineNeighborAdaptiveRadiusScale"]) finalZColumnRefineNeighborAdaptiveRadiusScale = node["finalZColumnRefineNeighborAdaptiveRadiusScale"].as<float>();
+        if (node["finalZColumnRefineNeighborAdaptiveHalfWindowScale"]) finalZColumnRefineNeighborAdaptiveHalfWindowScale = node["finalZColumnRefineNeighborAdaptiveHalfWindowScale"].as<float>();
+        if (node["finalZColumnRefineNeighborMaxXYDistance"]) finalZColumnRefineNeighborMaxXYDistance = node["finalZColumnRefineNeighborMaxXYDistance"].as<float>();
+        if (node["finalZColumnRefineNeighborMinXYRadiusRatio"]) finalZColumnRefineNeighborMinXYRadiusRatio = node["finalZColumnRefineNeighborMinXYRadiusRatio"].as<float>();
+        if (node["finalZColumnRefineNeighborMaxXYRadiusRatio"]) finalZColumnRefineNeighborMaxXYRadiusRatio = node["finalZColumnRefineNeighborMaxXYRadiusRatio"].as<float>();
+        if (node["finalZColumnRefineNeighborMinZSeparationScaled"]) finalZColumnRefineNeighborMinZSeparationScaled = node["finalZColumnRefineNeighborMinZSeparationScaled"].as<float>();
+        if (node["finalZColumnRefineNeighborMaxZSeparationScaled"]) finalZColumnRefineNeighborMaxZSeparationScaled = node["finalZColumnRefineNeighborMaxZSeparationScaled"].as<float>();
         if (node["finalZColumnRefineMinCells"]) finalZColumnRefineMinCells = node["finalZColumnRefineMinCells"].as<int>();
         if (node["finalZColumnRefineMaxCells"]) finalZColumnRefineMaxCells = node["finalZColumnRefineMaxCells"].as<int>();
         if (node["finalZColumnRefineBeforeCollapseEnabled"]) finalZColumnRefineBeforeCollapseEnabled = node["finalZColumnRefineBeforeCollapseEnabled"].as<bool>();
@@ -4047,6 +4177,11 @@ public:
         if (node["finalClusterCentroidCollapseLinkDistance"]) finalClusterCentroidCollapseLinkDistance = node["finalClusterCentroidCollapseLinkDistance"].as<float>();
         if (node["finalClusterCentroidCollapseRadiusScale"]) finalClusterCentroidCollapseRadiusScale = node["finalClusterCentroidCollapseRadiusScale"].as<float>();
         if (node["finalClusterCentroidCollapseUseSignalWeights"]) finalClusterCentroidCollapseUseSignalWeights = node["finalClusterCentroidCollapseUseSignalWeights"].as<bool>();
+        if (node["finalAdaptiveClusterDistanceEnabled"]) finalAdaptiveClusterDistanceEnabled = node["finalAdaptiveClusterDistanceEnabled"].as<bool>();
+        if (node["finalAdaptiveClusterDistanceMin"]) finalAdaptiveClusterDistanceMin = node["finalAdaptiveClusterDistanceMin"].as<float>();
+        if (node["finalAdaptiveClusterDistanceMax"]) finalAdaptiveClusterDistanceMax = node["finalAdaptiveClusterDistanceMax"].as<float>();
+        if (node["finalAdaptiveClusterDistanceRadiusScale"]) finalAdaptiveClusterDistanceRadiusScale = node["finalAdaptiveClusterDistanceRadiusScale"].as<float>();
+        if (node["finalAdaptiveClusterDistanceNearestNeighborScale"]) finalAdaptiveClusterDistanceNearestNeighborScale = node["finalAdaptiveClusterDistanceNearestNeighborScale"].as<float>();
         if (node["initialPriorClusterCollapseEnabled"]) initialPriorClusterCollapseEnabled = node["initialPriorClusterCollapseEnabled"].as<bool>();
         if (node["initialPriorCsvPath"]) initialPriorCsvPath = node["initialPriorCsvPath"].as<std::string>();
         if (node["initialPriorClusterCollapseMinCells"]) initialPriorClusterCollapseMinCells = node["initialPriorClusterCollapseMinCells"].as<int>();
@@ -4100,6 +4235,21 @@ public:
         if (node["finalDominatedDuplicateFilterMinRadiusRatio"]) finalDominatedDuplicateFilterMinRadiusRatio = node["finalDominatedDuplicateFilterMinRadiusRatio"].as<float>();
         if (node["finalDominatedDuplicateFilterMaxLoserTop10MinusShell"]) finalDominatedDuplicateFilterMaxLoserTop10MinusShell = node["finalDominatedDuplicateFilterMaxLoserTop10MinusShell"].as<float>();
         if (node["finalDominatedDuplicateFilterRequireTwoSignals"]) finalDominatedDuplicateFilterRequireTwoSignals = node["finalDominatedDuplicateFilterRequireTwoSignals"].as<bool>();
+        if (node["finalMutualEllipsoidDuplicateFilterEnabled"]) finalMutualEllipsoidDuplicateFilterEnabled = node["finalMutualEllipsoidDuplicateFilterEnabled"].as<bool>();
+        if (node["finalMutualEllipsoidDuplicateFilterMinCells"]) finalMutualEllipsoidDuplicateFilterMinCells = node["finalMutualEllipsoidDuplicateFilterMinCells"].as<int>();
+        if (node["finalMutualEllipsoidDuplicateFilterMaxCells"]) finalMutualEllipsoidDuplicateFilterMaxCells = node["finalMutualEllipsoidDuplicateFilterMaxCells"].as<int>();
+        if (node["finalMutualEllipsoidDuplicateMaxContainment"]) finalMutualEllipsoidDuplicateMaxContainment = node["finalMutualEllipsoidDuplicateMaxContainment"].as<float>();
+        if (node["finalMutualEllipsoidDuplicateOutputVoxelZScale"]) finalMutualEllipsoidDuplicateOutputVoxelZScale = node["finalMutualEllipsoidDuplicateOutputVoxelZScale"].as<float>();
+        if (node["finalMutualEllipsoidDuplicateCompleteLinkEnabled"]) finalMutualEllipsoidDuplicateCompleteLinkEnabled = node["finalMutualEllipsoidDuplicateCompleteLinkEnabled"].as<bool>();
+        if (node["finalMutualEllipsoidDuplicateRequireImageFitted"]) finalMutualEllipsoidDuplicateRequireImageFitted = node["finalMutualEllipsoidDuplicateRequireImageFitted"].as<bool>();
+        if (node["finalMutualEllipsoidDuplicatePreserveReanchoredPairs"]) finalMutualEllipsoidDuplicatePreserveReanchoredPairs = node["finalMutualEllipsoidDuplicatePreserveReanchoredPairs"].as<bool>();
+        if (node["finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled"]) finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled = node["finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled"].as<bool>();
+        if (node["finalMutualEllipsoidDuplicateUnclippedContrastEnabled"]) finalMutualEllipsoidDuplicateUnclippedContrastEnabled = node["finalMutualEllipsoidDuplicateUnclippedContrastEnabled"].as<bool>();
+        if (node["finalMutualEllipsoidDuplicateDistinctPeakMinSeparation"]) finalMutualEllipsoidDuplicateDistinctPeakMinSeparation = node["finalMutualEllipsoidDuplicateDistinctPeakMinSeparation"].as<float>();
+        if (node["finalMutualEllipsoidDuplicateDistinctPeakMinBalance"]) finalMutualEllipsoidDuplicateDistinctPeakMinBalance = node["finalMutualEllipsoidDuplicateDistinctPeakMinBalance"].as<float>();
+        if (node["finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio"]) finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio = node["finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio"].as<float>();
+        if (node["finalMutualEllipsoidDuplicateDistinctPeakMinValleyDrop"]) finalMutualEllipsoidDuplicateDistinctPeakMinValleyDrop = node["finalMutualEllipsoidDuplicateDistinctPeakMinValleyDrop"].as<float>();
+        if (node["finalMutualEllipsoidDuplicateDistinctPeakMinOtherDistance"]) finalMutualEllipsoidDuplicateDistinctPeakMinOtherDistance = node["finalMutualEllipsoidDuplicateDistinctPeakMinOtherDistance"].as<float>();
         if (node["finalLowDensityArtifactFilterEnabled"]) finalLowDensityArtifactFilterEnabled = node["finalLowDensityArtifactFilterEnabled"].as<bool>();
         if (node["finalLowDensityArtifactFilterMinCells"]) finalLowDensityArtifactFilterMinCells = node["finalLowDensityArtifactFilterMinCells"].as<int>();
         if (node["finalLowDensityArtifactFilterMaxCells"]) finalLowDensityArtifactFilterMaxCells = node["finalLowDensityArtifactFilterMaxCells"].as<int>();
@@ -5348,6 +5498,17 @@ public:
         std::cout << "fragmentMergeModerateMajorScale: " << fragmentMergeModerateMajorScale << '\n';
         std::cout << "finalLocalRefineZBlend: " << finalLocalRefineZBlend << '\n';
         std::cout << "finalZColumnRefinePositiveOnly: " << finalZColumnRefinePositiveOnly << '\n';
+        std::cout << "finalZColumnRefineLocalLobeEnabled: " << finalZColumnRefineLocalLobeEnabled << '\n';
+        std::cout << "finalZColumnRefineSpatialOwnershipEnabled: " << finalZColumnRefineSpatialOwnershipEnabled << '\n';
+        std::cout << "finalZColumnRefineNeighborAdaptiveRadiusEnabled: " << finalZColumnRefineNeighborAdaptiveRadiusEnabled << '\n';
+        std::cout << "finalZColumnRefineNeighborAdaptiveRadiusXY: " << finalZColumnRefineNeighborAdaptiveRadiusXY << '\n';
+        std::cout << "finalZColumnRefineNeighborAdaptiveRadiusScale: " << finalZColumnRefineNeighborAdaptiveRadiusScale << '\n';
+        std::cout << "finalZColumnRefineNeighborAdaptiveHalfWindowScale: " << finalZColumnRefineNeighborAdaptiveHalfWindowScale << '\n';
+        std::cout << "finalZColumnRefineNeighborMaxXYDistance: " << finalZColumnRefineNeighborMaxXYDistance << '\n';
+        std::cout << "finalZColumnRefineNeighborMinXYRadiusRatio: " << finalZColumnRefineNeighborMinXYRadiusRatio << '\n';
+        std::cout << "finalZColumnRefineNeighborMaxXYRadiusRatio: " << finalZColumnRefineNeighborMaxXYRadiusRatio << '\n';
+        std::cout << "finalZColumnRefineNeighborMinZSeparationScaled: " << finalZColumnRefineNeighborMinZSeparationScaled << '\n';
+        std::cout << "finalZColumnRefineNeighborMaxZSeparationScaled: " << finalZColumnRefineNeighborMaxZSeparationScaled << '\n';
         std::cout << "finalZColumnRefineMinCells: " << finalZColumnRefineMinCells << '\n';
         std::cout << "finalZColumnRefineMaxCells: " << finalZColumnRefineMaxCells << '\n';
         std::cout << "finalZColumnRefineBeforeCollapseEnabled: " << finalZColumnRefineBeforeCollapseEnabled << '\n';
@@ -5411,6 +5572,33 @@ public:
         std::cout << "finalClusterCentroidCollapseLinkDistance: " << finalClusterCentroidCollapseLinkDistance << '\n';
         std::cout << "finalClusterCentroidCollapseRadiusScale: " << finalClusterCentroidCollapseRadiusScale << '\n';
         std::cout << "finalClusterCentroidCollapseUseSignalWeights: " << finalClusterCentroidCollapseUseSignalWeights << '\n';
+        std::cout << "finalMergeDistinctPeakGuardEnabled: " << finalMergeDistinctPeakGuardEnabled << '\n';
+        std::cout << "finalClusterCollapseDistinctPeakGuardEnabled: " << finalClusterCollapseDistinctPeakGuardEnabled << '\n';
+        std::cout << "finalMergeDistinctPeakUnclippedContrastEnabled: " << finalMergeDistinctPeakUnclippedContrastEnabled << '\n';
+        std::cout << "finalMergeDistinctPeakSignalSigma: " << finalMergeDistinctPeakSignalSigma << '\n';
+        std::cout << "finalMergeDistinctPeakBackgroundSigma: " << finalMergeDistinctPeakBackgroundSigma << '\n';
+        std::cout << "finalMergeDistinctPeakSearchRadiusXY: " << finalMergeDistinctPeakSearchRadiusXY << '\n';
+        std::cout << "finalMergeDistinctPeakSearchRadiusZ: " << finalMergeDistinctPeakSearchRadiusZ << '\n';
+        std::cout << "finalMergeDistinctPeakMinSeparation: " << finalMergeDistinctPeakMinSeparation << '\n';
+        std::cout << "finalMergeDistinctPeakMinPeakBalance: " << finalMergeDistinctPeakMinPeakBalance << '\n';
+        std::cout << "finalMergeDistinctPeakMaxValleyRatio: " << finalMergeDistinctPeakMaxValleyRatio << '\n';
+        std::cout << "finalMergeDistinctPeakMinValleyDrop: " << finalMergeDistinctPeakMinValleyDrop << '\n';
+        std::cout << "finalDistinctPeakReanchorEnabled: " << finalDistinctPeakReanchorEnabled << '\n';
+        std::cout << "finalDistinctPeakReanchorUnclippedContrastEnabled: " << finalDistinctPeakReanchorUnclippedContrastEnabled << '\n';
+        std::cout << "finalDistinctPeakReanchorMaxCandidateDistance: " << finalDistinctPeakReanchorMaxCandidateDistance << '\n';
+        std::cout << "finalDistinctPeakReanchorMinPeakSeparation: " << finalDistinctPeakReanchorMinPeakSeparation << '\n';
+        std::cout << "finalDistinctPeakReanchorMinSeparationGain: " << finalDistinctPeakReanchorMinSeparationGain << '\n';
+        std::cout << "finalDistinctPeakReanchorMinPeakBalance: " << finalDistinctPeakReanchorMinPeakBalance << '\n';
+        std::cout << "finalDistinctPeakReanchorMaxValleyRatio: " << finalDistinctPeakReanchorMaxValleyRatio << '\n';
+        std::cout << "finalDistinctPeakReanchorMaxMoveScaled: " << finalDistinctPeakReanchorMaxMoveScaled << '\n';
+        std::cout << "finalDistinctPeakReanchorMaxMoveRadiusScale: " << finalDistinctPeakReanchorMaxMoveRadiusScale << '\n';
+        std::cout << "finalDistinctPeakReanchorMinOtherDistance: " << finalDistinctPeakReanchorMinOtherDistance << '\n';
+        std::cout << "finalDistinctPeakReanchorBlend: " << finalDistinctPeakReanchorBlend << '\n';
+        std::cout << "finalAdaptiveClusterDistanceEnabled: " << finalAdaptiveClusterDistanceEnabled << '\n';
+        std::cout << "finalAdaptiveClusterDistanceMin: " << finalAdaptiveClusterDistanceMin << '\n';
+        std::cout << "finalAdaptiveClusterDistanceMax: " << finalAdaptiveClusterDistanceMax << '\n';
+        std::cout << "finalAdaptiveClusterDistanceRadiusScale: " << finalAdaptiveClusterDistanceRadiusScale << '\n';
+        std::cout << "finalAdaptiveClusterDistanceNearestNeighborScale: " << finalAdaptiveClusterDistanceNearestNeighborScale << '\n';
         std::cout << "initialPriorClusterCollapseEnabled: " << initialPriorClusterCollapseEnabled << '\n';
         std::cout << "initialPriorCsvPath: " << initialPriorCsvPath << '\n';
         std::cout << "initialPriorClusterCollapseMinCells: " << initialPriorClusterCollapseMinCells << '\n';
@@ -5461,6 +5649,21 @@ public:
         std::cout << "finalDominatedDuplicateFilterMinSignalRatio: " << finalDominatedDuplicateFilterMinSignalRatio << '\n';
         std::cout << "finalDominatedDuplicateFilterMinRadiusRatio: " << finalDominatedDuplicateFilterMinRadiusRatio << '\n';
         std::cout << "finalDominatedDuplicateFilterMaxLoserTop10MinusShell: " << finalDominatedDuplicateFilterMaxLoserTop10MinusShell << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateFilterEnabled: " << finalMutualEllipsoidDuplicateFilterEnabled << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateFilterMinCells: " << finalMutualEllipsoidDuplicateFilterMinCells << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateFilterMaxCells: " << finalMutualEllipsoidDuplicateFilterMaxCells << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateMaxContainment: " << finalMutualEllipsoidDuplicateMaxContainment << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateOutputVoxelZScale: " << finalMutualEllipsoidDuplicateOutputVoxelZScale << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateCompleteLinkEnabled: " << finalMutualEllipsoidDuplicateCompleteLinkEnabled << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateRequireImageFitted: " << finalMutualEllipsoidDuplicateRequireImageFitted << '\n';
+        std::cout << "finalMutualEllipsoidDuplicatePreserveReanchoredPairs: " << finalMutualEllipsoidDuplicatePreserveReanchoredPairs << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled: " << finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateUnclippedContrastEnabled: " << finalMutualEllipsoidDuplicateUnclippedContrastEnabled << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateDistinctPeakMinSeparation: " << finalMutualEllipsoidDuplicateDistinctPeakMinSeparation << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateDistinctPeakMinBalance: " << finalMutualEllipsoidDuplicateDistinctPeakMinBalance << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio: " << finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateDistinctPeakMinValleyDrop: " << finalMutualEllipsoidDuplicateDistinctPeakMinValleyDrop << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateDistinctPeakMinOtherDistance: " << finalMutualEllipsoidDuplicateDistinctPeakMinOtherDistance << '\n';
         std::cout << "finalLowDensityArtifactFilterEnabled: " << finalLowDensityArtifactFilterEnabled << '\n';
         std::cout << "finalLowDensityArtifactFilterMinCells: " << finalLowDensityArtifactFilterMinCells << '\n';
         std::cout << "finalLowDensityArtifactFilterMaxCells: " << finalLowDensityArtifactFilterMaxCells << '\n';
