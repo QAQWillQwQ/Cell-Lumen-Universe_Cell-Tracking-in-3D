@@ -10,7 +10,10 @@ examples/output_*/
 outputs/
 output/
 output_*/
+yaml-cpp/
+# Ignore every local CMake build tree, including build-openmp-* variants.
 build/
+build-*/
 cmake-build-*/
 .vscode/
 .codex

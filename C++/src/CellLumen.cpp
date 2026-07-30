@@ -8572,6 +8572,7 @@ std::vector<CellLumen::DetectedCell> CellLumen::filterMutuallyContainedEllipsoid
     int skippedUnfittedPairs = 0;
     int protectedReanchoredPairs = 0;
     int protectedDistinctPeakPairs = 0;
+    int rejectedDistinctPeakOwnershipPairs = 0;
     for (size_t i = 0; i < cells.size(); ++i)
     {
         for (size_t j = i + 1; j < cells.size(); ++j)
@@ -8651,6 +8652,45 @@ std::vector<CellLumen::DetectedCell> CellLumen::filterMutuallyContainedEllipsoid
                         0.0f,
                         config.cellLumen
                             .finalMutualEllipsoidDuplicateDistinctPeakMinValleyDrop);
+
+                if (preserveDistinctPeakPair &&
+                    config.cellLumen
+                        .finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled)
+                {
+                    // Search boxes can overlap far beyond a small fitted body.
+                    // Require the left and right image peaks to be owned by
+                    // their respective ellipsoids, using the same output Z
+                    // scale as the mutual containment decision above. This is
+                    // deliberately limited to the final fitted ellipsoid stage;
+                    // earlier merge guards keep their established behavior.
+                    const auto peakInsideOwnEllipsoid = [outputZScale](
+                        const DetectedCell &cell,
+                        const cv::Point3f &peakRaw) {
+                        if (!cell.finalImageShapeFitted)
+                        {
+                            return false;
+                        }
+                        const float radiusX = std::max(1.0e-3f, cell.majorRadius);
+                        const float radiusY = std::max(1.0e-3f, cell.bRadius);
+                        const float radiusZ = std::max(1.0e-3f, cell.minorRadius);
+                        const float dx =
+                            (peakRaw.x - cell.centerScaled.x) / radiusX;
+                        const float dy =
+                            (peakRaw.y - cell.centerScaled.y) / radiusY;
+                        const float dz =
+                            ((peakRaw.z - cell.zForCsv) * outputZScale) / radiusZ;
+                        const float normalizedRadius =
+                            std::sqrt(dx * dx + dy * dy + dz * dz);
+                        return std::isfinite(normalizedRadius) &&
+                               normalizedRadius <= 1.0f + 1.0e-4f;
+                    };
+                    if (!peakInsideOwnEllipsoid(cells[i], leftPeakRaw) ||
+                        !peakInsideOwnEllipsoid(cells[j], rightPeakRaw))
+                    {
+                        preserveDistinctPeakPair = false;
+                        rejectedDistinctPeakOwnershipPairs++;
+                    }
+                }
 
                 // A pair cannot claim a peak that already has a third final
                 // candidate sitting on it. This local ownership check prevents
@@ -8798,6 +8838,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::filterMutuallyContainedEllipsoid
                   << " skipped_unfitted_pairs=" << skippedUnfittedPairs
                   << " protected_reanchored_pairs=" << protectedReanchoredPairs
                   << " protected_distinct_peak_pairs=" << protectedDistinctPeakPairs
+                  << " rejected_distinct_peak_ownership_pairs="
+                  << rejectedDistinctPeakOwnershipPairs
                   << " max_containment=" << maxContainment
                   << " output_z_scale=" << outputZScale
                   << std::endl;
@@ -8832,6 +8874,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::filterMutuallyContainedEllipsoid
               << " skipped_unfitted_pairs=" << skippedUnfittedPairs
               << " protected_reanchored_pairs=" << protectedReanchoredPairs
               << " protected_distinct_peak_pairs=" << protectedDistinctPeakPairs
+              << " rejected_distinct_peak_ownership_pairs="
+              << rejectedDistinctPeakOwnershipPairs
               << " max_containment=" << maxContainment
               << " output_z_scale=" << outputZScale
               << " mode="
@@ -8992,6 +9036,121 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                 sparseConfig.finalClusterCentroidCollapseLinkDistance,
                 sparseConfig.signalDensityDenseClusterCollapseLinkDistance);
         }
+
+        // The extended groups below are deliberately controlled by their own
+        // default-off switches. In particular, do not infer enablement from a
+        // dense endpoint's sign: the biological contrast group must be able to
+        // interpolate to the established negative "disabled" sentinels.
+        if (sparseConfig.signalDensitySeededWatershedAdaptationEnabled)
+        {
+            config.cellLumen.seededWatershedMinSeedDistance = blendFloat(
+                sparseConfig.seededWatershedMinSeedDistance,
+                sparseConfig.signalDensityDenseSeededWatershedMinSeedDistance);
+            config.cellLumen.seededWatershedCloseSeedMinDistance = blendFloat(
+                sparseConfig.seededWatershedCloseSeedMinDistance,
+                sparseConfig.signalDensityDenseSeededWatershedCloseSeedMinDistance);
+            config.cellLumen.seededWatershedMinValleyDrop = blendFloat(
+                sparseConfig.seededWatershedMinValleyDrop,
+                sparseConfig.signalDensityDenseSeededWatershedMinValleyDrop);
+        }
+        if (sparseConfig.signalDensitySeededWatershedAdaptationEnabled &&
+            sparseConfig.signalDensityDenseSeededWatershedSignalSigma >= 0.0f)
+        {
+            // Dense Pavac cells need a smaller signal blur, while the larger
+            // early and middle cells keep the original YAML value at blend 0.
+            // The negative endpoint sentinel keeps every existing dataset on
+            // its byte compatible path unless it explicitly opts in.
+            config.cellLumen.seededWatershedSignalSigma = blendFloat(
+                sparseConfig.seededWatershedSignalSigma,
+                sparseConfig.signalDensityDenseSeededWatershedSignalSigma);
+        }
+        if (sparseConfig.signalDensityBiologicalContrastAdaptationEnabled)
+        {
+            config.cellLumen.minTop10MinusShell = blendFloat(
+                sparseConfig.minTop10MinusShell,
+                sparseConfig.signalDensityDenseMinTop10MinusShell);
+            config.cellLumen.minMeanMinusShell = blendFloat(
+                sparseConfig.minMeanMinusShell,
+                sparseConfig.signalDensityDenseMinMeanMinusShell);
+        }
+        if (sparseConfig.signalDensityBiologicalVoxelAdaptationEnabled &&
+            sparseConfig.signalDensityDenseMinBiologicalVoxelCount >= 0)
+        {
+            // The minimum supported body volume follows image occupancy rather
+            // than a frame number. This preserves the established sparse gate
+            // and only reaches the smaller endpoint in a genuinely dense field.
+            config.cellLumen.minBiologicalVoxelCount = blendInt(
+                sparseConfig.minBiologicalVoxelCount,
+                sparseConfig.signalDensityDenseMinBiologicalVoxelCount);
+        }
+        if (sparseConfig.signalDensityFinalLocalRefineAdaptationEnabled)
+        {
+            config.cellLumen.finalLocalRefineQuantile = blendFloat(
+                sparseConfig.finalLocalRefineQuantile,
+                sparseConfig.signalDensityDenseFinalLocalRefineQuantile);
+            config.cellLumen.finalLocalRefineBlend = blendFloat(
+                sparseConfig.finalLocalRefineBlend,
+                sparseConfig.signalDensityDenseFinalLocalRefineBlend);
+
+            // finalLocalRefineZBlend uses -1 as a semantic instruction to
+            // follow the XY blend. Interpolating the raw -1 would keep that
+            // sentinel active for part of the density range and then jump to
+            // an independent Z value. Resolve both endpoints first so the
+            // effective Z motion itself follows the requested smooth profile.
+            const float sparseEffectiveZBlend =
+                sparseConfig.finalLocalRefineZBlend >= 0.0f
+                    ? sparseConfig.finalLocalRefineZBlend
+                    : sparseConfig.finalLocalRefineBlend;
+            const float denseEffectiveZBlend =
+                sparseConfig.signalDensityDenseFinalLocalRefineZBlend >= 0.0f
+                    ? sparseConfig.signalDensityDenseFinalLocalRefineZBlend
+                    : sparseConfig.signalDensityDenseFinalLocalRefineBlend;
+            config.cellLumen.finalLocalRefineZBlend = blendFloat(
+                sparseEffectiveZBlend,
+                denseEffectiveZBlend);
+        }
+        if (sparseConfig.signalDensityFinalImageShapeAdaptationEnabled)
+        {
+            config.cellLumen.finalImageShapeRadiusSigmaScale = blendFloat(
+                sparseConfig.finalImageShapeRadiusSigmaScale,
+                sparseConfig.signalDensityDenseFinalImageShapeRadiusSigmaScale);
+        }
+        if (sparseConfig.signalDensityFinalDuplicateCleanupAdaptationEnabled &&
+            sparseConfig.signalDensityDenseFinalMutualEllipsoidDuplicateMaxContainment >=
+                0.0f)
+        {
+            // A dense endpoint lets small late cells use their own normalized
+            // containment tolerance without replacing the early and middle
+            // ellipsoid rule. The whole frame scoped configuration is restored
+            // before another frame is processed.
+            config.cellLumen.finalMutualEllipsoidDuplicateMaxContainment = blendFloat(
+                sparseConfig.finalMutualEllipsoidDuplicateMaxContainment,
+                sparseConfig.signalDensityDenseFinalMutualEllipsoidDuplicateMaxContainment);
+        }
+
+        // These opt-in cutoffs enable the already implemented image guards
+        // only after the measured density blend crosses the YAML threshold.
+        // They never weaken a sparse result and remain disabled for every old
+        // configuration because their default sentinel is negative.
+        if (sparseConfig.signalDensityFinalDuplicateCleanupAdaptationEnabled &&
+            sparseConfig.signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend >=
+                0.0f &&
+            densityBlend >=
+                sparseConfig.signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend)
+        {
+            config.cellLumen.finalMutualEllipsoidDuplicateCompleteLinkEnabled = true;
+            config.cellLumen.finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled = true;
+            config.cellLumen.finalMutualEllipsoidDuplicateUnclippedContrastEnabled = true;
+        }
+        if (sparseConfig.signalDensityFinalDuplicateCleanupAdaptationEnabled &&
+            sparseConfig.signalDensityEnableFinalDominatedDuplicateFilterAtBlend >=
+                0.0f &&
+            densityBlend >=
+                sparseConfig.signalDensityEnableFinalDominatedDuplicateFilterAtBlend)
+        {
+            config.cellLumen.finalDominatedDuplicateFilterEnabled = true;
+        }
+
         // These three stages were designed for sparse fields with large cells.
         // At high image density they can create a bridge between two valid small
         // cells. Each cutoff is optional and is restored after this frame.
@@ -9030,8 +9189,82 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                   << " post_refine_distance=" << config.cellLumen.finalPostRefineDuplicateMergeDistance
                   << " cluster_link_distance=" << config.cellLumen.finalClusterCentroidCollapseLinkDistance
                   << " bright_pair_rescue_enabled=" << config.cellLumen.finalBrightPairMidpointRescueEnabled
-                  << " cluster_collapse_enabled=" << config.cellLumen.finalClusterCentroidCollapseEnabled
-                  << std::endl;
+                  << " cluster_collapse_enabled=" << config.cellLumen.finalClusterCentroidCollapseEnabled;
+        // Keep the established log line byte-for-byte when all new switches
+        // are off. Opted-in groups append the values actually installed into
+        // the scoped frame configuration, which makes a density sweep directly
+        // auditable without changing legacy run logs.
+        if (sparseConfig.signalDensitySeededWatershedAdaptationEnabled)
+        {
+            std::cout << " extended_seeded_watershed=1"
+                      << " min_seed_distance=" << config.cellLumen.seededWatershedMinSeedDistance
+                      << " close_seed_min_distance=" << config.cellLumen.seededWatershedCloseSeedMinDistance
+                      << " min_valley_drop=" << config.cellLumen.seededWatershedMinValleyDrop;
+        }
+        if (sparseConfig.signalDensitySeededWatershedAdaptationEnabled &&
+            sparseConfig.signalDensityDenseSeededWatershedSignalSigma >= 0.0f)
+        {
+            std::cout << " extended_seed_signal_sigma=1"
+                      << " seed_signal_sigma="
+                      << config.cellLumen.seededWatershedSignalSigma;
+        }
+        if (sparseConfig.signalDensityBiologicalContrastAdaptationEnabled)
+        {
+            std::cout << " extended_biological_contrast=1"
+                      << " min_top10_minus_shell=" << config.cellLumen.minTop10MinusShell
+                      << " min_mean_minus_shell=" << config.cellLumen.minMeanMinusShell;
+        }
+        if (sparseConfig.signalDensityBiologicalVoxelAdaptationEnabled &&
+            sparseConfig.signalDensityDenseMinBiologicalVoxelCount >= 0)
+        {
+            std::cout << " extended_biological_voxels=1"
+                      << " min_biological_voxels="
+                      << config.cellLumen.minBiologicalVoxelCount;
+        }
+        if (sparseConfig.signalDensityFinalLocalRefineAdaptationEnabled)
+        {
+            std::cout << " extended_final_local_refine=1"
+                      << " local_refine_quantile=" << config.cellLumen.finalLocalRefineQuantile
+                      << " local_refine_blend=" << config.cellLumen.finalLocalRefineBlend
+                      << " local_refine_z_blend=" << config.cellLumen.finalLocalRefineZBlend;
+        }
+        if (sparseConfig.signalDensityFinalImageShapeAdaptationEnabled)
+        {
+            std::cout << " extended_final_image_shape=1"
+                      << " image_shape_radius_sigma_scale="
+                      << config.cellLumen.finalImageShapeRadiusSigmaScale;
+        }
+        if (sparseConfig.signalDensityFinalDuplicateCleanupAdaptationEnabled &&
+            sparseConfig.signalDensityDenseFinalMutualEllipsoidDuplicateMaxContainment >=
+                0.0f)
+        {
+            std::cout << " extended_mutual_containment=1"
+                      << " mutual_max_containment="
+                      << config.cellLumen.finalMutualEllipsoidDuplicateMaxContainment;
+        }
+        if (sparseConfig.signalDensityFinalDuplicateCleanupAdaptationEnabled &&
+            sparseConfig.signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend >=
+                0.0f)
+        {
+            std::cout << " mutual_guards_cutoff="
+                      << sparseConfig.signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend
+                      << " mutual_complete_link="
+                      << config.cellLumen.finalMutualEllipsoidDuplicateCompleteLinkEnabled
+                      << " mutual_distinct_peak_guard="
+                      << config.cellLumen.finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled
+                      << " mutual_unclipped_contrast="
+                      << config.cellLumen.finalMutualEllipsoidDuplicateUnclippedContrastEnabled;
+        }
+        if (sparseConfig.signalDensityFinalDuplicateCleanupAdaptationEnabled &&
+            sparseConfig.signalDensityEnableFinalDominatedDuplicateFilterAtBlend >=
+                0.0f)
+        {
+            std::cout << " dominated_filter_cutoff="
+                      << sparseConfig.signalDensityEnableFinalDominatedDuplicateFilterAtBlend
+                      << " dominated_filter_enabled="
+                      << config.cellLumen.finalDominatedDuplicateFilterEnabled;
+        }
+        std::cout << std::endl;
     }
 
     const std::vector<float> percentiles = cellLumenPercentiles(config.cellLumen);

@@ -1650,6 +1650,54 @@ public:
     float signalDensityDisableBrightPairRescueAtBlend = -1.0f;
     float signalDensityDisableClusterCollapseAtBlend = -1.0f;
 
+    // Extended density controls are split into small, explicit groups. Every
+    // group is default-off, so merely loading an older YAML (including one
+    // that already enables signalDensityAdaptationEnabled) preserves all of
+    // its established values and decisions. When a group is enabled, the
+    // corresponding signalDensityDense* values are the dense endpoints of the
+    // same smoothstep densityBlend used by the original adapter above.
+    bool signalDensitySeededWatershedAdaptationEnabled = false;
+    float signalDensityDenseSeededWatershedMinSeedDistance = 18.0f;
+    float signalDensityDenseSeededWatershedCloseSeedMinDistance = 10.0f;
+    float signalDensityDenseSeededWatershedMinValleyDrop = 0.0f;
+    // A negative endpoint leaves the established blur untouched. Pavac can
+    // opt in to a smaller dense blur without changing the larger early and
+    // middle cell profiles or any YAML from another dataset.
+    float signalDensityDenseSeededWatershedSignalSigma = -1.0f;
+
+    // Contrast endpoints intentionally accept the normal disabled sentinels.
+    // The booleans, rather than a sign check on either endpoint, decide whether
+    // interpolation is active; this permits -1 and -1000000 to be requested as
+    // legitimate dense values that turn off the respective biological gate.
+    bool signalDensityBiologicalContrastAdaptationEnabled = false;
+    float signalDensityDenseMinTop10MinusShell = -1.0f;
+    float signalDensityDenseMinMeanMinusShell = -1000000.0f;
+    // This independent sentinel keeps existing biological size gates exact.
+    // A Pavac YAML may supply a dense endpoint only after image occupancy has
+    // identified a crowded field, instead of replacing the sparse rule.
+    bool signalDensityBiologicalVoxelAdaptationEnabled = false;
+    int signalDensityDenseMinBiologicalVoxelCount = -1;
+
+    bool signalDensityFinalLocalRefineAdaptationEnabled = false;
+    float signalDensityDenseFinalLocalRefineQuantile = 0.75f;
+    float signalDensityDenseFinalLocalRefineBlend = 1.0f;
+    // As with finalLocalRefineZBlend, a negative dense endpoint means that Z
+    // follows the dense XY blend. The adapter resolves that semantic sentinel
+    // before interpolation so the effective Z motion changes continuously.
+    float signalDensityDenseFinalLocalRefineZBlend = -1.0f;
+
+    bool signalDensityFinalImageShapeAdaptationEnabled = false;
+    float signalDensityDenseFinalImageShapeRadiusSigmaScale = 2.20f;
+
+    // These late cleanup controls also use disabled sentinels. They let the
+    // standalone Pavac profile turn on stronger, image protected duplicate
+    // handling only at high measured density. Early and middle Pavac frames,
+    // and all other datasets, retain their original filter decisions.
+    bool signalDensityFinalDuplicateCleanupAdaptationEnabled = false;
+    float signalDensityDenseFinalMutualEllipsoidDuplicateMaxContainment = -1.0f;
+    float signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend = -1.0f;
+    float signalDensityEnableFinalDominatedDuplicateFilterAtBlend = -1.0f;
+
     // This final image shape fit runs after the center list is complete. It
     // changes only the three output radii and never changes a center or count.
     // The separate Z scale avoids changing the detector's established Z scale.
@@ -2076,6 +2124,11 @@ public:
     bool finalMutualEllipsoidDuplicatePreserveReanchoredPairs = true;
     bool finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled = true;
     bool finalMutualEllipsoidDuplicateUnclippedContrastEnabled = false;
+    // A late duplicate pair may search overlapping image neighborhoods. When
+    // this default-off ownership rule is enabled, each peak must also fall
+    // inside its own fitted ellipsoid before it can protect that candidate.
+    // This prevents two duplicate basins from borrowing a distant third peak.
+    bool finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled = false;
     float finalMutualEllipsoidDuplicateDistinctPeakMinSeparation = 8.0f;
     float finalMutualEllipsoidDuplicateDistinctPeakMinBalance = 0.20f;
     float finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio = 0.30f;
@@ -3961,6 +4014,26 @@ public:
         if (node["signalDensityDisableLowRescueAtBlend"]) signalDensityDisableLowRescueAtBlend = node["signalDensityDisableLowRescueAtBlend"].as<float>();
         if (node["signalDensityDisableBrightPairRescueAtBlend"]) signalDensityDisableBrightPairRescueAtBlend = node["signalDensityDisableBrightPairRescueAtBlend"].as<float>();
         if (node["signalDensityDisableClusterCollapseAtBlend"]) signalDensityDisableClusterCollapseAtBlend = node["signalDensityDisableClusterCollapseAtBlend"].as<float>();
+        if (node["signalDensitySeededWatershedAdaptationEnabled"]) signalDensitySeededWatershedAdaptationEnabled = node["signalDensitySeededWatershedAdaptationEnabled"].as<bool>();
+        if (node["signalDensityDenseSeededWatershedMinSeedDistance"]) signalDensityDenseSeededWatershedMinSeedDistance = node["signalDensityDenseSeededWatershedMinSeedDistance"].as<float>();
+        if (node["signalDensityDenseSeededWatershedCloseSeedMinDistance"]) signalDensityDenseSeededWatershedCloseSeedMinDistance = node["signalDensityDenseSeededWatershedCloseSeedMinDistance"].as<float>();
+        if (node["signalDensityDenseSeededWatershedMinValleyDrop"]) signalDensityDenseSeededWatershedMinValleyDrop = node["signalDensityDenseSeededWatershedMinValleyDrop"].as<float>();
+        if (node["signalDensityDenseSeededWatershedSignalSigma"]) signalDensityDenseSeededWatershedSignalSigma = node["signalDensityDenseSeededWatershedSignalSigma"].as<float>();
+        if (node["signalDensityBiologicalContrastAdaptationEnabled"]) signalDensityBiologicalContrastAdaptationEnabled = node["signalDensityBiologicalContrastAdaptationEnabled"].as<bool>();
+        if (node["signalDensityDenseMinTop10MinusShell"]) signalDensityDenseMinTop10MinusShell = node["signalDensityDenseMinTop10MinusShell"].as<float>();
+        if (node["signalDensityDenseMinMeanMinusShell"]) signalDensityDenseMinMeanMinusShell = node["signalDensityDenseMinMeanMinusShell"].as<float>();
+        if (node["signalDensityBiologicalVoxelAdaptationEnabled"]) signalDensityBiologicalVoxelAdaptationEnabled = node["signalDensityBiologicalVoxelAdaptationEnabled"].as<bool>();
+        if (node["signalDensityDenseMinBiologicalVoxelCount"]) signalDensityDenseMinBiologicalVoxelCount = node["signalDensityDenseMinBiologicalVoxelCount"].as<int>();
+        if (node["signalDensityFinalLocalRefineAdaptationEnabled"]) signalDensityFinalLocalRefineAdaptationEnabled = node["signalDensityFinalLocalRefineAdaptationEnabled"].as<bool>();
+        if (node["signalDensityDenseFinalLocalRefineQuantile"]) signalDensityDenseFinalLocalRefineQuantile = node["signalDensityDenseFinalLocalRefineQuantile"].as<float>();
+        if (node["signalDensityDenseFinalLocalRefineBlend"]) signalDensityDenseFinalLocalRefineBlend = node["signalDensityDenseFinalLocalRefineBlend"].as<float>();
+        if (node["signalDensityDenseFinalLocalRefineZBlend"]) signalDensityDenseFinalLocalRefineZBlend = node["signalDensityDenseFinalLocalRefineZBlend"].as<float>();
+        if (node["signalDensityFinalImageShapeAdaptationEnabled"]) signalDensityFinalImageShapeAdaptationEnabled = node["signalDensityFinalImageShapeAdaptationEnabled"].as<bool>();
+        if (node["signalDensityDenseFinalImageShapeRadiusSigmaScale"]) signalDensityDenseFinalImageShapeRadiusSigmaScale = node["signalDensityDenseFinalImageShapeRadiusSigmaScale"].as<float>();
+        if (node["signalDensityFinalDuplicateCleanupAdaptationEnabled"]) signalDensityFinalDuplicateCleanupAdaptationEnabled = node["signalDensityFinalDuplicateCleanupAdaptationEnabled"].as<bool>();
+        if (node["signalDensityDenseFinalMutualEllipsoidDuplicateMaxContainment"]) signalDensityDenseFinalMutualEllipsoidDuplicateMaxContainment = node["signalDensityDenseFinalMutualEllipsoidDuplicateMaxContainment"].as<float>();
+        if (node["signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend"]) signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend = node["signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend"].as<float>();
+        if (node["signalDensityEnableFinalDominatedDuplicateFilterAtBlend"]) signalDensityEnableFinalDominatedDuplicateFilterAtBlend = node["signalDensityEnableFinalDominatedDuplicateFilterAtBlend"].as<float>();
         if (node["finalImageShapeRefineEnabled"]) finalImageShapeRefineEnabled = node["finalImageShapeRefineEnabled"].as<bool>();
         if (node["finalImageShapeOutputVoxelZScale"]) finalImageShapeOutputVoxelZScale = node["finalImageShapeOutputVoxelZScale"].as<float>();
         if (node["finalImageShapeMaskRadiusScale"]) finalImageShapeMaskRadiusScale = node["finalImageShapeMaskRadiusScale"].as<float>();
@@ -4245,6 +4318,7 @@ public:
         if (node["finalMutualEllipsoidDuplicatePreserveReanchoredPairs"]) finalMutualEllipsoidDuplicatePreserveReanchoredPairs = node["finalMutualEllipsoidDuplicatePreserveReanchoredPairs"].as<bool>();
         if (node["finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled"]) finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled = node["finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled"].as<bool>();
         if (node["finalMutualEllipsoidDuplicateUnclippedContrastEnabled"]) finalMutualEllipsoidDuplicateUnclippedContrastEnabled = node["finalMutualEllipsoidDuplicateUnclippedContrastEnabled"].as<bool>();
+        if (node["finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled"]) finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled = node["finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled"].as<bool>();
         if (node["finalMutualEllipsoidDuplicateDistinctPeakMinSeparation"]) finalMutualEllipsoidDuplicateDistinctPeakMinSeparation = node["finalMutualEllipsoidDuplicateDistinctPeakMinSeparation"].as<float>();
         if (node["finalMutualEllipsoidDuplicateDistinctPeakMinBalance"]) finalMutualEllipsoidDuplicateDistinctPeakMinBalance = node["finalMutualEllipsoidDuplicateDistinctPeakMinBalance"].as<float>();
         if (node["finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio"]) finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio = node["finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio"].as<float>();
@@ -5644,11 +5718,15 @@ public:
         std::cout << "initialPriorClusterCollapseSlabValleyCrossRadius: " << initialPriorClusterCollapseSlabValleyCrossRadius << '\n';
         std::cout << "initialPriorClusterCollapseSlabValleyMinVoxelsPerSlab: " << initialPriorClusterCollapseSlabValleyMinVoxelsPerSlab << '\n';
         std::cout << "finalDominatedDuplicateFilterEnabled: " << finalDominatedDuplicateFilterEnabled << '\n';
+        // Print every gate used by this filter so a saved run log can reproduce the exact cleanup decision.
+        std::cout << "finalDominatedDuplicateFilterMinCells: " << finalDominatedDuplicateFilterMinCells << '\n';
+        std::cout << "finalDominatedDuplicateFilterMaxCells: " << finalDominatedDuplicateFilterMaxCells << '\n';
         std::cout << "finalDominatedDuplicateFilterDistance: " << finalDominatedDuplicateFilterDistance << '\n';
         std::cout << "finalDominatedDuplicateFilterMinVoxelRatio: " << finalDominatedDuplicateFilterMinVoxelRatio << '\n';
         std::cout << "finalDominatedDuplicateFilterMinSignalRatio: " << finalDominatedDuplicateFilterMinSignalRatio << '\n';
         std::cout << "finalDominatedDuplicateFilterMinRadiusRatio: " << finalDominatedDuplicateFilterMinRadiusRatio << '\n';
         std::cout << "finalDominatedDuplicateFilterMaxLoserTop10MinusShell: " << finalDominatedDuplicateFilterMaxLoserTop10MinusShell << '\n';
+        std::cout << "finalDominatedDuplicateFilterRequireTwoSignals: " << finalDominatedDuplicateFilterRequireTwoSignals << '\n';
         std::cout << "finalMutualEllipsoidDuplicateFilterEnabled: " << finalMutualEllipsoidDuplicateFilterEnabled << '\n';
         std::cout << "finalMutualEllipsoidDuplicateFilterMinCells: " << finalMutualEllipsoidDuplicateFilterMinCells << '\n';
         std::cout << "finalMutualEllipsoidDuplicateFilterMaxCells: " << finalMutualEllipsoidDuplicateFilterMaxCells << '\n';
@@ -5659,6 +5737,7 @@ public:
         std::cout << "finalMutualEllipsoidDuplicatePreserveReanchoredPairs: " << finalMutualEllipsoidDuplicatePreserveReanchoredPairs << '\n';
         std::cout << "finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled: " << finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled << '\n';
         std::cout << "finalMutualEllipsoidDuplicateUnclippedContrastEnabled: " << finalMutualEllipsoidDuplicateUnclippedContrastEnabled << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled: " << finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled << '\n';
         std::cout << "finalMutualEllipsoidDuplicateDistinctPeakMinSeparation: " << finalMutualEllipsoidDuplicateDistinctPeakMinSeparation << '\n';
         std::cout << "finalMutualEllipsoidDuplicateDistinctPeakMinBalance: " << finalMutualEllipsoidDuplicateDistinctPeakMinBalance << '\n';
         std::cout << "finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio: " << finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio << '\n';
@@ -5701,6 +5780,26 @@ public:
         std::cout << "signalDensityLowFraction: " << signalDensityLowFraction << '\n';
         std::cout << "signalDensityHighFraction: " << signalDensityHighFraction << '\n';
         std::cout << "signalDensityDenseMinVoxels: " << signalDensityDenseMinVoxels << '\n';
+        std::cout << "signalDensitySeededWatershedAdaptationEnabled: " << signalDensitySeededWatershedAdaptationEnabled << '\n';
+        std::cout << "signalDensityDenseSeededWatershedMinSeedDistance: " << signalDensityDenseSeededWatershedMinSeedDistance << '\n';
+        std::cout << "signalDensityDenseSeededWatershedCloseSeedMinDistance: " << signalDensityDenseSeededWatershedCloseSeedMinDistance << '\n';
+        std::cout << "signalDensityDenseSeededWatershedMinValleyDrop: " << signalDensityDenseSeededWatershedMinValleyDrop << '\n';
+        std::cout << "signalDensityDenseSeededWatershedSignalSigma: " << signalDensityDenseSeededWatershedSignalSigma << '\n';
+        std::cout << "signalDensityBiologicalContrastAdaptationEnabled: " << signalDensityBiologicalContrastAdaptationEnabled << '\n';
+        std::cout << "signalDensityDenseMinTop10MinusShell: " << signalDensityDenseMinTop10MinusShell << '\n';
+        std::cout << "signalDensityDenseMinMeanMinusShell: " << signalDensityDenseMinMeanMinusShell << '\n';
+        std::cout << "signalDensityBiologicalVoxelAdaptationEnabled: " << signalDensityBiologicalVoxelAdaptationEnabled << '\n';
+        std::cout << "signalDensityDenseMinBiologicalVoxelCount: " << signalDensityDenseMinBiologicalVoxelCount << '\n';
+        std::cout << "signalDensityFinalLocalRefineAdaptationEnabled: " << signalDensityFinalLocalRefineAdaptationEnabled << '\n';
+        std::cout << "signalDensityDenseFinalLocalRefineQuantile: " << signalDensityDenseFinalLocalRefineQuantile << '\n';
+        std::cout << "signalDensityDenseFinalLocalRefineBlend: " << signalDensityDenseFinalLocalRefineBlend << '\n';
+        std::cout << "signalDensityDenseFinalLocalRefineZBlend: " << signalDensityDenseFinalLocalRefineZBlend << '\n';
+        std::cout << "signalDensityFinalImageShapeAdaptationEnabled: " << signalDensityFinalImageShapeAdaptationEnabled << '\n';
+        std::cout << "signalDensityDenseFinalImageShapeRadiusSigmaScale: " << signalDensityDenseFinalImageShapeRadiusSigmaScale << '\n';
+        std::cout << "signalDensityFinalDuplicateCleanupAdaptationEnabled: " << signalDensityFinalDuplicateCleanupAdaptationEnabled << '\n';
+        std::cout << "signalDensityDenseFinalMutualEllipsoidDuplicateMaxContainment: " << signalDensityDenseFinalMutualEllipsoidDuplicateMaxContainment << '\n';
+        std::cout << "signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend: " << signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend << '\n';
+        std::cout << "signalDensityEnableFinalDominatedDuplicateFilterAtBlend: " << signalDensityEnableFinalDominatedDuplicateFilterAtBlend << '\n';
         std::cout << "finalImageShapeRefineEnabled: " << finalImageShapeRefineEnabled << '\n';
         std::cout << "finalImageShapeOutputVoxelZScale: " << finalImageShapeOutputVoxelZScale << '\n';
         std::cout << "finalImageShapeThresholdQuantile: " << finalImageShapeThresholdQuantile << '\n';

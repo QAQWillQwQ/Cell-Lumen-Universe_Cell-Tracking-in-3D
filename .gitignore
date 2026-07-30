@@ -240,11 +240,14 @@ pip-selfcheck.json
 *.iso
 
 # Repository boundary guard
-# Keep this parent repository focused on the C++ CellUniverse code.
-# The macOS app is maintained as its own nested Git repository.
+# Keep this repository focused on the CellUniverse C++ and Python code.
+# Other top-level projects are independent repositories stored here locally.
 /*
 !/.gitignore
+!/.github/
+!/README.md
 !/C++/
+!/Python/
 /CellUniverse_MacLiquidGlass/
 *.jar
 *.rar
