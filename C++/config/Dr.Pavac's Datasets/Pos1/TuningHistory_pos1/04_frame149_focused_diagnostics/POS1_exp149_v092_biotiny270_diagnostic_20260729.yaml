@@ -1,5 +1,0 @@
-# Diagnostic boundary: the rejected candidate nearest M069 has voxelCount=270.
-base_config: ../03_frame149_late_density_sequential/POS1_v092_dynamic_density_late_profile_20260729.yaml
-
-cell_lumen:
-  minBiologicalVoxelCount: 270

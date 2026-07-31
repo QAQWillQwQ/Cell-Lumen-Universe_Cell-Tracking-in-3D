@@ -1,6 +1,39 @@
-# Final Pavac Pos1 validation
+# Pavac Pos1 validation record
 
-## Final files
+This file preserves the July 29 `POS1_best_20260729.2224.yaml` milestone and its shape audit, followed by the evidence for the selected July 31 result. The current independent result is `POS1_best_20260731.0218.yaml`. Its complete Pos1 and Pos0 center results are recorded below, in `06_live_tests/README.md`, and in `RESULTS_INDEX.csv`.
+
+## Current July 31 final standalone validation
+
+Final independent YAML:
+
+`../POS1_best_20260731.0218.yaml`
+
+SHA256:
+
+`d76097488586e1cf4817df84de7e8951f0e38e7df17c4f8bb6146383ff3d79a6`
+
+The file has no `base_config` entry. Its parsed configuration is exactly equal to the recursively resolved `06_live_tests/POS1_v142_connected_body_centroid_ratio050_20260731.yaml` chain. The detector logs below directly name the independent YAML rather than an overlay.
+
+| Scope | Direct run logs | GT | Detections | Matched | Missing | Extra | Evaluation rule |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Pos1 early and middle, 14 frames | 14 | 319 | 326 | 319 | 0 | 7 | threshold 12, Z scale 4, dense fraction 0.45 |
+| Pos0, 4 frames | 4 | 82 | 85 | 82 | 0 | 3 | threshold 12, Z scale 4, dense fraction 0.45 |
+| Pos1 frame 149 | 1 | 275 | 337 | 275 | 0 | 62 | threshold 18, Z scale 4, dense fraction 0 |
+| **All annotated centers** | **19** | **676** | **748** | **676** | **0** | **72** | scope-specific rules above |
+
+Saved validation evidence:
+
+`/Volumes/T9/🦠Cell Universe/🟣Output/⚡️CellLumen_AllRun🧪/❇️Pavac_Dataset/Pos1_output/20260731_final_standalone_v142_regression/VALIDATION.txt`
+
+`/Volumes/T9/🦠Cell Universe/🟣Output/⚡️CellLumen_AllRun🧪/❇️Pavac_Dataset/Pos0_output/20260731_final_standalone_v142_regression/VALIDATION.txt`
+
+`/Volumes/T9/🦠Cell Universe/🟣Output/⚡️CellLumen_AllRun🧪/❇️Pavac_Dataset/Pos1_output/20260731_final_standalone_v142_f149/VALIDATION.txt`
+
+The frame 149 reference is `../Human/149_Yiding_Unfinished_07292026.2240.csv`. Its 62 unmatched detections are retained for traceability, but they are not treated as proven false cells because the manual frame 149 annotation is explicitly unfinished. The manual CSV files were read only after Cell Lumen finished and were never supplied to the detector.
+
+The final frame 25 output contains 18 detections for 18 annotated centers with 0 missing and 0 extra. Changing the centroid component threshold from `v141` to `v142` reduced its mean center error from 3.255 to 2.422 scaled pixels and its maximum center error from 9.934 to 5.781 without changing recall or extra count.
+
+## Historical July 29 files
 
 Final standalone YAML:
 

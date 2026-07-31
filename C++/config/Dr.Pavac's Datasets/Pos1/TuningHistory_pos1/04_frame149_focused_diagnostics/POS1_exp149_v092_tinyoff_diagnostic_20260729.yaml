@@ -1,5 +1,0 @@
-# Diagnostic only: identify whether the 20 tiny-prior rejections contain GT centers.
-base_config: ../03_frame149_late_density_sequential/POS1_v092_dynamic_density_late_profile_20260729.yaml
-
-cell_lumen:
-  rejectTinyBrightArtifacts: false

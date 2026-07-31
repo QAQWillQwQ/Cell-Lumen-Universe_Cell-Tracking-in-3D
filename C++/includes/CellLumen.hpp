@@ -217,6 +217,10 @@ private:
         const std::string &frameStem) const;
     void refineFinalCellShapesFromImage(const std::vector<cv::Mat> &volume,
                                         std::vector<DetectedCell> &cells) const;
+    std::vector<DetectedCell> mergeFinalConnectedImageBodies(
+        const std::vector<cv::Mat> &volume,
+        const std::vector<DetectedCell> &cells,
+        const std::string &frameStem) const;
     std::vector<DetectedCell> filterMutuallyContainedEllipsoidDuplicates(
         const std::vector<cv::Mat> &volume,
         const std::vector<DetectedCell> &cells,

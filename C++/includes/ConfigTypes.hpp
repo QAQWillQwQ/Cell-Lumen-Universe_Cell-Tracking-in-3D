@@ -1697,6 +1697,29 @@ public:
     float signalDensityDenseFinalMutualEllipsoidDuplicateMaxContainment = -1.0f;
     float signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend = -1.0f;
     float signalDensityEnableFinalDominatedDuplicateFilterAtBlend = -1.0f;
+    // A sparse field can safely inspect deep ellipsoid overlaps, while the
+    // same rule is risky after nuclei become densely packed. This optional
+    // cutoff disables only that extra overlap scope from measured image
+    // density; it never uses a frame number or an annotated cell count.
+    float signalDensityDisableFinalMutualEllipsoidDeepOverlapAtBlend = -1.0f;
+
+    // This optional last pass asks whether two fitted candidate centers belong
+    // to one thick connected image body. It is disabled by default and uses a
+    // raw bright fraction gate so sparse early frames can opt in without also
+    // affecting a similarly blended but already crowded middle frame.
+    bool finalConnectedBodyMergeEnabled = false;
+    bool finalConnectedBodyMergeDiagnosticOnly = false;
+    float finalConnectedBodyMergeMaxLowDensityFractionRatio = -1.0f;
+    float finalConnectedBodyMergeMaxCenterDistanceRatio = 0.80f;
+    float finalConnectedBodyMergeMaxDirectionalDistanceRatio = 1.0f;
+    float finalConnectedBodyMergePeakOwnershipTolerance = 1.0f;
+    float finalConnectedBodyMergeSignalSigmaXY = 2.0f;
+    float finalConnectedBodyMergeSignalSigmaZ = 0.75f;
+    float finalConnectedBodyMergeBackgroundQuantile = 0.25f;
+    float finalConnectedBodyMergeConnectivityRatio = 0.65f;
+    int finalConnectedBodyMergeMinBridgeVoxels = 3;
+    float finalConnectedBodyMergeCentroidThresholdRatio = 0.65f;
+    float finalConnectedBodyMergeMaxCenterMoveRadiusRatio = 0.65f;
 
     // This final image shape fit runs after the center list is complete. It
     // changes only the three output radii and never changes a center or count.
@@ -1833,6 +1856,17 @@ public:
     int seededWatershedLowRescueMaxAdded = 16;
     int seededWatershedLowRescueMinBaseCells = -1;
     int seededWatershedLowRescueMaxBaseCells = -1;
+    // The ordinary low rescue favors distant candidates and stops at a small
+    // count limit. A close real neighbor can therefore remain in the image
+    // candidate pool without reaching the output. This default-off overflow
+    // checks only nearby candidates for two local peaks before adding them.
+    bool seededWatershedLowRescueClosePeakOverflowEnabled = false;
+    int seededWatershedLowRescueClosePeakOverflowMaxAdded = 2;
+    float seededWatershedLowRescueClosePeakOverflowMinDistance = 6.0f;
+    float seededWatershedLowRescueClosePeakOverflowMaxDistance = 12.0f;
+    bool seededWatershedLowRescueClosePeakOverflowShallowPeakEnabled = false;
+    float seededWatershedLowRescueClosePeakOverflowMaxValleyRatio = 1.0f;
+    float seededWatershedLowRescueClosePeakOverflowMinValleyDrop = 0.0f;
     float finalDuplicateMergeDistance = -1.0f;
     // Real dim neighboring cells can be closer than the historical final merge
     // distance. This default-off guard checks the image for two separate local
@@ -1844,6 +1878,16 @@ public:
     // default-off switch. An opt-in YAML can protect cluster links without
     // changing the two ordinary final duplicate merge stages.
     bool finalClusterCollapseDistinctPeakGuardEnabled = false;
+    // Pavac contains close real nuclei whose smoothed glow has two separated
+    // peaks but no measurable dark valley. This second, default-off cluster
+    // guard accepts that image geometry only inside cluster collapse. It does
+    // not relax either duplicate merge or the final ellipsoid cleanup.
+    bool finalClusterCollapseShallowPeakGuardEnabled = false;
+    // Candidate centers must still describe meaningfully different spatial
+    // basins, and the image must contain two separate local maxima. Keeping
+    // these limits separate avoids preserving nearly identical duplicates.
+    float finalClusterCollapseShallowPeakMinCenterDistance = 8.0f;
+    float finalClusterCollapseShallowPeakMinPeakSeparation = 4.0f;
     // Very bright compact cores can both exceed the global contrast
     // normalizer. The historical clipping then turns their peaks and the
     // intervening halo into one flat plateau. This separate default-off option
@@ -2118,6 +2162,13 @@ public:
     int finalMutualEllipsoidDuplicateFilterMinCells = -1;
     int finalMutualEllipsoidDuplicateFilterMaxCells = -1;
     float finalMutualEllipsoidDuplicateMaxContainment = 0.90f;
+    // Mutual center containment misses duplicate basins whose fitted axes point
+    // in different directions. This default-off extension also inspects pairs
+    // whose physical center distance is a small fraction of their equivalent
+    // radius sum. The existing image peak ownership guard still decides
+    // whether two real close cells must be preserved.
+    bool finalMutualEllipsoidDuplicateDeepOverlapEnabled = false;
+    float finalMutualEllipsoidDuplicateDeepOverlapMaxDistanceRatio = 0.30f;
     float finalMutualEllipsoidDuplicateOutputVoxelZScale = -1.0f;
     bool finalMutualEllipsoidDuplicateCompleteLinkEnabled = true;
     bool finalMutualEllipsoidDuplicateRequireImageFitted = true;
@@ -2129,6 +2180,15 @@ public:
     // inside its own fitted ellipsoid before it can protect that candidate.
     // This prevents two duplicate basins from borrowing a distant third peak.
     bool finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled = false;
+    // One keeps the historical exact boundary. A tiny opt-in tolerance can
+    // preserve a peak displaced just outside its fitted ellipsoid by rounding
+    // or noisy shape fitting without disabling ownership altogether.
+    float finalMutualEllipsoidDuplicateDistinctPeakOwnEllipsoidTolerance = 1.0f;
+    // A duplicate basin can sit inside a broad ellipsoid and borrow two real
+    // peaks from neighboring cells. This optional absolute limit requires
+    // each protected candidate center to remain close to its claimed peak.
+    // A negative value preserves the historical ellipsoid-only ownership.
+    float finalMutualEllipsoidDuplicateDistinctPeakMaxCenterToPeakDistance = -1.0f;
     float finalMutualEllipsoidDuplicateDistinctPeakMinSeparation = 8.0f;
     float finalMutualEllipsoidDuplicateDistinctPeakMinBalance = 0.20f;
     float finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio = 0.30f;
@@ -4034,6 +4094,20 @@ public:
         if (node["signalDensityDenseFinalMutualEllipsoidDuplicateMaxContainment"]) signalDensityDenseFinalMutualEllipsoidDuplicateMaxContainment = node["signalDensityDenseFinalMutualEllipsoidDuplicateMaxContainment"].as<float>();
         if (node["signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend"]) signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend = node["signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend"].as<float>();
         if (node["signalDensityEnableFinalDominatedDuplicateFilterAtBlend"]) signalDensityEnableFinalDominatedDuplicateFilterAtBlend = node["signalDensityEnableFinalDominatedDuplicateFilterAtBlend"].as<float>();
+        if (node["signalDensityDisableFinalMutualEllipsoidDeepOverlapAtBlend"]) signalDensityDisableFinalMutualEllipsoidDeepOverlapAtBlend = node["signalDensityDisableFinalMutualEllipsoidDeepOverlapAtBlend"].as<float>();
+        if (node["finalConnectedBodyMergeEnabled"]) finalConnectedBodyMergeEnabled = node["finalConnectedBodyMergeEnabled"].as<bool>();
+        if (node["finalConnectedBodyMergeDiagnosticOnly"]) finalConnectedBodyMergeDiagnosticOnly = node["finalConnectedBodyMergeDiagnosticOnly"].as<bool>();
+        if (node["finalConnectedBodyMergeMaxLowDensityFractionRatio"]) finalConnectedBodyMergeMaxLowDensityFractionRatio = node["finalConnectedBodyMergeMaxLowDensityFractionRatio"].as<float>();
+        if (node["finalConnectedBodyMergeMaxCenterDistanceRatio"]) finalConnectedBodyMergeMaxCenterDistanceRatio = node["finalConnectedBodyMergeMaxCenterDistanceRatio"].as<float>();
+        if (node["finalConnectedBodyMergeMaxDirectionalDistanceRatio"]) finalConnectedBodyMergeMaxDirectionalDistanceRatio = node["finalConnectedBodyMergeMaxDirectionalDistanceRatio"].as<float>();
+        if (node["finalConnectedBodyMergePeakOwnershipTolerance"]) finalConnectedBodyMergePeakOwnershipTolerance = node["finalConnectedBodyMergePeakOwnershipTolerance"].as<float>();
+        if (node["finalConnectedBodyMergeSignalSigmaXY"]) finalConnectedBodyMergeSignalSigmaXY = node["finalConnectedBodyMergeSignalSigmaXY"].as<float>();
+        if (node["finalConnectedBodyMergeSignalSigmaZ"]) finalConnectedBodyMergeSignalSigmaZ = node["finalConnectedBodyMergeSignalSigmaZ"].as<float>();
+        if (node["finalConnectedBodyMergeBackgroundQuantile"]) finalConnectedBodyMergeBackgroundQuantile = node["finalConnectedBodyMergeBackgroundQuantile"].as<float>();
+        if (node["finalConnectedBodyMergeConnectivityRatio"]) finalConnectedBodyMergeConnectivityRatio = node["finalConnectedBodyMergeConnectivityRatio"].as<float>();
+        if (node["finalConnectedBodyMergeMinBridgeVoxels"]) finalConnectedBodyMergeMinBridgeVoxels = node["finalConnectedBodyMergeMinBridgeVoxels"].as<int>();
+        if (node["finalConnectedBodyMergeCentroidThresholdRatio"]) finalConnectedBodyMergeCentroidThresholdRatio = node["finalConnectedBodyMergeCentroidThresholdRatio"].as<float>();
+        if (node["finalConnectedBodyMergeMaxCenterMoveRadiusRatio"]) finalConnectedBodyMergeMaxCenterMoveRadiusRatio = node["finalConnectedBodyMergeMaxCenterMoveRadiusRatio"].as<float>();
         if (node["finalImageShapeRefineEnabled"]) finalImageShapeRefineEnabled = node["finalImageShapeRefineEnabled"].as<bool>();
         if (node["finalImageShapeOutputVoxelZScale"]) finalImageShapeOutputVoxelZScale = node["finalImageShapeOutputVoxelZScale"].as<float>();
         if (node["finalImageShapeMaskRadiusScale"]) finalImageShapeMaskRadiusScale = node["finalImageShapeMaskRadiusScale"].as<float>();
@@ -4130,9 +4204,19 @@ public:
         if (node["seededWatershedLowRescueMaxAdded"]) seededWatershedLowRescueMaxAdded = node["seededWatershedLowRescueMaxAdded"].as<int>();
         if (node["seededWatershedLowRescueMinBaseCells"]) seededWatershedLowRescueMinBaseCells = node["seededWatershedLowRescueMinBaseCells"].as<int>();
         if (node["seededWatershedLowRescueMaxBaseCells"]) seededWatershedLowRescueMaxBaseCells = node["seededWatershedLowRescueMaxBaseCells"].as<int>();
+        if (node["seededWatershedLowRescueClosePeakOverflowEnabled"]) seededWatershedLowRescueClosePeakOverflowEnabled = node["seededWatershedLowRescueClosePeakOverflowEnabled"].as<bool>();
+        if (node["seededWatershedLowRescueClosePeakOverflowMaxAdded"]) seededWatershedLowRescueClosePeakOverflowMaxAdded = node["seededWatershedLowRescueClosePeakOverflowMaxAdded"].as<int>();
+        if (node["seededWatershedLowRescueClosePeakOverflowMinDistance"]) seededWatershedLowRescueClosePeakOverflowMinDistance = node["seededWatershedLowRescueClosePeakOverflowMinDistance"].as<float>();
+        if (node["seededWatershedLowRescueClosePeakOverflowMaxDistance"]) seededWatershedLowRescueClosePeakOverflowMaxDistance = node["seededWatershedLowRescueClosePeakOverflowMaxDistance"].as<float>();
+        if (node["seededWatershedLowRescueClosePeakOverflowShallowPeakEnabled"]) seededWatershedLowRescueClosePeakOverflowShallowPeakEnabled = node["seededWatershedLowRescueClosePeakOverflowShallowPeakEnabled"].as<bool>();
+        if (node["seededWatershedLowRescueClosePeakOverflowMaxValleyRatio"]) seededWatershedLowRescueClosePeakOverflowMaxValleyRatio = node["seededWatershedLowRescueClosePeakOverflowMaxValleyRatio"].as<float>();
+        if (node["seededWatershedLowRescueClosePeakOverflowMinValleyDrop"]) seededWatershedLowRescueClosePeakOverflowMinValleyDrop = node["seededWatershedLowRescueClosePeakOverflowMinValleyDrop"].as<float>();
         if (node["finalDuplicateMergeDistance"]) finalDuplicateMergeDistance = node["finalDuplicateMergeDistance"].as<float>();
         if (node["finalMergeDistinctPeakGuardEnabled"]) finalMergeDistinctPeakGuardEnabled = node["finalMergeDistinctPeakGuardEnabled"].as<bool>();
         if (node["finalClusterCollapseDistinctPeakGuardEnabled"]) finalClusterCollapseDistinctPeakGuardEnabled = node["finalClusterCollapseDistinctPeakGuardEnabled"].as<bool>();
+        if (node["finalClusterCollapseShallowPeakGuardEnabled"]) finalClusterCollapseShallowPeakGuardEnabled = node["finalClusterCollapseShallowPeakGuardEnabled"].as<bool>();
+        if (node["finalClusterCollapseShallowPeakMinCenterDistance"]) finalClusterCollapseShallowPeakMinCenterDistance = node["finalClusterCollapseShallowPeakMinCenterDistance"].as<float>();
+        if (node["finalClusterCollapseShallowPeakMinPeakSeparation"]) finalClusterCollapseShallowPeakMinPeakSeparation = node["finalClusterCollapseShallowPeakMinPeakSeparation"].as<float>();
         if (node["finalMergeDistinctPeakUnclippedContrastEnabled"]) finalMergeDistinctPeakUnclippedContrastEnabled = node["finalMergeDistinctPeakUnclippedContrastEnabled"].as<bool>();
         if (node["finalMergeDistinctPeakSignalSigma"]) finalMergeDistinctPeakSignalSigma = node["finalMergeDistinctPeakSignalSigma"].as<float>();
         if (node["finalMergeDistinctPeakBackgroundSigma"]) finalMergeDistinctPeakBackgroundSigma = node["finalMergeDistinctPeakBackgroundSigma"].as<float>();
@@ -4312,6 +4396,8 @@ public:
         if (node["finalMutualEllipsoidDuplicateFilterMinCells"]) finalMutualEllipsoidDuplicateFilterMinCells = node["finalMutualEllipsoidDuplicateFilterMinCells"].as<int>();
         if (node["finalMutualEllipsoidDuplicateFilterMaxCells"]) finalMutualEllipsoidDuplicateFilterMaxCells = node["finalMutualEllipsoidDuplicateFilterMaxCells"].as<int>();
         if (node["finalMutualEllipsoidDuplicateMaxContainment"]) finalMutualEllipsoidDuplicateMaxContainment = node["finalMutualEllipsoidDuplicateMaxContainment"].as<float>();
+        if (node["finalMutualEllipsoidDuplicateDeepOverlapEnabled"]) finalMutualEllipsoidDuplicateDeepOverlapEnabled = node["finalMutualEllipsoidDuplicateDeepOverlapEnabled"].as<bool>();
+        if (node["finalMutualEllipsoidDuplicateDeepOverlapMaxDistanceRatio"]) finalMutualEllipsoidDuplicateDeepOverlapMaxDistanceRatio = node["finalMutualEllipsoidDuplicateDeepOverlapMaxDistanceRatio"].as<float>();
         if (node["finalMutualEllipsoidDuplicateOutputVoxelZScale"]) finalMutualEllipsoidDuplicateOutputVoxelZScale = node["finalMutualEllipsoidDuplicateOutputVoxelZScale"].as<float>();
         if (node["finalMutualEllipsoidDuplicateCompleteLinkEnabled"]) finalMutualEllipsoidDuplicateCompleteLinkEnabled = node["finalMutualEllipsoidDuplicateCompleteLinkEnabled"].as<bool>();
         if (node["finalMutualEllipsoidDuplicateRequireImageFitted"]) finalMutualEllipsoidDuplicateRequireImageFitted = node["finalMutualEllipsoidDuplicateRequireImageFitted"].as<bool>();
@@ -4319,6 +4405,8 @@ public:
         if (node["finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled"]) finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled = node["finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled"].as<bool>();
         if (node["finalMutualEllipsoidDuplicateUnclippedContrastEnabled"]) finalMutualEllipsoidDuplicateUnclippedContrastEnabled = node["finalMutualEllipsoidDuplicateUnclippedContrastEnabled"].as<bool>();
         if (node["finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled"]) finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled = node["finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled"].as<bool>();
+        if (node["finalMutualEllipsoidDuplicateDistinctPeakOwnEllipsoidTolerance"]) finalMutualEllipsoidDuplicateDistinctPeakOwnEllipsoidTolerance = node["finalMutualEllipsoidDuplicateDistinctPeakOwnEllipsoidTolerance"].as<float>();
+        if (node["finalMutualEllipsoidDuplicateDistinctPeakMaxCenterToPeakDistance"]) finalMutualEllipsoidDuplicateDistinctPeakMaxCenterToPeakDistance = node["finalMutualEllipsoidDuplicateDistinctPeakMaxCenterToPeakDistance"].as<float>();
         if (node["finalMutualEllipsoidDuplicateDistinctPeakMinSeparation"]) finalMutualEllipsoidDuplicateDistinctPeakMinSeparation = node["finalMutualEllipsoidDuplicateDistinctPeakMinSeparation"].as<float>();
         if (node["finalMutualEllipsoidDuplicateDistinctPeakMinBalance"]) finalMutualEllipsoidDuplicateDistinctPeakMinBalance = node["finalMutualEllipsoidDuplicateDistinctPeakMinBalance"].as<float>();
         if (node["finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio"]) finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio = node["finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio"].as<float>();
@@ -5561,6 +5649,13 @@ public:
         std::cout << "seededSplitMinScaledZSeparation: " << seededSplitMinScaledZSeparation << '\n';
         std::cout << "seededWatershedLowRescueMinBaseCells: " << seededWatershedLowRescueMinBaseCells << '\n';
         std::cout << "seededWatershedLowRescueMaxBaseCells: " << seededWatershedLowRescueMaxBaseCells << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakOverflowEnabled: " << seededWatershedLowRescueClosePeakOverflowEnabled << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakOverflowMaxAdded: " << seededWatershedLowRescueClosePeakOverflowMaxAdded << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakOverflowMinDistance: " << seededWatershedLowRescueClosePeakOverflowMinDistance << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakOverflowMaxDistance: " << seededWatershedLowRescueClosePeakOverflowMaxDistance << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakOverflowShallowPeakEnabled: " << seededWatershedLowRescueClosePeakOverflowShallowPeakEnabled << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakOverflowMaxValleyRatio: " << seededWatershedLowRescueClosePeakOverflowMaxValleyRatio << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakOverflowMinValleyDrop: " << seededWatershedLowRescueClosePeakOverflowMinValleyDrop << '\n';
         std::cout << "dedupDistance: " << dedupDistance << '\n';
         std::cout << "dedupRadiusScale: " << dedupRadiusScale << '\n';
         std::cout << "adaptiveDedupEnabled: " << adaptiveDedupEnabled << '\n';
@@ -5648,6 +5743,9 @@ public:
         std::cout << "finalClusterCentroidCollapseUseSignalWeights: " << finalClusterCentroidCollapseUseSignalWeights << '\n';
         std::cout << "finalMergeDistinctPeakGuardEnabled: " << finalMergeDistinctPeakGuardEnabled << '\n';
         std::cout << "finalClusterCollapseDistinctPeakGuardEnabled: " << finalClusterCollapseDistinctPeakGuardEnabled << '\n';
+        std::cout << "finalClusterCollapseShallowPeakGuardEnabled: " << finalClusterCollapseShallowPeakGuardEnabled << '\n';
+        std::cout << "finalClusterCollapseShallowPeakMinCenterDistance: " << finalClusterCollapseShallowPeakMinCenterDistance << '\n';
+        std::cout << "finalClusterCollapseShallowPeakMinPeakSeparation: " << finalClusterCollapseShallowPeakMinPeakSeparation << '\n';
         std::cout << "finalMergeDistinctPeakUnclippedContrastEnabled: " << finalMergeDistinctPeakUnclippedContrastEnabled << '\n';
         std::cout << "finalMergeDistinctPeakSignalSigma: " << finalMergeDistinctPeakSignalSigma << '\n';
         std::cout << "finalMergeDistinctPeakBackgroundSigma: " << finalMergeDistinctPeakBackgroundSigma << '\n';
@@ -5731,6 +5829,8 @@ public:
         std::cout << "finalMutualEllipsoidDuplicateFilterMinCells: " << finalMutualEllipsoidDuplicateFilterMinCells << '\n';
         std::cout << "finalMutualEllipsoidDuplicateFilterMaxCells: " << finalMutualEllipsoidDuplicateFilterMaxCells << '\n';
         std::cout << "finalMutualEllipsoidDuplicateMaxContainment: " << finalMutualEllipsoidDuplicateMaxContainment << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateDeepOverlapEnabled: " << finalMutualEllipsoidDuplicateDeepOverlapEnabled << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateDeepOverlapMaxDistanceRatio: " << finalMutualEllipsoidDuplicateDeepOverlapMaxDistanceRatio << '\n';
         std::cout << "finalMutualEllipsoidDuplicateOutputVoxelZScale: " << finalMutualEllipsoidDuplicateOutputVoxelZScale << '\n';
         std::cout << "finalMutualEllipsoidDuplicateCompleteLinkEnabled: " << finalMutualEllipsoidDuplicateCompleteLinkEnabled << '\n';
         std::cout << "finalMutualEllipsoidDuplicateRequireImageFitted: " << finalMutualEllipsoidDuplicateRequireImageFitted << '\n';
@@ -5738,6 +5838,8 @@ public:
         std::cout << "finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled: " << finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled << '\n';
         std::cout << "finalMutualEllipsoidDuplicateUnclippedContrastEnabled: " << finalMutualEllipsoidDuplicateUnclippedContrastEnabled << '\n';
         std::cout << "finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled: " << finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateDistinctPeakOwnEllipsoidTolerance: " << finalMutualEllipsoidDuplicateDistinctPeakOwnEllipsoidTolerance << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateDistinctPeakMaxCenterToPeakDistance: " << finalMutualEllipsoidDuplicateDistinctPeakMaxCenterToPeakDistance << '\n';
         std::cout << "finalMutualEllipsoidDuplicateDistinctPeakMinSeparation: " << finalMutualEllipsoidDuplicateDistinctPeakMinSeparation << '\n';
         std::cout << "finalMutualEllipsoidDuplicateDistinctPeakMinBalance: " << finalMutualEllipsoidDuplicateDistinctPeakMinBalance << '\n';
         std::cout << "finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio: " << finalMutualEllipsoidDuplicateDistinctPeakMaxValleyRatio << '\n';
@@ -5800,6 +5902,20 @@ public:
         std::cout << "signalDensityDenseFinalMutualEllipsoidDuplicateMaxContainment: " << signalDensityDenseFinalMutualEllipsoidDuplicateMaxContainment << '\n';
         std::cout << "signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend: " << signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend << '\n';
         std::cout << "signalDensityEnableFinalDominatedDuplicateFilterAtBlend: " << signalDensityEnableFinalDominatedDuplicateFilterAtBlend << '\n';
+        std::cout << "signalDensityDisableFinalMutualEllipsoidDeepOverlapAtBlend: " << signalDensityDisableFinalMutualEllipsoidDeepOverlapAtBlend << '\n';
+        std::cout << "finalConnectedBodyMergeEnabled: " << finalConnectedBodyMergeEnabled << '\n';
+        std::cout << "finalConnectedBodyMergeDiagnosticOnly: " << finalConnectedBodyMergeDiagnosticOnly << '\n';
+        std::cout << "finalConnectedBodyMergeMaxLowDensityFractionRatio: " << finalConnectedBodyMergeMaxLowDensityFractionRatio << '\n';
+        std::cout << "finalConnectedBodyMergeMaxCenterDistanceRatio: " << finalConnectedBodyMergeMaxCenterDistanceRatio << '\n';
+        std::cout << "finalConnectedBodyMergeMaxDirectionalDistanceRatio: " << finalConnectedBodyMergeMaxDirectionalDistanceRatio << '\n';
+        std::cout << "finalConnectedBodyMergePeakOwnershipTolerance: " << finalConnectedBodyMergePeakOwnershipTolerance << '\n';
+        std::cout << "finalConnectedBodyMergeSignalSigmaXY: " << finalConnectedBodyMergeSignalSigmaXY << '\n';
+        std::cout << "finalConnectedBodyMergeSignalSigmaZ: " << finalConnectedBodyMergeSignalSigmaZ << '\n';
+        std::cout << "finalConnectedBodyMergeBackgroundQuantile: " << finalConnectedBodyMergeBackgroundQuantile << '\n';
+        std::cout << "finalConnectedBodyMergeConnectivityRatio: " << finalConnectedBodyMergeConnectivityRatio << '\n';
+        std::cout << "finalConnectedBodyMergeMinBridgeVoxels: " << finalConnectedBodyMergeMinBridgeVoxels << '\n';
+        std::cout << "finalConnectedBodyMergeCentroidThresholdRatio: " << finalConnectedBodyMergeCentroidThresholdRatio << '\n';
+        std::cout << "finalConnectedBodyMergeMaxCenterMoveRadiusRatio: " << finalConnectedBodyMergeMaxCenterMoveRadiusRatio << '\n';
         std::cout << "finalImageShapeRefineEnabled: " << finalImageShapeRefineEnabled << '\n';
         std::cout << "finalImageShapeOutputVoxelZScale: " << finalImageShapeOutputVoxelZScale << '\n';
         std::cout << "finalImageShapeThresholdQuantile: " << finalImageShapeThresholdQuantile << '\n';

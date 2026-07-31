@@ -22,6 +22,11 @@ def frame_from_manual_path(path: Path) -> int:
     frame_match = re.search(r"frame(\d+)", path.stem, re.IGNORECASE)
     if frame_match:
         return int(frame_match.group(1))
+    leading_match = re.match(r"(\d+)(?:_|$)", path.stem)
+    if leading_match:
+        # Manual review files created before the Initial_NNN convention keep
+        # the frame number at the beginning of the file name.
+        return int(leading_match.group(1))
     raise ValueError(f"Cannot read frame number from {path}")
 
 
@@ -291,14 +296,37 @@ def main() -> int:
         ),
     )
     parser.add_argument("--details", action="store_true")
+    parser.add_argument(
+        "--expected-frames",
+        default="",
+        help=(
+            "Comma separated frame numbers that must have both a manual CSV "
+            "and a saved detection CSV. Missing frames make validation fail."
+        ),
+    )
     args = parser.parse_args()
+
+    expected_frames = {
+        int(value.strip())
+        for value in args.expected_frames.split(",")
+        if value.strip()
+    }
+    manual_by_frame: dict[int, Path] = {}
+    for manual_path in sorted(args.human_dir.glob("*.csv")):
+        frame = frame_from_manual_path(manual_path)
+        if frame in manual_by_frame:
+            raise ValueError(
+                f"Duplicate manual frame {frame}: "
+                f"{manual_by_frame[frame]} and {manual_path}"
+            )
+        manual_by_frame[frame] = manual_path
 
     total_missing = 0
     total_extra = 0
     total_manual = 0
     tested_frames = 0
-    for manual_path in sorted(args.human_dir.glob("*.csv")):
-        frame = frame_from_manual_path(manual_path)
+    validated_frames: set[int] = set()
+    for frame, manual_path in sorted(manual_by_frame.items()):
         detection_path = (
             args.output_root
             / f"{args.output_prefix}_f{frame:03d}"
@@ -319,11 +347,22 @@ def main() -> int:
         total_extra += extra
         total_manual += manual_count
         tested_frames += 1
+        validated_frames.add(frame)
+    missing_expected_frames = sorted(expected_frames - validated_frames)
+    if missing_expected_frames:
+        print(
+            "missing_output_frames="
+            + ",".join(f"{frame:03d}" for frame in missing_expected_frames)
+        )
     print(
         f"summary frames={tested_frames} gt={total_manual} "
         f"missing={total_missing} extra={total_extra} threshold={args.threshold:g}"
     )
-    return 0 if tested_frames > 0 and total_missing == 0 else 1
+    return 0 if (
+        tested_frames > 0
+        and total_missing == 0
+        and not missing_expected_frames
+    ) else 1
 
 
 if __name__ == "__main__":

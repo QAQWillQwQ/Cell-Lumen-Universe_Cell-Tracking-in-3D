@@ -1,6 +1,0 @@
-# Dense-frame distinct-peak guard experiment derived from v092.
-base_config: ../03_frame149_late_density_sequential/POS1_v092_dynamic_density_late_profile_20260729.yaml
-
-cell_lumen:
-  finalMergeDistinctPeakMaxValleyRatio: 0.90
-  finalMergeDistinctPeakMinValleyDrop: 0.01
