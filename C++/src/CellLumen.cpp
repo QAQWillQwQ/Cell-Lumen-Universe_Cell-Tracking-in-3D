@@ -10,6 +10,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <fstream>
+#include <functional>
 #include <iomanip>
 #include <limits>
 #include <map>
@@ -51,6 +52,88 @@ bool detectedCellCenterYxzLess(const CellLumen::DetectedCell &lhs,
                                const CellLumen::DetectedCell &rhs)
 {
     return centerYxzLess(lhs.centerScaled, rhs.centerScaled);
+}
+
+cv::Matx33d cellLumenEulerZYXToRotation(double thetaX,
+                                        double thetaY,
+                                        double thetaZ)
+{
+    const double cx = std::cos(thetaX);
+    const double sx = std::sin(thetaX);
+    const double cy = std::cos(thetaY);
+    const double sy = std::sin(thetaY);
+    const double cz = std::cos(thetaZ);
+    const double sz = std::sin(thetaZ);
+
+    // Keep the same world-from-local convention as Ellipsoid: R=Rz*Ry*Rx.
+    return cv::Matx33d(
+        cz * cy,
+        cz * sy * sx - sz * cx,
+        cz * sy * cx + sz * sx,
+        sz * cy,
+        sz * sy * sx + cz * cx,
+        sz * sy * cx - cz * sx,
+        -sy,
+        cy * sx,
+        cy * cx);
+}
+
+void cellLumenRotationToEulerZYX(const cv::Matx33d &rotation,
+                                 float &thetaX,
+                                 float &thetaY,
+                                 float &thetaZ)
+{
+    const double sinY = std::clamp(-rotation(2, 0), -1.0, 1.0);
+    const double y = std::asin(sinY);
+    const double cosY = std::cos(y);
+    double x = 0.0;
+    double z = 0.0;
+    if (std::abs(cosY) > 1.0e-6)
+    {
+        x = std::atan2(rotation(2, 1), rotation(2, 2));
+        z = std::atan2(rotation(1, 0), rotation(0, 0));
+    }
+    else
+    {
+        x = std::atan2(-rotation(1, 2), rotation(1, 1));
+    }
+    thetaX = static_cast<float>(x);
+    thetaY = static_cast<float>(y);
+    thetaZ = static_cast<float>(z);
+}
+
+cv::Vec3d cellLumenDirectionInLocalAxes(
+    const CellLumen::DetectedCell &cell,
+    const cv::Point3f &worldDirection)
+{
+    // Keep the historical axis-aligned calculation exact for every existing
+    // YAML. Rotation is populated only by the default-off stable-support PCA
+    // path, so the matrix multiply is unnecessary in the common zero case.
+    if (cell.thetaX == 0.0f &&
+        cell.thetaY == 0.0f &&
+        cell.thetaZ == 0.0f)
+    {
+        return cv::Vec3d(
+            static_cast<double>(worldDirection.x),
+            static_cast<double>(worldDirection.y),
+            static_cast<double>(worldDirection.z));
+    }
+    const cv::Matx33d rotation = cellLumenEulerZYXToRotation(
+        cell.thetaX, cell.thetaY, cell.thetaZ);
+    return rotation.t() * cv::Vec3d(
+        static_cast<double>(worldDirection.x),
+        static_cast<double>(worldDirection.y),
+        static_cast<double>(worldDirection.z));
+}
+
+double cellLumenAbsoluteAxisDot(const cv::Matx33d &lhs,
+                                const cv::Matx33d &rhs,
+                                int axis)
+{
+    return std::abs(
+        lhs(0, axis) * rhs(0, axis) +
+        lhs(1, axis) * rhs(1, axis) +
+        lhs(2, axis) * rhs(2, axis));
 }
 
 std::vector<float> collectSampledValues(const std::vector<cv::Mat> &volume)
@@ -8280,7 +8363,9 @@ std::vector<CellLumen::DetectedCell> CellLumen::mergeFinalAxialDuplicateCandidat
 
 void CellLumen::refineFinalCellShapesFromImage(
     const std::vector<cv::Mat> &volume,
-    std::vector<DetectedCell> &cells) const
+    std::vector<DetectedCell> &cells,
+    bool onlyUnfittedCells,
+    bool forceLegacyMode) const
 {
     if (!config.cellLumen.finalImageShapeRefineEnabled ||
         volume.empty() ||
@@ -8316,6 +8401,124 @@ void CellLumen::refineFinalCellShapesFromImage(
     const float maxRadiusRatio = std::max(
         minRadiusRatio,
         config.cellLumen.finalImageShapeMaxRadiusRatio);
+    const bool stableConnectedSupportEnabled =
+        config.cellLumen.finalImageShapeStableConnectedSupportEnabled &&
+        !forceLegacyMode;
+    const bool stableSupportPcaEnabled =
+        stableConnectedSupportEnabled &&
+        config.cellLumen.finalImageShapeStableSupportPcaEnabled;
+    const bool pcaDiagnosticsEnabled =
+        stableSupportPcaEnabled &&
+        config.cellLumen.finalImageShapePcaDiagnosticsEnabled;
+    const float pcaMinAdjacentEigenGapFraction = clampf(
+        config.cellLumen.finalImageShapePcaMinAdjacentEigenGapFraction,
+        0.0f,
+        0.999f);
+    const float pcaMinStableAxisDot = clampf(
+        config.cellLumen.finalImageShapePcaMinStableAxisDot,
+        0.0f,
+        1.0f);
+    const bool supportLevelDiagnosticsEnabled =
+        stableConnectedSupportEnabled &&
+        config.cellLumen.finalImageShapeSupportLevelDiagnosticsEnabled;
+    const bool relativeSeedContrastEnabled =
+        stableConnectedSupportEnabled &&
+        config.cellLumen.finalImageShapeSupportRelativeSeedContrastEnabled;
+    const float relativeSeedContrastFraction = clampf(
+        config.cellLumen.finalImageShapeSupportRelativeSeedContrastFraction,
+        0.0f,
+        1.0f);
+    const float supportMaskRadiusScale = std::max(
+        0.10f,
+        config.cellLumen.finalImageShapeSupportMaskRadiusScale);
+    const int supportMinVoxels = std::max(
+        3,
+        config.cellLumen.finalImageShapeSupportMinVoxels);
+    const float supportMinRadiusRatio = std::max(
+        0.01f,
+        config.cellLumen.finalImageShapeSupportMinRadiusRatio);
+    const float supportMaxRadiusRatio = std::max(
+        supportMinRadiusRatio,
+        config.cellLumen.finalImageShapeSupportMaxRadiusRatio);
+    const float supportShellInnerRatio = clampf(
+        config.cellLumen.finalImageShapeSupportShellInnerRadiusRatio,
+        0.10f,
+        0.98f);
+    const float supportSeedRadiusRatio = clampf(
+        config.cellLumen.finalImageShapeSupportSeedRadiusRatio,
+        0.01f,
+        1.0f);
+    const float supportMinNoiseMultiplier = std::max(
+        0.0f,
+        config.cellLumen.finalImageShapeSupportMinNoiseMultiplier);
+    const float supportMaxNoiseMultiplier = std::max(
+        supportMinNoiseMultiplier,
+        config.cellLumen.finalImageShapeSupportMaxNoiseMultiplier);
+    const int supportThresholdSteps = std::max(
+        2,
+        config.cellLumen.finalImageShapeSupportThresholdSteps);
+    const int pcaMinStableLevels = std::clamp(
+        config.cellLumen.finalImageShapePcaMinStableLevels,
+        2,
+        supportThresholdSteps);
+    const float supportMinLargestFraction = clampf(
+        config.cellLumen.finalImageShapeSupportMinLargestComponentFraction,
+        0.01f,
+        1.0f);
+    const float supportBoundaryMarginRatio = clampf(
+        config.cellLumen.finalImageShapeSupportBoundaryMarginRatio,
+        0.0f,
+        0.50f);
+    const float supportMaxBoundaryFraction = clampf(
+        config.cellLumen.finalImageShapeSupportMaxBoundaryFraction,
+        0.0f,
+        1.0f);
+    const float supportMaxStableAxisChange = std::max(
+        0.0f,
+        config.cellLumen.finalImageShapeSupportMaxStableAxisChange);
+    const int supportMinStableLevels = std::clamp(
+        config.cellLumen.finalImageShapeSupportMinStableLevels,
+        2,
+        supportThresholdSteps);
+    const float supportMaxCentroidShiftRadiusRatio = std::max(
+        0.0f,
+        config.cellLumen.finalImageShapeSupportMaxCentroidShiftRadiusRatio);
+    const float supportRadiusSigmaScale = std::max(
+        0.10f,
+        config.cellLumen.finalImageShapeSupportRadiusSigmaScale);
+    const float supportApertureExpansionRatio = std::max(
+        1.0f,
+        config.cellLumen.finalImageShapeSupportApertureExpansionRatio);
+    const int supportMaxApertureRetries = std::max(
+        0,
+        config.cellLumen.finalImageShapeSupportMaxApertureRetries);
+    const bool neighborConstraintEnabled =
+        config.cellLumen.finalImageShapeNeighborConstraintEnabled &&
+        !forceLegacyMode;
+    const float neighborAllowedOverlapFraction = clampf(
+        config.cellLumen.finalImageShapeNeighborAllowedOverlapFraction,
+        0.0f,
+        0.95f);
+    const float neighborMinUniformScale = clampf(
+        config.cellLumen.finalImageShapeNeighborMinUniformScale,
+        0.01f,
+        1.0f);
+    const bool neighborVolumeRetentionGuardEnabled =
+        neighborConstraintEnabled &&
+        config.cellLumen.finalImageShapeNeighborVolumeRetentionGuardEnabled;
+    const float neighborMinVolumeRetentionFraction = clampf(
+        config.cellLumen.finalImageShapeNeighborMinVolumeRetentionFraction,
+        0.01f,
+        1.0f);
+    const bool directionalNeighborConstraintEnabled =
+        neighborConstraintEnabled &&
+        config.cellLumen.finalImageShapeDirectionalNeighborConstraintEnabled;
+    const int directionalNeighborMaxIterations = std::max(
+        1,
+        config.cellLumen.finalImageShapeDirectionalNeighborMaxIterations);
+    const float directionalNeighborTolerance = std::max(
+        1.0e-7f,
+        config.cellLumen.finalImageShapeDirectionalNeighborTolerance);
 
     std::vector<cv::Point3f> shapeCenters;
     shapeCenters.reserve(cells.size());
@@ -8333,174 +8536,1294 @@ void CellLumen::refineFinalCellShapesFromImage(
         float y = 0.0f;
         float z = 0.0f;
         float value = 0.0f;
+        float centerDistanceSq = 0.0f;
+        int gridX = 0;
+        int gridY = 0;
+        int gridZ = 0;
     };
 
     int fittedCells = 0;
     int fallbackCells = 0;
+    int preservedFittedCells = 0;
+    int stableSupportFittedCells = 0;
+    int stableSupportFallbackCells = 0;
+    int stableSupportBoundaryRejectedCells = 0;
+    int pcaAcceptedCells = 0;
+    int pcaRejectedCells = 0;
     std::vector<float> volumeRatios;
     volumeRatios.reserve(cells.size());
+    std::vector<bool> fittedThisCall(cells.size(), false);
+    std::vector<float> oldVolumeProducts(cells.size(), 0.0f);
     for (size_t cellIndex = 0; cellIndex < cells.size(); ++cellIndex)
     {
         DetectedCell &cell = cells[cellIndex];
+        // A connected-body merge marks only its newly created representative
+        // as unfitted. Repeating the covariance fit on every untouched cell
+        // makes the fit non-idempotent because the second aperture is derived
+        // from already shrunken axes. This opt-in mode preserves the first fit
+        // and measures only the cells whose center or membership really changed.
+        if (onlyUnfittedCells && cell.finalImageShapeFitted)
+        {
+            ++preservedFittedCells;
+            continue;
+        }
         cell.finalImageShapeFitted = false;
         const float oldA = std::max(0.01f, cell.majorRadius);
         const float oldB = std::max(0.01f, cell.bRadius);
         const float oldC = std::max(0.01f, cell.minorRadius);
-        const float maskRadius = maskRadiusScale * std::max({oldA, oldB, oldC});
-        const float maskRadiusSq = maskRadius * maskRadius;
+        oldVolumeProducts[cellIndex] = oldA * oldB * oldC;
+        const float legacyBaseMaskRadius =
+            maskRadiusScale * std::max({oldA, oldB, oldC});
+        const float supportBaseMaskRadius =
+            supportMaskRadiusScale * std::max({oldA, oldB, oldC});
+        const float baseMaskRadius = stableConnectedSupportEnabled
+            ? supportBaseMaskRadius
+            : legacyBaseMaskRadius;
         const cv::Point3f center = shapeCenters[cellIndex];
-
-        std::vector<size_t> nearbyCenters;
-        nearbyCenters.reserve(16);
-        const float neighborLimitSq = 4.0f * maskRadiusSq;
-        for (size_t otherIndex = 0; otherIndex < shapeCenters.size(); ++otherIndex)
-        {
-            if (otherIndex != cellIndex &&
-                squaredDistance(center, shapeCenters[otherIndex]) <= neighborLimitSq)
-            {
-                nearbyCenters.push_back(otherIndex);
-            }
-        }
-
-        const int x0 = std::max(0, static_cast<int>(std::floor(center.x - maskRadius)));
-        const int x1 = std::min(
-            volume.front().cols - 1,
-            static_cast<int>(std::ceil(center.x + maskRadius)));
-        const int y0 = std::max(0, static_cast<int>(std::floor(center.y - maskRadius)));
-        const int y1 = std::min(
-            volume.front().rows - 1,
-            static_cast<int>(std::ceil(center.y + maskRadius)));
-        const int z0 = std::max(
-            0,
-            static_cast<int>(std::floor((center.z - maskRadius) / outputZScale)));
-        const int z1 = std::min(
-            static_cast<int>(volume.size()) - 1,
-            static_cast<int>(std::ceil((center.z + maskRadius) / outputZScale)));
-
         std::vector<ShapeSample> samples;
-        samples.reserve(static_cast<size_t>(
-            std::max(0, x1 - x0 + 1) *
-            std::max(0, y1 - y0 + 1) *
-            std::max(0, z1 - z0 + 1)));
-        for (int z = z0; z <= z1; ++z)
-        {
-            const cv::Mat &slice = volume[static_cast<size_t>(z)];
-            const float physicalZ = static_cast<float>(z) * outputZScale;
-            for (int y = y0; y <= y1; ++y)
+        int gridSizeX = 0;
+        int gridSizeY = 0;
+        int gridSizeZ = 0;
+        bool gridClippedXLow = false;
+        bool gridClippedXHigh = false;
+        bool gridClippedYLow = false;
+        bool gridClippedYHigh = false;
+        bool gridClippedZLow = false;
+        bool gridClippedZHigh = false;
+
+        const auto collectOwnedSamples = [&](float maskRadius) {
+            const float maskRadiusSq = maskRadius * maskRadius;
+            gridClippedXLow = center.x - maskRadius < 0.0f;
+            gridClippedXHigh = center.x + maskRadius >
+                static_cast<float>(volume.front().cols - 1);
+            gridClippedYLow = center.y - maskRadius < 0.0f;
+            gridClippedYHigh = center.y + maskRadius >
+                static_cast<float>(volume.front().rows - 1);
+            gridClippedZLow = center.z - maskRadius < 0.0f;
+            gridClippedZHigh = center.z + maskRadius >
+                static_cast<float>(volume.size() - 1) * outputZScale;
+            std::vector<size_t> nearbyCenters;
+            nearbyCenters.reserve(16);
+            const float neighborLimitSq = 4.0f * maskRadiusSq;
+            for (size_t otherIndex = 0; otherIndex < shapeCenters.size(); ++otherIndex)
             {
-                const float *row = slice.ptr<float>(y);
-                for (int x = x0; x <= x1; ++x)
+                if (otherIndex != cellIndex &&
+                    squaredDistance(center, shapeCenters[otherIndex]) <= neighborLimitSq)
                 {
-                    const cv::Point3f point(
-                        static_cast<float>(x),
-                        static_cast<float>(y),
-                        physicalZ);
-                    const float ownDistanceSq = squaredDistance(point, center);
-                    if (ownDistanceSq > maskRadiusSq)
+                    nearbyCenters.push_back(otherIndex);
+                }
+            }
+
+            const int x0 = std::max(
+                0, static_cast<int>(std::floor(center.x - maskRadius)));
+            const int x1 = std::min(
+                volume.front().cols - 1,
+                static_cast<int>(std::ceil(center.x + maskRadius)));
+            const int y0 = std::max(
+                0, static_cast<int>(std::floor(center.y - maskRadius)));
+            const int y1 = std::min(
+                volume.front().rows - 1,
+                static_cast<int>(std::ceil(center.y + maskRadius)));
+            const int z0 = std::max(
+                0,
+                static_cast<int>(std::floor((center.z - maskRadius) / outputZScale)));
+            const int z1 = std::min(
+                static_cast<int>(volume.size()) - 1,
+                static_cast<int>(std::ceil((center.z + maskRadius) / outputZScale)));
+
+            gridSizeX = std::max(0, x1 - x0 + 1);
+            gridSizeY = std::max(0, y1 - y0 + 1);
+            gridSizeZ = std::max(0, z1 - z0 + 1);
+            samples.clear();
+            samples.reserve(static_cast<size_t>(gridSizeX) *
+                            static_cast<size_t>(gridSizeY) *
+                            static_cast<size_t>(gridSizeZ));
+            for (int z = z0; z <= z1; ++z)
+            {
+                const cv::Mat &slice = volume[static_cast<size_t>(z)];
+                const float physicalZ = static_cast<float>(z) * outputZScale;
+                for (int y = y0; y <= y1; ++y)
+                {
+                    const float *row = slice.ptr<float>(y);
+                    for (int x = x0; x <= x1; ++x)
+                    {
+                        const cv::Point3f point(
+                            static_cast<float>(x),
+                            static_cast<float>(y),
+                            physicalZ);
+                        const float ownDistanceSq = squaredDistance(point, center);
+                        if (ownDistanceSq > maskRadiusSq)
+                        {
+                            continue;
+                        }
+
+                        bool owned = true;
+                        for (size_t otherIndex : nearbyCenters)
+                        {
+                            const float otherDistanceSq = squaredDistance(
+                                point, shapeCenters[otherIndex]);
+                            if (otherDistanceSq + 1e-5f < ownDistanceSq ||
+                                (std::abs(otherDistanceSq - ownDistanceSq) <= 1e-5f &&
+                                 otherIndex < cellIndex))
+                            {
+                                owned = false;
+                                break;
+                            }
+                        }
+                        const float value = row[x];
+                        if (owned && std::isfinite(value))
+                        {
+                            samples.push_back({point.x,
+                                               point.y,
+                                               point.z,
+                                               value,
+                                               ownDistanceSq,
+                                               x - x0,
+                                               y - y0,
+                                               z - z0});
+                        }
+                    }
+                }
+            }
+        };
+
+        // This lambda deliberately preserves the historical percentile and
+        // intensity-weighted covariance calculation. It is the complete path
+        // while the new switch is false and the safe fallback when normalized
+        // connected support has no stable boundary.
+        const auto fitLegacyCovariance = [&](float &fittedA,
+                                             float &fittedB,
+                                             float &fittedC) {
+            if (static_cast<int>(samples.size()) < minVoxels)
+            {
+                return false;
+            }
+            std::vector<float> intensities;
+            intensities.reserve(samples.size());
+            for (const ShapeSample &sample : samples)
+            {
+                intensities.push_back(sample.value);
+            }
+            const float localThreshold = percentileFromValues(
+                std::move(intensities), thresholdQuantile);
+
+            double weightSum = 0.0;
+            double weightedX = 0.0;
+            double weightedY = 0.0;
+            double weightedZ = 0.0;
+            int supportVoxels = 0;
+            for (const ShapeSample &sample : samples)
+            {
+                const float excess = std::max(0.0f, sample.value - localThreshold);
+                if (excess <= 0.0f)
+                {
+                    continue;
+                }
+                const double weight = std::abs(weightExponent - 1.0f) < 1e-5f
+                    ? static_cast<double>(excess)
+                    : std::pow(static_cast<double>(excess),
+                               static_cast<double>(weightExponent));
+                weightSum += weight;
+                weightedX += weight * static_cast<double>(sample.x);
+                weightedY += weight * static_cast<double>(sample.y);
+                weightedZ += weight * static_cast<double>(sample.z);
+                ++supportVoxels;
+            }
+            if (supportVoxels < minVoxels || weightSum <= 1e-8)
+            {
+                return false;
+            }
+
+            const double meanX = weightedX / weightSum;
+            const double meanY = weightedY / weightSum;
+            const double meanZ = weightedZ / weightSum;
+            double varianceX = 0.0;
+            double varianceY = 0.0;
+            double varianceZ = 0.0;
+            for (const ShapeSample &sample : samples)
+            {
+                const float excess = std::max(0.0f, sample.value - localThreshold);
+                if (excess <= 0.0f)
+                {
+                    continue;
+                }
+                const double weight = std::abs(weightExponent - 1.0f) < 1e-5f
+                    ? static_cast<double>(excess)
+                    : std::pow(static_cast<double>(excess),
+                               static_cast<double>(weightExponent));
+                const double dx = static_cast<double>(sample.x) - meanX;
+                const double dy = static_cast<double>(sample.y) - meanY;
+                const double dz = static_cast<double>(sample.z) - meanZ;
+                varianceX += weight * dx * dx;
+                varianceY += weight * dy * dy;
+                varianceZ += weight * dz * dz;
+            }
+
+            fittedA = radiusSigmaScale * static_cast<float>(
+                std::sqrt(std::max(0.0, varianceX / weightSum)));
+            fittedB = radiusSigmaScale * static_cast<float>(
+                std::sqrt(std::max(0.0, varianceY / weightSum)));
+            fittedC = radiusSigmaScale * static_cast<float>(
+                std::sqrt(std::max(0.0, varianceZ / weightSum)));
+            return std::isfinite(fittedA) &&
+                   std::isfinite(fittedB) &&
+                   std::isfinite(fittedC);
+        };
+
+        float fittedA = 0.0f;
+        float fittedB = 0.0f;
+        float fittedC = 0.0f;
+        bool fitAvailable = false;
+        bool usedStableSupport = false;
+        bool boundaryRejectedForCell = false;
+        int acceptedSupportLevel = -1;
+        int acceptedSupportVoxels = 0;
+        float acceptedNoiseMultiplier = 0.0f;
+        float acceptedSeedNoiseRatio =
+            std::numeric_limits<float>::quiet_NaN();
+        float acceptedTargetNoiseMultiplier =
+            std::numeric_limits<float>::quiet_NaN();
+        int acceptedApertureAttempt = 0;
+        bool pcaAcceptedForCell = false;
+        float acceptedPcaGap01 = 0.0f;
+        float acceptedPcaGap12 = 0.0f;
+        float acceptedPcaMinAxisDot = 0.0f;
+        int acceptedPcaStableLevels = 0;
+        cv::Matx33d acceptedPcaRotation = cv::Matx33d::eye();
+
+        if (stableConnectedSupportEnabled)
+        {
+            struct SupportLevelFit
+            {
+                bool valid = false;
+                float noiseMultiplier = 0.0f;
+                float radiusA = 0.0f;
+                float radiusB = 0.0f;
+                float radiusC = 0.0f;
+                // The legacy stable-run selector continues to use the three
+                // world-axis radii above. Full covariance is recorded beside
+                // it only for the default-off PCA decision, so support choice
+                // remains byte compatible when PCA is disabled.
+                bool pcaValid = false;
+                cv::Vec3d pcaEigenvalues{0.0, 0.0, 0.0};
+                cv::Matx33d pcaRotation = cv::Matx33d::eye();
+                float centroidX = 0.0f;
+                float centroidY = 0.0f;
+                float centroidZ = 0.0f;
+                float centroidShift = 0.0f;
+                float diagnosticRadiusA =
+                    std::numeric_limits<float>::quiet_NaN();
+                float diagnosticRadiusB =
+                    std::numeric_limits<float>::quiet_NaN();
+                float diagnosticRadiusC =
+                    std::numeric_limits<float>::quiet_NaN();
+                float diagnosticCentroidShift =
+                    std::numeric_limits<float>::quiet_NaN();
+                float diagnosticCentroidX =
+                    std::numeric_limits<float>::quiet_NaN();
+                float diagnosticCentroidY =
+                    std::numeric_limits<float>::quiet_NaN();
+                float diagnosticCentroidZ =
+                    std::numeric_limits<float>::quiet_NaN();
+                float diagnosticBoundaryFraction =
+                    std::numeric_limits<float>::quiet_NaN();
+                float diagnosticBoundaryGradientMedian =
+                    std::numeric_limits<float>::quiet_NaN();
+                float diagnosticBoundaryGradientNoiseRatio =
+                    std::numeric_limits<float>::quiet_NaN();
+                int voxels = 0;
+            };
+
+            for (int apertureAttempt = 0;
+                 apertureAttempt <= supportMaxApertureRetries;
+                 ++apertureAttempt)
+            {
+                const float apertureScale = std::pow(
+                    supportApertureExpansionRatio,
+                    static_cast<float>(apertureAttempt));
+                const float maskRadius = baseMaskRadius * apertureScale;
+                collectOwnedSamples(maskRadius);
+                if (static_cast<int>(samples.size()) < supportMinVoxels)
+                {
+                    if (apertureAttempt < supportMaxApertureRetries)
+                    {
+                        continue;
+                    }
+                    break;
+                }
+
+                std::vector<float> shellValues;
+                const float shellInnerRadiusSq =
+                    supportShellInnerRatio * supportShellInnerRatio *
+                    maskRadius * maskRadius;
+                for (const ShapeSample &sample : samples)
+                {
+                    if (sample.centerDistanceSq >= shellInnerRadiusSq)
+                    {
+                        shellValues.push_back(sample.value);
+                    }
+                }
+                if (shellValues.size() < 16)
+                {
+                    if (apertureAttempt < supportMaxApertureRetries)
+                    {
+                        continue;
+                    }
+                    break;
+                }
+
+                const float localBackground = percentileFromValues(shellValues, 0.50f);
+                std::vector<float> absoluteDeviations;
+                absoluteDeviations.reserve(shellValues.size());
+                for (float value : shellValues)
+                {
+                    absoluteDeviations.push_back(std::abs(value - localBackground));
+                }
+                const float madNoise = 1.4826f * percentileFromValues(
+                    std::move(absoluteDeviations), 0.50f);
+                const float q1 = percentileFromValues(shellValues, 0.25f);
+                const float q3 = percentileFromValues(std::move(shellValues), 0.75f);
+                const float iqrNoise = std::max(0.0f, q3 - q1) / 1.349f;
+                // MAD is stable for a clean shell while IQR is safer when a
+                // cell edge contaminates part of it. Taking the larger robust
+                // estimate avoids turning a tiny nonzero MAD into an overly
+                // permissive threshold.
+                const float localNoise = std::max(madNoise, iqrNoise);
+                if (!std::isfinite(localNoise) || localNoise <= 1.0e-7f)
+                {
+                    if (apertureAttempt < supportMaxApertureRetries)
+                    {
+                        continue;
+                    }
+                    break;
+                }
+
+                const size_t gridVoxelCount =
+                    static_cast<size_t>(gridSizeX) *
+                    static_cast<size_t>(gridSizeY) *
+                    static_cast<size_t>(gridSizeZ);
+                std::vector<int> sampleAtGrid(gridVoxelCount, -1);
+                const auto flatGridIndex = [&](int gx, int gy, int gz) {
+                    return (static_cast<size_t>(gz) *
+                                static_cast<size_t>(gridSizeY) +
+                            static_cast<size_t>(gy)) *
+                                static_cast<size_t>(gridSizeX) +
+                            static_cast<size_t>(gx);
+                };
+                for (size_t sampleIndex = 0; sampleIndex < samples.size(); ++sampleIndex)
+                {
+                    const ShapeSample &sample = samples[sampleIndex];
+                    sampleAtGrid[flatGridIndex(
+                        sample.gridX, sample.gridY, sample.gridZ)] =
+                        static_cast<int>(sampleIndex);
+                }
+
+                const float seedRadiusSq =
+                    supportSeedRadiusRatio * supportSeedRadiusRatio *
+                    maskRadius * maskRadius;
+                int seedSampleIndex = -1;
+                for (size_t sampleIndex = 0; sampleIndex < samples.size(); ++sampleIndex)
+                {
+                    const ShapeSample &sample = samples[sampleIndex];
+                    if (sample.centerDistanceSq > seedRadiusSq)
+                    {
+                        continue;
+                    }
+                    if (seedSampleIndex < 0 ||
+                        sample.value > samples[static_cast<size_t>(seedSampleIndex)].value ||
+                        (sample.value == samples[static_cast<size_t>(seedSampleIndex)].value &&
+                         sample.centerDistanceSq <
+                             samples[static_cast<size_t>(seedSampleIndex)].centerDistanceSq))
+                    {
+                        seedSampleIndex = static_cast<int>(sampleIndex);
+                    }
+                }
+                if (seedSampleIndex < 0)
+                {
+                    if (apertureAttempt < supportMaxApertureRetries)
+                    {
+                        continue;
+                    }
+                    break;
+                }
+
+                const float seedValue =
+                    samples[static_cast<size_t>(seedSampleIndex)].value;
+                const float seedNoiseRatio =
+                    (seedValue - localBackground) / localNoise;
+                const float targetNoiseMultiplier = clampf(
+                    relativeSeedContrastFraction * seedNoiseRatio,
+                    supportMinNoiseMultiplier,
+                    supportMaxNoiseMultiplier);
+
+                std::vector<SupportLevelFit> levelFits(
+                    static_cast<size_t>(supportThresholdSteps));
+                bool boundaryRejectedThisAttempt = false;
+                int firstBoundaryRejectedLevel = -1;
+                constexpr std::array<std::array<int, 3>, 6> neighborOffsets{{
+                    {{-1, 0, 0}}, {{1, 0, 0}}, {{0, -1, 0}},
+                    {{0, 1, 0}}, {{0, 0, -1}}, {{0, 0, 1}}
+                }};
+                for (int level = 0; level < supportThresholdSteps; ++level)
+                {
+                    const float levelFraction = supportThresholdSteps == 1
+                        ? 0.0f
+                        : static_cast<float>(level) /
+                              static_cast<float>(supportThresholdSteps - 1);
+                    const float noiseMultiplier = supportMaxNoiseMultiplier -
+                        levelFraction *
+                            (supportMaxNoiseMultiplier - supportMinNoiseMultiplier);
+                    const float threshold =
+                        localBackground + noiseMultiplier * localNoise;
+                    SupportLevelFit &levelFit =
+                        levelFits[static_cast<size_t>(level)];
+                    levelFit.noiseMultiplier = noiseMultiplier;
+                    if (samples[static_cast<size_t>(seedSampleIndex)].value < threshold)
                     {
                         continue;
                     }
 
-                    bool owned = true;
-                    for (size_t otherIndex : nearbyCenters)
+                    int allAboveThreshold = 0;
+                    for (const ShapeSample &sample : samples)
                     {
-                        const float otherDistanceSq = squaredDistance(
-                            point,
-                            shapeCenters[otherIndex]);
-                        if (otherDistanceSq + 1e-5f < ownDistanceSq ||
-                            (std::abs(otherDistanceSq - ownDistanceSq) <= 1e-5f &&
-                             otherIndex < cellIndex))
+                        if (sample.value >= threshold)
                         {
-                            owned = false;
-                            break;
+                            ++allAboveThreshold;
                         }
                     }
-                    const float value = row[x];
-                    if (owned && std::isfinite(value))
+                    if (allAboveThreshold < supportMinVoxels)
                     {
-                        samples.push_back({point.x, point.y, point.z, value});
+                        continue;
+                    }
+
+                    std::vector<std::uint8_t> visited(samples.size(), 0);
+                    std::queue<int> supportQueue;
+                    supportQueue.push(seedSampleIndex);
+                    visited[static_cast<size_t>(seedSampleIndex)] = 1;
+                    std::vector<int> component;
+                    component.reserve(static_cast<size_t>(allAboveThreshold));
+                    while (!supportQueue.empty())
+                    {
+                        const int currentIndex = supportQueue.front();
+                        supportQueue.pop();
+                        component.push_back(currentIndex);
+                        const ShapeSample &current =
+                            samples[static_cast<size_t>(currentIndex)];
+                        for (const auto &offset : neighborOffsets)
+                        {
+                            const int nx = current.gridX + offset[0];
+                            const int ny = current.gridY + offset[1];
+                            const int nz = current.gridZ + offset[2];
+                            if (nx < 0 || nx >= gridSizeX ||
+                                ny < 0 || ny >= gridSizeY ||
+                                nz < 0 || nz >= gridSizeZ)
+                            {
+                                continue;
+                            }
+                            const int neighborSample = sampleAtGrid[
+                                flatGridIndex(nx, ny, nz)];
+                            if (neighborSample < 0 ||
+                                visited[static_cast<size_t>(neighborSample)] ||
+                                samples[static_cast<size_t>(neighborSample)].value < threshold)
+                            {
+                                continue;
+                            }
+                            visited[static_cast<size_t>(neighborSample)] = 1;
+                            supportQueue.push(neighborSample);
+                        }
+                    }
+
+                    levelFit.voxels = static_cast<int>(component.size());
+                    if (supportLevelDiagnosticsEnabled && !component.empty())
+                    {
+                        // Diagnostics deliberately repeat the geometry work in
+                        // an isolated branch. The default-off path keeps the
+                        // established stable-support selection byte compatible.
+                        std::vector<std::uint8_t> componentMembership(
+                            samples.size(), 0);
+                        double diagnosticXSum = 0.0;
+                        double diagnosticYSum = 0.0;
+                        double diagnosticZSum = 0.0;
+                        for (int componentSampleIndex : component)
+                        {
+                            componentMembership[static_cast<size_t>(
+                                componentSampleIndex)] = 1;
+                            const ShapeSample &sample = samples[static_cast<size_t>(
+                                componentSampleIndex)];
+                            diagnosticXSum += static_cast<double>(sample.x);
+                            diagnosticYSum += static_cast<double>(sample.y);
+                            diagnosticZSum += static_cast<double>(sample.z);
+                        }
+
+                        const double diagnosticComponentSize =
+                            static_cast<double>(component.size());
+                        const double diagnosticMeanX =
+                            diagnosticXSum / diagnosticComponentSize;
+                        const double diagnosticMeanY =
+                            diagnosticYSum / diagnosticComponentSize;
+                        const double diagnosticMeanZ =
+                            diagnosticZSum / diagnosticComponentSize;
+                        levelFit.diagnosticCentroidX =
+                            static_cast<float>(diagnosticMeanX);
+                        levelFit.diagnosticCentroidY =
+                            static_cast<float>(diagnosticMeanY);
+                        levelFit.diagnosticCentroidZ =
+                            static_cast<float>(diagnosticMeanZ);
+                        const double diagnosticCentroidDx =
+                            diagnosticMeanX - static_cast<double>(center.x);
+                        const double diagnosticCentroidDy =
+                            diagnosticMeanY - static_cast<double>(center.y);
+                        const double diagnosticCentroidDz =
+                            diagnosticMeanZ - static_cast<double>(center.z);
+                        levelFit.diagnosticCentroidShift = static_cast<float>(
+                            std::sqrt(
+                                diagnosticCentroidDx * diagnosticCentroidDx +
+                                diagnosticCentroidDy * diagnosticCentroidDy +
+                                diagnosticCentroidDz * diagnosticCentroidDz));
+
+                        const float diagnosticBoundaryRadius =
+                            maskRadius * (1.0f - supportBoundaryMarginRatio);
+                        const float diagnosticBoundaryRadiusSq =
+                            diagnosticBoundaryRadius * diagnosticBoundaryRadius;
+                        int diagnosticBoundaryVoxels = 0;
+                        double diagnosticSquaredXSum = 0.0;
+                        double diagnosticSquaredYSum = 0.0;
+                        double diagnosticSquaredZSum = 0.0;
+                        std::vector<float> boundaryIntensityDifferences;
+                        boundaryIntensityDifferences.reserve(
+                            component.size() * 2);
+                        for (int componentSampleIndex : component)
+                        {
+                            const ShapeSample &sample = samples[static_cast<size_t>(
+                                componentSampleIndex)];
+                            const bool touchesCroppedImageBoundary =
+                                (gridClippedXLow && sample.gridX == 0) ||
+                                (gridClippedXHigh && sample.gridX == gridSizeX - 1) ||
+                                (gridClippedYLow && sample.gridY == 0) ||
+                                (gridClippedYHigh && sample.gridY == gridSizeY - 1) ||
+                                (gridClippedZLow && sample.gridZ == 0) ||
+                                (gridClippedZHigh && sample.gridZ == gridSizeZ - 1);
+                            if (sample.centerDistanceSq >= diagnosticBoundaryRadiusSq ||
+                                touchesCroppedImageBoundary)
+                            {
+                                ++diagnosticBoundaryVoxels;
+                            }
+
+                            const double dx =
+                                static_cast<double>(sample.x) - diagnosticMeanX;
+                            const double dy =
+                                static_cast<double>(sample.y) - diagnosticMeanY;
+                            const double dz =
+                                static_cast<double>(sample.z) - diagnosticMeanZ;
+                            diagnosticSquaredXSum += dx * dx;
+                            diagnosticSquaredYSum += dy * dy;
+                            diagnosticSquaredZSum += dz * dz;
+
+                            for (const auto &offset : neighborOffsets)
+                            {
+                                const int nx = sample.gridX + offset[0];
+                                const int ny = sample.gridY + offset[1];
+                                const int nz = sample.gridZ + offset[2];
+                                if (nx < 0 || nx >= gridSizeX ||
+                                    ny < 0 || ny >= gridSizeY ||
+                                    nz < 0 || nz >= gridSizeZ)
+                                {
+                                    continue;
+                                }
+                                const int neighborSampleIndex = sampleAtGrid[
+                                    flatGridIndex(nx, ny, nz)];
+                                if (neighborSampleIndex < 0 ||
+                                    componentMembership[static_cast<size_t>(
+                                        neighborSampleIndex)])
+                                {
+                                    continue;
+                                }
+                                boundaryIntensityDifferences.push_back(
+                                    sample.value - samples[static_cast<size_t>(
+                                        neighborSampleIndex)].value);
+                            }
+                        }
+
+                        levelFit.diagnosticBoundaryFraction =
+                            static_cast<float>(diagnosticBoundaryVoxels) /
+                            static_cast<float>(component.size());
+                        constexpr double diagnosticXyVoxelVariance = 1.0 / 12.0;
+                        const double diagnosticZVoxelVariance =
+                            static_cast<double>(outputZScale) *
+                            static_cast<double>(outputZScale) / 12.0;
+                        levelFit.diagnosticRadiusA = supportRadiusSigmaScale *
+                            static_cast<float>(std::sqrt(std::max(
+                                0.0,
+                                diagnosticSquaredXSum / diagnosticComponentSize +
+                                    diagnosticXyVoxelVariance)));
+                        levelFit.diagnosticRadiusB = supportRadiusSigmaScale *
+                            static_cast<float>(std::sqrt(std::max(
+                                0.0,
+                                diagnosticSquaredYSum / diagnosticComponentSize +
+                                    diagnosticXyVoxelVariance)));
+                        levelFit.diagnosticRadiusC = supportRadiusSigmaScale *
+                            static_cast<float>(std::sqrt(std::max(
+                                0.0,
+                                diagnosticSquaredZSum / diagnosticComponentSize +
+                                    diagnosticZVoxelVariance)));
+                        if (!boundaryIntensityDifferences.empty())
+                        {
+                            levelFit.diagnosticBoundaryGradientMedian =
+                                percentileFromValues(
+                                    std::move(boundaryIntensityDifferences), 0.50f);
+                            levelFit.diagnosticBoundaryGradientNoiseRatio =
+                                levelFit.diagnosticBoundaryGradientMedian /
+                                localNoise;
+                        }
+                    }
+
+                    if (static_cast<int>(component.size()) < supportMinVoxels)
+                    {
+                        continue;
+                    }
+
+                    int largestComponentVoxels =
+                        static_cast<int>(component.size());
+                    for (size_t remainingIndex = 0;
+                         remainingIndex < samples.size();
+                         ++remainingIndex)
+                    {
+                        if (visited[remainingIndex] ||
+                            samples[remainingIndex].value < threshold)
+                        {
+                            continue;
+                        }
+                        int otherComponentVoxels = 0;
+                        std::queue<int> otherQueue;
+                        otherQueue.push(static_cast<int>(remainingIndex));
+                        visited[remainingIndex] = 1;
+                        while (!otherQueue.empty())
+                        {
+                            const int currentIndex = otherQueue.front();
+                            otherQueue.pop();
+                            ++otherComponentVoxels;
+                            const ShapeSample &current =
+                                samples[static_cast<size_t>(currentIndex)];
+                            for (const auto &offset : neighborOffsets)
+                            {
+                                const int nx = current.gridX + offset[0];
+                                const int ny = current.gridY + offset[1];
+                                const int nz = current.gridZ + offset[2];
+                                if (nx < 0 || nx >= gridSizeX ||
+                                    ny < 0 || ny >= gridSizeY ||
+                                    nz < 0 || nz >= gridSizeZ)
+                                {
+                                    continue;
+                                }
+                                const int neighborSample = sampleAtGrid[
+                                    flatGridIndex(nx, ny, nz)];
+                                if (neighborSample < 0 ||
+                                    visited[static_cast<size_t>(neighborSample)] ||
+                                    samples[static_cast<size_t>(neighborSample)].value < threshold)
+                                {
+                                    continue;
+                                }
+                                visited[static_cast<size_t>(neighborSample)] = 1;
+                                otherQueue.push(neighborSample);
+                            }
+                        }
+                        largestComponentVoxels = std::max(
+                            largestComponentVoxels, otherComponentVoxels);
+                    }
+                    const float componentFraction =
+                        static_cast<float>(component.size()) /
+                        static_cast<float>(std::max(1, largestComponentVoxels));
+                    if (componentFraction + 1.0e-6f < supportMinLargestFraction)
+                    {
+                        continue;
+                    }
+
+                    const float boundaryRadius =
+                        maskRadius * (1.0f - supportBoundaryMarginRatio);
+                    const float boundaryRadiusSq = boundaryRadius * boundaryRadius;
+                    int boundaryVoxels = 0;
+                    double xSum = 0.0;
+                    double ySum = 0.0;
+                    double zSum = 0.0;
+                    for (int componentSampleIndex : component)
+                    {
+                        const ShapeSample &sample =
+                            samples[static_cast<size_t>(componentSampleIndex)];
+                        xSum += static_cast<double>(sample.x);
+                        ySum += static_cast<double>(sample.y);
+                        zSum += static_cast<double>(sample.z);
+                    }
+                    const double componentSize =
+                        static_cast<double>(component.size());
+                    const double componentMeanX = xSum / componentSize;
+                    const double componentMeanY = ySum / componentSize;
+                    const double componentMeanZ = zSum / componentSize;
+                    levelFit.centroidX = static_cast<float>(componentMeanX);
+                    levelFit.centroidY = static_cast<float>(componentMeanY);
+                    levelFit.centroidZ = static_cast<float>(componentMeanZ);
+                    const double centroidDx = componentMeanX -
+                        static_cast<double>(center.x);
+                    const double centroidDy = componentMeanY -
+                        static_cast<double>(center.y);
+                    const double centroidDz = componentMeanZ -
+                        static_cast<double>(center.z);
+                    levelFit.centroidShift = static_cast<float>(std::sqrt(
+                        centroidDx * centroidDx +
+                        centroidDy * centroidDy +
+                        centroidDz * centroidDz));
+                    if (levelFit.centroidShift >
+                        supportMaxCentroidShiftRadiusRatio * maskRadius + 1.0e-6f)
+                    {
+                        continue;
+                    }
+
+                    double squaredXSum = 0.0;
+                    double squaredYSum = 0.0;
+                    double squaredZSum = 0.0;
+                    double crossXySum = 0.0;
+                    double crossXzSum = 0.0;
+                    double crossYzSum = 0.0;
+                    for (int componentSampleIndex : component)
+                    {
+                        const ShapeSample &sample =
+                            samples[static_cast<size_t>(componentSampleIndex)];
+                        const bool touchesCroppedImageBoundary =
+                            (gridClippedXLow && sample.gridX == 0) ||
+                            (gridClippedXHigh && sample.gridX == gridSizeX - 1) ||
+                            (gridClippedYLow && sample.gridY == 0) ||
+                            (gridClippedYHigh && sample.gridY == gridSizeY - 1) ||
+                            (gridClippedZLow && sample.gridZ == 0) ||
+                            (gridClippedZHigh && sample.gridZ == gridSizeZ - 1);
+                        if (sample.centerDistanceSq >= boundaryRadiusSq ||
+                            touchesCroppedImageBoundary)
+                        {
+                            ++boundaryVoxels;
+                        }
+                        const double dx = static_cast<double>(sample.x) - componentMeanX;
+                        const double dy = static_cast<double>(sample.y) - componentMeanY;
+                        const double dz = static_cast<double>(sample.z) - componentMeanZ;
+                        squaredXSum += dx * dx;
+                        squaredYSum += dy * dy;
+                        squaredZSum += dz * dz;
+                        if (stableSupportPcaEnabled)
+                        {
+                            crossXySum += dx * dy;
+                            crossXzSum += dx * dz;
+                            crossYzSum += dy * dz;
+                        }
+                    }
+                    const float boundaryFraction =
+                        static_cast<float>(boundaryVoxels) /
+                        static_cast<float>(component.size());
+                    if (boundaryFraction > supportMaxBoundaryFraction + 1.0e-6f)
+                    {
+                        boundaryRejectedThisAttempt = true;
+                        if (firstBoundaryRejectedLevel < 0)
+                        {
+                            firstBoundaryRejectedLevel = level;
+                        }
+                        continue;
+                    }
+
+                    // A sampled voxel is a small box, not a point. Adding the
+                    // box variance prevents a one-slice component, especially
+                    // along Pavac's coarse Z spacing, from collapsing its axis.
+                    constexpr double xyVoxelVariance = 1.0 / 12.0;
+                    const double zVoxelVariance =
+                        static_cast<double>(outputZScale) *
+                        static_cast<double>(outputZScale) / 12.0;
+                    levelFit.radiusA = supportRadiusSigmaScale * static_cast<float>(
+                        std::sqrt(std::max(
+                            0.0, squaredXSum / componentSize + xyVoxelVariance)));
+                    levelFit.radiusB = supportRadiusSigmaScale * static_cast<float>(
+                        std::sqrt(std::max(
+                            0.0, squaredYSum / componentSize + xyVoxelVariance)));
+                    levelFit.radiusC = supportRadiusSigmaScale * static_cast<float>(
+                        std::sqrt(std::max(
+                            0.0, squaredZSum / componentSize + zVoxelVariance)));
+                    if (stableSupportPcaEnabled)
+                    {
+                        // The accepted connected component is already
+                        // background normalized and center owned. PCA only
+                        // describes that same evidence with a full covariance;
+                        // it does not change the component or its center.
+                        const cv::Matx33d covariance(
+                            squaredXSum / componentSize + xyVoxelVariance,
+                            crossXySum / componentSize,
+                            crossXzSum / componentSize,
+                            crossXySum / componentSize,
+                            squaredYSum / componentSize + xyVoxelVariance,
+                            crossYzSum / componentSize,
+                            crossXzSum / componentSize,
+                            crossYzSum / componentSize,
+                            squaredZSum / componentSize + zVoxelVariance);
+                        cv::Vec3d eigenvalues;
+                        cv::Matx33d eigenvectors;
+                        cv::eigen(covariance, eigenvalues, eigenvectors);
+                        const bool finiteEigenvalues =
+                            std::isfinite(eigenvalues[0]) &&
+                            std::isfinite(eigenvalues[1]) &&
+                            std::isfinite(eigenvalues[2]);
+                        if (finiteEigenvalues && eigenvalues[2] > 1.0e-12)
+                        {
+                            // OpenCV stores eigenvectors in rows. The rest of
+                            // Cell Universe uses a world-from-local matrix, so
+                            // the three ranked PCA axes become matrix columns.
+                            levelFit.pcaEigenvalues = eigenvalues;
+                            levelFit.pcaRotation = cv::Matx33d(
+                                eigenvectors(0, 0), eigenvectors(1, 0), eigenvectors(2, 0),
+                                eigenvectors(0, 1), eigenvectors(1, 1), eigenvectors(2, 1),
+                                eigenvectors(0, 2), eigenvectors(1, 2), eigenvectors(2, 2));
+                            levelFit.pcaValid = true;
+                        }
+                    }
+                    levelFit.voxels = static_cast<int>(component.size());
+                    levelFit.valid = std::isfinite(levelFit.radiusA) &&
+                        std::isfinite(levelFit.radiusB) &&
+                        std::isfinite(levelFit.radiusC);
+                }
+
+                if (supportLevelDiagnosticsEnabled)
+                {
+                    constexpr double fourThirdsPi = 4.1887902047863905;
+                    const double oldEllipsoidPhysicalVolume =
+                        fourThirdsPi * static_cast<double>(oldA) *
+                        static_cast<double>(oldB) * static_cast<double>(oldC);
+                    for (int level = 0; level < supportThresholdSteps; ++level)
+                    {
+                        const SupportLevelFit &levelFit =
+                            levelFits[static_cast<size_t>(level)];
+                        const float diagnosticA = levelFit.valid
+                            ? levelFit.radiusA
+                            : levelFit.diagnosticRadiusA;
+                        const float diagnosticB = levelFit.valid
+                            ? levelFit.radiusB
+                            : levelFit.diagnosticRadiusB;
+                        const float diagnosticC = levelFit.valid
+                            ? levelFit.radiusC
+                            : levelFit.diagnosticRadiusC;
+                        const float diagnosticCentroidShift = levelFit.valid
+                            ? levelFit.centroidShift
+                            : levelFit.diagnosticCentroidShift;
+                        const double componentPhysicalVolume =
+                            static_cast<double>(levelFit.voxels) *
+                            static_cast<double>(outputZScale);
+                        const double componentOverOldVolume =
+                            oldEllipsoidPhysicalVolume > 1.0e-12
+                                ? componentPhysicalVolume /
+                                      oldEllipsoidPhysicalVolume
+                                : std::numeric_limits<double>::quiet_NaN();
+                        const float threshold =
+                            localBackground +
+                            levelFit.noiseMultiplier * localNoise;
+                        std::cout
+                            << "[CellLumen StableShapeLevel]"
+                            << " cell_index=" << cellIndex
+                            << " aperture_attempt=" << apertureAttempt
+                            << " level=" << level
+                            << " noise_multiplier=" << levelFit.noiseMultiplier
+                            << " threshold=" << threshold
+                            << " valid=" << levelFit.valid
+                            << " component_voxels=" << levelFit.voxels
+                            << " fitted_a=" << diagnosticA
+                            << " fitted_b=" << diagnosticB
+                            << " fitted_c=" << diagnosticC
+                            << " centroid_shift=" << diagnosticCentroidShift
+                            << " centroid_x="
+                            << (levelFit.valid
+                                    ? levelFit.centroidX
+                                    : levelFit.diagnosticCentroidX)
+                            << " centroid_y="
+                            << (levelFit.valid
+                                    ? levelFit.centroidY
+                                    : levelFit.diagnosticCentroidY)
+                            << " centroid_z="
+                            << (levelFit.valid
+                                    ? levelFit.centroidZ
+                                    : levelFit.diagnosticCentroidZ)
+                            << " boundary_fraction="
+                            << levelFit.diagnosticBoundaryFraction
+                            << " boundary_gradient_median="
+                            << levelFit.diagnosticBoundaryGradientMedian
+                            << " boundary_gradient_noise_ratio="
+                            << levelFit.diagnosticBoundaryGradientNoiseRatio
+                            << " local_background=" << localBackground
+                            << " local_noise=" << localNoise
+                            << " seed_value=" << seedValue
+                            << " seed_noise_ratio=" << seedNoiseRatio
+                            << " old_a=" << oldA
+                            << " old_b=" << oldB
+                            << " old_c=" << oldC
+                            << " old_ellipsoid_physical_volume="
+                            << oldEllipsoidPhysicalVolume
+                            << " component_physical_volume="
+                            << componentPhysicalVolume
+                            << " component_over_old_volume="
+                            << componentOverOldVolume
+                            << '\n';
                     }
                 }
+
+                int bestRunStart = -1;
+                int bestRunEnd = -1;
+                int currentRunStart = -1;
+                for (int level = 1; level < supportThresholdSteps; ++level)
+                {
+                    const SupportLevelFit &previous =
+                        levelFits[static_cast<size_t>(level - 1)];
+                    const SupportLevelFit &current =
+                        levelFits[static_cast<size_t>(level)];
+                    float maxAxisChange = std::numeric_limits<float>::infinity();
+                    if (previous.valid && current.valid)
+                    {
+                        const auto relativeChange = [](float lhs, float rhs) {
+                            return std::abs(lhs - rhs) /
+                                std::max(1.0e-6f, std::max(lhs, rhs));
+                        };
+                        maxAxisChange = std::max({
+                            relativeChange(previous.radiusA, current.radiusA),
+                            relativeChange(previous.radiusB, current.radiusB),
+                            relativeChange(previous.radiusC, current.radiusC)});
+                        const float centroidDx =
+                            current.centroidX - previous.centroidX;
+                        const float centroidDy =
+                            current.centroidY - previous.centroidY;
+                        const float centroidDz =
+                            current.centroidZ - previous.centroidZ;
+                        const float centroidChange = std::sqrt(
+                            centroidDx * centroidDx +
+                            centroidDy * centroidDy +
+                            centroidDz * centroidDz);
+                        const float meanRadius = std::max(
+                            1.0e-6f,
+                            (previous.radiusA + previous.radiusB + previous.radiusC +
+                             current.radiusA + current.radiusB + current.radiusC) /
+                                6.0f);
+                        maxAxisChange = std::max(
+                            maxAxisChange, centroidChange / meanRadius);
+                    }
+                    if (maxAxisChange <= supportMaxStableAxisChange + 1.0e-6f)
+                    {
+                        if (currentRunStart < 0)
+                        {
+                            currentRunStart = level - 1;
+                        }
+                        if (bestRunStart < 0 ||
+                            level - currentRunStart > bestRunEnd - bestRunStart)
+                        {
+                            bestRunStart = currentRunStart;
+                            bestRunEnd = level;
+                        }
+                    }
+                    else
+                    {
+                        currentRunStart = -1;
+                    }
+                }
+
+                const int bestRunLevels = bestRunStart >= 0
+                    ? bestRunEnd - bestRunStart + 1
+                    : 0;
+                if (supportLevelDiagnosticsEnabled && bestRunLevels >= 2)
+                {
+                    // These diagnostics expose two independent signs of a
+                    // threshold leak without changing the selected level.
+                    // A future selector may act only when component growth and
+                    // normalized centroid motion agree on the same transition.
+                    for (int level = bestRunStart + 1;
+                         level <= bestRunEnd;
+                         ++level)
+                    {
+                        const SupportLevelFit &previous =
+                            levelFits[static_cast<size_t>(level - 1)];
+                        const SupportLevelFit &current =
+                            levelFits[static_cast<size_t>(level)];
+                        const float noiseStep = std::max(
+                            1.0e-6f,
+                            previous.noiseMultiplier - current.noiseMultiplier);
+                        const float growthPerNoise =
+                            previous.voxels > 0 && current.voxels > 0
+                                ? std::log(
+                                      static_cast<float>(current.voxels) /
+                                      static_cast<float>(previous.voxels)) /
+                                      noiseStep
+                                : std::numeric_limits<float>::quiet_NaN();
+                        const float previousGeometricRadius = std::cbrt(
+                            std::max(
+                                1.0e-12f,
+                                previous.radiusA * previous.radiusB *
+                                    previous.radiusC));
+                        const float currentGeometricRadius = std::cbrt(
+                            std::max(
+                                1.0e-12f,
+                                current.radiusA * current.radiusB *
+                                    current.radiusC));
+                        const float meanGeometricRadius = std::max(
+                            1.0e-6f,
+                            0.5f *
+                                (previousGeometricRadius + currentGeometricRadius));
+                        const float centroidDx =
+                            current.centroidX - previous.centroidX;
+                        const float centroidDy =
+                            current.centroidY - previous.centroidY;
+                        const float centroidDz =
+                            current.centroidZ - previous.centroidZ;
+                        const float centroidMotionPerRadiusPerNoise =
+                            std::sqrt(
+                                centroidDx * centroidDx +
+                                centroidDy * centroidDy +
+                                centroidDz * centroidDz) /
+                            (meanGeometricRadius * noiseStep);
+                        std::cout
+                            << "[CellLumen StableShapeTransition]"
+                            << " cell_index=" << cellIndex
+                            << " aperture_attempt=" << apertureAttempt
+                            << " stable_run_start=" << bestRunStart
+                            << " stable_run_end=" << bestRunEnd
+                            << " from_level=" << level - 1
+                            << " to_level=" << level
+                            << " from_noise_multiplier="
+                            << previous.noiseMultiplier
+                            << " to_noise_multiplier="
+                            << current.noiseMultiplier
+                            << " from_voxels=" << previous.voxels
+                            << " to_voxels=" << current.voxels
+                            << " growth_per_noise=" << growthPerNoise
+                            << " centroid_motion_per_radius_per_noise="
+                            << centroidMotionPerRadiusPerNoise
+                            << '\n';
+                    }
+                }
+                const bool stableRunImmediatelyMeetsBoundary =
+                    bestRunStart >= 0 &&
+                    firstBoundaryRejectedLevel == bestRunEnd + 1;
+                boundaryRejectedForCell =
+                    boundaryRejectedForCell || boundaryRejectedThisAttempt;
+                if (bestRunLevels >= supportMinStableLevels &&
+                    stableRunImmediatelyMeetsBoundary &&
+                    apertureAttempt < supportMaxApertureRetries)
+                {
+                    // A stable bright core is not enough when the next lower
+                    // threshold is already clipped. Expand the relative
+                    // aperture once before accepting that apparent plateau.
+                    boundaryRejectedForCell = true;
+                    continue;
+                }
+
+                if (bestRunLevels >= supportMinStableLevels)
+                {
+                    // Taking the middle of the longest stable threshold run
+                    // avoids selecting one visually convenient brightness gate.
+                    // Ties remain at the earlier, higher-noise threshold run.
+                    acceptedSupportLevel = (bestRunStart + bestRunEnd) / 2;
+                    if (relativeSeedContrastEnabled)
+                    {
+                        // The local seed contrast supplies a brightness-relative
+                        // target, but it cannot bypass image-shape safeguards.
+                        // Selection stays inside the longest stable run, whose
+                        // levels already passed connectivity, ownership,
+                        // boundary, centroid, and axis-change checks.
+                        float smallestTargetDistance =
+                            std::numeric_limits<float>::infinity();
+                        for (int level = bestRunStart;
+                             level <= bestRunEnd;
+                             ++level)
+                        {
+                            const SupportLevelFit &candidate =
+                                levelFits[static_cast<size_t>(level)];
+                            if (!candidate.valid)
+                            {
+                                continue;
+                            }
+                            const float targetDistance = std::abs(
+                                candidate.noiseMultiplier -
+                                targetNoiseMultiplier);
+                            if (targetDistance <
+                                smallestTargetDistance - 1.0e-6f)
+                            {
+                                smallestTargetDistance = targetDistance;
+                                acceptedSupportLevel = level;
+                            }
+                        }
+                    }
+                    const SupportLevelFit &accepted =
+                        levelFits[static_cast<size_t>(acceptedSupportLevel)];
+                    fittedA = accepted.radiusA;
+                    fittedB = accepted.radiusB;
+                    fittedC = accepted.radiusC;
+                    if (stableSupportPcaEnabled)
+                    {
+                        const auto gapFraction = [](double larger,
+                                                    double smaller) {
+                            return static_cast<float>(
+                                std::max(0.0, larger - smaller) /
+                                std::max(1.0e-12, larger));
+                        };
+                        if (accepted.pcaValid)
+                        {
+                            acceptedPcaGap01 = gapFraction(
+                                accepted.pcaEigenvalues[0],
+                                accepted.pcaEigenvalues[1]);
+                            acceptedPcaGap12 = gapFraction(
+                                accepted.pcaEigenvalues[1],
+                                accepted.pcaEigenvalues[2]);
+                            acceptedPcaMinAxisDot = 1.0f;
+                            for (int level = bestRunStart;
+                                 level <= bestRunEnd;
+                                 ++level)
+                            {
+                                const SupportLevelFit &candidate =
+                                    levelFits[static_cast<size_t>(level)];
+                                if (!candidate.pcaValid ||
+                                    gapFraction(candidate.pcaEigenvalues[0],
+                                                candidate.pcaEigenvalues[1]) +
+                                            1.0e-6f <
+                                        pcaMinAdjacentEigenGapFraction ||
+                                    gapFraction(candidate.pcaEigenvalues[1],
+                                                candidate.pcaEigenvalues[2]) +
+                                            1.0e-6f <
+                                        pcaMinAdjacentEigenGapFraction)
+                                {
+                                    continue;
+                                }
+                                ++acceptedPcaStableLevels;
+                                for (int axis = 0; axis < 3; ++axis)
+                                {
+                                    acceptedPcaMinAxisDot = std::min(
+                                        acceptedPcaMinAxisDot,
+                                        static_cast<float>(
+                                            cellLumenAbsoluteAxisDot(
+                                                accepted.pcaRotation,
+                                                candidate.pcaRotation,
+                                                axis)));
+                                }
+                            }
+                            const bool separatedEigenvalues =
+                                acceptedPcaGap01 + 1.0e-6f >=
+                                    pcaMinAdjacentEigenGapFraction &&
+                                acceptedPcaGap12 + 1.0e-6f >=
+                                    pcaMinAdjacentEigenGapFraction;
+                            const bool stableEigenbasis =
+                                acceptedPcaStableLevels >= pcaMinStableLevels &&
+                                acceptedPcaMinAxisDot + 1.0e-6f >=
+                                    pcaMinStableAxisDot;
+                            if (separatedEigenvalues && stableEigenbasis)
+                            {
+                                fittedA = supportRadiusSigmaScale *
+                                    static_cast<float>(std::sqrt(
+                                        accepted.pcaEigenvalues[0]));
+                                fittedB = supportRadiusSigmaScale *
+                                    static_cast<float>(std::sqrt(
+                                        accepted.pcaEigenvalues[1]));
+                                fittedC = supportRadiusSigmaScale *
+                                    static_cast<float>(std::sqrt(
+                                        accepted.pcaEigenvalues[2]));
+
+                                // Eigenvector signs are mathematically
+                                // arbitrary. Align them with the cell's prior
+                                // basis before Euler conversion to avoid
+                                // equivalent 180 degree preview jumps.
+                                acceptedPcaRotation = accepted.pcaRotation;
+                                const cv::Matx33d priorRotation =
+                                    cellLumenEulerZYXToRotation(
+                                        cell.thetaX,
+                                        cell.thetaY,
+                                        cell.thetaZ);
+                                for (int axis = 0; axis < 3; ++axis)
+                                {
+                                    double signedDot = 0.0;
+                                    for (int row = 0; row < 3; ++row)
+                                    {
+                                        signedDot +=
+                                            acceptedPcaRotation(row, axis) *
+                                            priorRotation(row, axis);
+                                    }
+                                    if (signedDot < 0.0)
+                                    {
+                                        for (int row = 0; row < 3; ++row)
+                                        {
+                                            acceptedPcaRotation(row, axis) *= -1.0;
+                                        }
+                                    }
+                                }
+                                if (cv::determinant(acceptedPcaRotation) < 0.0)
+                                {
+                                    for (int row = 0; row < 3; ++row)
+                                    {
+                                        acceptedPcaRotation(row, 2) *= -1.0;
+                                    }
+                                }
+                                pcaAcceptedForCell = true;
+                                ++pcaAcceptedCells;
+                            }
+                        }
+                        if (!pcaAcceptedForCell)
+                        {
+                            ++pcaRejectedCells;
+                        }
+                        if (pcaDiagnosticsEnabled)
+                        {
+                            std::cout
+                                << "[CellLumen StableShapePCA]"
+                                << " cell_index=" << cellIndex
+                                << " accepted=" << pcaAcceptedForCell
+                                << " threshold_level=" << acceptedSupportLevel
+                                << " gap_01=" << acceptedPcaGap01
+                                << " gap_12=" << acceptedPcaGap12
+                                << " stable_levels="
+                                << acceptedPcaStableLevels
+                                << " min_axis_dot="
+                                << acceptedPcaMinAxisDot
+                                << '\n';
+                        }
+                    }
+                    acceptedSupportVoxels = accepted.voxels;
+                    acceptedNoiseMultiplier = accepted.noiseMultiplier;
+                    acceptedSeedNoiseRatio = seedNoiseRatio;
+                    acceptedTargetNoiseMultiplier = targetNoiseMultiplier;
+                    acceptedApertureAttempt = apertureAttempt;
+                    fitAvailable = true;
+                    usedStableSupport = true;
+                    ++stableSupportFittedCells;
+                    break;
+                }
+
+                boundaryRejectedForCell =
+                    boundaryRejectedForCell || boundaryRejectedThisAttempt;
+                if (!boundaryRejectedThisAttempt ||
+                    apertureAttempt >= supportMaxApertureRetries)
+                {
+                    break;
+                }
             }
-        }
 
-        if (static_cast<int>(samples.size()) < minVoxels)
-        {
-            fallbackCells++;
-            continue;
-        }
-
-        std::vector<float> intensities;
-        intensities.reserve(samples.size());
-        for (const ShapeSample &sample : samples)
-        {
-            intensities.push_back(sample.value);
-        }
-        const float localThreshold = percentileFromValues(
-            std::move(intensities),
-            thresholdQuantile);
-
-        double weightSum = 0.0;
-        double weightedX = 0.0;
-        double weightedY = 0.0;
-        double weightedZ = 0.0;
-        int supportVoxels = 0;
-        for (const ShapeSample &sample : samples)
-        {
-            const float excess = std::max(0.0f, sample.value - localThreshold);
-            if (excess <= 0.0f)
+            if (!fitAvailable)
             {
-                continue;
+                ++stableSupportFallbackCells;
+                if (boundaryRejectedForCell)
+                {
+                    ++stableSupportBoundaryRejectedCells;
+                }
+                // Always use the historical aperture for fallback. A failed
+                // expanded search must not silently change legacy fitting.
+                collectOwnedSamples(legacyBaseMaskRadius);
+                fitAvailable = fitLegacyCovariance(fittedA, fittedB, fittedC);
             }
-            const double weight = std::abs(weightExponent - 1.0f) < 1e-5f
-                ? static_cast<double>(excess)
-                : std::pow(static_cast<double>(excess), static_cast<double>(weightExponent));
-            weightSum += weight;
-            weightedX += weight * static_cast<double>(sample.x);
-            weightedY += weight * static_cast<double>(sample.y);
-            weightedZ += weight * static_cast<double>(sample.z);
-            supportVoxels++;
         }
-        if (supportVoxels < minVoxels || weightSum <= 1e-8)
+        else
         {
-            fallbackCells++;
-            continue;
+            collectOwnedSamples(baseMaskRadius);
+            fitAvailable = fitLegacyCovariance(fittedA, fittedB, fittedC);
         }
 
-        const double meanX = weightedX / weightSum;
-        const double meanY = weightedY / weightSum;
-        const double meanZ = weightedZ / weightSum;
-        double varianceX = 0.0;
-        double varianceY = 0.0;
-        double varianceZ = 0.0;
-        for (const ShapeSample &sample : samples)
+        if (!fitAvailable)
         {
-            const float excess = std::max(0.0f, sample.value - localThreshold);
-            if (excess <= 0.0f)
-            {
-                continue;
-            }
-            const double weight = std::abs(weightExponent - 1.0f) < 1e-5f
-                ? static_cast<double>(excess)
-                : std::pow(static_cast<double>(excess), static_cast<double>(weightExponent));
-            const double dx = static_cast<double>(sample.x) - meanX;
-            const double dy = static_cast<double>(sample.y) - meanY;
-            const double dz = static_cast<double>(sample.z) - meanZ;
-            varianceX += weight * dx * dx;
-            varianceY += weight * dy * dy;
-            varianceZ += weight * dz * dz;
-        }
-
-        const float fittedA = radiusSigmaScale * static_cast<float>(
-            std::sqrt(std::max(0.0, varianceX / weightSum)));
-        const float fittedB = radiusSigmaScale * static_cast<float>(
-            std::sqrt(std::max(0.0, varianceY / weightSum)));
-        const float fittedC = radiusSigmaScale * static_cast<float>(
-            std::sqrt(std::max(0.0, varianceZ / weightSum)));
-        if (!std::isfinite(fittedA) || !std::isfinite(fittedB) || !std::isfinite(fittedC))
-        {
-            fallbackCells++;
+            ++fallbackCells;
             continue;
+        }
+        if (boundaryRejectedForCell && usedStableSupport)
+        {
+            ++stableSupportBoundaryRejectedCells;
         }
 
         // Historical CellLumen output sorts the two XY radii by size, while
@@ -8510,29 +9833,632 @@ void CellLumen::refineFinalCellShapesFromImage(
         // explicitly preserve XY order can still use the tighter axis bounds.
         const bool oldXyOrderIsPreserved =
             config.cellLumen.preserveOutputXyRadiusOrderEnabled;
-        const float sharedXyLower = std::min(oldA, oldB) * minRadiusRatio;
-        const float sharedXyUpper = std::max(oldA, oldB) * maxRadiusRatio;
-        cell.majorRadius = std::clamp(
-            fittedA,
-            oldXyOrderIsPreserved ? oldA * minRadiusRatio : sharedXyLower,
-            oldXyOrderIsPreserved ? oldA * maxRadiusRatio : sharedXyUpper);
-        cell.bRadius = std::clamp(
-            fittedB,
-            oldXyOrderIsPreserved ? oldB * minRadiusRatio : sharedXyLower,
-            oldXyOrderIsPreserved ? oldB * maxRadiusRatio : sharedXyUpper);
-        cell.minorRadius = std::clamp(
-            fittedC,
-            oldC * minRadiusRatio,
-            oldC * maxRadiusRatio);
-        cell.finalImageShapeFitted = true;
-        const float oldVolumeProduct = oldA * oldB * oldC;
-        if (oldVolumeProduct > 0.0f)
+        const float fitMinRadiusRatio = usedStableSupport
+            ? supportMinRadiusRatio
+            : minRadiusRatio;
+        const float fitMaxRadiusRatio = usedStableSupport
+            ? supportMaxRadiusRatio
+            : maxRadiusRatio;
+        if (pcaAcceptedForCell)
         {
-            volumeRatios.push_back(
-                (cell.majorRadius * cell.bRadius * cell.minorRadius) /
-                oldVolumeProduct);
+            // PCA slots are eigenvalue ranks rather than fixed world axes.
+            // Clamp them against the same ranked old radii so a tilted cell is
+            // not penalized merely because its longest axis used to project
+            // mostly onto Y or Z.
+            std::array<float, 3> rankedOldRadii{oldA, oldB, oldC};
+            std::sort(
+                rankedOldRadii.begin(),
+                rankedOldRadii.end(),
+                std::greater<float>());
+            cell.majorRadius = std::clamp(
+                fittedA,
+                rankedOldRadii[0] * fitMinRadiusRatio,
+                rankedOldRadii[0] * fitMaxRadiusRatio);
+            cell.bRadius = std::clamp(
+                fittedB,
+                rankedOldRadii[1] * fitMinRadiusRatio,
+                rankedOldRadii[1] * fitMaxRadiusRatio);
+            cell.minorRadius = std::clamp(
+                fittedC,
+                rankedOldRadii[2] * fitMinRadiusRatio,
+                rankedOldRadii[2] * fitMaxRadiusRatio);
+            cellLumenRotationToEulerZYX(
+                acceptedPcaRotation,
+                cell.thetaX,
+                cell.thetaY,
+                cell.thetaZ);
         }
-        fittedCells++;
+        else
+        {
+            const float sharedXyLower =
+                std::min(oldA, oldB) * fitMinRadiusRatio;
+            const float sharedXyUpper =
+                std::max(oldA, oldB) * fitMaxRadiusRatio;
+            cell.majorRadius = std::clamp(
+                fittedA,
+                oldXyOrderIsPreserved ? oldA * fitMinRadiusRatio : sharedXyLower,
+                oldXyOrderIsPreserved ? oldA * fitMaxRadiusRatio : sharedXyUpper);
+            cell.bRadius = std::clamp(
+                fittedB,
+                oldXyOrderIsPreserved ? oldB * fitMinRadiusRatio : sharedXyLower,
+                oldXyOrderIsPreserved ? oldB * fitMaxRadiusRatio : sharedXyUpper);
+            cell.minorRadius = std::clamp(
+                fittedC,
+                oldC * fitMinRadiusRatio,
+                oldC * fitMaxRadiusRatio);
+            if (stableSupportPcaEnabled)
+            {
+                // A rejected eigenbasis must not leave a stale orientation on
+                // newly measured axis-aligned radii.
+                cell.thetaX = 0.0f;
+                cell.thetaY = 0.0f;
+                cell.thetaZ = 0.0f;
+            }
+        }
+        cell.finalImageShapeFitted = true;
+        fittedThisCall[cellIndex] = true;
+        if (stableConnectedSupportEnabled)
+        {
+            std::cout << "[CellLumen StableShapeSupport]"
+                      << " cell_index=" << cellIndex
+                      << " status="
+                      << (usedStableSupport ? "stable_support" : "legacy_fallback")
+                      << " threshold_level=" << acceptedSupportLevel
+                      << " noise_multiplier=" << acceptedNoiseMultiplier
+                      << " relative_seed_selector="
+                      << relativeSeedContrastEnabled
+                      << " seed_noise_ratio=" << acceptedSeedNoiseRatio
+                      << " target_noise_multiplier="
+                      << acceptedTargetNoiseMultiplier
+                      << " support_voxels=" << acceptedSupportVoxels
+                      << " aperture_attempt=" << acceptedApertureAttempt
+                      << " boundary_retry=" << boundaryRejectedForCell
+                      << " fitted_a=" << cell.majorRadius
+                      << " fitted_b=" << cell.bRadius
+                      << " fitted_c=" << cell.minorRadius
+                      << " pca_accepted=" << pcaAcceptedForCell
+                      << " theta_x=" << cell.thetaX
+                      << " theta_y=" << cell.thetaY
+                      << " theta_z=" << cell.thetaZ
+                      << std::endl;
+        }
+        ++fittedCells;
+    }
+
+    int neighborGeometryPairs = 0;
+    int neighborConstrainedCells = 0;
+    int neighborUnresolvedPairs = 0;
+    int neighborDirectionalIterations = 0;
+    int neighborDirectionalFallbacks = 0;
+    int neighborVolumeRetentionGuardedCells = 0;
+    if (neighborConstraintEnabled && cells.size() > 1)
+    {
+        // Pair limits are accumulated first and applied once. This makes the
+        // result independent of cell iteration order and preserves each fitted
+        // ellipsoid's axis ratios. In a merged-only second pass, an untouched
+        // neighbor remains a fixed physical obstacle and only the new fit moves.
+        std::vector<float> uniformScales(cells.size(), 1.0f);
+        const float retainedSeparationFraction =
+            1.0f - neighborAllowedOverlapFraction;
+        using ShapeAxes = std::array<double, 3>;
+        std::vector<ShapeAxes> baseAxes(cells.size());
+        for (size_t cellIndex = 0; cellIndex < cells.size(); ++cellIndex)
+        {
+            baseAxes[cellIndex] = {
+                std::max(1.0e-6, static_cast<double>(cells[cellIndex].majorRadius)),
+                std::max(1.0e-6, static_cast<double>(cells[cellIndex].bRadius)),
+                std::max(1.0e-6, static_cast<double>(cells[cellIndex].minorRadius))};
+        }
+        const auto centerLineRadiusFromAxes = [](
+            const ShapeAxes &axes,
+            const DetectedCell &cell,
+            const cv::Point3f &unitDirection) {
+            const cv::Vec3d localDirection =
+                cellLumenDirectionInLocalAxes(cell, unitDirection);
+            const double x = localDirection[0] / axes[0];
+            const double y = localDirection[1] / axes[1];
+            const double z = localDirection[2] / axes[2];
+            return 1.0 / std::sqrt(
+                std::max(1.0e-18, x * x + y * y + z * z));
+        };
+        const auto centerLineRadius = [](const DetectedCell &cell,
+                                         const cv::Point3f &unitDirection) {
+            const cv::Vec3d localDirection =
+                cellLumenDirectionInLocalAxes(cell, unitDirection);
+            const double x = localDirection[0] /
+                std::max(1.0e-6, static_cast<double>(cell.majorRadius));
+            const double y = localDirection[1] /
+                std::max(1.0e-6, static_cast<double>(cell.bRadius));
+            const double z = localDirection[2] /
+                std::max(1.0e-6, static_cast<double>(cell.minorRadius));
+            return static_cast<float>(1.0 / std::sqrt(
+                std::max(1.0e-12, x * x + y * y + z * z)));
+        };
+        struct DirectionalNeighborPair
+        {
+            size_t i = 0;
+            size_t j = 0;
+            cv::Point3f direction;
+            double centerDistance = 0.0;
+            double baseRadiusI = 0.0;
+            double baseRadiusJ = 0.0;
+            double relaxedTargetRadiusSum = 0.0;
+            bool adjustableI = false;
+            bool adjustableJ = false;
+        };
+        std::vector<DirectionalNeighborPair> directionalPairs;
+        for (size_t i = 0; i < cells.size(); ++i)
+        {
+            for (size_t j = i + 1; j < cells.size(); ++j)
+            {
+                const bool adjustableI = fittedThisCall[i];
+                const bool adjustableJ = fittedThisCall[j];
+                if ((!adjustableI && !adjustableJ) ||
+                    !cells[i].finalImageShapeFitted ||
+                    !cells[j].finalImageShapeFitted)
+                {
+                    continue;
+                }
+
+                cv::Point3f direction = shapeCenters[j] - shapeCenters[i];
+                const float centerDistance = std::sqrt(
+                    direction.x * direction.x +
+                    direction.y * direction.y +
+                    direction.z * direction.z);
+                if (centerDistance <= 1.0e-6f)
+                {
+                    continue;
+                }
+                direction *= 1.0f / centerDistance;
+                const float radiusI = centerLineRadius(cells[i], direction);
+                const float radiusJ = centerLineRadius(cells[j], direction);
+                const float requiredDistance =
+                    retainedSeparationFraction * (radiusI + radiusJ);
+                if (centerDistance + 1.0e-6f >= requiredDistance)
+                {
+                    continue;
+                }
+                ++neighborGeometryPairs;
+
+                if (directionalNeighborConstraintEnabled)
+                {
+                    const double physicalRadiusLimit =
+                        static_cast<double>(centerDistance) /
+                        std::max(1.0e-6,
+                                 static_cast<double>(retainedSeparationFraction));
+                    const double minimumRadiusI = adjustableI
+                        ? static_cast<double>(neighborMinUniformScale) * radiusI
+                        : radiusI;
+                    const double minimumRadiusJ = adjustableJ
+                        ? static_cast<double>(neighborMinUniformScale) * radiusJ
+                        : radiusJ;
+                    // A pair can be too close to satisfy the requested overlap
+                    // even when every adjustable axis reaches its scale floor.
+                    // The relaxed target keeps the projection numerically
+                    // feasible; the final physical audit still reports that
+                    // floor-limited pair as unresolved.
+                    const double relaxedTarget = std::max(
+                        physicalRadiusLimit,
+                        (minimumRadiusI + minimumRadiusJ) * (1.0 + 1.0e-6));
+                    directionalPairs.push_back({
+                        i,
+                        j,
+                        direction,
+                        centerDistance,
+                        radiusI,
+                        radiusJ,
+                        relaxedTarget,
+                        adjustableI,
+                        adjustableJ});
+                }
+
+                if (adjustableI && adjustableJ)
+                {
+                    const float pairScale = centerDistance /
+                        std::max(1.0e-6f, requiredDistance);
+                    uniformScales[i] = std::min(uniformScales[i], pairScale);
+                    uniformScales[j] = std::min(uniformScales[j], pairScale);
+                }
+                else if (adjustableI)
+                {
+                    const float allowedRadiusI =
+                        centerDistance / retainedSeparationFraction - radiusJ;
+                    uniformScales[i] = std::min(
+                        uniformScales[i],
+                        allowedRadiusI / std::max(1.0e-6f, radiusI));
+                }
+                else
+                {
+                    const float allowedRadiusJ =
+                        centerDistance / retainedSeparationFraction - radiusI;
+                    uniformScales[j] = std::min(
+                        uniformScales[j],
+                        allowedRadiusJ / std::max(1.0e-6f, radiusJ));
+                }
+            }
+        }
+
+        bool directionalProjectionSucceeded = false;
+        std::vector<ShapeAxes> directionalLogScales(
+            cells.size(), ShapeAxes{0.0, 0.0, 0.0});
+        if (directionalNeighborConstraintEnabled && !directionalPairs.empty())
+        {
+            const double logScaleFloor = std::log(
+                std::max(1.0e-6,
+                         static_cast<double>(neighborMinUniformScale)));
+            const auto scaledAxes = [&](size_t cellIndex) {
+                ShapeAxes axes = baseAxes[cellIndex];
+                if (fittedThisCall[cellIndex])
+                {
+                    for (int axis = 0; axis < 3; ++axis)
+                    {
+                        axes[static_cast<size_t>(axis)] *= std::exp(
+                            directionalLogScales[cellIndex]
+                                                       [static_cast<size_t>(axis)]);
+                    }
+                }
+                return axes;
+            };
+            const auto pairViolation = [&](const DirectionalNeighborPair &pair) {
+                return centerLineRadiusFromAxes(
+                           scaledAxes(pair.i), cells[pair.i], pair.direction) +
+                       centerLineRadiusFromAxes(
+                           scaledAxes(pair.j), cells[pair.j], pair.direction) -
+                       pair.relaxedTargetRadiusSum;
+            };
+
+            bool projectionFailed = false;
+            bool allPairsSatisfied = false;
+            for (int iteration = 0;
+                 iteration < directionalNeighborMaxIterations;
+                 ++iteration)
+            {
+                ++neighborDirectionalIterations;
+                std::vector<std::pair<double, size_t>> violations;
+                violations.reserve(directionalPairs.size());
+                for (size_t pairIndex = 0;
+                     pairIndex < directionalPairs.size();
+                     ++pairIndex)
+                {
+                    violations.emplace_back(
+                        pairViolation(directionalPairs[pairIndex]), pairIndex);
+                }
+                std::stable_sort(
+                    violations.begin(),
+                    violations.end(),
+                    [](const auto &lhs, const auto &rhs) {
+                        return lhs.first > rhs.first;
+                    });
+                if (violations.empty() ||
+                    violations.front().first <= directionalNeighborTolerance)
+                {
+                    allPairsSatisfied = true;
+                    break;
+                }
+
+                for (const auto &[recordedViolation, pairIndex] : violations)
+                {
+                    (void)recordedViolation;
+                    const DirectionalNeighborPair &pair =
+                        directionalPairs[pairIndex];
+                    if (pairViolation(pair) <= directionalNeighborTolerance)
+                    {
+                        continue;
+                    }
+
+                    const ShapeAxes axesI = scaledAxes(pair.i);
+                    const ShapeAxes axesJ = scaledAxes(pair.j);
+                    const double radiusI = centerLineRadiusFromAxes(
+                        axesI, cells[pair.i], pair.direction);
+                    const double radiusJ = centerLineRadiusFromAxes(
+                        axesJ, cells[pair.j], pair.direction);
+                    // Each rotated ellipsoid has a different local view of the
+                    // same world-space center line. The projection gradient
+                    // must therefore use one squared local direction per cell.
+                    const cv::Vec3d localDirectionI =
+                        cellLumenDirectionInLocalAxes(
+                            cells[pair.i], pair.direction);
+                    const cv::Vec3d localDirectionJ =
+                        cellLumenDirectionInLocalAxes(
+                            cells[pair.j], pair.direction);
+                    ShapeAxes gradientI{0.0, 0.0, 0.0};
+                    ShapeAxes gradientJ{0.0, 0.0, 0.0};
+                    double gradientNormSquared = 0.0;
+                    for (int axis = 0; axis < 3; ++axis)
+                    {
+                        const size_t axisIndex = static_cast<size_t>(axis);
+                        if (pair.adjustableI)
+                        {
+                            gradientI[axisIndex] =
+                                radiusI * radiusI * radiusI *
+                                localDirectionI[axis] * localDirectionI[axis] /
+                                (axesI[axisIndex] * axesI[axisIndex]);
+                            gradientNormSquared +=
+                                gradientI[axisIndex] * gradientI[axisIndex];
+                        }
+                        if (pair.adjustableJ)
+                        {
+                            gradientJ[axisIndex] =
+                                radiusJ * radiusJ * radiusJ *
+                                localDirectionJ[axis] * localDirectionJ[axis] /
+                                (axesJ[axisIndex] * axesJ[axisIndex]);
+                            gradientNormSquared +=
+                                gradientJ[axisIndex] * gradientJ[axisIndex];
+                        }
+                    }
+                    if (gradientNormSquared <= 1.0e-18)
+                    {
+                        projectionFailed = true;
+                        break;
+                    }
+
+                    const ShapeAxes oldLogI = directionalLogScales[pair.i];
+                    const ShapeAxes oldLogJ = directionalLogScales[pair.j];
+                    ShapeAxes candidateLogI = oldLogI;
+                    ShapeAxes candidateLogJ = oldLogJ;
+                    const auto violationAtStep = [&](double step) {
+                        for (int axis = 0; axis < 3; ++axis)
+                        {
+                            const size_t axisIndex = static_cast<size_t>(axis);
+                            candidateLogI[axisIndex] = pair.adjustableI
+                                ? std::max(
+                                      logScaleFloor,
+                                      oldLogI[axisIndex] -
+                                          step * gradientI[axisIndex])
+                                : oldLogI[axisIndex];
+                            candidateLogJ[axisIndex] = pair.adjustableJ
+                                ? std::max(
+                                      logScaleFloor,
+                                      oldLogJ[axisIndex] -
+                                          step * gradientJ[axisIndex])
+                                : oldLogJ[axisIndex];
+                        }
+                        ShapeAxes candidateAxesI = baseAxes[pair.i];
+                        ShapeAxes candidateAxesJ = baseAxes[pair.j];
+                        for (int axis = 0; axis < 3; ++axis)
+                        {
+                            const size_t axisIndex = static_cast<size_t>(axis);
+                            if (pair.adjustableI)
+                            {
+                                candidateAxesI[axisIndex] *=
+                                    std::exp(candidateLogI[axisIndex]);
+                            }
+                            if (pair.adjustableJ)
+                            {
+                                candidateAxesJ[axisIndex] *=
+                                    std::exp(candidateLogJ[axisIndex]);
+                            }
+                        }
+                        return centerLineRadiusFromAxes(
+                                   candidateAxesI,
+                                   cells[pair.i],
+                                   pair.direction) +
+                               centerLineRadiusFromAxes(
+                                   candidateAxesJ,
+                                   cells[pair.j],
+                                   pair.direction) -
+                               pair.relaxedTargetRadiusSum;
+                    };
+
+                    double highStep = 1.0;
+                    double highViolation = violationAtStep(highStep);
+                    while (highViolation > directionalNeighborTolerance &&
+                           highStep < 1.0e8)
+                    {
+                        highStep *= 2.0;
+                        highViolation = violationAtStep(highStep);
+                    }
+                    if (highViolation > directionalNeighborTolerance)
+                    {
+                        projectionFailed = true;
+                        break;
+                    }
+                    double lowStep = 0.0;
+                    for (int binaryIteration = 0;
+                         binaryIteration < 52;
+                         ++binaryIteration)
+                    {
+                        const double middleStep =
+                            0.5 * (lowStep + highStep);
+                        if (violationAtStep(middleStep) >
+                            directionalNeighborTolerance)
+                        {
+                            lowStep = middleStep;
+                        }
+                        else
+                        {
+                            highStep = middleStep;
+                        }
+                    }
+                    violationAtStep(highStep);
+                    directionalLogScales[pair.i] = candidateLogI;
+                    directionalLogScales[pair.j] = candidateLogJ;
+                }
+                if (projectionFailed)
+                {
+                    break;
+                }
+            }
+            if (!projectionFailed && !allPairsSatisfied)
+            {
+                allPairsSatisfied = true;
+                for (const DirectionalNeighborPair &pair : directionalPairs)
+                {
+                    if (pairViolation(pair) >
+                        5.0 * directionalNeighborTolerance)
+                    {
+                        allPairsSatisfied = false;
+                        break;
+                    }
+                }
+            }
+            directionalProjectionSucceeded =
+                !projectionFailed && allPairsSatisfied;
+            if (!directionalProjectionSucceeded)
+            {
+                ++neighborDirectionalFallbacks;
+            }
+        }
+
+        for (size_t cellIndex = 0; cellIndex < cells.size(); ++cellIndex)
+        {
+            bool constrained = false;
+            bool volumeRetentionGuarded = false;
+            float proposedScaleA = 1.0f;
+            float proposedScaleB = 1.0f;
+            float proposedScaleC = 1.0f;
+            float appliedScaleA = 1.0f;
+            float appliedScaleB = 1.0f;
+            float appliedScaleC = 1.0f;
+            if (directionalNeighborConstraintEnabled &&
+                directionalProjectionSucceeded)
+            {
+                const ShapeAxes &logScales = directionalLogScales[cellIndex];
+                proposedScaleA = static_cast<float>(std::exp(logScales[0]));
+                proposedScaleB = static_cast<float>(std::exp(logScales[1]));
+                proposedScaleC = static_cast<float>(std::exp(logScales[2]));
+                appliedScaleA = proposedScaleA;
+                appliedScaleB = proposedScaleB;
+                appliedScaleC = proposedScaleC;
+                const double proposedLogVolumeScale =
+                    logScales[0] + logScales[1] + logScales[2];
+                const double minimumLogVolumeScale = std::log(
+                    std::max(1.0e-9,
+                             static_cast<double>(
+                                 neighborMinVolumeRetentionFraction)));
+                if (neighborVolumeRetentionGuardEnabled &&
+                    proposedLogVolumeScale < minimumLogVolumeScale - 1.0e-12)
+                {
+                    // Pull the directional proposal toward the image fit in log
+                    // scale space. This preserves its axis preference while the
+                    // product of the three scales reaches the configured volume
+                    // floor exactly. Remaining overlap is reported below instead
+                    // of inventing a tiny ellipsoid to repair duplicate centers.
+                    const double retentionBlend = std::clamp(
+                        minimumLogVolumeScale /
+                            std::min(-1.0e-12, proposedLogVolumeScale),
+                        0.0,
+                        1.0);
+                    appliedScaleA = static_cast<float>(
+                        std::exp(logScales[0] * retentionBlend));
+                    appliedScaleB = static_cast<float>(
+                        std::exp(logScales[1] * retentionBlend));
+                    appliedScaleC = static_cast<float>(
+                        std::exp(logScales[2] * retentionBlend));
+                    volumeRetentionGuarded = true;
+                }
+                constrained = appliedScaleA < 1.0f - 1.0e-6f ||
+                    appliedScaleB < 1.0f - 1.0e-6f ||
+                    appliedScaleC < 1.0f - 1.0e-6f;
+                cells[cellIndex].majorRadius *= appliedScaleA;
+                cells[cellIndex].bRadius *= appliedScaleB;
+                cells[cellIndex].minorRadius *= appliedScaleC;
+            }
+            else
+            {
+                // This is the complete historical path. It also provides a
+                // deterministic fallback if the optional projection cannot
+                // satisfy every relaxed pair within its iteration budget.
+                const float proposedScale = std::clamp(
+                    uniformScales[cellIndex], neighborMinUniformScale, 1.0f);
+                float appliedScale = proposedScale;
+                if (neighborVolumeRetentionGuardEnabled)
+                {
+                    const float minimumLinearScale = std::cbrt(
+                        neighborMinVolumeRetentionFraction);
+                    if (appliedScale < minimumLinearScale - 1.0e-6f)
+                    {
+                        appliedScale = minimumLinearScale;
+                        volumeRetentionGuarded = true;
+                    }
+                }
+                proposedScaleA = proposedScale;
+                proposedScaleB = proposedScale;
+                proposedScaleC = proposedScale;
+                appliedScaleA = appliedScale;
+                appliedScaleB = appliedScale;
+                appliedScaleC = appliedScale;
+                constrained = appliedScale < 1.0f - 1.0e-6f;
+                cells[cellIndex].majorRadius *= appliedScale;
+                cells[cellIndex].bRadius *= appliedScale;
+                cells[cellIndex].minorRadius *= appliedScale;
+            }
+            if (constrained)
+            {
+                ++neighborConstrainedCells;
+            }
+            if (volumeRetentionGuarded)
+            {
+                ++neighborVolumeRetentionGuardedCells;
+            }
+            if (neighborVolumeRetentionGuardEnabled &&
+                (constrained || volumeRetentionGuarded))
+            {
+                std::cout << "[CellLumen ShapeNeighborConstraint]"
+                          << " cell_index=" << cellIndex
+                          << " proposed_scale_a=" << proposedScaleA
+                          << " proposed_scale_b=" << proposedScaleB
+                          << " proposed_scale_c=" << proposedScaleC
+                          << " proposed_volume_scale="
+                          << proposedScaleA * proposedScaleB * proposedScaleC
+                          << " applied_scale_a=" << appliedScaleA
+                          << " applied_scale_b=" << appliedScaleB
+                          << " applied_scale_c=" << appliedScaleC
+                          << " applied_volume_scale="
+                          << appliedScaleA * appliedScaleB * appliedScaleC
+                          << " volume_retention_guarded="
+                          << volumeRetentionGuarded
+                          << std::endl;
+            }
+        }
+
+        // Recount after the simultaneous update. A remaining violation means
+        // the configured minimum scale protected a cell from excessive shrink.
+        for (size_t i = 0; i < cells.size(); ++i)
+        {
+            for (size_t j = i + 1; j < cells.size(); ++j)
+            {
+                const bool consideredI = fittedThisCall[i];
+                const bool consideredJ = fittedThisCall[j];
+                if ((!consideredI && !consideredJ) ||
+                    !cells[i].finalImageShapeFitted ||
+                    !cells[j].finalImageShapeFitted)
+                {
+                    continue;
+                }
+                cv::Point3f direction = shapeCenters[j] - shapeCenters[i];
+                const float centerDistance = std::sqrt(
+                    direction.x * direction.x +
+                    direction.y * direction.y +
+                    direction.z * direction.z);
+                if (centerDistance <= 1.0e-6f)
+                {
+                    continue;
+                }
+                direction *= 1.0f / centerDistance;
+                const float remainingRequiredDistance =
+                    retainedSeparationFraction *
+                    (centerLineRadius(cells[i], direction) +
+                     centerLineRadius(cells[j], direction));
+                if (centerDistance + 1.0e-5f < remainingRequiredDistance)
+                {
+                    ++neighborUnresolvedPairs;
+                }
+            }
+        }
+    }
+
+    for (size_t cellIndex = 0; cellIndex < cells.size(); ++cellIndex)
+    {
+        if (!fittedThisCall[cellIndex] || oldVolumeProducts[cellIndex] <= 0.0f)
+        {
+            continue;
+        }
+        volumeRatios.push_back(
+            (cells[cellIndex].majorRadius *
+             cells[cellIndex].bRadius *
+             cells[cellIndex].minorRadius) /
+            oldVolumeProducts[cellIndex]);
     }
 
     const float medianVolumeRatio = volumeRatios.empty()
@@ -8542,12 +10468,39 @@ void CellLumen::refineFinalCellShapesFromImage(
               << " enabled=1"
               << " fitted=" << fittedCells
               << " fallback=" << fallbackCells
+              << " preserved_fitted=" << preservedFittedCells
+              << " only_unfitted=" << onlyUnfittedCells
               << " output_z_scale=" << outputZScale
               << " mask_scale=" << maskRadiusScale
               << " threshold_quantile=" << thresholdQuantile
               << " radius_sigma_scale=" << radiusSigmaScale
               << " median_volume_ratio=" << medianVolumeRatio
-              << " mode=axis_aligned_brightness_covariance"
+              << " mode="
+              << (stableConnectedSupportEnabled
+                      ? "stable_connected_support_with_legacy_fallback"
+                      : "axis_aligned_brightness_covariance")
+              << " stable_support_fitted=" << stableSupportFittedCells
+              << " stable_support_fallback=" << stableSupportFallbackCells
+              << " stable_support_boundary_rejected="
+              << stableSupportBoundaryRejectedCells
+              << " relative_seed_selector=" << relativeSeedContrastEnabled
+              << " relative_seed_fraction=" << relativeSeedContrastFraction
+              << " neighbor_constraint=" << neighborConstraintEnabled
+              << " neighbor_volume_retention_guard="
+              << neighborVolumeRetentionGuardEnabled
+              << " neighbor_min_volume_retention="
+              << neighborMinVolumeRetentionFraction
+              << " neighbor_volume_retention_guarded_cells="
+              << neighborVolumeRetentionGuardedCells
+              << " directional_neighbor_constraint="
+              << directionalNeighborConstraintEnabled
+              << " neighbor_geometry_pairs=" << neighborGeometryPairs
+              << " neighbor_constrained_cells=" << neighborConstrainedCells
+              << " neighbor_unresolved_pairs=" << neighborUnresolvedPairs
+              << " directional_neighbor_iterations="
+              << neighborDirectionalIterations
+              << " directional_neighbor_fallbacks="
+              << neighborDirectionalFallbacks
               << " centers_changed=0"
               << std::endl;
 }
@@ -8606,6 +10559,13 @@ std::vector<CellLumen::DetectedCell> CellLumen::mergeFinalConnectedImageBodies(
     const float brightFraction = finiteVoxels > 0
         ? static_cast<float>(static_cast<double>(brightVoxels) /
                              static_cast<double>(finiteVoxels))
+        : 0.0f;
+    const bool rawDensityRatioValid =
+        finiteVoxels > 0 &&
+        std::isfinite(config.cellLumen.signalDensityLowFraction) &&
+        config.cellLumen.signalDensityLowFraction > 0.0f;
+    const float rawDensityRatio = rawDensityRatioValid
+        ? brightFraction / config.cellLumen.signalDensityLowFraction
         : 0.0f;
     const float maxLowDensityRatio =
         config.cellLumen.finalConnectedBodyMergeMaxLowDensityFractionRatio;
@@ -8701,6 +10661,55 @@ std::vector<CellLumen::DetectedCell> CellLumen::mergeFinalConnectedImageBodies(
         config.cellLumen.finalConnectedBodyMergeConnectivityRatio, 0.0f, 1.0f);
     const int minBridgeVoxels = std::max(
         1, config.cellLumen.finalConnectedBodyMergeMinBridgeVoxels);
+    const bool adaptiveBridgeGateEnabled =
+        config.cellLumen.finalConnectedBodyMergeAdaptiveBridgeGateEnabled;
+    const float minBridgeAreaToSeparationRatio = std::max(
+        0.0f,
+        config.cellLumen.finalConnectedBodyMergeMinBridgeAreaToSeparationRatio);
+    const float vetoMinRawDensityRatio =
+        config.cellLumen.finalConnectedBodyMergeVetoMinRawDensityRatio;
+    const float vetoMaxRawDensityRatio =
+        config.cellLumen.finalConnectedBodyMergeVetoMaxRawDensityRatio;
+    const bool densityBandConfigured =
+        vetoMinRawDensityRatio >= 0.0f || vetoMaxRawDensityRatio >= 0.0f;
+    const bool vetoDensityPass =
+        !densityBandConfigured ||
+        (rawDensityRatioValid &&
+         (vetoMinRawDensityRatio < 0.0f ||
+          rawDensityRatio + 1.0e-6f >= vetoMinRawDensityRatio) &&
+         (vetoMaxRawDensityRatio < 0.0f ||
+          rawDensityRatio <= vetoMaxRawDensityRatio + 1.0e-6f));
+    const float lowDensityOwnedValleyMaxRatio = std::max(
+        0.0f,
+        config.cellLumen
+            .finalConnectedBodyMergeLowDensityOwnedValleyMaxRawDensityRatio);
+    const bool lowDensityOwnedValleyMode =
+        config.cellLumen
+            .finalConnectedBodyMergeLowDensityOwnedValleyModeEnabled &&
+        rawDensityRatioValid &&
+        rawDensityRatio <= lowDensityOwnedValleyMaxRatio + 1.0e-6f;
+    // A low-occupancy broad cell may contain several independent brightness
+    // maxima even though there is no physical valley between them. Only this
+    // opt-in measured-density mode replaces the broad peak veto. At higher
+    // occupancy the established distinct-peak protection remains exact.
+    const bool distinctPeakVetoEnabled =
+        config.cellLumen.finalConnectedBodyMergeDistinctPeakVetoEnabled &&
+        !lowDensityOwnedValleyMode;
+    const bool ownedPeakValleyVetoEnabled =
+        config.cellLumen.finalConnectedBodyMergeOwnedPeakValleyVetoEnabled ||
+        lowDensityOwnedValleyMode;
+    const float ownedPeakValleyMaxRatio = clampf(
+        config.cellLumen.finalConnectedBodyMergeOwnedPeakValleyMaxRatio,
+        0.0f,
+        1.0f);
+    const float ownedPeakValleyMinNormalizedSeparation = std::max(
+        0.0f,
+        config.cellLumen
+            .finalConnectedBodyMergeOwnedPeakValleyMinNormalizedSeparation);
+    const std::vector<cv::Mat> distinctPeakContrast =
+        distinctPeakVetoEnabled && vetoDensityPass
+            ? buildFinalMergeGuardContrastVolume(volume)
+            : std::vector<cv::Mat>{};
 
     auto physicalCenter = [outputZScale](const DetectedCell &cell) {
         return cv::Point3f(cell.centerScaled.x,
@@ -8756,6 +10765,15 @@ std::vector<CellLumen::DetectedCell> CellLumen::mergeFinalConnectedImageBodies(
         float weakerPeak = 0.0f;
         float threshold = 0.0f;
         int bridgeVoxels = 0;
+        float normalizedSeparation = 0.0f;
+        float bridgeAreaRatio = 0.0f;
+        float requiredBridgeAreaRatio = 0.0f;
+        float ownedPeakSeparation = 0.0f;
+        float ownedPeakBalance = 0.0f;
+        float ownedPeakValleyRatio = 1.0f;
+        float ownedPeakValleyDrop = 0.0f;
+        bool distinctPeakVeto = false;
+        bool ownedPeakValleyVeto = false;
     };
     std::vector<std::vector<PairEvidence>> evidence(
         cells.size(), std::vector<PairEvidence>(cells.size()));
@@ -8780,9 +10798,12 @@ std::vector<CellLumen::DetectedCell> CellLumen::mergeFinalConnectedImageBodies(
                 1.0e-6f, cells[j].majorRadius * cells[j].bRadius * cells[j].minorRadius));
             if (distance / std::max(1.0e-6f, eqI + eqJ) > maxCenterRatio)
                 continue;
-            if (distance > maxDirectionalRatio *
-                    (directionalRadius(cells[i], axis) +
-                     directionalRadius(cells[j], axis)))
+            const float directionalRadiusSum =
+                directionalRadius(cells[i], axis) +
+                directionalRadius(cells[j], axis);
+            const float normalizedSeparation =
+                distance / std::max(1.0e-6f, directionalRadiusSum);
+            if (normalizedSeparation > maxDirectionalRatio)
                 continue;
             ++geometryPairs;
 
@@ -8919,14 +10940,117 @@ std::vector<CellLumen::DetectedCell> CellLumen::mergeFinalConnectedImageBodies(
             }
             const int bridgeVoxels = *std::min_element(
                 bridgeCrossSections.begin(), bridgeCrossSections.end());
+            // Convert the bridge slab count into a dimensionless local shape
+            // ratio. A fixed voxel count changes meaning with cell size, Z
+            // calibration, and microscope resolution. The expected count is
+            // the smaller fitted ellipsoid cross section perpendicular to the
+            // center line, multiplied by the physical slab width and divided
+            // by the physical voxel volume. Farther candidate centers require
+            // proportionally stronger bridge support than nearly coincident
+            // fragments from one broad cell.
+            const auto centralCrossSectionArea = [&](const DetectedCell &cell) {
+                constexpr float pi = 3.14159265358979323846f;
+                const float aRadius = std::max(1.0e-3f, cell.majorRadius);
+                const float bRadius = std::max(1.0e-3f, cell.bRadius);
+                const float cRadius = std::max(1.0e-3f, cell.minorRadius);
+                const float directionalScale = std::sqrt(std::max(
+                    1.0e-6f,
+                    axis.x * axis.x * aRadius * aRadius +
+                    axis.y * axis.y * bRadius * bRadius +
+                    axis.z * axis.z * cRadius * cRadius));
+                return pi * aRadius * bRadius * cRadius / directionalScale;
+            };
+            const float expectedBridgeSlabVoxels =
+                std::min(centralCrossSectionArea(cells[i]),
+                         centralCrossSectionArea(cells[j])) *
+                (2.0f * bridgeHalfWidth) /
+                std::max(1.0e-6f, outputZScale);
+            const float bridgeAreaRatio =
+                static_cast<float>(bridgeVoxels) /
+                std::max(1.0f, expectedBridgeSlabVoxels);
+            const float requiredBridgeAreaRatio =
+                minBridgeAreaToSeparationRatio * normalizedSeparation;
+            const bool adaptiveBridgePass =
+                !adaptiveBridgeGateEnabled ||
+                bridgeAreaRatio + 1.0e-6f >= requiredBridgeAreaRatio;
+            const cv::Point3f leftPeakRaw(
+                static_cast<float>(left.first.x),
+                static_cast<float>(left.first.y),
+                static_cast<float>(left.first.z));
+            const cv::Point3f rightPeakRaw(
+                static_cast<float>(right.first.x),
+                static_cast<float>(right.first.y),
+                static_cast<float>(right.first.z));
+            const float peakDx = rightPeakRaw.x - leftPeakRaw.x;
+            const float peakDy = rightPeakRaw.y - leftPeakRaw.y;
+            const float peakDz =
+                (rightPeakRaw.z - leftPeakRaw.z) * outputZScale;
+            const float ownedPeakSeparation = std::sqrt(
+                peakDx * peakDx + peakDy * peakDy + peakDz * peakDz);
+            const float strongerPeak = std::max(left.second, right.second);
+            const float weakerPeakExcess = std::max(
+                0.0f, weakerPeak - localBackground);
+            const float strongerPeakExcess = std::max(
+                0.0f, strongerPeak - localBackground);
+            const float ownedPeakBalance = weakerPeakExcess /
+                std::max(1.0e-6f, strongerPeakExcess);
+            const float valley = sampleLineMinimum(
+                bodySignal, leftPeakRaw, rightPeakRaw);
+            const float valleyExcess = std::max(
+                0.0f, valley - localBackground);
+            const float ownedPeakValleyRatio = valleyExcess /
+                std::max(1.0e-6f, weakerPeakExcess);
+            const float ownedPeakValleyDrop =
+                weakerPeakExcess - valleyExcess;
+            // Broad Pavac halos can form a thick low-frequency connection even
+            // when two compact cell cores remain independently visible. This
+            // optional veto reuses the established local contrast peak and
+            // dark-valley evidence before accepting a connected-body merge.
+            // It is controlled by a new default-off switch, so every existing
+            // dataset keeps its historical decisions unless its YAML opts in.
+            const bool distinctPeakVeto =
+                distinctPeakVetoEnabled &&
+                vetoDensityPass &&
+                reached &&
+                bridgeVoxels >= minBridgeVoxels &&
+                adaptiveBridgePass &&
+                shouldPreserveDistinctPeakPair(
+                    distinctPeakContrast, cells[i], cells[j]);
+            // At moderate raw image density, two independently owned peaks
+            // separated by a real low-frequency valley are more consistent
+            // with neighboring cells than fragments of one body. The density
+            // band and normalized separation keep this default-off veto from
+            // protecting early broad-cell fragments or dense duplicate basins.
+            const bool ownedPeakValleyVeto =
+                ownedPeakValleyVetoEnabled &&
+                vetoDensityPass &&
+                reached &&
+                bridgeVoxels >= minBridgeVoxels &&
+                adaptiveBridgePass &&
+                normalizedSeparation + 1.0e-6f >=
+                    ownedPeakValleyMinNormalizedSeparation &&
+                ownedPeakValleyRatio <= ownedPeakValleyMaxRatio + 1.0e-6f;
             PairEvidence pair;
-            pair.sameBody = reached && bridgeVoxels >= minBridgeVoxels;
+            pair.sameBody = reached &&
+                bridgeVoxels >= minBridgeVoxels &&
+                adaptiveBridgePass &&
+                !distinctPeakVeto &&
+                !ownedPeakValleyVeto;
             pair.leftPeak = left.first;
             pair.rightPeak = right.first;
             pair.localBackground = localBackground;
             pair.weakerPeak = weakerPeak;
             pair.threshold = threshold;
             pair.bridgeVoxels = bridgeVoxels;
+            pair.normalizedSeparation = normalizedSeparation;
+            pair.bridgeAreaRatio = bridgeAreaRatio;
+            pair.requiredBridgeAreaRatio = requiredBridgeAreaRatio;
+            pair.ownedPeakSeparation = ownedPeakSeparation;
+            pair.ownedPeakBalance = ownedPeakBalance;
+            pair.ownedPeakValleyRatio = ownedPeakValleyRatio;
+            pair.ownedPeakValleyDrop = ownedPeakValleyDrop;
+            pair.distinctPeakVeto = distinctPeakVeto;
+            pair.ownedPeakValleyVeto = ownedPeakValleyVeto;
             evidence[i][j] = pair;
             evidence[j][i] = pair;
             if (pair.sameBody) ++connectedPairs;
@@ -8934,10 +11058,79 @@ std::vector<CellLumen::DetectedCell> CellLumen::mergeFinalConnectedImageBodies(
                       << " i=" << i << " j=" << j
                       << " reached=" << reached
                       << " minimum_cross_section_voxels=" << bridgeVoxels
+                      << " normalized_separation=" << normalizedSeparation
+                      << " bridge_area_ratio=" << bridgeAreaRatio
+                      << " required_bridge_area_ratio="
+                      << requiredBridgeAreaRatio
+                      << " adaptive_bridge_pass=" << adaptiveBridgePass
+                      << " owned_peak_separation=" << ownedPeakSeparation
+                      << " owned_peak_balance=" << ownedPeakBalance
+                      << " owned_peak_valley_ratio="
+                      << ownedPeakValleyRatio
+                      << " owned_peak_valley_drop="
+                      << ownedPeakValleyDrop
+                      << " distinct_peak_veto=" << distinctPeakVeto
+                      << " owned_peak_valley_veto="
+                      << ownedPeakValleyVeto
+                      << " raw_density_ratio=" << rawDensityRatio
+                      << " veto_density_pass=" << vetoDensityPass
+                      << " low_density_owned_valley_mode="
+                      << lowDensityOwnedValleyMode
                       << " local_background=" << localBackground
                       << " threshold=" << threshold
                       << " connectivity_test=fixed_relative_threshold_26_neighbor"
                       << " same_body=" << pair.sameBody << std::endl;
+        }
+    }
+
+    // The connected-body pass examines a broad clipped contrast volume before
+    // fitted centers and ellipsoids are changed. When either its broad local
+    // peak test or its independently owned peak test has already found two
+    // separated peaks with a real valley, carry only that pair identity into
+    // the later duplicate pass. This avoids recomputing the decision inside a
+    // narrower fitted ellipsoid that may no longer contain the second peak.
+    // No annotation, frame number, or target count participates in this tag.
+    std::vector<DetectedCell> taggedCells = cells;
+    int nextConnectedBodyDistinctPeakPairId = 0;
+    const bool preserveConnectedBodyDistinctPeakPairs =
+        config.cellLumen
+            .finalMutualEllipsoidDuplicatePreserveConnectedBodyDistinctPeakPairs;
+    const bool preserveConnectedBodyOwnedValleyPairs =
+        config.cellLumen
+            .finalMutualEllipsoidDuplicatePreserveConnectedBodyOwnedValleyPairs;
+    const float ownedValleyMinRawDensityRatio = std::max(
+        0.0f,
+        config.cellLumen
+            .finalMutualEllipsoidDuplicateOwnedValleyMinRawDensityRatio);
+    if (preserveConnectedBodyDistinctPeakPairs ||
+        preserveConnectedBodyOwnedValleyPairs)
+    {
+        for (size_t i = 0; i < cells.size(); ++i)
+        {
+            for (size_t j = i + 1; j < cells.size(); ++j)
+            {
+                const bool preserveDistinctPeak =
+                    preserveConnectedBodyDistinctPeakPairs &&
+                    evidence[i][j].distinctPeakVeto;
+                // Sparse broad cells can have several owned texture peaks.
+                // Transfer that evidence only when the image itself reports a
+                // dense foreground occupancy, which is the regime where true
+                // neighboring cells commonly share a broad Pavac halo.
+                const bool preserveOwnedValley =
+                    preserveConnectedBodyOwnedValleyPairs &&
+                    rawDensityRatio + 1.0e-6f >=
+                        ownedValleyMinRawDensityRatio &&
+                    evidence[i][j].ownedPeakValleyVeto;
+                if (!preserveDistinctPeak && !preserveOwnedValley)
+                {
+                    continue;
+                }
+                taggedCells[i].connectedBodyDistinctPeakPairIds.push_back(
+                    nextConnectedBodyDistinctPeakPairId);
+                taggedCells[j].connectedBodyDistinctPeakPairIds.push_back(
+                    nextConnectedBodyDistinctPeakPairId);
+                ++nextConnectedBodyDistinctPeakPairId;
+            }
         }
     }
 
@@ -8976,12 +11169,14 @@ std::vector<CellLumen::DetectedCell> CellLumen::mergeFinalConnectedImageBodies(
         std::cout << "[CellLumen FinalConnectedBodyMerge] enabled=1"
                   << " diagnostic_only=" << diagnosticOnly
                   << " bright_fraction=" << brightFraction
+                  << " raw_density_ratio=" << rawDensityRatio
+                  << " veto_density_pass=" << vetoDensityPass
                   << " geometry_pairs=" << geometryPairs
                   << " connected_pairs=" << connectedPairs
                   << " proposed_removed=" << proposedMerges
                   << " before=" << cells.size()
                   << " after=" << cells.size() << std::endl;
-        return cells;
+        return taggedCells;
     }
 
     std::vector<DetectedCell> merged;
@@ -8994,14 +11189,27 @@ std::vector<CellLumen::DetectedCell> CellLumen::mergeFinalConnectedImageBodies(
     {
         if (group.size() == 1)
         {
-            merged.push_back(cells[group.front()]);
+            merged.push_back(taggedCells[group.front()]);
             continue;
         }
         size_t representative = group.front();
         for (size_t member : group)
             if (cells[member].top10MinusShell > cells[representative].top10MinusShell)
                 representative = member;
-        DetectedCell cell = cells[representative];
+        DetectedCell cell = taggedCells[representative];
+        for (size_t member : group)
+        {
+            cell.connectedBodyDistinctPeakPairIds.insert(
+                cell.connectedBodyDistinctPeakPairIds.end(),
+                taggedCells[member].connectedBodyDistinctPeakPairIds.begin(),
+                taggedCells[member].connectedBodyDistinctPeakPairIds.end());
+        }
+        std::sort(cell.connectedBodyDistinctPeakPairIds.begin(),
+                  cell.connectedBodyDistinctPeakPairIds.end());
+        cell.connectedBodyDistinctPeakPairIds.erase(
+            std::unique(cell.connectedBodyDistinctPeakPairIds.begin(),
+                        cell.connectedBodyDistinctPeakPairIds.end()),
+            cell.connectedBodyDistinctPeakPairIds.end());
         // Recompute the component threshold as a relative signal threshold.
         // Scaling the absolute pair threshold also scales its background term
         // and can disconnect a valid body for reasons unrelated to contrast.
@@ -9127,7 +11335,7 @@ std::vector<CellLumen::DetectedCell> CellLumen::mergeFinalConnectedImageBodies(
             std::cout << " rejected=member_peak_disconnected_at_centroid_threshold"
                       << " group_threshold=" << groupThreshold
                       << " diagnostic_only=" << diagnosticOnly << std::endl;
-            for (size_t member : group) merged.push_back(cells[member]);
+            for (size_t member : group) merged.push_back(taggedCells[member]);
             continue;
         }
         cv::Point3f proposedPhysical = physicalCenter(cell);
@@ -9208,7 +11416,7 @@ std::vector<CellLumen::DetectedCell> CellLumen::mergeFinalConnectedImageBodies(
             for (size_t member : group) std::cout << member << ",";
             std::cout << " rejected=center_outside_output_range"
                       << " diagnostic_only=" << diagnosticOnly << std::endl;
-            for (size_t member : group) merged.push_back(cells[member]);
+            for (size_t member : group) merged.push_back(taggedCells[member]);
             continue;
         }
         appliedMerges += static_cast<int>(group.size() - 1);
@@ -9261,6 +11469,10 @@ std::vector<CellLumen::DetectedCell> CellLumen::mergeFinalConnectedImageBodies(
     std::cout << "[CellLumen FinalConnectedBodyMerge] enabled=1"
               << " diagnostic_only=" << diagnosticOnly
               << " bright_fraction=" << brightFraction
+              << " raw_density_ratio=" << rawDensityRatio
+              << " veto_density_pass=" << vetoDensityPass
+              << " low_density_owned_valley_mode="
+              << lowDensityOwnedValleyMode
               << " geometry_pairs=" << geometryPairs
               << " connected_pairs=" << connectedPairs
               << " proposed_removed=" << proposedMerges
@@ -9271,7 +11483,7 @@ std::vector<CellLumen::DetectedCell> CellLumen::mergeFinalConnectedImageBodies(
               << (diagnosticOnly ? cells.size() : cells.size() - appliedMerges)
               << " center_mode=connected_body_restricted_weighted_centroid"
               << std::endl;
-    return diagnosticOnly ? cells : merged;
+    return diagnosticOnly ? taggedCells : merged;
 }
 
 std::vector<CellLumen::DetectedCell> CellLumen::filterMutuallyContainedEllipsoidDuplicates(
@@ -9336,6 +11548,15 @@ std::vector<CellLumen::DetectedCell> CellLumen::filterMutuallyContainedEllipsoid
         config.cellLumen.finalMutualEllipsoidDuplicateRequireImageFitted;
     const bool preserveReanchoredPairs =
         config.cellLumen.finalMutualEllipsoidDuplicatePreserveReanchoredPairs;
+    const bool preserveConnectedBodyDistinctPeakPairs =
+        config.cellLumen
+            .finalMutualEllipsoidDuplicatePreserveConnectedBodyDistinctPeakPairs;
+    const bool preserveConnectedBodyOwnedValleyPairs =
+        config.cellLumen
+            .finalMutualEllipsoidDuplicatePreserveConnectedBodyOwnedValleyPairs;
+    const bool preserveConnectedBodySeparationPairs =
+        preserveConnectedBodyDistinctPeakPairs ||
+        preserveConnectedBodyOwnedValleyPairs;
     const bool distinctPeakGuardEnabled =
         config.cellLumen.finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled &&
         !volume.empty();
@@ -9356,6 +11577,17 @@ std::vector<CellLumen::DetectedCell> CellLumen::filterMutuallyContainedEllipsoid
             }
         }
     }
+    std::map<int, int> connectedBodyDistinctPeakPairOccurrences;
+    if (preserveConnectedBodySeparationPairs)
+    {
+        for (const DetectedCell &cell : cells)
+        {
+            for (int pairId : cell.connectedBodyDistinctPeakPairIds)
+            {
+                connectedBodyDistinctPeakPairOccurrences[pairId]++;
+            }
+        }
+    }
 
     // Cache every geometric decision once. The same table is reused for the
     // survivor edge and all complete-link checks, so group membership cannot
@@ -9370,6 +11602,7 @@ std::vector<CellLumen::DetectedCell> CellLumen::filterMutuallyContainedEllipsoid
     int invalidPairs = 0;
     int skippedUnfittedPairs = 0;
     int protectedReanchoredPairs = 0;
+    int protectedConnectedBodyDistinctPeakPairs = 0;
     int protectedDistinctPeakPairs = 0;
     int rejectedDistinctPeakOwnershipPairs = 0;
     int rejectedDistinctPeakCenterSupportPairs = 0;
@@ -9451,6 +11684,36 @@ std::vector<CellLumen::DetectedCell> CellLumen::filterMutuallyContainedEllipsoid
                     occurrence->second == 2)
                 {
                     protectedReanchoredPairs++;
+                    continue;
+                }
+            }
+
+            if (preserveConnectedBodySeparationPairs)
+            {
+                bool protectedByConnectedBodyEvidence = false;
+                for (int pairId : cells[i].connectedBodyDistinctPeakPairIds)
+                {
+                    const auto occurrence =
+                        connectedBodyDistinctPeakPairOccurrences.find(pairId);
+                    if (occurrence ==
+                            connectedBodyDistinctPeakPairOccurrences.end() ||
+                        occurrence->second != 2)
+                    {
+                        continue;
+                    }
+                    if (std::find(
+                            cells[j].connectedBodyDistinctPeakPairIds.begin(),
+                            cells[j].connectedBodyDistinctPeakPairIds.end(),
+                            pairId) !=
+                        cells[j].connectedBodyDistinctPeakPairIds.end())
+                    {
+                        protectedByConnectedBodyEvidence = true;
+                        break;
+                    }
+                }
+                if (protectedByConnectedBodyEvidence)
+                {
+                    ++protectedConnectedBodyDistinctPeakPairs;
                     continue;
                 }
             }
@@ -9768,6 +12031,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::filterMutuallyContainedEllipsoid
                   << " invalid_pairs=" << invalidPairs
                   << " skipped_unfitted_pairs=" << skippedUnfittedPairs
                   << " protected_reanchored_pairs=" << protectedReanchoredPairs
+                  << " protected_connected_body_distinct_peak_pairs="
+                  << protectedConnectedBodyDistinctPeakPairs
                   << " protected_distinct_peak_pairs=" << protectedDistinctPeakPairs
                   << " rejected_distinct_peak_ownership_pairs="
                   << rejectedDistinctPeakOwnershipPairs
@@ -9809,6 +12074,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::filterMutuallyContainedEllipsoid
               << " invalid_pairs=" << invalidPairs
               << " skipped_unfitted_pairs=" << skippedUnfittedPairs
               << " protected_reanchored_pairs=" << protectedReanchoredPairs
+              << " protected_connected_body_distinct_peak_pairs="
+              << protectedConnectedBodyDistinctPeakPairs
               << " protected_distinct_peak_pairs=" << protectedDistinctPeakPairs
               << " rejected_distinct_peak_ownership_pairs="
               << rejectedDistinctPeakOwnershipPairs
@@ -11687,16 +13954,37 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
 
     bestCells = filterFinalOutputCenterRange(bestCells, frameStem);
     bestCells = mergeFinalAxialDuplicateCandidates(volume, bestCells, frameStem);
-    refineFinalCellShapesFromImage(volume, bestCells);
+    const bool finalStableShapePassEnabled =
+        config.cellLumen.finalImageShapeStableConnectedSupportEnabled;
+    // Center cleanup was validated with the historical shape estimator. Keep
+    // those exact decision radii while connected-body and duplicate filters can
+    // still change the cell count. The opt-in normalized support fit runs only
+    // after every count-changing stage has finished.
+    refineFinalCellShapesFromImage(
+        volume,
+        bestCells,
+        false,
+        finalStableShapePassEnabled);
     const size_t beforeConnectedBodyMerge = bestCells.size();
     bestCells = mergeFinalConnectedImageBodies(volume, bestCells, frameStem);
     if (bestCells.size() != beforeConnectedBodyMerge)
     {
-        // Refit only after a real connected-body merge. Diagnostic mode and
-        // every default-off configuration keep the established shape pass.
-        refineFinalCellShapesFromImage(volume, bestCells);
+        // Refit after a real connected-body merge. The Pavac-only switch can
+        // restrict this call to newly formed representatives, while its
+        // default false value preserves the historical whole-list behavior.
+        refineFinalCellShapesFromImage(
+            volume,
+            bestCells,
+            config.cellLumen.finalImageShapePostConnectedBodyMergeMergedOnlyEnabled,
+            finalStableShapePassEnabled);
     }
     bestCells = filterMutuallyContainedEllipsoidDuplicates(volume, bestCells, frameStem);
+    if (finalStableShapePassEnabled)
+    {
+        // This is a true radii-only postprocess. No later stage is allowed to
+        // merge, delete, add, or move a center based on these new ellipsoids.
+        refineFinalCellShapesFromImage(volume, bestCells);
+    }
     return bestCells;
 }
 
@@ -11713,9 +14001,15 @@ std::vector<Ellipsoid> CellLumen::makeEllipsoids(const std::vector<DetectedCell>
                               cell.centerScaled.z,
                               cell.majorRadius,
                               cell.minorRadius,
-                              0.0f,
-                              0.0f,
-                              0.0f,
+                              // Stable support PCA is default off, so these
+                              // values remain exactly zero for every existing
+                              // YAML. Passing the fitted angles here is what
+                              // makes the opt-in PCA ellipsoid visible in the
+                              // rendered Cell Lumen preview without changing
+                              // its center or cell count.
+                              cell.thetaX,
+                              cell.thetaY,
+                              cell.thetaZ,
                               config.cell ? config.cell->initialBrightness : 0.2f);
         params.bRadius = cell.bRadius;
         ellipsoids.emplace_back(params);

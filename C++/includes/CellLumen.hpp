@@ -22,6 +22,13 @@ public:
         float majorRadius = 0.0f;
         float bRadius = 0.0f;
         float minorRadius = 0.0f;
+        // These angles describe the fitted ellipsoid in the same physical
+        // coordinate space as the three radii. They remain exactly zero unless
+        // the default-off stable-support PCA path proves a repeatable 3D basis.
+        // Centers and cell counts are never derived from these values.
+        float thetaX = 0.0f;
+        float thetaY = 0.0f;
+        float thetaZ = 0.0f;
         int voxelCount = 0;
         float meanIntensity = 0.0f;
         int shellVoxelCount = 0;
@@ -34,6 +41,15 @@ public:
         // preserve the two members of an image-proven reanchored peak pair.
         bool finalImageShapeFitted = false;
         int distinctPeakPairId = -1;
+        // A connected-body pass can already prove that two close candidates
+        // belong to separate image peaks with a real valley, either from the
+        // broad local contrast test or from independently owned component
+        // peaks. Keep every such pair identifier so a later ellipsoid cleanup
+        // can reuse that exact image decision instead of losing it after
+        // centers or radii change.
+        // The identifiers affect no output unless the corresponding default
+        // off YAML protection is explicitly enabled.
+        std::vector<int> connectedBodyDistinctPeakPairIds;
         EmbryoBrightTracker::Comp3DStat component{};
     };
 
@@ -216,7 +232,9 @@ private:
         const std::vector<DetectedCell> &cells,
         const std::string &frameStem) const;
     void refineFinalCellShapesFromImage(const std::vector<cv::Mat> &volume,
-                                        std::vector<DetectedCell> &cells) const;
+                                        std::vector<DetectedCell> &cells,
+                                        bool onlyUnfittedCells = false,
+                                        bool forceLegacyMode = false) const;
     std::vector<DetectedCell> mergeFinalConnectedImageBodies(
         const std::vector<cv::Mat> &volume,
         const std::vector<DetectedCell> &cells,

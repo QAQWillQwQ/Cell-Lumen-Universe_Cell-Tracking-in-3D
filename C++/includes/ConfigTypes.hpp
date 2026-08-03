@@ -1718,6 +1718,20 @@ public:
     float finalConnectedBodyMergeBackgroundQuantile = 0.25f;
     float finalConnectedBodyMergeConnectivityRatio = 0.65f;
     int finalConnectedBodyMergeMinBridgeVoxels = 3;
+    bool finalConnectedBodyMergeAdaptiveBridgeGateEnabled = false;
+    float finalConnectedBodyMergeMinBridgeAreaToSeparationRatio = 0.0f;
+    bool finalConnectedBodyMergeDistinctPeakVetoEnabled = false;
+    float finalConnectedBodyMergeVetoMinRawDensityRatio = -1.0f;
+    float finalConnectedBodyMergeVetoMaxRawDensityRatio = -1.0f;
+    // Sparse broad cells often contain several brightness peaks without a
+    // real dark valley. This optional image-density mode replaces the broad
+    // distinct-peak veto with the owned-peak valley veto only below a measured
+    // raw occupancy ratio. It never uses a frame number or an annotated count.
+    bool finalConnectedBodyMergeLowDensityOwnedValleyModeEnabled = false;
+    float finalConnectedBodyMergeLowDensityOwnedValleyMaxRawDensityRatio = 1.0f;
+    bool finalConnectedBodyMergeOwnedPeakValleyVetoEnabled = false;
+    float finalConnectedBodyMergeOwnedPeakValleyMaxRatio = 0.0f;
+    float finalConnectedBodyMergeOwnedPeakValleyMinNormalizedSeparation = 0.0f;
     float finalConnectedBodyMergeCentroidThresholdRatio = 0.65f;
     float finalConnectedBodyMergeMaxCenterMoveRadiusRatio = 0.65f;
 
@@ -1733,6 +1747,72 @@ public:
     int finalImageShapeMinVoxels = 50;
     float finalImageShapeMinRadiusRatio = 0.30f;
     float finalImageShapeMaxRadiusRatio = 1.05f;
+    bool finalImageShapePostConnectedBodyMergeMergedOnlyEnabled = false;
+    // Optional Pavac shape mode. It estimates local noise from the outer
+    // search shell, grows a center-seeded 3D component at several normalized
+    // thresholds, and accepts only a stable boundary plateau. The historical
+    // percentile covariance fit remains byte compatible while this is false.
+    bool finalImageShapeStableConnectedSupportEnabled = false;
+    // Optional full covariance fit on the already accepted stable support.
+    // It is deliberately separate from support selection so enabling PCA can
+    // never add, remove, or move a Cell Lumen center. Rotation is accepted only
+    // when eigenvalue rank and principal directions remain stable across the
+    // normalized threshold plateau; otherwise the historical axis-aligned fit
+    // remains in use.
+    bool finalImageShapeStableSupportPcaEnabled = false;
+    bool finalImageShapePcaDiagnosticsEnabled = false;
+    float finalImageShapePcaMinAdjacentEigenGapFraction = 0.10f;
+    float finalImageShapePcaMinStableAxisDot = 0.94f;
+    int finalImageShapePcaMinStableLevels = 3;
+    // This diagnostics switch records every normalized support threshold and
+    // its local image evidence without changing threshold selection or radii.
+    // It stays false by default because one line is emitted per cell and level.
+    bool finalImageShapeSupportLevelDiagnosticsEnabled = false;
+    // This optional selector expresses the support threshold as a fraction of
+    // the cell's own seed contrast above its robust local background. It lets
+    // bright and dim cells use different noise multipliers without frame IDs.
+    // Stable-run, boundary, and centroid checks still decide whether a level
+    // is legal, and the established midpoint selector remains exact when false.
+    bool finalImageShapeSupportRelativeSeedContrastEnabled = false;
+    float finalImageShapeSupportRelativeSeedContrastFraction = 0.15f;
+    float finalImageShapeSupportMaskRadiusScale = 1.60f;
+    int finalImageShapeSupportMinVoxels = 20;
+    float finalImageShapeSupportMinRadiusRatio = 0.20f;
+    float finalImageShapeSupportMaxRadiusRatio = 2.00f;
+    float finalImageShapeSupportShellInnerRadiusRatio = 0.72f;
+    float finalImageShapeSupportSeedRadiusRatio = 0.25f;
+    float finalImageShapeSupportMinNoiseMultiplier = 0.75f;
+    float finalImageShapeSupportMaxNoiseMultiplier = 3.00f;
+    int finalImageShapeSupportThresholdSteps = 7;
+    float finalImageShapeSupportMinLargestComponentFraction = 0.35f;
+    float finalImageShapeSupportBoundaryMarginRatio = 0.08f;
+    float finalImageShapeSupportMaxBoundaryFraction = 0.08f;
+    float finalImageShapeSupportMaxStableAxisChange = 0.25f;
+    int finalImageShapeSupportMinStableLevels = 3;
+    float finalImageShapeSupportMaxCentroidShiftRadiusRatio = 0.35f;
+    float finalImageShapeSupportRadiusSigmaScale = 2.2360679f;
+    float finalImageShapeSupportApertureExpansionRatio = 1.50f;
+    int finalImageShapeSupportMaxApertureRetries = 1;
+    // This separate default-off physical guard uses center distance and the
+    // two fitted directional radii. It permits the configured surface overlap
+    // but prevents a large fitted ellipsoid from swallowing a neighbor.
+    bool finalImageShapeNeighborConstraintEnabled = false;
+    float finalImageShapeNeighborAllowedOverlapFraction = 0.05f;
+    float finalImageShapeNeighborMinUniformScale = 0.50f;
+    // A fitted image component is stronger evidence than an impossible center
+    // layout created by duplicate candidates. This optional guard limits how
+    // much volume the later neighbor projection may remove from that image fit.
+    // It stays false so existing datasets keep the exact historical behavior.
+    bool finalImageShapeNeighborVolumeRetentionGuardEnabled = false;
+    float finalImageShapeNeighborMinVolumeRetentionFraction = 0.50f;
+    // The historical neighbor guard scales all three axes together. This
+    // optional solver instead projects only the axes that contribute to the
+    // center-line conflict, which preserves perpendicular image evidence.
+    // It remains false by default so every established YAML keeps the exact
+    // uniform behavior unless it explicitly requests direction-aware radii.
+    bool finalImageShapeDirectionalNeighborConstraintEnabled = false;
+    int finalImageShapeDirectionalNeighborMaxIterations = 128;
+    float finalImageShapeDirectionalNeighborTolerance = 1.0e-5f;
 
     // This optional final count pass removes only nearly vertical candidate
     // pairs that converge to the same smoothed image peak and have no bridge
@@ -2173,6 +2253,18 @@ public:
     bool finalMutualEllipsoidDuplicateCompleteLinkEnabled = true;
     bool finalMutualEllipsoidDuplicateRequireImageFitted = true;
     bool finalMutualEllipsoidDuplicatePreserveReanchoredPairs = true;
+    // A later ellipsoid pass must not delete a pair that the earlier
+    // connected-body pass already separated using broad local peaks with a
+    // dark image valley. This remains off by default so established datasets
+    // keep their exact historical cleanup behavior.
+    bool finalMutualEllipsoidDuplicatePreserveConnectedBodyDistinctPeakPairs = false;
+    // Independently owned peaks are a reliable separation cue only after the
+    // measured foreground occupancy becomes dense enough that neighboring
+    // cells share a broad halo. Keep this second evidence path separate from
+    // the broad contrast veto so sparse large cells do not preserve internal
+    // texture peaks. Both controls remain off by default.
+    bool finalMutualEllipsoidDuplicatePreserveConnectedBodyOwnedValleyPairs = false;
+    float finalMutualEllipsoidDuplicateOwnedValleyMinRawDensityRatio = 0.90f;
     bool finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled = true;
     bool finalMutualEllipsoidDuplicateUnclippedContrastEnabled = false;
     // A late duplicate pair may search overlapping image neighborhoods. When
@@ -4106,6 +4198,16 @@ public:
         if (node["finalConnectedBodyMergeBackgroundQuantile"]) finalConnectedBodyMergeBackgroundQuantile = node["finalConnectedBodyMergeBackgroundQuantile"].as<float>();
         if (node["finalConnectedBodyMergeConnectivityRatio"]) finalConnectedBodyMergeConnectivityRatio = node["finalConnectedBodyMergeConnectivityRatio"].as<float>();
         if (node["finalConnectedBodyMergeMinBridgeVoxels"]) finalConnectedBodyMergeMinBridgeVoxels = node["finalConnectedBodyMergeMinBridgeVoxels"].as<int>();
+        if (node["finalConnectedBodyMergeAdaptiveBridgeGateEnabled"]) finalConnectedBodyMergeAdaptiveBridgeGateEnabled = node["finalConnectedBodyMergeAdaptiveBridgeGateEnabled"].as<bool>();
+        if (node["finalConnectedBodyMergeMinBridgeAreaToSeparationRatio"]) finalConnectedBodyMergeMinBridgeAreaToSeparationRatio = node["finalConnectedBodyMergeMinBridgeAreaToSeparationRatio"].as<float>();
+        if (node["finalConnectedBodyMergeDistinctPeakVetoEnabled"]) finalConnectedBodyMergeDistinctPeakVetoEnabled = node["finalConnectedBodyMergeDistinctPeakVetoEnabled"].as<bool>();
+        if (node["finalConnectedBodyMergeVetoMinRawDensityRatio"]) finalConnectedBodyMergeVetoMinRawDensityRatio = node["finalConnectedBodyMergeVetoMinRawDensityRatio"].as<float>();
+        if (node["finalConnectedBodyMergeVetoMaxRawDensityRatio"]) finalConnectedBodyMergeVetoMaxRawDensityRatio = node["finalConnectedBodyMergeVetoMaxRawDensityRatio"].as<float>();
+        if (node["finalConnectedBodyMergeLowDensityOwnedValleyModeEnabled"]) finalConnectedBodyMergeLowDensityOwnedValleyModeEnabled = node["finalConnectedBodyMergeLowDensityOwnedValleyModeEnabled"].as<bool>();
+        if (node["finalConnectedBodyMergeLowDensityOwnedValleyMaxRawDensityRatio"]) finalConnectedBodyMergeLowDensityOwnedValleyMaxRawDensityRatio = node["finalConnectedBodyMergeLowDensityOwnedValleyMaxRawDensityRatio"].as<float>();
+        if (node["finalConnectedBodyMergeOwnedPeakValleyVetoEnabled"]) finalConnectedBodyMergeOwnedPeakValleyVetoEnabled = node["finalConnectedBodyMergeOwnedPeakValleyVetoEnabled"].as<bool>();
+        if (node["finalConnectedBodyMergeOwnedPeakValleyMaxRatio"]) finalConnectedBodyMergeOwnedPeakValleyMaxRatio = node["finalConnectedBodyMergeOwnedPeakValleyMaxRatio"].as<float>();
+        if (node["finalConnectedBodyMergeOwnedPeakValleyMinNormalizedSeparation"]) finalConnectedBodyMergeOwnedPeakValleyMinNormalizedSeparation = node["finalConnectedBodyMergeOwnedPeakValleyMinNormalizedSeparation"].as<float>();
         if (node["finalConnectedBodyMergeCentroidThresholdRatio"]) finalConnectedBodyMergeCentroidThresholdRatio = node["finalConnectedBodyMergeCentroidThresholdRatio"].as<float>();
         if (node["finalConnectedBodyMergeMaxCenterMoveRadiusRatio"]) finalConnectedBodyMergeMaxCenterMoveRadiusRatio = node["finalConnectedBodyMergeMaxCenterMoveRadiusRatio"].as<float>();
         if (node["finalImageShapeRefineEnabled"]) finalImageShapeRefineEnabled = node["finalImageShapeRefineEnabled"].as<bool>();
@@ -4117,6 +4219,42 @@ public:
         if (node["finalImageShapeMinVoxels"]) finalImageShapeMinVoxels = node["finalImageShapeMinVoxels"].as<int>();
         if (node["finalImageShapeMinRadiusRatio"]) finalImageShapeMinRadiusRatio = node["finalImageShapeMinRadiusRatio"].as<float>();
         if (node["finalImageShapeMaxRadiusRatio"]) finalImageShapeMaxRadiusRatio = node["finalImageShapeMaxRadiusRatio"].as<float>();
+        if (node["finalImageShapePostConnectedBodyMergeMergedOnlyEnabled"]) finalImageShapePostConnectedBodyMergeMergedOnlyEnabled = node["finalImageShapePostConnectedBodyMergeMergedOnlyEnabled"].as<bool>();
+        if (node["finalImageShapeStableConnectedSupportEnabled"]) finalImageShapeStableConnectedSupportEnabled = node["finalImageShapeStableConnectedSupportEnabled"].as<bool>();
+        if (node["finalImageShapeStableSupportPcaEnabled"]) finalImageShapeStableSupportPcaEnabled = node["finalImageShapeStableSupportPcaEnabled"].as<bool>();
+        if (node["finalImageShapePcaDiagnosticsEnabled"]) finalImageShapePcaDiagnosticsEnabled = node["finalImageShapePcaDiagnosticsEnabled"].as<bool>();
+        if (node["finalImageShapePcaMinAdjacentEigenGapFraction"]) finalImageShapePcaMinAdjacentEigenGapFraction = node["finalImageShapePcaMinAdjacentEigenGapFraction"].as<float>();
+        if (node["finalImageShapePcaMinStableAxisDot"]) finalImageShapePcaMinStableAxisDot = node["finalImageShapePcaMinStableAxisDot"].as<float>();
+        if (node["finalImageShapePcaMinStableLevels"]) finalImageShapePcaMinStableLevels = node["finalImageShapePcaMinStableLevels"].as<int>();
+        if (node["finalImageShapeSupportLevelDiagnosticsEnabled"]) finalImageShapeSupportLevelDiagnosticsEnabled = node["finalImageShapeSupportLevelDiagnosticsEnabled"].as<bool>();
+        if (node["finalImageShapeSupportRelativeSeedContrastEnabled"]) finalImageShapeSupportRelativeSeedContrastEnabled = node["finalImageShapeSupportRelativeSeedContrastEnabled"].as<bool>();
+        if (node["finalImageShapeSupportRelativeSeedContrastFraction"]) finalImageShapeSupportRelativeSeedContrastFraction = node["finalImageShapeSupportRelativeSeedContrastFraction"].as<float>();
+        if (node["finalImageShapeSupportMaskRadiusScale"]) finalImageShapeSupportMaskRadiusScale = node["finalImageShapeSupportMaskRadiusScale"].as<float>();
+        if (node["finalImageShapeSupportMinVoxels"]) finalImageShapeSupportMinVoxels = node["finalImageShapeSupportMinVoxels"].as<int>();
+        if (node["finalImageShapeSupportMinRadiusRatio"]) finalImageShapeSupportMinRadiusRatio = node["finalImageShapeSupportMinRadiusRatio"].as<float>();
+        if (node["finalImageShapeSupportMaxRadiusRatio"]) finalImageShapeSupportMaxRadiusRatio = node["finalImageShapeSupportMaxRadiusRatio"].as<float>();
+        if (node["finalImageShapeSupportShellInnerRadiusRatio"]) finalImageShapeSupportShellInnerRadiusRatio = node["finalImageShapeSupportShellInnerRadiusRatio"].as<float>();
+        if (node["finalImageShapeSupportSeedRadiusRatio"]) finalImageShapeSupportSeedRadiusRatio = node["finalImageShapeSupportSeedRadiusRatio"].as<float>();
+        if (node["finalImageShapeSupportMinNoiseMultiplier"]) finalImageShapeSupportMinNoiseMultiplier = node["finalImageShapeSupportMinNoiseMultiplier"].as<float>();
+        if (node["finalImageShapeSupportMaxNoiseMultiplier"]) finalImageShapeSupportMaxNoiseMultiplier = node["finalImageShapeSupportMaxNoiseMultiplier"].as<float>();
+        if (node["finalImageShapeSupportThresholdSteps"]) finalImageShapeSupportThresholdSteps = node["finalImageShapeSupportThresholdSteps"].as<int>();
+        if (node["finalImageShapeSupportMinLargestComponentFraction"]) finalImageShapeSupportMinLargestComponentFraction = node["finalImageShapeSupportMinLargestComponentFraction"].as<float>();
+        if (node["finalImageShapeSupportBoundaryMarginRatio"]) finalImageShapeSupportBoundaryMarginRatio = node["finalImageShapeSupportBoundaryMarginRatio"].as<float>();
+        if (node["finalImageShapeSupportMaxBoundaryFraction"]) finalImageShapeSupportMaxBoundaryFraction = node["finalImageShapeSupportMaxBoundaryFraction"].as<float>();
+        if (node["finalImageShapeSupportMaxStableAxisChange"]) finalImageShapeSupportMaxStableAxisChange = node["finalImageShapeSupportMaxStableAxisChange"].as<float>();
+        if (node["finalImageShapeSupportMinStableLevels"]) finalImageShapeSupportMinStableLevels = node["finalImageShapeSupportMinStableLevels"].as<int>();
+        if (node["finalImageShapeSupportMaxCentroidShiftRadiusRatio"]) finalImageShapeSupportMaxCentroidShiftRadiusRatio = node["finalImageShapeSupportMaxCentroidShiftRadiusRatio"].as<float>();
+        if (node["finalImageShapeSupportRadiusSigmaScale"]) finalImageShapeSupportRadiusSigmaScale = node["finalImageShapeSupportRadiusSigmaScale"].as<float>();
+        if (node["finalImageShapeSupportApertureExpansionRatio"]) finalImageShapeSupportApertureExpansionRatio = node["finalImageShapeSupportApertureExpansionRatio"].as<float>();
+        if (node["finalImageShapeSupportMaxApertureRetries"]) finalImageShapeSupportMaxApertureRetries = node["finalImageShapeSupportMaxApertureRetries"].as<int>();
+        if (node["finalImageShapeNeighborConstraintEnabled"]) finalImageShapeNeighborConstraintEnabled = node["finalImageShapeNeighborConstraintEnabled"].as<bool>();
+        if (node["finalImageShapeNeighborAllowedOverlapFraction"]) finalImageShapeNeighborAllowedOverlapFraction = node["finalImageShapeNeighborAllowedOverlapFraction"].as<float>();
+        if (node["finalImageShapeNeighborMinUniformScale"]) finalImageShapeNeighborMinUniformScale = node["finalImageShapeNeighborMinUniformScale"].as<float>();
+        if (node["finalImageShapeNeighborVolumeRetentionGuardEnabled"]) finalImageShapeNeighborVolumeRetentionGuardEnabled = node["finalImageShapeNeighborVolumeRetentionGuardEnabled"].as<bool>();
+        if (node["finalImageShapeNeighborMinVolumeRetentionFraction"]) finalImageShapeNeighborMinVolumeRetentionFraction = node["finalImageShapeNeighborMinVolumeRetentionFraction"].as<float>();
+        if (node["finalImageShapeDirectionalNeighborConstraintEnabled"]) finalImageShapeDirectionalNeighborConstraintEnabled = node["finalImageShapeDirectionalNeighborConstraintEnabled"].as<bool>();
+        if (node["finalImageShapeDirectionalNeighborMaxIterations"]) finalImageShapeDirectionalNeighborMaxIterations = node["finalImageShapeDirectionalNeighborMaxIterations"].as<int>();
+        if (node["finalImageShapeDirectionalNeighborTolerance"]) finalImageShapeDirectionalNeighborTolerance = node["finalImageShapeDirectionalNeighborTolerance"].as<float>();
         if (node["finalAxialDuplicateMergeEnabled"]) finalAxialDuplicateMergeEnabled = node["finalAxialDuplicateMergeEnabled"].as<bool>();
         if (node["finalAxialDuplicateMergeMinCells"]) finalAxialDuplicateMergeMinCells = node["finalAxialDuplicateMergeMinCells"].as<int>();
         if (node["finalAxialDuplicateMergeMaxXyDistance"]) finalAxialDuplicateMergeMaxXyDistance = node["finalAxialDuplicateMergeMaxXyDistance"].as<float>();
@@ -4402,6 +4540,9 @@ public:
         if (node["finalMutualEllipsoidDuplicateCompleteLinkEnabled"]) finalMutualEllipsoidDuplicateCompleteLinkEnabled = node["finalMutualEllipsoidDuplicateCompleteLinkEnabled"].as<bool>();
         if (node["finalMutualEllipsoidDuplicateRequireImageFitted"]) finalMutualEllipsoidDuplicateRequireImageFitted = node["finalMutualEllipsoidDuplicateRequireImageFitted"].as<bool>();
         if (node["finalMutualEllipsoidDuplicatePreserveReanchoredPairs"]) finalMutualEllipsoidDuplicatePreserveReanchoredPairs = node["finalMutualEllipsoidDuplicatePreserveReanchoredPairs"].as<bool>();
+        if (node["finalMutualEllipsoidDuplicatePreserveConnectedBodyDistinctPeakPairs"]) finalMutualEllipsoidDuplicatePreserveConnectedBodyDistinctPeakPairs = node["finalMutualEllipsoidDuplicatePreserveConnectedBodyDistinctPeakPairs"].as<bool>();
+        if (node["finalMutualEllipsoidDuplicatePreserveConnectedBodyOwnedValleyPairs"]) finalMutualEllipsoidDuplicatePreserveConnectedBodyOwnedValleyPairs = node["finalMutualEllipsoidDuplicatePreserveConnectedBodyOwnedValleyPairs"].as<bool>();
+        if (node["finalMutualEllipsoidDuplicateOwnedValleyMinRawDensityRatio"]) finalMutualEllipsoidDuplicateOwnedValleyMinRawDensityRatio = node["finalMutualEllipsoidDuplicateOwnedValleyMinRawDensityRatio"].as<float>();
         if (node["finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled"]) finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled = node["finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled"].as<bool>();
         if (node["finalMutualEllipsoidDuplicateUnclippedContrastEnabled"]) finalMutualEllipsoidDuplicateUnclippedContrastEnabled = node["finalMutualEllipsoidDuplicateUnclippedContrastEnabled"].as<bool>();
         if (node["finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled"]) finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled = node["finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled"].as<bool>();
@@ -5835,6 +5976,9 @@ public:
         std::cout << "finalMutualEllipsoidDuplicateCompleteLinkEnabled: " << finalMutualEllipsoidDuplicateCompleteLinkEnabled << '\n';
         std::cout << "finalMutualEllipsoidDuplicateRequireImageFitted: " << finalMutualEllipsoidDuplicateRequireImageFitted << '\n';
         std::cout << "finalMutualEllipsoidDuplicatePreserveReanchoredPairs: " << finalMutualEllipsoidDuplicatePreserveReanchoredPairs << '\n';
+        std::cout << "finalMutualEllipsoidDuplicatePreserveConnectedBodyDistinctPeakPairs: " << finalMutualEllipsoidDuplicatePreserveConnectedBodyDistinctPeakPairs << '\n';
+        std::cout << "finalMutualEllipsoidDuplicatePreserveConnectedBodyOwnedValleyPairs: " << finalMutualEllipsoidDuplicatePreserveConnectedBodyOwnedValleyPairs << '\n';
+        std::cout << "finalMutualEllipsoidDuplicateOwnedValleyMinRawDensityRatio: " << finalMutualEllipsoidDuplicateOwnedValleyMinRawDensityRatio << '\n';
         std::cout << "finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled: " << finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled << '\n';
         std::cout << "finalMutualEllipsoidDuplicateUnclippedContrastEnabled: " << finalMutualEllipsoidDuplicateUnclippedContrastEnabled << '\n';
         std::cout << "finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled: " << finalMutualEllipsoidDuplicateDistinctPeakRequireOwnEllipsoidEnabled << '\n';
@@ -5914,12 +6058,58 @@ public:
         std::cout << "finalConnectedBodyMergeBackgroundQuantile: " << finalConnectedBodyMergeBackgroundQuantile << '\n';
         std::cout << "finalConnectedBodyMergeConnectivityRatio: " << finalConnectedBodyMergeConnectivityRatio << '\n';
         std::cout << "finalConnectedBodyMergeMinBridgeVoxels: " << finalConnectedBodyMergeMinBridgeVoxels << '\n';
+        std::cout << "finalConnectedBodyMergeAdaptiveBridgeGateEnabled: " << finalConnectedBodyMergeAdaptiveBridgeGateEnabled << '\n';
+        std::cout << "finalConnectedBodyMergeMinBridgeAreaToSeparationRatio: " << finalConnectedBodyMergeMinBridgeAreaToSeparationRatio << '\n';
+        std::cout << "finalConnectedBodyMergeDistinctPeakVetoEnabled: " << finalConnectedBodyMergeDistinctPeakVetoEnabled << '\n';
+        std::cout << "finalConnectedBodyMergeVetoMinRawDensityRatio: " << finalConnectedBodyMergeVetoMinRawDensityRatio << '\n';
+        std::cout << "finalConnectedBodyMergeVetoMaxRawDensityRatio: " << finalConnectedBodyMergeVetoMaxRawDensityRatio << '\n';
+        std::cout << "finalConnectedBodyMergeLowDensityOwnedValleyModeEnabled: " << finalConnectedBodyMergeLowDensityOwnedValleyModeEnabled << '\n';
+        std::cout << "finalConnectedBodyMergeLowDensityOwnedValleyMaxRawDensityRatio: " << finalConnectedBodyMergeLowDensityOwnedValleyMaxRawDensityRatio << '\n';
+        std::cout << "finalConnectedBodyMergeOwnedPeakValleyVetoEnabled: " << finalConnectedBodyMergeOwnedPeakValleyVetoEnabled << '\n';
+        std::cout << "finalConnectedBodyMergeOwnedPeakValleyMaxRatio: " << finalConnectedBodyMergeOwnedPeakValleyMaxRatio << '\n';
+        std::cout << "finalConnectedBodyMergeOwnedPeakValleyMinNormalizedSeparation: " << finalConnectedBodyMergeOwnedPeakValleyMinNormalizedSeparation << '\n';
         std::cout << "finalConnectedBodyMergeCentroidThresholdRatio: " << finalConnectedBodyMergeCentroidThresholdRatio << '\n';
         std::cout << "finalConnectedBodyMergeMaxCenterMoveRadiusRatio: " << finalConnectedBodyMergeMaxCenterMoveRadiusRatio << '\n';
         std::cout << "finalImageShapeRefineEnabled: " << finalImageShapeRefineEnabled << '\n';
         std::cout << "finalImageShapeOutputVoxelZScale: " << finalImageShapeOutputVoxelZScale << '\n';
         std::cout << "finalImageShapeThresholdQuantile: " << finalImageShapeThresholdQuantile << '\n';
         std::cout << "finalImageShapeRadiusSigmaScale: " << finalImageShapeRadiusSigmaScale << '\n';
+        std::cout << "finalImageShapePostConnectedBodyMergeMergedOnlyEnabled: " << finalImageShapePostConnectedBodyMergeMergedOnlyEnabled << '\n';
+        std::cout << "finalImageShapeStableConnectedSupportEnabled: " << finalImageShapeStableConnectedSupportEnabled << '\n';
+        std::cout << "finalImageShapeStableSupportPcaEnabled: " << finalImageShapeStableSupportPcaEnabled << '\n';
+        std::cout << "finalImageShapePcaDiagnosticsEnabled: " << finalImageShapePcaDiagnosticsEnabled << '\n';
+        std::cout << "finalImageShapePcaMinAdjacentEigenGapFraction: " << finalImageShapePcaMinAdjacentEigenGapFraction << '\n';
+        std::cout << "finalImageShapePcaMinStableAxisDot: " << finalImageShapePcaMinStableAxisDot << '\n';
+        std::cout << "finalImageShapePcaMinStableLevels: " << finalImageShapePcaMinStableLevels << '\n';
+        std::cout << "finalImageShapeSupportLevelDiagnosticsEnabled: " << finalImageShapeSupportLevelDiagnosticsEnabled << '\n';
+        std::cout << "finalImageShapeSupportRelativeSeedContrastEnabled: " << finalImageShapeSupportRelativeSeedContrastEnabled << '\n';
+        std::cout << "finalImageShapeSupportRelativeSeedContrastFraction: " << finalImageShapeSupportRelativeSeedContrastFraction << '\n';
+        std::cout << "finalImageShapeSupportMaskRadiusScale: " << finalImageShapeSupportMaskRadiusScale << '\n';
+        std::cout << "finalImageShapeSupportMinVoxels: " << finalImageShapeSupportMinVoxels << '\n';
+        std::cout << "finalImageShapeSupportMinRadiusRatio: " << finalImageShapeSupportMinRadiusRatio << '\n';
+        std::cout << "finalImageShapeSupportMaxRadiusRatio: " << finalImageShapeSupportMaxRadiusRatio << '\n';
+        std::cout << "finalImageShapeSupportShellInnerRadiusRatio: " << finalImageShapeSupportShellInnerRadiusRatio << '\n';
+        std::cout << "finalImageShapeSupportSeedRadiusRatio: " << finalImageShapeSupportSeedRadiusRatio << '\n';
+        std::cout << "finalImageShapeSupportMinNoiseMultiplier: " << finalImageShapeSupportMinNoiseMultiplier << '\n';
+        std::cout << "finalImageShapeSupportMaxNoiseMultiplier: " << finalImageShapeSupportMaxNoiseMultiplier << '\n';
+        std::cout << "finalImageShapeSupportThresholdSteps: " << finalImageShapeSupportThresholdSteps << '\n';
+        std::cout << "finalImageShapeSupportMinLargestComponentFraction: " << finalImageShapeSupportMinLargestComponentFraction << '\n';
+        std::cout << "finalImageShapeSupportBoundaryMarginRatio: " << finalImageShapeSupportBoundaryMarginRatio << '\n';
+        std::cout << "finalImageShapeSupportMaxBoundaryFraction: " << finalImageShapeSupportMaxBoundaryFraction << '\n';
+        std::cout << "finalImageShapeSupportMaxStableAxisChange: " << finalImageShapeSupportMaxStableAxisChange << '\n';
+        std::cout << "finalImageShapeSupportMinStableLevels: " << finalImageShapeSupportMinStableLevels << '\n';
+        std::cout << "finalImageShapeSupportMaxCentroidShiftRadiusRatio: " << finalImageShapeSupportMaxCentroidShiftRadiusRatio << '\n';
+        std::cout << "finalImageShapeSupportRadiusSigmaScale: " << finalImageShapeSupportRadiusSigmaScale << '\n';
+        std::cout << "finalImageShapeSupportApertureExpansionRatio: " << finalImageShapeSupportApertureExpansionRatio << '\n';
+        std::cout << "finalImageShapeSupportMaxApertureRetries: " << finalImageShapeSupportMaxApertureRetries << '\n';
+        std::cout << "finalImageShapeNeighborConstraintEnabled: " << finalImageShapeNeighborConstraintEnabled << '\n';
+        std::cout << "finalImageShapeNeighborAllowedOverlapFraction: " << finalImageShapeNeighborAllowedOverlapFraction << '\n';
+        std::cout << "finalImageShapeNeighborMinUniformScale: " << finalImageShapeNeighborMinUniformScale << '\n';
+        std::cout << "finalImageShapeNeighborVolumeRetentionGuardEnabled: " << finalImageShapeNeighborVolumeRetentionGuardEnabled << '\n';
+        std::cout << "finalImageShapeNeighborMinVolumeRetentionFraction: " << finalImageShapeNeighborMinVolumeRetentionFraction << '\n';
+        std::cout << "finalImageShapeDirectionalNeighborConstraintEnabled: " << finalImageShapeDirectionalNeighborConstraintEnabled << '\n';
+        std::cout << "finalImageShapeDirectionalNeighborMaxIterations: " << finalImageShapeDirectionalNeighborMaxIterations << '\n';
+        std::cout << "finalImageShapeDirectionalNeighborTolerance: " << finalImageShapeDirectionalNeighborTolerance << '\n';
         std::cout << "finalAxialDuplicateMergeEnabled: " << finalAxialDuplicateMergeEnabled << '\n';
         std::cout << "finalAxialDuplicateMergeMinCells: " << finalAxialDuplicateMergeMinCells << '\n';
         std::cout << "finalAxialDuplicateMergeMaxXyDistance: " << finalAxialDuplicateMergeMaxXyDistance << '\n';
