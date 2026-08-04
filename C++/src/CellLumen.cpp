@@ -5474,6 +5474,20 @@ std::vector<CellLumen::DetectedCell> CellLumen::addZProfileRescueCandidates(
         float zScaled = 0.0f;
         float score = 0.0f;
     };
+    struct PeakPairEvidence
+    {
+        bool evaluated = false;
+        bool candidateLocalMaximum = false;
+        bool passed = false;
+        int parentZRaw = -1;
+        int candidateZRaw = -1;
+        int separationSlices = 0;
+        float parentScore = 0.0f;
+        float candidateScore = 0.0f;
+        float valleyScore = 0.0f;
+        float peakBalance = 0.0f;
+        float valleyProminence = 0.0f;
+    };
     struct RescueOption
     {
         DetectedCell cell;
@@ -5481,6 +5495,9 @@ std::vector<CellLumen::DetectedCell> CellLumen::addZProfileRescueCandidates(
         cv::Point3f parentCenter{};
         float shift = 0.0f;
         float score = 0.0f;
+        PeakPairEvidence peakPair{};
+        bool xyRefined = false;
+        float xyRefineDistance = 0.0f;
     };
 
     const float zScale = effectiveZScaling();
@@ -5504,6 +5521,22 @@ std::vector<CellLumen::DetectedCell> CellLumen::addZProfileRescueCandidates(
     const float minExistingDistanceSq = minExistingDistance * minExistingDistance;
     const float radiusScale =
         clampf(config.cellLumen.finalZProfileRescueRadiusScale, 0.30f, 1.0f);
+    const bool peakPairEvidenceEnabled =
+        config.cellLumen.finalZProfileRescuePeakPairEvidenceEnabled;
+    const int peakPairMinSliceSeparation = std::max(
+        1,
+        config.cellLumen.finalZProfileRescuePeakPairMinSliceSeparation);
+    const float peakPairParentMaxOffsetScaled = zScale * std::max(
+        0.0f,
+        config.cellLumen.finalZProfileRescuePeakPairParentMaxOffsetSlices);
+    const float peakPairMinPeakBalance = clampf(
+        config.cellLumen.finalZProfileRescuePeakPairMinPeakBalance,
+        0.0f,
+        1.0f);
+    const float peakPairMinValleyProminence = clampf(
+        config.cellLumen.finalZProfileRescuePeakPairMinValleyProminence,
+        0.0f,
+        1.0f);
     const int baseMaxAdded = std::max(0, config.cellLumen.finalZProfileRescueMaxAdded);
     int maxAdded = baseMaxAdded;
 
@@ -5513,6 +5546,10 @@ std::vector<CellLumen::DetectedCell> CellLumen::addZProfileRescueCandidates(
     int rejectedNoProfile = 0;
     int rejectedNoUpperPeak = 0;
     int rejectedExistingDistance = 0;
+    int rejectedPeakPairEvidence = 0;
+    int peakPairCandidatesEvaluated = 0;
+    int peakPairCandidatesPassed = 0;
+    int peakPairXyRefinedOptions = 0;
 
     for (const DetectedCell &cell : cells)
     {
@@ -5583,34 +5620,251 @@ std::vector<CellLumen::DetectedCell> CellLumen::addZProfileRescueCandidates(
         }
 
         const float scoreFloor = bestScore * minScoreFraction;
-        std::optional<SliceScore> bestUpper;
-        for (const SliceScore &score : scores)
+        const auto isStrictLocalMaximum = [&scores](size_t index) {
+            return index > 0 &&
+                   index + 1 < scores.size() &&
+                   scores[index].score > scores[index - 1].score &&
+                   scores[index].score > scores[index + 1].score;
+        };
+        const auto evaluatePeakPair = [&](size_t candidateIndex) {
+            PeakPairEvidence evidence;
+            evidence.evaluated = true;
+            evidence.candidateZRaw = static_cast<int>(std::lround(
+                scores[candidateIndex].zScaled / zScale));
+            evidence.candidateScore = scores[candidateIndex].score;
+            evidence.candidateLocalMaximum =
+                isStrictLocalMaximum(candidateIndex);
+            if (!evidence.candidateLocalMaximum)
+            {
+                return evidence;
+            }
+
+            std::optional<size_t> parentIndex;
+            float bestParentOffset = std::numeric_limits<float>::max();
+            for (size_t index = 1;
+                 index + 1 < candidateIndex;
+                 ++index)
+            {
+                if (!isStrictLocalMaximum(index))
+                {
+                    continue;
+                }
+                const int parentZRaw = static_cast<int>(std::lround(
+                    scores[index].zScaled / zScale));
+                const int separation = evidence.candidateZRaw - parentZRaw;
+                if (separation < peakPairMinSliceSeparation)
+                {
+                    continue;
+                }
+                const float parentOffset = std::abs(
+                    scores[index].zScaled - cell.centerScaled.z);
+                if (parentOffset > peakPairParentMaxOffsetScaled + 1.0e-4f)
+                {
+                    continue;
+                }
+                if (!parentIndex ||
+                    parentOffset < bestParentOffset - 1.0e-4f ||
+                    (std::abs(parentOffset - bestParentOffset) <= 1.0e-4f &&
+                     scores[index].score > scores[*parentIndex].score))
+                {
+                    parentIndex = index;
+                    bestParentOffset = parentOffset;
+                }
+            }
+            if (!parentIndex)
+            {
+                return evidence;
+            }
+
+            evidence.parentZRaw = static_cast<int>(std::lround(
+                scores[*parentIndex].zScaled / zScale));
+            evidence.separationSlices =
+                evidence.candidateZRaw - evidence.parentZRaw;
+            evidence.parentScore = scores[*parentIndex].score;
+            float valleyScore = std::numeric_limits<float>::max();
+            for (size_t index = *parentIndex + 1;
+                 index < candidateIndex;
+                 ++index)
+            {
+                valleyScore = std::min(valleyScore, scores[index].score);
+            }
+            if (!std::isfinite(valleyScore))
+            {
+                return evidence;
+            }
+            evidence.valleyScore = valleyScore;
+            const float largerPeak = std::max(
+                evidence.parentScore,
+                evidence.candidateScore);
+            const float smallerPeak = std::min(
+                evidence.parentScore,
+                evidence.candidateScore);
+            if (largerPeak <= 1.0e-6f || smallerPeak <= 1.0e-6f)
+            {
+                return evidence;
+            }
+            evidence.peakBalance = smallerPeak / largerPeak;
+            evidence.valleyProminence =
+                (smallerPeak - valleyScore) / smallerPeak;
+            evidence.passed =
+                evidence.separationSlices >= peakPairMinSliceSeparation &&
+                evidence.peakBalance >= peakPairMinPeakBalance &&
+                evidence.valleyProminence >= peakPairMinValleyProminence;
+            return evidence;
+        };
+
+        std::optional<size_t> bestUpperIndex;
+        PeakPairEvidence bestPeakPairEvidence;
+        for (size_t index = 0; index < scores.size(); ++index)
         {
+            const SliceScore &score = scores[index];
             const float shift = score.zScaled - cell.centerScaled.z;
             if (shift < minShift || shift > maxShift || score.score < scoreFloor)
             {
                 continue;
             }
-            if (!bestUpper ||
-                score.score > bestUpper->score ||
-                (std::abs(score.score - bestUpper->score) < 1e-3f &&
-                 score.zScaled > bestUpper->zScaled))
+            if (!bestUpperIndex ||
+                score.score > scores[*bestUpperIndex].score ||
+                (std::abs(score.score - scores[*bestUpperIndex].score) < 1e-3f &&
+                 score.zScaled > scores[*bestUpperIndex].zScaled))
             {
-                bestUpper = score;
+                bestUpperIndex = index;
             }
         }
-        if (!bestUpper)
+        if (!bestUpperIndex)
         {
             rejectedNoUpperPeak++;
             continue;
         }
 
+        // Preserve the historical candidate-selection contract exactly: the
+        // legacy best score chooses the upper slice first, then this opt-in
+        // evidence gate may only accept or reject that one slice. It must not
+        // search lower-ranked alternatives, because doing so silently expands
+        // the detector's candidate population and invalidates held-out audits.
+        if (peakPairEvidenceEnabled)
+        {
+            bestPeakPairEvidence = evaluatePeakPair(*bestUpperIndex);
+            peakPairCandidatesEvaluated++;
+            if (!bestPeakPairEvidence.passed)
+            {
+                rejectedPeakPairEvidence++;
+                std::cout << "[CellLumen ZProfileRescue PeakPairReject]"
+                          << " parent=(" << cell.centerScaled.x
+                          << "," << cell.centerScaled.y
+                          << "," << cell.centerScaled.z << ")"
+                          << " candidate_local_max="
+                          << bestPeakPairEvidence.candidateLocalMaximum
+                          << " parent_z_raw="
+                          << bestPeakPairEvidence.parentZRaw
+                          << " candidate_z_raw="
+                          << bestPeakPairEvidence.candidateZRaw
+                          << " separation_slices="
+                          << bestPeakPairEvidence.separationSlices
+                          << " parent_score="
+                          << bestPeakPairEvidence.parentScore
+                          << " candidate_score="
+                          << bestPeakPairEvidence.candidateScore
+                          << " valley_score="
+                          << bestPeakPairEvidence.valleyScore
+                          << " peak_balance="
+                          << bestPeakPairEvidence.peakBalance
+                          << " valley_prominence="
+                          << bestPeakPairEvidence.valleyProminence
+                          << std::endl;
+                continue;
+            }
+            peakPairCandidatesPassed++;
+        }
+        const SliceScore &bestUpper = scores[*bestUpperIndex];
+
         DetectedCell rescue = cell;
-        rescue.centerScaled.z = bestUpper->zScaled;
+        rescue.centerScaled.z = bestUpper.zScaled;
         rescue.zForCsv = rescue.centerScaled.z / zScale;
         rescue.majorRadius *= radiusScale;
         rescue.bRadius *= radiusScale;
         rescue.minorRadius *= radiusScale;
+        bool xyRefined = false;
+        float xyRefineDistance = 0.0f;
+        if (peakPairEvidenceEnabled &&
+            bestPeakPairEvidence.passed &&
+            config.cellLumen.finalZProfileRescuePeakPairRefineXyEnabled)
+        {
+            const int candidateZRaw = std::clamp(
+                bestPeakPairEvidence.candidateZRaw,
+                0,
+                Z - 1);
+            std::vector<float> candidateValues;
+            candidateValues.reserve(static_cast<size_t>(
+                std::max(1, maxY - minY + 1) *
+                std::max(1, maxX - minX + 1)));
+            const cv::Mat &candidateSlice =
+                volume[static_cast<size_t>(candidateZRaw)];
+            for (int y = minY; y <= maxY; ++y)
+            {
+                const float dy = static_cast<float>(y) - cell.centerScaled.y;
+                const float *row = candidateSlice.ptr<float>(y);
+                for (int x = minX; x <= maxX; ++x)
+                {
+                    const float dx = static_cast<float>(x) - cell.centerScaled.x;
+                    if (dx * dx + dy * dy <= radiusXYSq &&
+                        std::isfinite(row[x]))
+                    {
+                        candidateValues.push_back(row[x]);
+                    }
+                }
+            }
+            if (candidateValues.size() >= 12)
+            {
+                const float candidateCutoff = percentileFromValues(
+                    candidateValues,
+                    quantile);
+                double totalWeight = 0.0;
+                double sx = 0.0;
+                double sy = 0.0;
+                for (int y = minY; y <= maxY; ++y)
+                {
+                    const float dy = static_cast<float>(y) - cell.centerScaled.y;
+                    const float *row = candidateSlice.ptr<float>(y);
+                    for (int x = minX; x <= maxX; ++x)
+                    {
+                        const float dx = static_cast<float>(x) - cell.centerScaled.x;
+                        const float value = row[x];
+                        if (dx * dx + dy * dy > radiusXYSq ||
+                            !std::isfinite(value) ||
+                            value <= candidateCutoff)
+                        {
+                            continue;
+                        }
+                        const double weight = static_cast<double>(
+                            value - candidateCutoff);
+                        totalWeight += weight;
+                        sx += weight * static_cast<double>(x);
+                        sy += weight * static_cast<double>(y);
+                    }
+                }
+                if (totalWeight > 0.0)
+                {
+                    float refinedX = static_cast<float>(sx / totalWeight);
+                    float refinedY = static_cast<float>(sy / totalWeight);
+                    float dx = refinedX - cell.centerScaled.x;
+                    float dy = refinedY - cell.centerScaled.y;
+                    const float distance = std::sqrt(dx * dx + dy * dy);
+                    if (distance > radiusXY && distance > 1.0e-6f)
+                    {
+                        const float scale = radiusXY / distance;
+                        dx *= scale;
+                        dy *= scale;
+                        refinedX = cell.centerScaled.x + dx;
+                        refinedY = cell.centerScaled.y + dy;
+                    }
+                    rescue.centerScaled.x = refinedX;
+                    rescue.centerScaled.y = refinedY;
+                    xyRefineDistance = std::sqrt(dx * dx + dy * dy);
+                    xyRefined = xyRefineDistance > 1.0e-4f;
+                }
+            }
+        }
         annotateSignalStats(volume, rescue);
 
         bool tooClose = false;
@@ -5634,9 +5888,22 @@ std::vector<CellLumen::DetectedCell> CellLumen::addZProfileRescueCandidates(
         // z-separated peak. Keep the old behavior by default; tuning YAMLs can
         // lower or invert this weight when the local z density evidence should
         // dominate over shift length.
-        const float priority = bestUpper->score +
+        const float priority = bestUpper.score +
                                config.cellLumen.finalZProfileRescueShiftPriorityWeight * shift;
-        options.push_back({rescue, priority, cell.centerScaled, shift, bestUpper->score});
+        RescueOption option;
+        option.cell = rescue;
+        option.priority = priority;
+        option.parentCenter = cell.centerScaled;
+        option.shift = shift;
+        option.score = bestUpper.score;
+        option.peakPair = bestPeakPairEvidence;
+        option.xyRefined = xyRefined;
+        option.xyRefineDistance = xyRefineDistance;
+        options.push_back(option);
+        if (xyRefined)
+        {
+            peakPairXyRefinedOptions++;
+        }
     }
 
     std::sort(options.begin(), options.end(), [](const RescueOption &lhs,
@@ -5718,8 +5985,28 @@ std::vector<CellLumen::DetectedCell> CellLumen::addZProfileRescueCandidates(
                   << "," << option.cell.centerScaled.z << ")"
                   << " shift=" << option.shift
                   << " score=" << option.score
-                  << " priority=" << option.priority
-                  << std::endl;
+                  << " priority=" << option.priority;
+        if (peakPairEvidenceEnabled)
+        {
+            std::cout << " peak_pair_pass=" << option.peakPair.passed
+                      << " candidate_local_max="
+                      << option.peakPair.candidateLocalMaximum
+                      << " parent_z_raw=" << option.peakPair.parentZRaw
+                      << " candidate_z_raw=" << option.peakPair.candidateZRaw
+                      << " separation_slices="
+                      << option.peakPair.separationSlices
+                      << " parent_score=" << option.peakPair.parentScore
+                      << " candidate_score="
+                      << option.peakPair.candidateScore
+                      << " valley_score=" << option.peakPair.valleyScore
+                      << " peak_balance=" << option.peakPair.peakBalance
+                      << " valley_prominence="
+                      << option.peakPair.valleyProminence
+                      << " xy_refined=" << option.xyRefined
+                      << " xy_refine_distance="
+                      << option.xyRefineDistance;
+        }
+        std::cout << std::endl;
     }
 
     std::vector<DetectedCell> output = cells;
@@ -5763,8 +6050,31 @@ std::vector<CellLumen::DetectedCell> CellLumen::addZProfileRescueCandidates(
               << " min_score_fraction=" << minScoreFraction
               << " rejected_no_profile=" << rejectedNoProfile
               << " rejected_no_upper_peak=" << rejectedNoUpperPeak
-              << " rejected_existing_distance=" << rejectedExistingDistance
-              << std::endl;
+              << " rejected_existing_distance=" << rejectedExistingDistance;
+    if (peakPairEvidenceEnabled)
+    {
+        std::cout << " peak_pair_evidence=1"
+                  << " peak_pair_min_slice_separation="
+                  << peakPairMinSliceSeparation
+                  << " peak_pair_parent_max_offset_slices="
+                  << config.cellLumen
+                         .finalZProfileRescuePeakPairParentMaxOffsetSlices
+                  << " peak_pair_min_balance=" << peakPairMinPeakBalance
+                  << " peak_pair_min_valley_prominence="
+                  << peakPairMinValleyProminence
+                  << " peak_pair_candidates_evaluated="
+                  << peakPairCandidatesEvaluated
+                  << " peak_pair_candidates_passed="
+                  << peakPairCandidatesPassed
+                  << " rejected_peak_pair_evidence="
+                  << rejectedPeakPairEvidence
+                  << " peak_pair_xy_refine="
+                  << config.cellLumen
+                         .finalZProfileRescuePeakPairRefineXyEnabled
+                  << " peak_pair_xy_refined_options="
+                  << peakPairXyRefinedOptions;
+    }
+    std::cout << std::endl;
 
     return output;
 }
@@ -8407,6 +8717,9 @@ void CellLumen::refineFinalCellShapesFromImage(
     const bool stableSupportPcaEnabled =
         stableConnectedSupportEnabled &&
         config.cellLumen.finalImageShapeStableSupportPcaEnabled;
+    const bool stableSupportPcaLongAxisFirstEnabled =
+        stableSupportPcaEnabled &&
+        config.cellLumen.finalImageShapeStableSupportPcaLongAxisFirstEnabled;
     const bool pcaDiagnosticsEnabled =
         stableSupportPcaEnabled &&
         config.cellLumen.finalImageShapePcaDiagnosticsEnabled;
@@ -8416,6 +8729,10 @@ void CellLumen::refineFinalCellShapesFromImage(
         0.999f);
     const float pcaMinStableAxisDot = clampf(
         config.cellLumen.finalImageShapePcaMinStableAxisDot,
+        0.0f,
+        1.0f);
+    const float pcaLongAxisMinStableLevelFraction = clampf(
+        config.cellLumen.finalImageShapePcaLongAxisMinStableLevelFraction,
         0.0f,
         1.0f);
     const bool supportLevelDiagnosticsEnabled =
@@ -8549,6 +8866,8 @@ void CellLumen::refineFinalCellShapesFromImage(
     int stableSupportFallbackCells = 0;
     int stableSupportBoundaryRejectedCells = 0;
     int pcaAcceptedCells = 0;
+    int pcaFullBasisAcceptedCells = 0;
+    int pcaLongAxisOnlyAcceptedCells = 0;
     int pcaRejectedCells = 0;
     std::vector<float> volumeRatios;
     volumeRatios.reserve(cells.size());
@@ -8785,10 +9104,16 @@ void CellLumen::refineFinalCellShapesFromImage(
             std::numeric_limits<float>::quiet_NaN();
         int acceptedApertureAttempt = 0;
         bool pcaAcceptedForCell = false;
+        bool pcaFullBasisAcceptedForCell = false;
+        bool pcaLongAxisOnlyAcceptedForCell = false;
         float acceptedPcaGap01 = 0.0f;
         float acceptedPcaGap12 = 0.0f;
         float acceptedPcaMinAxisDot = 0.0f;
         int acceptedPcaStableLevels = 0;
+        float acceptedPcaMinLongAxisDot = 0.0f;
+        int acceptedPcaLongAxisValidLevels = 0;
+        int acceptedPcaLongAxisStableLevels = 0;
+        float acceptedPcaLongAxisStableLevelFraction = 0.0f;
         cv::Matx33d acceptedPcaRotation = cv::Matx33d::eye();
 
         if (stableConnectedSupportEnabled)
@@ -9668,17 +9993,45 @@ void CellLumen::refineFinalCellShapesFromImage(
                                 accepted.pcaEigenvalues[1],
                                 accepted.pcaEigenvalues[2]);
                             acceptedPcaMinAxisDot = 1.0f;
+                            acceptedPcaMinLongAxisDot = 1.0f;
                             for (int level = bestRunStart;
                                  level <= bestRunEnd;
                                  ++level)
                             {
                                 const SupportLevelFit &candidate =
                                     levelFits[static_cast<size_t>(level)];
-                                if (!candidate.pcaValid ||
+                                if (!candidate.pcaValid)
+                                {
+                                    continue;
+                                }
+                                if (stableSupportPcaLongAxisFirstEnabled)
+                                {
+                                    ++acceptedPcaLongAxisValidLevels;
+                                }
+                                const bool candidateLongAxisSeparated =
                                     gapFraction(candidate.pcaEigenvalues[0],
                                                 candidate.pcaEigenvalues[1]) +
-                                            1.0e-6f <
-                                        pcaMinAdjacentEigenGapFraction ||
+                                        1.0e-6f >=
+                                    pcaMinAdjacentEigenGapFraction;
+                                if (stableSupportPcaLongAxisFirstEnabled &&
+                                    candidateLongAxisSeparated)
+                                {
+                                    const float longAxisDot =
+                                        static_cast<float>(
+                                            cellLumenAbsoluteAxisDot(
+                                                accepted.pcaRotation,
+                                                candidate.pcaRotation,
+                                                0));
+                                    acceptedPcaMinLongAxisDot = std::min(
+                                        acceptedPcaMinLongAxisDot,
+                                        longAxisDot);
+                                    if (longAxisDot + 1.0e-6f >=
+                                        pcaMinStableAxisDot)
+                                    {
+                                        ++acceptedPcaLongAxisStableLevels;
+                                    }
+                                }
+                                if (!candidateLongAxisSeparated ||
                                     gapFraction(candidate.pcaEigenvalues[1],
                                                 candidate.pcaEigenvalues[2]) +
                                             1.0e-6f <
@@ -9697,6 +10050,15 @@ void CellLumen::refineFinalCellShapesFromImage(
                                                 candidate.pcaRotation,
                                                 axis)));
                                 }
+                            }
+                            if (stableSupportPcaLongAxisFirstEnabled &&
+                                acceptedPcaLongAxisValidLevels > 0)
+                            {
+                                acceptedPcaLongAxisStableLevelFraction =
+                                    static_cast<float>(
+                                        acceptedPcaLongAxisStableLevels) /
+                                    static_cast<float>(
+                                        acceptedPcaLongAxisValidLevels);
                             }
                             const bool separatedEigenvalues =
                                 acceptedPcaGap01 + 1.0e-6f >=
@@ -9754,10 +10116,146 @@ void CellLumen::refineFinalCellShapesFromImage(
                                     }
                                 }
                                 pcaAcceptedForCell = true;
-                                ++pcaAcceptedCells;
+                                pcaFullBasisAcceptedForCell = true;
+                            }
+                            else if (stableSupportPcaLongAxisFirstEnabled)
+                            {
+                                const bool separatedLongAxis =
+                                    acceptedPcaGap01 + 1.0e-6f >=
+                                    pcaMinAdjacentEigenGapFraction;
+                                const bool stableLongAxis =
+                                    acceptedPcaLongAxisStableLevels >=
+                                        pcaMinStableLevels &&
+                                    acceptedPcaLongAxisStableLevelFraction +
+                                            1.0e-6f >=
+                                        pcaLongAxisMinStableLevelFraction;
+                                if (separatedLongAxis && stableLongAxis)
+                                {
+                                    fittedA = supportRadiusSigmaScale *
+                                        static_cast<float>(std::sqrt(
+                                            accepted.pcaEigenvalues[0]));
+                                    const double transverseVariance = std::sqrt(
+                                        std::max(
+                                            0.0,
+                                            accepted.pcaEigenvalues[1] *
+                                                accepted.pcaEigenvalues[2]));
+                                    const float transverseRadius =
+                                        supportRadiusSigmaScale *
+                                        static_cast<float>(std::sqrt(
+                                            transverseVariance));
+                                    fittedB = transverseRadius;
+                                    fittedC = transverseRadius;
+
+                                    // Only the principal direction is trusted
+                                    // in this fallback. Build a deterministic
+                                    // right-handed transverse basis from the
+                                    // prior basis and make the transverse radii
+                                    // equal. The geometric-mean radius preserves
+                                    // the full PCA ellipsoid's volume, while the
+                                    // equal cross-section makes rotation about
+                                    // the long axis physically irrelevant.
+                                    const cv::Matx33d priorRotation =
+                                        cellLumenEulerZYXToRotation(
+                                            cell.thetaX,
+                                            cell.thetaY,
+                                            cell.thetaZ);
+                                    cv::Vec3d longAxis(
+                                        accepted.pcaRotation(0, 0),
+                                        accepted.pcaRotation(1, 0),
+                                        accepted.pcaRotation(2, 0));
+                                    const double longAxisNorm = cv::norm(longAxis);
+                                    if (longAxisNorm > 1.0e-12)
+                                    {
+                                        longAxis *= 1.0 / longAxisNorm;
+                                        double strongestAlignment = -1.0;
+                                        double signedAlignment = 0.0;
+                                        for (int axis = 0; axis < 3; ++axis)
+                                        {
+                                            const cv::Vec3d priorAxis(
+                                                priorRotation(0, axis),
+                                                priorRotation(1, axis),
+                                                priorRotation(2, axis));
+                                            const double alignment =
+                                                longAxis.dot(priorAxis);
+                                            if (std::abs(alignment) >
+                                                strongestAlignment)
+                                            {
+                                                strongestAlignment =
+                                                    std::abs(alignment);
+                                                signedAlignment = alignment;
+                                            }
+                                        }
+                                        if (signedAlignment < 0.0)
+                                        {
+                                            longAxis *= -1.0;
+                                        }
+
+                                        double bestProjectionNormSq = -1.0;
+                                        cv::Vec3d transverseReference;
+                                        for (int axis = 0; axis < 3; ++axis)
+                                        {
+                                            const cv::Vec3d priorAxis(
+                                                priorRotation(0, axis),
+                                                priorRotation(1, axis),
+                                                priorRotation(2, axis));
+                                            const double alignment =
+                                                longAxis.dot(priorAxis);
+                                            const double projectionNormSq =
+                                                std::max(
+                                                    0.0,
+                                                    1.0 - alignment * alignment);
+                                            if (projectionNormSq >
+                                                bestProjectionNormSq)
+                                            {
+                                                bestProjectionNormSq =
+                                                    projectionNormSq;
+                                                transverseReference = priorAxis;
+                                            }
+                                        }
+                                        cv::Vec3d transverseAxis =
+                                            transverseReference -
+                                            longAxis * longAxis.dot(
+                                                transverseReference);
+                                        const double transverseNorm =
+                                            cv::norm(transverseAxis);
+                                        if (transverseNorm > 1.0e-12)
+                                        {
+                                            transverseAxis *=
+                                                1.0 / transverseNorm;
+                                            cv::Vec3d thirdAxis =
+                                                longAxis.cross(transverseAxis);
+                                            const double thirdNorm =
+                                                cv::norm(thirdAxis);
+                                            if (thirdNorm > 1.0e-12)
+                                            {
+                                                thirdAxis *= 1.0 / thirdNorm;
+                                                transverseAxis =
+                                                    thirdAxis.cross(longAxis);
+                                                acceptedPcaRotation = cv::Matx33d(
+                                                    longAxis[0], transverseAxis[0], thirdAxis[0],
+                                                    longAxis[1], transverseAxis[1], thirdAxis[1],
+                                                    longAxis[2], transverseAxis[2], thirdAxis[2]);
+                                                pcaAcceptedForCell = true;
+                                                pcaLongAxisOnlyAcceptedForCell = true;
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
-                        if (!pcaAcceptedForCell)
+                        if (pcaAcceptedForCell)
+                        {
+                            ++pcaAcceptedCells;
+                            if (pcaFullBasisAcceptedForCell)
+                            {
+                                ++pcaFullBasisAcceptedCells;
+                            }
+                            if (pcaLongAxisOnlyAcceptedForCell)
+                            {
+                                ++pcaLongAxisOnlyAcceptedCells;
+                            }
+                        }
+                        else
                         {
                             ++pcaRejectedCells;
                         }
@@ -9774,6 +10272,24 @@ void CellLumen::refineFinalCellShapesFromImage(
                                 << acceptedPcaStableLevels
                                 << " min_axis_dot="
                                 << acceptedPcaMinAxisDot
+                                << " long_axis_mode_enabled="
+                                << stableSupportPcaLongAxisFirstEnabled
+                                << " long_axis_stable_levels="
+                                << acceptedPcaLongAxisStableLevels
+                                << " long_axis_valid_levels="
+                                << acceptedPcaLongAxisValidLevels
+                                << " long_axis_stable_fraction="
+                                << acceptedPcaLongAxisStableLevelFraction
+                                << " long_axis_required_fraction="
+                                << pcaLongAxisMinStableLevelFraction
+                                << " min_long_axis_dot="
+                                << acceptedPcaMinLongAxisDot
+                                << " acceptance_mode="
+                                << (pcaFullBasisAcceptedForCell
+                                        ? "full_basis"
+                                        : (pcaLongAxisOnlyAcceptedForCell
+                                                ? "long_axis_only"
+                                                : "rejected"))
                                 << '\n';
                         }
                     }
@@ -9854,14 +10370,31 @@ void CellLumen::refineFinalCellShapesFromImage(
                 fittedA,
                 rankedOldRadii[0] * fitMinRadiusRatio,
                 rankedOldRadii[0] * fitMaxRadiusRatio);
-            cell.bRadius = std::clamp(
-                fittedB,
-                rankedOldRadii[1] * fitMinRadiusRatio,
-                rankedOldRadii[1] * fitMaxRadiusRatio);
-            cell.minorRadius = std::clamp(
-                fittedC,
-                rankedOldRadii[2] * fitMinRadiusRatio,
-                rankedOldRadii[2] * fitMaxRadiusRatio);
+            if (pcaLongAxisOnlyAcceptedForCell)
+            {
+                // Preserve the axisymmetric cross-section after clamping. A
+                // geometric-mean prior transverse radius is the ranked-radius
+                // analogue of the volume-preserving PCA construction above.
+                const float oldTransverseRadius = std::sqrt(
+                    rankedOldRadii[1] * rankedOldRadii[2]);
+                const float transverseRadius = std::clamp(
+                    fittedB,
+                    oldTransverseRadius * fitMinRadiusRatio,
+                    oldTransverseRadius * fitMaxRadiusRatio);
+                cell.bRadius = transverseRadius;
+                cell.minorRadius = transverseRadius;
+            }
+            else
+            {
+                cell.bRadius = std::clamp(
+                    fittedB,
+                    rankedOldRadii[1] * fitMinRadiusRatio,
+                    rankedOldRadii[1] * fitMaxRadiusRatio);
+                cell.minorRadius = std::clamp(
+                    fittedC,
+                    rankedOldRadii[2] * fitMinRadiusRatio,
+                    rankedOldRadii[2] * fitMaxRadiusRatio);
+            }
             cellLumenRotationToEulerZYX(
                 acceptedPcaRotation,
                 cell.thetaX,
@@ -9917,6 +10450,12 @@ void CellLumen::refineFinalCellShapesFromImage(
                       << " fitted_b=" << cell.bRadius
                       << " fitted_c=" << cell.minorRadius
                       << " pca_accepted=" << pcaAcceptedForCell
+                      << " pca_acceptance_mode="
+                      << (pcaFullBasisAcceptedForCell
+                              ? "full_basis"
+                              : (pcaLongAxisOnlyAcceptedForCell
+                                      ? "long_axis_only"
+                                      : "rejected"))
                       << " theta_x=" << cell.thetaX
                       << " theta_y=" << cell.thetaY
                       << " theta_z=" << cell.thetaZ
@@ -10483,6 +11022,14 @@ void CellLumen::refineFinalCellShapesFromImage(
               << " stable_support_fallback=" << stableSupportFallbackCells
               << " stable_support_boundary_rejected="
               << stableSupportBoundaryRejectedCells
+              << " pca_long_axis_mode="
+              << stableSupportPcaLongAxisFirstEnabled
+              << " pca_accepted=" << pcaAcceptedCells
+              << " pca_full_basis_accepted="
+              << pcaFullBasisAcceptedCells
+              << " pca_long_axis_only_accepted="
+              << pcaLongAxisOnlyAcceptedCells
+              << " pca_rejected=" << pcaRejectedCells
               << " relative_seed_selector=" << relativeSeedContrastEnabled
               << " relative_seed_fraction=" << relativeSeedContrastFraction
               << " neighbor_constraint=" << neighborConstraintEnabled
@@ -12114,32 +12661,40 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
         densityAdaptationEnabled);
     if (densityAdaptationEnabled)
     {
-        const CellLumenConfig sparseConfig = config.cellLumen;
+        const CellLumenConfig originalConfig = config.cellLumen;
         const int rows = volume.front().rows;
         const int cols = volume.front().cols;
         int x0 = 0;
         int x1 = cols;
         int y0 = 0;
         int y1 = rows;
-        if (sparseConfig.minOutputCenterX >= 0.0f)
+        if (originalConfig.minOutputCenterX >= 0.0f)
         {
-            x0 = std::clamp(static_cast<int>(std::ceil(sparseConfig.minOutputCenterX)), 0, cols);
+            x0 = std::clamp(static_cast<int>(std::ceil(originalConfig.minOutputCenterX)), 0, cols);
         }
-        if (sparseConfig.maxOutputCenterX >= 0.0f)
+        if (originalConfig.maxOutputCenterX >= 0.0f)
         {
-            x1 = std::clamp(static_cast<int>(std::floor(sparseConfig.maxOutputCenterX)) + 1, 0, cols);
+            x1 = std::clamp(static_cast<int>(std::floor(originalConfig.maxOutputCenterX)) + 1, 0, cols);
         }
-        if (sparseConfig.minOutputCenterY >= 0.0f)
+        if (originalConfig.minOutputCenterY >= 0.0f)
         {
-            y0 = std::clamp(static_cast<int>(std::ceil(sparseConfig.minOutputCenterY)), 0, rows);
+            y0 = std::clamp(static_cast<int>(std::ceil(originalConfig.minOutputCenterY)), 0, rows);
         }
-        if (sparseConfig.maxOutputCenterY >= 0.0f)
+        if (originalConfig.maxOutputCenterY >= 0.0f)
         {
-            y1 = std::clamp(static_cast<int>(std::floor(sparseConfig.maxOutputCenterY)) + 1, 0, rows);
+            y1 = std::clamp(static_cast<int>(std::floor(originalConfig.maxOutputCenterY)) + 1, 0, rows);
         }
 
         std::uint64_t finiteVoxels = 0;
         std::uint64_t brightVoxels = 0;
+        float frameMaximum = -std::numeric_limits<float>::infinity();
+        std::vector<float> tailSamples;
+        if (originalConfig.signalTailRoutingEnabled)
+        {
+            tailSamples.reserve(
+                volume.size() * static_cast<std::size_t>(std::max(0, y1 - y0)) *
+                static_cast<std::size_t>(std::max(0, x1 - x0)));
+        }
         if (x1 > x0 && y1 > y0)
         {
             for (const cv::Mat &slice : volume)
@@ -12161,7 +12716,12 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                             continue;
                         }
                         finiteVoxels++;
-                        if (value >= sparseConfig.signalDensityIntensityThreshold)
+                        frameMaximum = std::max(frameMaximum, value);
+                        if (originalConfig.signalTailRoutingEnabled)
+                        {
+                            tailSamples.push_back(value);
+                        }
+                        if (value >= originalConfig.signalDensityIntensityThreshold)
                         {
                             brightVoxels++;
                         }
@@ -12174,6 +12734,88 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
             ? static_cast<float>(static_cast<double>(brightVoxels) /
                                  static_cast<double>(finiteVoxels))
             : 0.0f;
+
+        float tailReference = -1.0f;
+        float tailRatio = -1.0f;
+        float tailBlend = 0.0f;
+        if (originalConfig.signalTailRoutingEnabled && !tailSamples.empty())
+        {
+            const float safeQuantile = clampf(
+                originalConfig.signalTailReferenceQuantile,
+                0.0f,
+                1.0f);
+            const std::size_t tailIndex = std::min(
+                tailSamples.size() - 1,
+                static_cast<std::size_t>(std::floor(
+                    safeQuantile * static_cast<float>(tailSamples.size() - 1))));
+            std::nth_element(
+                tailSamples.begin(),
+                tailSamples.begin() + static_cast<std::ptrdiff_t>(tailIndex),
+                tailSamples.end());
+            tailReference = tailSamples[tailIndex];
+            if (std::isfinite(frameMaximum) && tailReference > 0.0f)
+            {
+                tailRatio = frameMaximum / tailReference;
+                const float tailSpan = std::max(
+                    1.0e-6f,
+                    originalConfig.signalTailRatioHigh -
+                        originalConfig.signalTailRatioLow);
+                const float linearTailBlend = clampf(
+                    (tailRatio - originalConfig.signalTailRatioLow) / tailSpan,
+                    0.0f,
+                    1.0f);
+                tailBlend = linearTailBlend * linearTailBlend *
+                    (3.0f - 2.0f * linearTailBlend);
+            }
+        }
+
+        // Interpolate between two image regimes before calculating the normal
+        // density blend. Both endpoint families come from YAML. The code owns
+        // only the relationships, so a new microscope can retune the evidence
+        // range without recompilation or dataset-specific branches.
+        CellLumenConfig routedConfig = originalConfig;
+        const auto routeFloat = [tailBlend](float baseValue, float tailValue) {
+            return tailValue >= 0.0f
+                ? baseValue + tailBlend * (tailValue - baseValue)
+                : baseValue;
+        };
+        routedConfig.signalDensityHighFraction = routeFloat(
+            originalConfig.signalDensityHighFraction,
+            originalConfig.signalTailDenseHighFraction);
+        routedConfig.signalDensityDenseFinalDuplicateMergeDistance = routeFloat(
+            originalConfig.signalDensityDenseFinalDuplicateMergeDistance,
+            originalConfig.signalTailDenseFinalDuplicateMergeDistance);
+        routedConfig.signalDensityDensePostRefineDuplicateMergeDistance = routeFloat(
+            originalConfig.signalDensityDensePostRefineDuplicateMergeDistance,
+            originalConfig.signalTailDensePostRefineDuplicateMergeDistance);
+        routedConfig.signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend = routeFloat(
+            originalConfig.signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend,
+            originalConfig.signalTailEnableFinalMutualEllipsoidDuplicateGuardsAtBlend);
+        routedConfig.signalDensityEnableFinalDominatedDuplicateFilterAtBlend = routeFloat(
+            originalConfig.signalDensityEnableFinalDominatedDuplicateFilterAtBlend,
+            originalConfig.signalTailEnableFinalDominatedDuplicateFilterAtBlend);
+        routedConfig.signalDensityDisableFinalMutualEllipsoidDeepOverlapAtBlend = routeFloat(
+            originalConfig.signalDensityDisableFinalMutualEllipsoidDeepOverlapAtBlend,
+            originalConfig.signalTailDisableFinalMutualEllipsoidDeepOverlapAtBlend);
+        routedConfig.finalConnectedBodyMergeMaxLowDensityFractionRatio = routeFloat(
+            originalConfig.finalConnectedBodyMergeMaxLowDensityFractionRatio,
+            originalConfig.signalTailFinalConnectedBodyMergeMaxLowDensityFractionRatio);
+        routedConfig.finalConnectedBodyMergeMaxCenterDistanceRatio = routeFloat(
+            originalConfig.finalConnectedBodyMergeMaxCenterDistanceRatio,
+            originalConfig.signalTailFinalConnectedBodyMergeMaxCenterDistanceRatio);
+        routedConfig.finalConnectedBodyMergeMaxDirectionalDistanceRatio = routeFloat(
+            originalConfig.finalConnectedBodyMergeMaxDirectionalDistanceRatio,
+            originalConfig.signalTailFinalConnectedBodyMergeMaxDirectionalDistanceRatio);
+        routedConfig.finalConnectedBodyMergeMinBridgeAreaToSeparationRatio = routeFloat(
+            originalConfig.finalConnectedBodyMergeMinBridgeAreaToSeparationRatio,
+            originalConfig.signalTailFinalConnectedBodyMergeMinBridgeAreaToSeparationRatio);
+        routedConfig.signalDensityFinalConnectedBodyMergeAdaptationEnabled =
+            originalConfig.signalDensityFinalConnectedBodyMergeAdaptationEnabled &&
+            (!originalConfig.signalTailRoutingEnabled ||
+             tailBlend >= originalConfig.signalTailConnectedBodyAdaptationMinBlend);
+        config.cellLumen = routedConfig;
+        const CellLumenConfig sparseConfig = config.cellLumen;
+
         const float fractionSpan = std::max(
             1e-8f,
             sparseConfig.signalDensityHighFraction - sparseConfig.signalDensityLowFraction);
@@ -12182,6 +12824,27 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
             0.0f,
             1.0f);
         const float densityBlend = linearBlend * linearBlend * (3.0f - 2.0f * linearBlend);
+        const bool rawDensityRatioValid =
+            finiteVoxels > 0 &&
+            std::isfinite(sparseConfig.signalDensityLowFraction) &&
+            sparseConfig.signalDensityLowFraction > 0.0f;
+        const float rawDensityRatio = rawDensityRatioValid
+            ? brightFraction / sparseConfig.signalDensityLowFraction
+            : -1.0f;
+        const bool connectedBodyDirectionalAdaptationApplied =
+            sparseConfig.signalDensityFinalConnectedBodyMergeAdaptationEnabled &&
+            rawDensityRatioValid &&
+            std::isfinite(
+                sparseConfig.signalDensityFinalConnectedBodyMergeMinRawDensityRatio) &&
+            sparseConfig.signalDensityFinalConnectedBodyMergeMinRawDensityRatio >= 0.0f &&
+            std::isfinite(
+                sparseConfig
+                    .signalDensityDenseFinalConnectedBodyMergeMaxDirectionalDistanceRatio) &&
+            sparseConfig
+                    .signalDensityDenseFinalConnectedBodyMergeMaxDirectionalDistanceRatio >=
+                0.0f &&
+            rawDensityRatio + 1.0e-6f >=
+                sparseConfig.signalDensityFinalConnectedBodyMergeMinRawDensityRatio;
         const auto blendFloat = [densityBlend](float sparseValue, float denseValue) {
             return sparseValue + densityBlend * (denseValue - sparseValue);
         };
@@ -12372,6 +13035,17 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
             // containment filter and its image guards remain unchanged.
             config.cellLumen.finalMutualEllipsoidDuplicateDeepOverlapEnabled = false;
         }
+        if (connectedBodyDirectionalAdaptationApplied)
+        {
+            // Only tighten this upper bound. A malformed dense endpoint must
+            // never widen the established sparse merge envelope and thereby
+            // create a new high-density deletion path.
+            config.cellLumen.finalConnectedBodyMergeMaxDirectionalDistanceRatio =
+                std::min(
+                    sparseConfig.finalConnectedBodyMergeMaxDirectionalDistanceRatio,
+                    sparseConfig
+                        .signalDensityDenseFinalConnectedBodyMergeMaxDirectionalDistanceRatio);
+        }
 
         // These three stages were designed for sparse fields with large cells.
         // At high image density they can create a bridge between two valid small
@@ -12391,11 +13065,26 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
         {
             config.cellLumen.finalClusterCentroidCollapseEnabled = false;
         }
+        if (sparseConfig.signalDensityDisableFinalZProfileRescueAtBlend <= 1.0f &&
+            densityBlend >=
+                sparseConfig.signalDensityDisableFinalZProfileRescueAtBlend)
+        {
+            // Crowded fluorescence fields commonly contain axial double peaks
+            // inside otherwise valid nuclei. The add-only Z-profile stage is a
+            // sparse-field recall rescue, so applying it here creates dense
+            // false additions. Change only this frame-scoped configuration;
+            // ScopedCellLumenConfigRestore reinstates the YAML value afterward.
+            config.cellLumen.finalZProfileRescueAddEnabled = false;
+        }
 
         std::cout << "[CellLumen SignalDensityAdaptation]"
                   << " enabled=1"
                   << " bright_fraction=" << brightFraction
                   << " blend=" << densityBlend
+                  << " tail_routing=" << sparseConfig.signalTailRoutingEnabled
+                  << " tail_reference=" << tailReference
+                  << " tail_ratio=" << tailRatio
+                  << " tail_blend=" << tailBlend
                   << " threshold=" << sparseConfig.signalDensityIntensityThreshold
                   << " roi_x0=" << x0
                   << " roi_x1=" << x1
@@ -12497,6 +13186,28 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                       << " mutual_deep_overlap_enabled="
                       << config.cellLumen
                              .finalMutualEllipsoidDuplicateDeepOverlapEnabled;
+        }
+        if (sparseConfig.signalDensityFinalConnectedBodyMergeAdaptationEnabled)
+        {
+            std::cout << " connected_body_directional_density_adaptation=1"
+                      << " connected_body_raw_density_ratio="
+                      << rawDensityRatio
+                      << " connected_body_min_raw_density_ratio="
+                      << sparseConfig
+                             .signalDensityFinalConnectedBodyMergeMinRawDensityRatio
+                      << " connected_body_directional_adaptation_applied="
+                      << connectedBodyDirectionalAdaptationApplied
+                      << " connected_body_max_directional_distance_ratio="
+                      << config.cellLumen
+                             .finalConnectedBodyMergeMaxDirectionalDistanceRatio;
+        }
+        if (sparseConfig.signalDensityDisableFinalZProfileRescueAtBlend <= 1.0f)
+        {
+            std::cout << " z_profile_rescue_disable_cutoff="
+                      << sparseConfig
+                             .signalDensityDisableFinalZProfileRescueAtBlend
+                      << " z_profile_rescue_enabled="
+                      << config.cellLumen.finalZProfileRescueAddEnabled;
         }
         std::cout << std::endl;
     }
@@ -12696,12 +13407,35 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                   << std::endl;
     }
 
+    bool selectedWatershedEmptyFallback = false;
+    if (bestCells.empty() &&
+        config.cellLumen.seededWatershedFallbackWhenPercentileEmptyEnabled &&
+        !watershedRescueCandidates.empty())
+    {
+        // The watershed candidates have already passed the same biological
+        // priors above. Reuse them only when the independent percentile path
+        // has no accepted candidate at any tested threshold; this avoids a
+        // fatal empty result without weakening contrast gates or encoding a
+        // dataset/frame-specific exception.
+        bestCells = watershedRescueCandidates;
+        selectedWatershedEmptyFallback = true;
+        std::cout << "[CellLumen SeededWatershed EmptyPercentileFallback]"
+                  << " enabled=1"
+                  << " reason=percentile_candidates_empty"
+                  << " percentile_cells=0"
+                  << " watershed_cells=" << watershedRescueCandidates.size()
+                  << " selected=seeded_watershed"
+                  << " downstream_filters=enabled"
+                  << std::endl;
+    }
+
     if (bestCells.empty())
     {
         throw std::runtime_error("CellLumen found no valid connected components after preprocessing.");
     }
 
-    if (!watershedRescueCandidates.empty() &&
+    if (!selectedWatershedEmptyFallback &&
+        !watershedRescueCandidates.empty() &&
         !(config.cellLumen.seededWatershedConnectedBasinMergeEnabled &&
           config.cellLumen.seededWatershedPreferOverPercentile) &&
         config.cellLumen.seededWatershedPreferBaseCountMin > 0 &&
@@ -14344,7 +15078,18 @@ void CellLumen::saveInitialCsv(const fs::path &csvOutputPath,
         throw std::runtime_error("Failed to open output CSV: " + csvOutputPath.string());
     }
 
-    out << "file,name,x,y,z,majorRadius,bRadius,minorRadius\n";
+    // Keep every established PCA-off CSV byte compatible. The experimental
+    // stable-support PCA switch is already default false; only that opt-in
+    // path extends the standalone schema so its proven rotations are not lost
+    // between Cell Lumen and a rotation-aware consumer such as Genesis Studio.
+    const bool writeStableSupportPcaRotation =
+        config.cellLumen.finalImageShapeStableSupportPcaEnabled;
+    out << "file,name,x,y,z,majorRadius,bRadius,minorRadius";
+    if (writeStableSupportPcaRotation)
+    {
+        out << ",theta_x,theta_y,theta_z";
+    }
+    out << "\n";
     out << std::setprecision(15);
     for (const auto &cell : cells)
     {
@@ -14355,7 +15100,15 @@ void CellLumen::saveInitialCsv(const fs::path &csvOutputPath,
             << cell.zForCsv << ","
             << cell.majorRadius << ","
             << cell.bRadius << ","
-            << cell.minorRadius << "\n";
+            << cell.minorRadius;
+        if (writeStableSupportPcaRotation)
+        {
+            out << ","
+                << cell.thetaX << ","
+                << cell.thetaY << ","
+                << cell.thetaZ;
+        }
+        out << "\n";
     }
 }
 

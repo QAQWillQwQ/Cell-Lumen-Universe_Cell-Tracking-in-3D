@@ -1,9 +1,36 @@
 # 经验传授：Cell Lumen illuminate 适配 Pavac 低质量数据
 
-存档日期：2026-08-03  
-用途：让一个没有本对话记忆的新 Codex 任务，在不重复踩坑、不偷看 GT、不破坏既有数据集结果的前提下，继续推进 Pavac Pos0 与 Pos1 的细胞中心和三维形体。
+存档日期：2026-08-03；追加最终记录：2026-08-04
+用途：让一个没有本对话记忆的新 Codex 任务，在不重复踩坑、不偷看 GT、不破坏既有数据集结果的前提下，继续推进 Pavac Pos0、Pos1、Pos7 与 Pos8 的细胞中心和三维形体。
 
 ---
+
+## 0. 2026-08-04 追加结论（覆盖下文旧的“当前”表述）
+
+下文第 1 至 16 节是 2026-08-03 时的完整经验存档，不能删除，因为它记录了参数演化、失败原因和证据边界。本节及文末第 17 节是 2026-08-04 的更新事实；两者冲突时，以新节为准。
+
+当前所有直接 Pavac `Human/*.csv` 共 30 帧、1,124 个人工中心。在检测命令完全不读取 GT 的前提下，最终结果为 1,124 matched、0 missing、105 unmatched detections。排除文件名明确标记 unfinished 的 Pos1 frame 149 后，是 29 帧、849/849、0 missing、43 unmatched。验收始终是三维一对一、18 scaled pixel、GT/输出 Z scale 4、dense fraction 0；新的后验验证器在最大匹配数不变的条件下选择总距离最小的配对。
+
+按数据集使用以下入口，不要再把旧的 Pos1 文件描述成“所有数据集唯一最佳”：
+
+```text
+Pos0/Pos1:
+/Users/wangyiding/CellUniverse/C++/config/Dr.Pavac's Datasets/Pos1/⚜️CellLuminate_DensityValleySupport_08012026.2254.yaml
+
+Pos7:
+/Users/wangyiding/CellUniverse/C++/config/Dr.Pavac's Datasets/Pos7/⚜️CellLuminate_GeneralizedRecallShape_08042026.0147.yaml
+
+Pos8:
+/Users/wangyiding/CellUniverse/C++/config/Dr.Pavac's Datasets/Pos8/⚜️CellLuminate_GeneralizedRecallShape_08042026.0147.yaml
+```
+
+最终 C++ 二进制 SHA256：
+
+```text
+1626e46be0a89d3e5e1efd389f25463a2c9519da7c0e6ce43a54b2897f544751
+```
+
+本轮已解决两类原始阻塞：Pos7 f3 / Pos8 f6 的偶发 code 6 已有证据门控的空 percentile 兜底；倾斜长椭球现在由 C++ 输出可信长轴旋转，并由 Studio 使用完整物理协方差转换到非等距体素坐标。详细证据、逐帧表、失败实验和未完成边界见第 17 节。
 
 ## 1. 先读结论
 
@@ -657,3 +684,199 @@ The v019 setup recovered all 854 annotated Pavac centers with 0 missing and 92 u
 ## 16. 最后一句话
 
 到 2026-08-03 为止，Pavac 单帧亮度检测的中心召回已经取得明确阶段性成果：在接受的误差范围内，当前所有 854 个已标注中心无漏检；额外未匹配点主要由 unfinished frame 149 贡献。形体从明显过大的旧椭球显著接近人工体积，但 Z 半径还需要跨帧通用地改善。下一任任务应先补安全回归和独立 YAML 直接回归，再集中解决稳定支撑的 Z 边界，而不是继续为某一帧写死参数。
+
+---
+
+## 17. 2026-08-04 Goal 08032026.21.13 最终续档
+
+### 17.1 最终中心结论与诚实边界
+
+本轮重新枚举了 Pos0、Pos1、Pos7、Pos8 的所有直接 `Human/*.csv`。共有 32 个文件，因为 Pos8 frame 132 同时保留了 168、169、170 三个历史修订；验证器使用 `latest-mtime` 明确选择最新的 `132_168cells_pos8.csv`，因此实际验证帧数为 30。
+
+| Scope | Frames | GT | Detections | Matched | Missing | Unmatched | Mean error | Max error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pos0 | 6 | 260 | 273 | 260 | 0 | 13 | 1.822337 | 15.469634 |
+| Pos1 | 15 | 594 | 673 | 594 | 0 | 79 | 2.747457 | 17.335088 |
+| Pos7 | 4 | 56 | 61 | 56 | 0 | 5 | 1.675338 | 13.673562 |
+| Pos8 | 5 | 214 | 222 | 214 | 0 | 8 | 1.789585 | 13.205516 |
+| **全部当前 GT** | **30** | **1,124** | **1,229** | **1,124** | **0** | **105** | **2.297676** | **17.335088** |
+| 排除 unfinished Pos1 f149 | 29 | 849 | 892 | 849 | 0 | 43 | 2.109903 | 15.469634 |
+
+这里的 `0 missing` 只表示每个人工中心在 18 scaled pixel 内有唯一算法中心，绝不能写成“坐标完全相等”。同理，`unmatched` 只是未与当前 GT 配对的算法中心；尤其 Pos1 f149 人工文件未完成，不能把其中 62 个 unmatched 全称为假阳性。
+
+验证命令的固定语义：
+
+```text
+--threshold 18
+--z-scale 4
+--output-z-scale 4
+--dense-fraction 0
+--matching-objective max-cardinality-min-distance
+```
+
+Pos8 还明确使用：
+
+```text
+--duplicate-manual-frame-policy latest-mtime
+```
+
+GT 完整性证据：任务前后 32 份直接 `Human/*.csv` 的 SHA256、mtime 和字节数逐文件一致。证据目录：
+
+```text
+/Volumes/T9/🦠Cell Universe/🟣Output/⚡️CellLumen_AllRun🧪/❇️Pavac_Dataset/Diagnostics/20260804_final_code6_regression_and_gt_integrity
+```
+
+### 17.2 最终参数所有权和低风险开关
+
+最终入口与 SHA256：
+
+```text
+Pos0/Pos1  841a1a4dcd80060f61ecd78049695722b92e812bc161b18db00d911977400f08
+Pos7       fba1d72f372d15adc300061092572f6fe84cd11f606302d068f1fe8994e9f576
+Pos8       b92da3d22b6a50b168558356e44640cf36bb1d9f681e2ab200826aed040b9fc3
+PCA v021   3bbc2dcff6cb4141d6d71fbdcf5f4bc0a6cebfe3babb01ca5fb2fa98bb7d9597
+```
+
+Pos7 与 Pos8 各有自己的入口 YAML。两者只继承冻结的 Pos1 独立参数，并在各自文件里重复全部本轮适配值。这样未来只调整 Pos8 文件不会改变 Pos7。所有新代码路径在 `ConfigTypes.hpp` 中默认是 `false`；如果旧数据集 YAML 不显式启用，就不会进入新分支。
+
+不要按帧号写死的原则得到严格遵守：稀疏/拥挤行为来自实时信号密度，Z 双峰来自当前细胞局部强度剖面，PCA 接受来自当前三维支撑的特征值间隔和跨阈值轴稳定度。
+
+### 17.3 code 6 的真实原因和修复
+
+Pos7 f3、Pos8 f6 的异常不是 Studio 随机崩溃，也不是文件损坏。Cell Lumen 的多个 percentile 分支在这些极端低对比帧都产生零个最终有效连通域，但早期 seeded watershed 其实已有候选；原流程丢弃这些候选后抛出 `no valid connected components after preprocessing`，程序以 code 6 退出。
+
+修复增加 `seededWatershedFallbackWhenPercentileEmptyEnabled`，默认 `false`。只有所有 percentile 结果为空时，才把已经由图像计算出来的 seeded watershed 候选送入原来的后处理；任何正常 percentile 分支非空时都不触发。
+
+最终 dataset-owned YAML 直接证据：
+
+```text
+Pos7 f3: exit 0, 8 cells, percentile candidates 0, watershed candidates 17
+Pos8 f6: exit 0, 5 cells, percentile candidates 0, watershed candidates 9
+```
+
+日志都明确包含 `[CellLumen SeededWatershed EmptyPercentileFallback] enabled=1`，位于上面的 GT 完整性证据目录。
+
+### 17.4 暗小近邻的召回方法
+
+Pos8 f5 的近邻子细胞不是简单降低全局阈值就能安全恢复。降低阈值会在晚期拥挤帧产生大量局部碎片。本轮使用默认关闭的 Z-profile peak-pair rescue：
+
+1. 从现有细胞邻域的真实体素强度建立 Z 剖面；
+2. 要求出现两个局部峰，而不是单个宽峰；
+3. 要求两个峰强度相对平衡；
+4. 要求最小切片间隔；
+5. 要求峰间谷具有足够显著性；
+6. 新中心还必须满足与已有中心的物理距离约束；
+7. 可在第二个峰附近用局部 XY 强度重新定位。
+
+这是一种从图像中识别“同一 XY 邻域中两个 Z 分离细胞”的通用证据，不依赖 GT 数量或坐标。它在 Pos8 f5 恢复了缺失中心，使该帧 5/5、0 missing，代价为 1 个 unmatched。
+
+### 17.5 为什么稀疏救援不会破坏 Pos8 f132
+
+同一个 Z-profile rescue 若在高密度 frame 132 无条件启用，会把大量拥挤亮团局部峰误当新细胞。因此加入默认关闭的图像密度门控：当全帧 signal-density blend 超过 YAML 阈值时，关闭最终 Z-profile rescue。
+
+同时，最终 connected-body merge 的方向距离比可根据实时信号密度自动收紧。九个 Pos7/Pos8 GT 帧中，只有 frame 132 的原始信号密度比达到 2.184 并跨过 1.5 的 gate；其他帧为 0.075 到 0.782，保持稀疏配置。没有任何 `if (frame == 132)` 或 174 至 194 的编号例外。
+
+结果：Pos8 f132 使用最新 168-cell GT 时为 175 detections、168 matched、0 missing、7 unmatched，最小费用最大匹配下 mean 1.491、max 7.730。
+
+### 17.6 过度拆分的处理与仍保留的 extra
+
+Pos7/Pos8 初始最佳结果有 10 missing、18 unmatched。本轮最终为 0 missing、13 unmatched。Pos7 f32、Pos8 f1/f7/f67 已达到无 unmatched；Pos7 f1/f7/f33、Pos8 f5/f132 仍有少量 unmatched。
+
+这不等于所有过度拆分都已在生物学意义上彻底解决。召回优先任务下，证据不够强的亮团没有被激进删除。尤其正在分裂、染色质解旋和三维不规则的大细胞，既可能呈现一个细胞内部多峰，也可能确实是两个刚分裂子细胞。后续减少 extra 必须继续寻找跨数据集可解释证据，不能用“检测数应等于 GT 数”作为停止条件。
+
+### 17.7 倾斜长椭球：C++ 层真实根因
+
+旧 PCA 不是完全不会计算旋转。它的问题是验收条件过严：要求三个主轴在多个支撑阈值下都稳定。长椭球的第一主轴通常稳定，但两个横截面轴在接近圆形时特征值相近，方向可以交换或旋转。旧逻辑因此把可信长轴和不可信横轴一起丢弃，回退为轴对齐椭球，于是所有 X/Y 线看起来平行。
+
+v021 增加默认关闭的 `finalImageShapeStableSupportPcaLongAxisFirstEnabled`：
+
+- 第一、第二特征值必须具有足够间隔，证明长轴确实分离；
+- 长轴必须在多个稳定支撑阈值下方向一致；
+- 若三个轴都稳定，仍使用完整 PCA；
+- 若只有长轴稳定，保留长轴，把两个不确定横轴半径设为几何平均；
+- 几何平均保持两个横轴乘积，因此保留椭球体积；
+- 用确定性的正交基和右手系构造旋转，避免符号翻转；
+- PCA 总开关关闭时仍输出历史八列且结果 byte-identical。
+
+Pos7 frame 33：25 个检测中 21 个输出非零旋转。独立从 TIFF 体素计算长轴的审核中，15 个显著长椭球全部被算法接受，输出轴与像素轴的绝对点积中位数为 0.997655，最小为 0.938960。截图中向左倾斜的三个目标输出约 -33.5、-40.6、-47.9 度；近垂直目标约 87.8、91.4、103 度，不再全部平行。
+
+### 17.8 倾斜长椭球：Studio 层隐藏的第二个根因
+
+C++ 修好旋转后仍不能简单在 Studio 中执行 `C_raw = C_physical / z_scale` 并保持原 Euler 角。设物理椭球协方差为：
+
+```text
+Q_physical = R diag(A^2, B^2, C^2) R^T
+```
+
+体素坐标的缩放矩阵为 `S = diag(x_scale, y_scale, z_scale)`，正确变换是：
+
+```text
+Q_raw = S^-1 Q_physical S^-T
+```
+
+当椭球倾斜且 Z 比例不等于 XY 时，旋转与缩放不交换；只除 C 半径会给出错误外形和方向。Studio 新增 `physical_ellipsoid_to_raw_coordinates`，完整构造 `Q_raw`，重新做特征分解，按稳定顺序得到 raw radii 和右手正交旋转，再转换回 renderer 已有的 `Rz * Ry * Rx` Euler 约定。
+
+兼容性边界：无 theta 的旧八列 CSV 或全零 theta 精确走历史路径；NaN、退化半径和数值分解失败有安全回退。五个针对性测试覆盖普通 XYZ 旋转、XZ 45 度、旧路径严格相等、退化/NaN 回退和方向半径重建，全部通过。真实 Pos7 frame 33 的 25 个椭球全部成功导入，21 个保持非零旋转，`z_scale=4` 精确保留，物理协方差最大相对误差为 `6.10e-08`。完整 headless Qt 套件在 46 个通过后卡在既有 modal/event-filter 测试，所以不能宣称全套测试通过。
+
+### 17.9 中心偏移审计与被拒绝的实验
+
+Pos8 f132 用户指出的三个暗近邻，初始 watershed anchor 大体合理；后续高分位局部 centroid 与 duplicate merge 会被更亮邻居拉偏。验证器旧的任意最大匹配还会选择总距离较差的合法配对，把该帧 max error 显示为 17.445。新 min-cost 匹配不改变 168 matched / 0 missing / 7 unmatched，但更诚实地报告 mean 1.491、max 7.730。
+
+曾实现一个默认关闭的 crowded-anchor 实验。它确实让截图中的局部中心靠近初始峰，但全帧平均误差和 unmatched 变差，因此没有因局部视觉改善而保留。实验源码和 YAML 已完全撤回，重建后二进制 SHA 恢复，frame 132 CSV 与正式 v040 逐字节一致。外部失败证据仍保留用于未来研究：
+
+```text
+/Volumes/T9/🦠Cell Universe/🟣Output/⚡️CellLumen_AllRun🧪/❇️Pavac_Dataset/Diagnostics/20260804_pos8_f132_crowded_anchor_v041
+```
+
+未来若继续优化拥挤中心，应该联合建模多个候选对亮度支撑的所有权，而不是独立把每个中心吸向最近亮峰。
+
+### 17.10 兼容性与直接运行证据
+
+最终 Pos7/Pos8 dataset-owned YAML 直接运行九帧：
+
+```text
+/Volumes/T9/🦠Cell Universe/🟣Output/⚡️CellLumen_AllRun🧪/❇️Pavac_Dataset/Regression/20260804_pos78_dataset_owned_yaml_direct_all9
+```
+
+九个 CSV 与正式选择的 v040 输出 9/9 byte-identical。
+
+最终二进制直接重跑 Pos0/Pos1 21 帧：
+
+```text
+/Volumes/T9/🦠Cell Universe/🟣Output/⚡️CellLumen_AllRun🧪/❇️Pavac_Dataset/Regression/20260804_legacy_pos0_pos1_current1626e46b_all21
+```
+
+21/21 CSV 与冻结 v019 参考 byte-identical，仍为 854/854、0 missing、92 unmatched。C. elegans t085 的 65-cell 代表帧也与冻结参考 byte-identical。这证明默认关闭开关保护了这些已测范围；它不是 A549、Drosophila 或 C. elegans 全数据集回归。
+
+### 17.11 Cell Genesis Studio 最终应用包
+
+```text
+/Users/wangyiding/CellUniverse/Cell_Genesis_Studio/Dist/Cell Genesis Studio.app
+```
+
+应用版本 0.1.1、build 4。`codesign --verify --deep --strict` 通过；包内源文件包含完整协方差转换与六位小数体素标定控件；参考 Cell Lumen 后端与签名后包内后端在真实 TIFF 上均 exit 0，21 行、8 列 CSV 在 absolute tolerance 0、relative tolerance 0 下完全相同。
+
+签名会修改 Mach-O 字节，因此包内已签名 helper SHA 与未签名 C++ build SHA 不相同，不能用 `cmp` 判断。行为等价测试和构建日志中的 source hash unchanged 才是正确证据。
+
+### 17.12 到此仍不能宣称完成的范围
+
+- 105 个 unmatched 中有些可能是 extra，有些可能是 GT 未标细胞；尚未逐个得到生物学确认。
+- Pos1 f149 GT 明确 unfinished；不应继续按它优化 extra。
+- 所有 Pavac 时间帧并非都有人工 GT；结论只覆盖当前 30 个 GT 帧。
+- 单帧 Cell Lumen 零漏检不等于完整 lineage tracking 已完成。
+- 中心在阈值内 matched 不代表亚像素或逐像素精确；拥挤暗细胞仍有可改进的定位空间。
+- A549、Drosophila、完整 C. elegans 与完整主追踪回归尚未完成。
+- Studio 的针对性几何测试通过，但 headless Qt 全套测试因既有模态 UI 阻塞而没有完整结束。
+
+### 17.13 下一任任务不得破坏的最终纪律
+
+1. GT 永远只在检测完成后评估，不能作为 seed、数量上限、停止条件或局部参数来源。
+2. 首先保证 missing 为 0，再减少有可靠图像证据的 extra。
+3. 每次开始前重新枚举 GT，重复帧修订必须显式选择，不能默默混合。
+4. 不按 frame、GT 坐标或 GT 数量硬编码。
+5. 新算法开关默认 `false`；数据集入口自行 opt in。
+6. Pos7 与 Pos8 配置保持数据集所有权，不能重新绑到一个会持续修改的共享 overlay。
+7. PCA 角度属于物理 XYZ；任何非等距体素显示都必须变换完整协方差。
+8. 最小费用最大匹配仅用于诚实后验衡量，不能反馈检测。
+9. 局部改善若破坏全帧或旧数据集，宁可撤回，不把实验残留留在正式源码。
+10. 汇报必须同时写明 threshold、Z scale、unfinished GT、unmatched 含义和回归覆盖范围。

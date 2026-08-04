@@ -1649,6 +1649,32 @@ public:
     float signalDensityDisableLowRescueAtBlend = -1.0f;
     float signalDensityDisableBrightPairRescueAtBlend = -1.0f;
     float signalDensityDisableClusterCollapseAtBlend = -1.0f;
+    // Axial double peaks are common inside crowded late-stage fluorescence
+    // fields and are not the sparse missing-cell pattern targeted by the
+    // Z-profile rescue. Values above 1 keep this density cutoff disabled.
+    float signalDensityDisableFinalZProfileRescueAtBlend = 2.0f;
+
+    // Some crowded volumes have a compact high-intensity tail while others
+    // have broadly elevated fluorescence. Bright occupancy alone cannot tell
+    // those image regimes apart. This default-off router measures the ratio
+    // between the frame maximum and a stable upper quantile, then smoothly
+    // interpolates only YAML-provided dense cleanup endpoints. It never sees
+    // a dataset name, frame number, annotation, or expected cell count.
+    bool signalTailRoutingEnabled = false;
+    float signalTailReferenceQuantile = 0.999f;
+    float signalTailRatioLow = 1.0f;
+    float signalTailRatioHigh = 1.0f;
+    float signalTailDenseHighFraction = -1.0f;
+    float signalTailDenseFinalDuplicateMergeDistance = -1.0f;
+    float signalTailDensePostRefineDuplicateMergeDistance = -1.0f;
+    float signalTailEnableFinalMutualEllipsoidDuplicateGuardsAtBlend = -1.0f;
+    float signalTailEnableFinalDominatedDuplicateFilterAtBlend = -1.0f;
+    float signalTailDisableFinalMutualEllipsoidDeepOverlapAtBlend = -1.0f;
+    float signalTailFinalConnectedBodyMergeMaxLowDensityFractionRatio = -1.0f;
+    float signalTailFinalConnectedBodyMergeMaxCenterDistanceRatio = -1.0f;
+    float signalTailFinalConnectedBodyMergeMaxDirectionalDistanceRatio = -1.0f;
+    float signalTailFinalConnectedBodyMergeMinBridgeAreaToSeparationRatio = -1.0f;
+    float signalTailConnectedBodyAdaptationMinBlend = 2.0f;
 
     // Extended density controls are split into small, explicit groups. Every
     // group is default-off, so merely loading an older YAML (including one
@@ -1702,6 +1728,15 @@ public:
     // cutoff disables only that extra overlap scope from measured image
     // density; it never uses a frame number or an annotated cell count.
     float signalDensityDisableFinalMutualEllipsoidDeepOverlapAtBlend = -1.0f;
+
+    // Dense fields contain many fitted ellipsoids that overlap even when their
+    // image centers are biologically distinct. This default-off adapter can
+    // tighten only the directional connected-body envelope after raw bright
+    // occupancy crosses a YAML-controlled threshold. Sparse fields retain the
+    // established envelope exactly; no frame number or target count is used.
+    bool signalDensityFinalConnectedBodyMergeAdaptationEnabled = false;
+    float signalDensityFinalConnectedBodyMergeMinRawDensityRatio = 1.0f;
+    float signalDensityDenseFinalConnectedBodyMergeMaxDirectionalDistanceRatio = 1.0f;
 
     // This optional last pass asks whether two fitted candidate centers belong
     // to one thick connected image body. It is disabled by default and uses a
@@ -1760,6 +1795,19 @@ public:
     // normalized threshold plateau; otherwise the historical axis-aligned fit
     // remains in use.
     bool finalImageShapeStableSupportPcaEnabled = false;
+    // Optional fallback within the default-off PCA experiment. The established
+    // full-basis gate remains the first choice. When only the principal axis is
+    // distinguishable and stable, this mode keeps that axis and uses an
+    // axisymmetric, volume-preserving transverse section so noisy secondary
+    // eigenvectors cannot create arbitrary rotations. Near-spherical supports
+    // still fail the principal eigen-gap gate and retain zero rotation.
+    bool finalImageShapeStableSupportPcaLongAxisFirstEnabled = false;
+    // Robust cross-threshold support for the long-axis-only fallback. A level
+    // counts only when PCA is valid, the principal eigenvalue is separated,
+    // and its axis agrees with the selected support. Requiring a fraction of
+    // every PCA-valid level prevents a few accidental gaps in a near-spherical
+    // cell from creating an arbitrary orientation.
+    float finalImageShapePcaLongAxisMinStableLevelFraction = 1.0f;
     bool finalImageShapePcaDiagnosticsEnabled = false;
     float finalImageShapePcaMinAdjacentEigenGapFraction = 0.10f;
     float finalImageShapePcaMinStableAxisDot = 0.94f;
@@ -1861,6 +1909,13 @@ public:
     // frames where one global threshold either loses cells or merges them.
     bool seededWatershedEnabled = false;
     bool seededWatershedPreferOverPercentile = false;
+    // Some low-contrast volumes can leave biological candidates in the
+    // independent watershed path while every percentile candidate is rejected
+    // by the later contrast prior. This opt-in fallback prevents that specific
+    // empty-selection failure without relaxing either detector's acceptance
+    // gates. It remains false so established dataset configs keep throwing on
+    // an empty percentile result unless they explicitly request the fallback.
+    bool seededWatershedFallbackWhenPercentileEmptyEnabled = false;
     // Opt-in compatibility-safe grouping for unusually large cells whose one
     // connected foreground basin can contain several valid intensity peaks.
     // False preserves both the legacy per-seed result and its lower artifact
@@ -2109,6 +2164,20 @@ public:
     float finalZProfileRescueMinExistingDistance = 6.0f;
     float finalZProfileRescueRadiusScale = 0.90f;
     float finalZProfileRescueShiftPriorityWeight = 1.0f;
+    // A high score on a later Z slice can be only the shoulder of one broad
+    // nucleus. This default-off gate requires two scale-aware local maxima
+    // separated by an interior valley before an add-only rescue is allowed.
+    // Ratios remain intensity-scale independent; slice distances are converted
+    // through effectiveZScaling() by the detector.
+    bool finalZProfileRescuePeakPairEvidenceEnabled = false;
+    int finalZProfileRescuePeakPairMinSliceSeparation = 2;
+    float finalZProfileRescuePeakPairParentMaxOffsetSlices = 2.0f;
+    float finalZProfileRescuePeakPairMinPeakBalance = 0.50f;
+    float finalZProfileRescuePeakPairMinValleyProminence = 0.22f;
+    // Optional and independently default-off: after the peak pair passes, move
+    // only the rescued XY center to the positive high-quantile mass on its own
+    // slice. This changes localization, never evidence acceptance.
+    bool finalZProfileRescuePeakPairRefineXyEnabled = false;
     bool finalBrightPairMidpointRescueEnabled = false;
     int finalBrightPairMidpointRescueMinCells = -1;
     int finalBrightPairMidpointRescueMaxCells = -1;
@@ -4166,6 +4235,22 @@ public:
         if (node["signalDensityDisableLowRescueAtBlend"]) signalDensityDisableLowRescueAtBlend = node["signalDensityDisableLowRescueAtBlend"].as<float>();
         if (node["signalDensityDisableBrightPairRescueAtBlend"]) signalDensityDisableBrightPairRescueAtBlend = node["signalDensityDisableBrightPairRescueAtBlend"].as<float>();
         if (node["signalDensityDisableClusterCollapseAtBlend"]) signalDensityDisableClusterCollapseAtBlend = node["signalDensityDisableClusterCollapseAtBlend"].as<float>();
+        if (node["signalDensityDisableFinalZProfileRescueAtBlend"]) signalDensityDisableFinalZProfileRescueAtBlend = node["signalDensityDisableFinalZProfileRescueAtBlend"].as<float>();
+        if (node["signalTailRoutingEnabled"]) signalTailRoutingEnabled = node["signalTailRoutingEnabled"].as<bool>();
+        if (node["signalTailReferenceQuantile"]) signalTailReferenceQuantile = node["signalTailReferenceQuantile"].as<float>();
+        if (node["signalTailRatioLow"]) signalTailRatioLow = node["signalTailRatioLow"].as<float>();
+        if (node["signalTailRatioHigh"]) signalTailRatioHigh = node["signalTailRatioHigh"].as<float>();
+        if (node["signalTailDenseHighFraction"]) signalTailDenseHighFraction = node["signalTailDenseHighFraction"].as<float>();
+        if (node["signalTailDenseFinalDuplicateMergeDistance"]) signalTailDenseFinalDuplicateMergeDistance = node["signalTailDenseFinalDuplicateMergeDistance"].as<float>();
+        if (node["signalTailDensePostRefineDuplicateMergeDistance"]) signalTailDensePostRefineDuplicateMergeDistance = node["signalTailDensePostRefineDuplicateMergeDistance"].as<float>();
+        if (node["signalTailEnableFinalMutualEllipsoidDuplicateGuardsAtBlend"]) signalTailEnableFinalMutualEllipsoidDuplicateGuardsAtBlend = node["signalTailEnableFinalMutualEllipsoidDuplicateGuardsAtBlend"].as<float>();
+        if (node["signalTailEnableFinalDominatedDuplicateFilterAtBlend"]) signalTailEnableFinalDominatedDuplicateFilterAtBlend = node["signalTailEnableFinalDominatedDuplicateFilterAtBlend"].as<float>();
+        if (node["signalTailDisableFinalMutualEllipsoidDeepOverlapAtBlend"]) signalTailDisableFinalMutualEllipsoidDeepOverlapAtBlend = node["signalTailDisableFinalMutualEllipsoidDeepOverlapAtBlend"].as<float>();
+        if (node["signalTailFinalConnectedBodyMergeMaxLowDensityFractionRatio"]) signalTailFinalConnectedBodyMergeMaxLowDensityFractionRatio = node["signalTailFinalConnectedBodyMergeMaxLowDensityFractionRatio"].as<float>();
+        if (node["signalTailFinalConnectedBodyMergeMaxCenterDistanceRatio"]) signalTailFinalConnectedBodyMergeMaxCenterDistanceRatio = node["signalTailFinalConnectedBodyMergeMaxCenterDistanceRatio"].as<float>();
+        if (node["signalTailFinalConnectedBodyMergeMaxDirectionalDistanceRatio"]) signalTailFinalConnectedBodyMergeMaxDirectionalDistanceRatio = node["signalTailFinalConnectedBodyMergeMaxDirectionalDistanceRatio"].as<float>();
+        if (node["signalTailFinalConnectedBodyMergeMinBridgeAreaToSeparationRatio"]) signalTailFinalConnectedBodyMergeMinBridgeAreaToSeparationRatio = node["signalTailFinalConnectedBodyMergeMinBridgeAreaToSeparationRatio"].as<float>();
+        if (node["signalTailConnectedBodyAdaptationMinBlend"]) signalTailConnectedBodyAdaptationMinBlend = node["signalTailConnectedBodyAdaptationMinBlend"].as<float>();
         if (node["signalDensitySeededWatershedAdaptationEnabled"]) signalDensitySeededWatershedAdaptationEnabled = node["signalDensitySeededWatershedAdaptationEnabled"].as<bool>();
         if (node["signalDensityDenseSeededWatershedMinSeedDistance"]) signalDensityDenseSeededWatershedMinSeedDistance = node["signalDensityDenseSeededWatershedMinSeedDistance"].as<float>();
         if (node["signalDensityDenseSeededWatershedCloseSeedMinDistance"]) signalDensityDenseSeededWatershedCloseSeedMinDistance = node["signalDensityDenseSeededWatershedCloseSeedMinDistance"].as<float>();
@@ -4187,6 +4272,9 @@ public:
         if (node["signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend"]) signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend = node["signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend"].as<float>();
         if (node["signalDensityEnableFinalDominatedDuplicateFilterAtBlend"]) signalDensityEnableFinalDominatedDuplicateFilterAtBlend = node["signalDensityEnableFinalDominatedDuplicateFilterAtBlend"].as<float>();
         if (node["signalDensityDisableFinalMutualEllipsoidDeepOverlapAtBlend"]) signalDensityDisableFinalMutualEllipsoidDeepOverlapAtBlend = node["signalDensityDisableFinalMutualEllipsoidDeepOverlapAtBlend"].as<float>();
+        if (node["signalDensityFinalConnectedBodyMergeAdaptationEnabled"]) signalDensityFinalConnectedBodyMergeAdaptationEnabled = node["signalDensityFinalConnectedBodyMergeAdaptationEnabled"].as<bool>();
+        if (node["signalDensityFinalConnectedBodyMergeMinRawDensityRatio"]) signalDensityFinalConnectedBodyMergeMinRawDensityRatio = node["signalDensityFinalConnectedBodyMergeMinRawDensityRatio"].as<float>();
+        if (node["signalDensityDenseFinalConnectedBodyMergeMaxDirectionalDistanceRatio"]) signalDensityDenseFinalConnectedBodyMergeMaxDirectionalDistanceRatio = node["signalDensityDenseFinalConnectedBodyMergeMaxDirectionalDistanceRatio"].as<float>();
         if (node["finalConnectedBodyMergeEnabled"]) finalConnectedBodyMergeEnabled = node["finalConnectedBodyMergeEnabled"].as<bool>();
         if (node["finalConnectedBodyMergeDiagnosticOnly"]) finalConnectedBodyMergeDiagnosticOnly = node["finalConnectedBodyMergeDiagnosticOnly"].as<bool>();
         if (node["finalConnectedBodyMergeMaxLowDensityFractionRatio"]) finalConnectedBodyMergeMaxLowDensityFractionRatio = node["finalConnectedBodyMergeMaxLowDensityFractionRatio"].as<float>();
@@ -4222,6 +4310,8 @@ public:
         if (node["finalImageShapePostConnectedBodyMergeMergedOnlyEnabled"]) finalImageShapePostConnectedBodyMergeMergedOnlyEnabled = node["finalImageShapePostConnectedBodyMergeMergedOnlyEnabled"].as<bool>();
         if (node["finalImageShapeStableConnectedSupportEnabled"]) finalImageShapeStableConnectedSupportEnabled = node["finalImageShapeStableConnectedSupportEnabled"].as<bool>();
         if (node["finalImageShapeStableSupportPcaEnabled"]) finalImageShapeStableSupportPcaEnabled = node["finalImageShapeStableSupportPcaEnabled"].as<bool>();
+        if (node["finalImageShapeStableSupportPcaLongAxisFirstEnabled"]) finalImageShapeStableSupportPcaLongAxisFirstEnabled = node["finalImageShapeStableSupportPcaLongAxisFirstEnabled"].as<bool>();
+        if (node["finalImageShapePcaLongAxisMinStableLevelFraction"]) finalImageShapePcaLongAxisMinStableLevelFraction = node["finalImageShapePcaLongAxisMinStableLevelFraction"].as<float>();
         if (node["finalImageShapePcaDiagnosticsEnabled"]) finalImageShapePcaDiagnosticsEnabled = node["finalImageShapePcaDiagnosticsEnabled"].as<bool>();
         if (node["finalImageShapePcaMinAdjacentEigenGapFraction"]) finalImageShapePcaMinAdjacentEigenGapFraction = node["finalImageShapePcaMinAdjacentEigenGapFraction"].as<float>();
         if (node["finalImageShapePcaMinStableAxisDot"]) finalImageShapePcaMinStableAxisDot = node["finalImageShapePcaMinStableAxisDot"].as<float>();
@@ -4292,6 +4382,7 @@ public:
         if (node["useHighSeedCenterForSplitCells"]) useHighSeedCenterForSplitCells = node["useHighSeedCenterForSplitCells"].as<bool>();
         if (node["seededWatershedEnabled"]) seededWatershedEnabled = node["seededWatershedEnabled"].as<bool>();
         if (node["seededWatershedPreferOverPercentile"]) seededWatershedPreferOverPercentile = node["seededWatershedPreferOverPercentile"].as<bool>();
+        if (node["seededWatershedFallbackWhenPercentileEmptyEnabled"]) seededWatershedFallbackWhenPercentileEmptyEnabled = node["seededWatershedFallbackWhenPercentileEmptyEnabled"].as<bool>();
         if (node["seededWatershedConnectedBasinMergeEnabled"]) seededWatershedConnectedBasinMergeEnabled = node["seededWatershedConnectedBasinMergeEnabled"].as<bool>();
         if (node["seededWatershedAutoBodyShapeEnabled"]) seededWatershedAutoBodyShapeEnabled = node["seededWatershedAutoBodyShapeEnabled"].as<bool>();
         if (node["seededWatershedAutoBodyShapeMinVoxels"]) seededWatershedAutoBodyShapeMinVoxels = node["seededWatershedAutoBodyShapeMinVoxels"].as<int>();
@@ -4445,6 +4536,12 @@ public:
         if (node["finalZProfileRescueMinExistingDistance"]) finalZProfileRescueMinExistingDistance = node["finalZProfileRescueMinExistingDistance"].as<float>();
         if (node["finalZProfileRescueRadiusScale"]) finalZProfileRescueRadiusScale = node["finalZProfileRescueRadiusScale"].as<float>();
         if (node["finalZProfileRescueShiftPriorityWeight"]) finalZProfileRescueShiftPriorityWeight = node["finalZProfileRescueShiftPriorityWeight"].as<float>();
+        if (node["finalZProfileRescuePeakPairEvidenceEnabled"]) finalZProfileRescuePeakPairEvidenceEnabled = node["finalZProfileRescuePeakPairEvidenceEnabled"].as<bool>();
+        if (node["finalZProfileRescuePeakPairMinSliceSeparation"]) finalZProfileRescuePeakPairMinSliceSeparation = node["finalZProfileRescuePeakPairMinSliceSeparation"].as<int>();
+        if (node["finalZProfileRescuePeakPairParentMaxOffsetSlices"]) finalZProfileRescuePeakPairParentMaxOffsetSlices = node["finalZProfileRescuePeakPairParentMaxOffsetSlices"].as<float>();
+        if (node["finalZProfileRescuePeakPairMinPeakBalance"]) finalZProfileRescuePeakPairMinPeakBalance = node["finalZProfileRescuePeakPairMinPeakBalance"].as<float>();
+        if (node["finalZProfileRescuePeakPairMinValleyProminence"]) finalZProfileRescuePeakPairMinValleyProminence = node["finalZProfileRescuePeakPairMinValleyProminence"].as<float>();
+        if (node["finalZProfileRescuePeakPairRefineXyEnabled"]) finalZProfileRescuePeakPairRefineXyEnabled = node["finalZProfileRescuePeakPairRefineXyEnabled"].as<bool>();
         if (node["finalBrightPairMidpointRescueEnabled"]) finalBrightPairMidpointRescueEnabled = node["finalBrightPairMidpointRescueEnabled"].as<bool>();
         if (node["finalBrightPairMidpointRescueMinCells"]) finalBrightPairMidpointRescueMinCells = node["finalBrightPairMidpointRescueMinCells"].as<int>();
         if (node["finalBrightPairMidpointRescueMaxCells"]) finalBrightPairMidpointRescueMaxCells = node["finalBrightPairMidpointRescueMaxCells"].as<int>();
@@ -5857,6 +5954,12 @@ public:
         std::cout << "finalZProfileRescueMinShiftScaled: " << finalZProfileRescueMinShiftScaled << '\n';
         std::cout << "finalZProfileRescueMaxShiftScaled: " << finalZProfileRescueMaxShiftScaled << '\n';
         std::cout << "finalZProfileRescueShiftPriorityWeight: " << finalZProfileRescueShiftPriorityWeight << '\n';
+        std::cout << "finalZProfileRescuePeakPairEvidenceEnabled: " << finalZProfileRescuePeakPairEvidenceEnabled << '\n';
+        std::cout << "finalZProfileRescuePeakPairMinSliceSeparation: " << finalZProfileRescuePeakPairMinSliceSeparation << '\n';
+        std::cout << "finalZProfileRescuePeakPairParentMaxOffsetSlices: " << finalZProfileRescuePeakPairParentMaxOffsetSlices << '\n';
+        std::cout << "finalZProfileRescuePeakPairMinPeakBalance: " << finalZProfileRescuePeakPairMinPeakBalance << '\n';
+        std::cout << "finalZProfileRescuePeakPairMinValleyProminence: " << finalZProfileRescuePeakPairMinValleyProminence << '\n';
+        std::cout << "finalZProfileRescuePeakPairRefineXyEnabled: " << finalZProfileRescuePeakPairRefineXyEnabled << '\n';
         std::cout << "finalBrightPairMidpointRescueEnabled: " << finalBrightPairMidpointRescueEnabled << '\n';
         std::cout << "finalBrightPairMidpointRescueMinCells: " << finalBrightPairMidpointRescueMinCells << '\n';
         std::cout << "finalBrightPairMidpointRescueMaxCells: " << finalBrightPairMidpointRescueMaxCells << '\n';
@@ -6026,6 +6129,22 @@ public:
         std::cout << "signalDensityLowFraction: " << signalDensityLowFraction << '\n';
         std::cout << "signalDensityHighFraction: " << signalDensityHighFraction << '\n';
         std::cout << "signalDensityDenseMinVoxels: " << signalDensityDenseMinVoxels << '\n';
+        std::cout << "signalDensityDisableFinalZProfileRescueAtBlend: " << signalDensityDisableFinalZProfileRescueAtBlend << '\n';
+        std::cout << "signalTailRoutingEnabled: " << signalTailRoutingEnabled << '\n';
+        std::cout << "signalTailReferenceQuantile: " << signalTailReferenceQuantile << '\n';
+        std::cout << "signalTailRatioLow: " << signalTailRatioLow << '\n';
+        std::cout << "signalTailRatioHigh: " << signalTailRatioHigh << '\n';
+        std::cout << "signalTailDenseHighFraction: " << signalTailDenseHighFraction << '\n';
+        std::cout << "signalTailDenseFinalDuplicateMergeDistance: " << signalTailDenseFinalDuplicateMergeDistance << '\n';
+        std::cout << "signalTailDensePostRefineDuplicateMergeDistance: " << signalTailDensePostRefineDuplicateMergeDistance << '\n';
+        std::cout << "signalTailEnableFinalMutualEllipsoidDuplicateGuardsAtBlend: " << signalTailEnableFinalMutualEllipsoidDuplicateGuardsAtBlend << '\n';
+        std::cout << "signalTailEnableFinalDominatedDuplicateFilterAtBlend: " << signalTailEnableFinalDominatedDuplicateFilterAtBlend << '\n';
+        std::cout << "signalTailDisableFinalMutualEllipsoidDeepOverlapAtBlend: " << signalTailDisableFinalMutualEllipsoidDeepOverlapAtBlend << '\n';
+        std::cout << "signalTailFinalConnectedBodyMergeMaxLowDensityFractionRatio: " << signalTailFinalConnectedBodyMergeMaxLowDensityFractionRatio << '\n';
+        std::cout << "signalTailFinalConnectedBodyMergeMaxCenterDistanceRatio: " << signalTailFinalConnectedBodyMergeMaxCenterDistanceRatio << '\n';
+        std::cout << "signalTailFinalConnectedBodyMergeMaxDirectionalDistanceRatio: " << signalTailFinalConnectedBodyMergeMaxDirectionalDistanceRatio << '\n';
+        std::cout << "signalTailFinalConnectedBodyMergeMinBridgeAreaToSeparationRatio: " << signalTailFinalConnectedBodyMergeMinBridgeAreaToSeparationRatio << '\n';
+        std::cout << "signalTailConnectedBodyAdaptationMinBlend: " << signalTailConnectedBodyAdaptationMinBlend << '\n';
         std::cout << "signalDensitySeededWatershedAdaptationEnabled: " << signalDensitySeededWatershedAdaptationEnabled << '\n';
         std::cout << "signalDensityDenseSeededWatershedMinSeedDistance: " << signalDensityDenseSeededWatershedMinSeedDistance << '\n';
         std::cout << "signalDensityDenseSeededWatershedCloseSeedMinDistance: " << signalDensityDenseSeededWatershedCloseSeedMinDistance << '\n';
@@ -6047,6 +6166,9 @@ public:
         std::cout << "signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend: " << signalDensityEnableFinalMutualEllipsoidDuplicateGuardsAtBlend << '\n';
         std::cout << "signalDensityEnableFinalDominatedDuplicateFilterAtBlend: " << signalDensityEnableFinalDominatedDuplicateFilterAtBlend << '\n';
         std::cout << "signalDensityDisableFinalMutualEllipsoidDeepOverlapAtBlend: " << signalDensityDisableFinalMutualEllipsoidDeepOverlapAtBlend << '\n';
+        std::cout << "signalDensityFinalConnectedBodyMergeAdaptationEnabled: " << signalDensityFinalConnectedBodyMergeAdaptationEnabled << '\n';
+        std::cout << "signalDensityFinalConnectedBodyMergeMinRawDensityRatio: " << signalDensityFinalConnectedBodyMergeMinRawDensityRatio << '\n';
+        std::cout << "signalDensityDenseFinalConnectedBodyMergeMaxDirectionalDistanceRatio: " << signalDensityDenseFinalConnectedBodyMergeMaxDirectionalDistanceRatio << '\n';
         std::cout << "finalConnectedBodyMergeEnabled: " << finalConnectedBodyMergeEnabled << '\n';
         std::cout << "finalConnectedBodyMergeDiagnosticOnly: " << finalConnectedBodyMergeDiagnosticOnly << '\n';
         std::cout << "finalConnectedBodyMergeMaxLowDensityFractionRatio: " << finalConnectedBodyMergeMaxLowDensityFractionRatio << '\n';
@@ -6077,6 +6199,8 @@ public:
         std::cout << "finalImageShapePostConnectedBodyMergeMergedOnlyEnabled: " << finalImageShapePostConnectedBodyMergeMergedOnlyEnabled << '\n';
         std::cout << "finalImageShapeStableConnectedSupportEnabled: " << finalImageShapeStableConnectedSupportEnabled << '\n';
         std::cout << "finalImageShapeStableSupportPcaEnabled: " << finalImageShapeStableSupportPcaEnabled << '\n';
+        std::cout << "finalImageShapeStableSupportPcaLongAxisFirstEnabled: " << finalImageShapeStableSupportPcaLongAxisFirstEnabled << '\n';
+        std::cout << "finalImageShapePcaLongAxisMinStableLevelFraction: " << finalImageShapePcaLongAxisMinStableLevelFraction << '\n';
         std::cout << "finalImageShapePcaDiagnosticsEnabled: " << finalImageShapePcaDiagnosticsEnabled << '\n';
         std::cout << "finalImageShapePcaMinAdjacentEigenGapFraction: " << finalImageShapePcaMinAdjacentEigenGapFraction << '\n';
         std::cout << "finalImageShapePcaMinStableAxisDot: " << finalImageShapePcaMinStableAxisDot << '\n';
@@ -6121,6 +6245,7 @@ public:
         std::cout << "smallArtifactMaxVoxels: " << smallArtifactMaxVoxels << '\n';
         std::cout << "minBiologicalCenterDistance: " << minBiologicalCenterDistance << '\n';
         std::cout << "seededWatershedEnabled: " << seededWatershedEnabled << '\n';
+        std::cout << "seededWatershedFallbackWhenPercentileEmptyEnabled: " << seededWatershedFallbackWhenPercentileEmptyEnabled << '\n';
         std::cout << "seededWatershedConnectedBasinMergeEnabled: " << seededWatershedConnectedBasinMergeEnabled << '\n';
         std::cout << "seededWatershedAutoBodyShapeEnabled: " << seededWatershedAutoBodyShapeEnabled << '\n';
         std::cout << "seededWatershedAutoBodyShapeMinVoxels: " << seededWatershedAutoBodyShapeMinVoxels << '\n';

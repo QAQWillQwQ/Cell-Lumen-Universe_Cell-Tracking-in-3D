@@ -378,6 +378,10 @@ cell_lumen:
   useHighSeedCenterForSplitCells: false
   seededWatershedEnabled: true
   seededWatershedPreferOverPercentile: false
+  # Keep accepted watershed candidates only when every percentile path is empty.
+  # This image-evidence fallback prevents low-contrast frames from aborting
+  # without weakening biological priors or depending on a frame identifier.
+  seededWatershedFallbackWhenPercentileEmptyEnabled: true
   seededWatershedRescueEnabled: false
   seededWatershedPreferBaseCountMin: 1
   seededWatershedPreferBaseCountMax: 10000
