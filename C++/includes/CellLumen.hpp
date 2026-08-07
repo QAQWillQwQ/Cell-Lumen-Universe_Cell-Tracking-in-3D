@@ -41,6 +41,18 @@ public:
         // preserve the two members of an image-proven reanchored peak pair.
         bool finalImageShapeFitted = false;
         int distinctPeakPairId = -1;
+        // This identity comes from the strict close-rescue saddle test. It is
+        // separate because the later reanchor scan deliberately rebuilds its
+        // own pair tags before final cleanup.
+        int verifiedRescuePairId = -1;
+        bool verifiedPeakAnchorValid = false;
+        cv::Point3f verifiedPeakAnchorScaled{};
+        // The two pre-anchor centroids retain the detector's coarse separation
+        // direction even when both were pulled toward the same connected body.
+        // A later default-off valley-axis search can use that direction only as
+        // a search cone; it never treats the coarse centroids as final output.
+        bool verifiedPreAnchorCenterValid = false;
+        cv::Point3f verifiedPreAnchorCenterScaled{};
         // A connected-body pass can already prove that two close candidates
         // belong to separate image peaks with a real valley, either from the
         // broad local contrast test or from independently owned component
@@ -228,6 +240,10 @@ private:
         const std::vector<DetectedCell> &cells,
         const std::string &frameStem) const;
     std::vector<DetectedCell> mergeFinalAxialDuplicateCandidates(
+        const std::vector<cv::Mat> &volume,
+        const std::vector<DetectedCell> &cells,
+        const std::string &frameStem) const;
+    std::vector<DetectedCell> addFinalFinePeakRescueCandidates(
         const std::vector<cv::Mat> &volume,
         const std::vector<DetectedCell> &cells,
         const std::string &frameStem) const;

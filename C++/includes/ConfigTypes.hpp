@@ -1744,6 +1744,11 @@ public:
     // affecting a similarly blended but already crowded middle frame.
     bool finalConnectedBodyMergeEnabled = false;
     bool finalConnectedBodyMergeDiagnosticOnly = false;
+    // A candidate pair can already have passed a strict local peak and saddle
+    // test in an earlier add-only rescue. This opt-in carries that exact pair
+    // identity through the broad connected-body cleanup instead of asking a
+    // more strongly smoothed signal to rediscover the narrow saddle.
+    bool finalConnectedBodyMergePreserveReanchoredPairs = false;
     float finalConnectedBodyMergeMaxLowDensityFractionRatio = -1.0f;
     float finalConnectedBodyMergeMaxCenterDistanceRatio = 0.80f;
     float finalConnectedBodyMergeMaxDirectionalDistanceRatio = 1.0f;
@@ -1764,6 +1769,12 @@ public:
     // raw occupancy ratio. It never uses a frame number or an annotated count.
     bool finalConnectedBodyMergeLowDensityOwnedValleyModeEnabled = false;
     float finalConnectedBodyMergeLowDensityOwnedValleyMaxRawDensityRatio = 1.0f;
+    // The historical density band can intentionally suppress valley vetoes.
+    // This separate opt-in lets a measured low-occupancy frame use only the
+    // stricter owned-peak valley evidence, without enabling the broader peak
+    // veto that overprotects texture fragments inside one early broad cell.
+    bool finalConnectedBodyMergeLowDensityOwnedValleyVetoEnabled = false;
+    float finalConnectedBodyMergeLowDensityOwnedValleyVetoMinRawDensityRatio = 0.0f;
     bool finalConnectedBodyMergeOwnedPeakValleyVetoEnabled = false;
     float finalConnectedBodyMergeOwnedPeakValleyMaxRatio = 0.0f;
     float finalConnectedBodyMergeOwnedPeakValleyMinNormalizedSeparation = 0.0f;
@@ -1802,12 +1813,56 @@ public:
     // eigenvectors cannot create arbitrary rotations. Near-spherical supports
     // still fail the principal eigen-gap gate and retain zero rotation.
     bool finalImageShapeStableSupportPcaLongAxisFirstEnabled = false;
+    // Pancake cells have a reliable surface normal even when their two broad
+    // in-plane axes exchange order across nearby support thresholds. This
+    // default-off counterpart to the long-axis fallback preserves that stable
+    // shortest axis and uses a volume-preserving circular in-plane section.
+    bool finalImageShapeStableSupportPcaShortAxisFirstEnabled = false;
+    // When the pancake normal is stable but the complete basis is not, the
+    // historical fallback makes both in-plane radii equal. This default-off
+    // extension retains the two separately measured in-plane eigenvalues so
+    // a genuinely long pancake does not become an axisymmetric disk.
+    bool finalImageShapePcaShortAxisPreserveInPlaneAxesEnabled = false;
+    // A strict close-rescue peak is a reliable ownership seed but is often a
+    // chromosome hotspot rather than the geometric center of the daughter.
+    // This default-off mode grows each verified seed independently, then moves
+    // both surviving pair members to their accepted component centroids only
+    // when both sides have valid stable support. The paired all-or-none rule
+    // prevents a one-sided center change from collapsing a proven split.
+    bool finalImageShapeVerifiedPeakSeedCentroidEnabled = false;
+    float finalImageShapeVerifiedPeakSeedMaxCentroidShiftRadiusRatio = 0.70f;
+    // Replace the Euclidean bisector between a strict verified peak pair with
+    // a 3D marker watershed. Each voxel belongs to the seed that reaches it
+    // through the brighter bottleneck path, so the ownership boundary follows
+    // the actual dark sheet even when chromosome hotspots differ in Z.
+    bool finalImageShapeVerifiedPairWatershedOwnershipEnabled = false;
+    float finalImageShapeVerifiedPairWatershedRadiusScale = 1.80f;
+    // For a verified close pair, search a cone around the detector's coarse
+    // split direction for the profile with two balanced peaks and the deepest
+    // normalized saddle. The chosen valley normal supplies a half-prominence
+    // short radius while the connected support keeps both broad PCA axes.
+    // This is image-relative and does not use a frame, dataset, count, or GT.
+    bool finalImageShapeVerifiedPairValleyAxisEnabled = false;
+    float finalImageShapeVerifiedPairValleyAxisMaxAngleDegrees = 50.0f;
+    float finalImageShapeVerifiedPairValleyAxisHalfProminenceFraction = 0.55f;
+    float finalImageShapeVerifiedPairValleyAxisSearchRadiusScale = 1.60f;
+    float finalImageShapeVerifiedPairValleyAxisMinDropFraction = 0.20f;
+    float finalImageShapeVerifiedPairValleyAxisMinPeakBalance = 0.35f;
+    float finalImageShapeVerifiedPairValleyAxisMinCenterAlignment = 0.85f;
+    bool finalImageShapeVerifiedPairValleyAxisUseWatershedCenters = false;
+    float finalImageShapeVerifiedPairValleySheetDarkRiseFraction = 0.35f;
+    float finalImageShapeVerifiedPairValleySheetCrossRadiusScale = 1.00f;
+    float finalImageShapeVerifiedPairValleySheetMinElongation = 1.75f;
+    float finalImageShapeVerifiedPairValleySheetMinContinuity = 0.45f;
+    float finalImageShapeVerifiedPairValleySheetMinSpanToGapRatio = 2.50f;
+    float finalImageShapeVerifiedPairValleySheetFlankContrastFraction = 0.25f;
     // Robust cross-threshold support for the long-axis-only fallback. A level
     // counts only when PCA is valid, the principal eigenvalue is separated,
     // and its axis agrees with the selected support. Requiring a fraction of
     // every PCA-valid level prevents a few accidental gaps in a near-spherical
     // cell from creating an arbitrary orientation.
     float finalImageShapePcaLongAxisMinStableLevelFraction = 1.0f;
+    float finalImageShapePcaShortAxisMinStableLevelFraction = 1.0f;
     bool finalImageShapePcaDiagnosticsEnabled = false;
     float finalImageShapePcaMinAdjacentEigenGapFraction = 0.10f;
     float finalImageShapePcaMinStableAxisDot = 0.94f;
@@ -1996,12 +2051,61 @@ public:
     // candidate pool without reaching the output. This default-off overflow
     // checks only nearby candidates for two local peaks before adding them.
     bool seededWatershedLowRescueClosePeakOverflowEnabled = false;
+    float seededWatershedLowRescueClosePeakOverflowMinRawDensityRatio = -1.0f;
     int seededWatershedLowRescueClosePeakOverflowMaxAdded = 2;
     float seededWatershedLowRescueClosePeakOverflowMinDistance = 6.0f;
     float seededWatershedLowRescueClosePeakOverflowMaxDistance = 12.0f;
     bool seededWatershedLowRescueClosePeakOverflowShallowPeakEnabled = false;
     float seededWatershedLowRescueClosePeakOverflowMaxValleyRatio = 1.0f;
     float seededWatershedLowRescueClosePeakOverflowMinValleyDrop = 0.0f;
+    bool seededWatershedLowRescueClosePeakOverflowDensityRoutingEnabled = false;
+    float seededWatershedLowRescueClosePeakOverflowDensityRatioLow = 0.5f;
+    float seededWatershedLowRescueClosePeakOverflowDensityRatioHigh = 0.7f;
+    float seededWatershedLowRescueClosePeakOverflowDenseMinDistance = -1.0f;
+    float seededWatershedLowRescueClosePeakOverflowDenseMaxDistance = -1.0f;
+    float seededWatershedLowRescueClosePeakOverflowDenseMaxValleyRatio = -1.0f;
+    float seededWatershedLowRescueClosePeakOverflowDenseMinValleyDrop = -1.0f;
+    // Preserve the two image peak positions that admitted a strict close
+    // rescue, then restore them after all count-changing cleanup. This avoids
+    // a later broad centroid refinement pulling both daughter centers back
+    // into their shared saddle. The switch is default-off for old YAML files.
+    bool seededWatershedLowRescueClosePeakAnchorEnabled = false;
+    // Optional morphology audit for the dark sheet between two owned peaks.
+    // A true pair of long Pavac daughters often owns a long, narrow valley;
+    // ordinary texture inside one broad nucleus usually makes only a local
+    // dark patch. The audit is default-off and initially records evidence only.
+    bool seededWatershedLowRescueValleySheetAuditEnabled = false;
+    float seededWatershedLowRescueValleySheetCrossRadius = 14.0f;
+    float seededWatershedLowRescueValleySheetDarkRiseFraction = 0.35f;
+    int seededWatershedLowRescueValleySheetGridHalfSize = 16;
+    // Optional second-scale rescue. The established broad DoG remains the main
+    // detector; this independent fine DoG only proposes compact peaks that the
+    // broad scale cannot represent. It is default-off and its diagnostic mode
+    // cannot change centers or counts.
+    bool finalFinePeakRescueEnabled = false;
+    bool finalFinePeakRescueDiagnosticOnly = true;
+    float finalFinePeakRescueSignalSigma = 0.80f;
+    float finalFinePeakRescueBackgroundSigma = 3.00f;
+    float finalFinePeakRescuePeakPercentile = 99.90f;
+    float finalFinePeakRescueMinCenterDistance = 12.0f;
+    float finalFinePeakRescueNmsDistance = 6.0f;
+    int finalFinePeakRescueMaxCandidatesLogged = 64;
+    // Production acceptance uses only measurements relative to the frame's
+    // own fine DoG distribution and each candidate's local robust noise. A
+    // connected 3D body must remain inside its audit aperture so truncated
+    // background structures cannot masquerade as a thin cell.
+    float finalFinePeakRescueMinContrastThresholdRatio = 3.30f;
+    float finalFinePeakRescueMinRawSnr = 5.50f;
+    float finalFinePeakRescueSupportNoiseMultiplier = 3.00f;
+    float finalFinePeakRescueShellInnerRadius = 14.0f;
+    float finalFinePeakRescueShellOuterRadius = 20.0f;
+    int finalFinePeakRescueApertureRadiusXy = 20;
+    int finalFinePeakRescueApertureRadiusZ = 4;
+    int finalFinePeakRescueMinSupportVoxels = 50;
+    int finalFinePeakRescueMaxSupportVoxels = 500;
+    float finalFinePeakRescueMinPhysicalSpan = 14.0f;
+    bool finalFinePeakRescueRejectBoundarySupport = true;
+    int finalFinePeakRescueMaxAdded = 4;
     float finalDuplicateMergeDistance = -1.0f;
     // Real dim neighboring cells can be closer than the historical final merge
     // distance. This default-off guard checks the image for two separate local
@@ -4277,6 +4381,7 @@ public:
         if (node["signalDensityDenseFinalConnectedBodyMergeMaxDirectionalDistanceRatio"]) signalDensityDenseFinalConnectedBodyMergeMaxDirectionalDistanceRatio = node["signalDensityDenseFinalConnectedBodyMergeMaxDirectionalDistanceRatio"].as<float>();
         if (node["finalConnectedBodyMergeEnabled"]) finalConnectedBodyMergeEnabled = node["finalConnectedBodyMergeEnabled"].as<bool>();
         if (node["finalConnectedBodyMergeDiagnosticOnly"]) finalConnectedBodyMergeDiagnosticOnly = node["finalConnectedBodyMergeDiagnosticOnly"].as<bool>();
+        if (node["finalConnectedBodyMergePreserveReanchoredPairs"]) finalConnectedBodyMergePreserveReanchoredPairs = node["finalConnectedBodyMergePreserveReanchoredPairs"].as<bool>();
         if (node["finalConnectedBodyMergeMaxLowDensityFractionRatio"]) finalConnectedBodyMergeMaxLowDensityFractionRatio = node["finalConnectedBodyMergeMaxLowDensityFractionRatio"].as<float>();
         if (node["finalConnectedBodyMergeMaxCenterDistanceRatio"]) finalConnectedBodyMergeMaxCenterDistanceRatio = node["finalConnectedBodyMergeMaxCenterDistanceRatio"].as<float>();
         if (node["finalConnectedBodyMergeMaxDirectionalDistanceRatio"]) finalConnectedBodyMergeMaxDirectionalDistanceRatio = node["finalConnectedBodyMergeMaxDirectionalDistanceRatio"].as<float>();
@@ -4293,6 +4398,8 @@ public:
         if (node["finalConnectedBodyMergeVetoMaxRawDensityRatio"]) finalConnectedBodyMergeVetoMaxRawDensityRatio = node["finalConnectedBodyMergeVetoMaxRawDensityRatio"].as<float>();
         if (node["finalConnectedBodyMergeLowDensityOwnedValleyModeEnabled"]) finalConnectedBodyMergeLowDensityOwnedValleyModeEnabled = node["finalConnectedBodyMergeLowDensityOwnedValleyModeEnabled"].as<bool>();
         if (node["finalConnectedBodyMergeLowDensityOwnedValleyMaxRawDensityRatio"]) finalConnectedBodyMergeLowDensityOwnedValleyMaxRawDensityRatio = node["finalConnectedBodyMergeLowDensityOwnedValleyMaxRawDensityRatio"].as<float>();
+        if (node["finalConnectedBodyMergeLowDensityOwnedValleyVetoEnabled"]) finalConnectedBodyMergeLowDensityOwnedValleyVetoEnabled = node["finalConnectedBodyMergeLowDensityOwnedValleyVetoEnabled"].as<bool>();
+        if (node["finalConnectedBodyMergeLowDensityOwnedValleyVetoMinRawDensityRatio"]) finalConnectedBodyMergeLowDensityOwnedValleyVetoMinRawDensityRatio = node["finalConnectedBodyMergeLowDensityOwnedValleyVetoMinRawDensityRatio"].as<float>();
         if (node["finalConnectedBodyMergeOwnedPeakValleyVetoEnabled"]) finalConnectedBodyMergeOwnedPeakValleyVetoEnabled = node["finalConnectedBodyMergeOwnedPeakValleyVetoEnabled"].as<bool>();
         if (node["finalConnectedBodyMergeOwnedPeakValleyMaxRatio"]) finalConnectedBodyMergeOwnedPeakValleyMaxRatio = node["finalConnectedBodyMergeOwnedPeakValleyMaxRatio"].as<float>();
         if (node["finalConnectedBodyMergeOwnedPeakValleyMinNormalizedSeparation"]) finalConnectedBodyMergeOwnedPeakValleyMinNormalizedSeparation = node["finalConnectedBodyMergeOwnedPeakValleyMinNormalizedSeparation"].as<float>();
@@ -4311,7 +4418,28 @@ public:
         if (node["finalImageShapeStableConnectedSupportEnabled"]) finalImageShapeStableConnectedSupportEnabled = node["finalImageShapeStableConnectedSupportEnabled"].as<bool>();
         if (node["finalImageShapeStableSupportPcaEnabled"]) finalImageShapeStableSupportPcaEnabled = node["finalImageShapeStableSupportPcaEnabled"].as<bool>();
         if (node["finalImageShapeStableSupportPcaLongAxisFirstEnabled"]) finalImageShapeStableSupportPcaLongAxisFirstEnabled = node["finalImageShapeStableSupportPcaLongAxisFirstEnabled"].as<bool>();
+        if (node["finalImageShapeStableSupportPcaShortAxisFirstEnabled"]) finalImageShapeStableSupportPcaShortAxisFirstEnabled = node["finalImageShapeStableSupportPcaShortAxisFirstEnabled"].as<bool>();
+        if (node["finalImageShapePcaShortAxisPreserveInPlaneAxesEnabled"]) finalImageShapePcaShortAxisPreserveInPlaneAxesEnabled = node["finalImageShapePcaShortAxisPreserveInPlaneAxesEnabled"].as<bool>();
+        if (node["finalImageShapeVerifiedPeakSeedCentroidEnabled"]) finalImageShapeVerifiedPeakSeedCentroidEnabled = node["finalImageShapeVerifiedPeakSeedCentroidEnabled"].as<bool>();
+        if (node["finalImageShapeVerifiedPeakSeedMaxCentroidShiftRadiusRatio"]) finalImageShapeVerifiedPeakSeedMaxCentroidShiftRadiusRatio = node["finalImageShapeVerifiedPeakSeedMaxCentroidShiftRadiusRatio"].as<float>();
+        if (node["finalImageShapeVerifiedPairWatershedOwnershipEnabled"]) finalImageShapeVerifiedPairWatershedOwnershipEnabled = node["finalImageShapeVerifiedPairWatershedOwnershipEnabled"].as<bool>();
+        if (node["finalImageShapeVerifiedPairWatershedRadiusScale"]) finalImageShapeVerifiedPairWatershedRadiusScale = node["finalImageShapeVerifiedPairWatershedRadiusScale"].as<float>();
+        if (node["finalImageShapeVerifiedPairValleyAxisEnabled"]) finalImageShapeVerifiedPairValleyAxisEnabled = node["finalImageShapeVerifiedPairValleyAxisEnabled"].as<bool>();
+        if (node["finalImageShapeVerifiedPairValleyAxisMaxAngleDegrees"]) finalImageShapeVerifiedPairValleyAxisMaxAngleDegrees = node["finalImageShapeVerifiedPairValleyAxisMaxAngleDegrees"].as<float>();
+        if (node["finalImageShapeVerifiedPairValleyAxisHalfProminenceFraction"]) finalImageShapeVerifiedPairValleyAxisHalfProminenceFraction = node["finalImageShapeVerifiedPairValleyAxisHalfProminenceFraction"].as<float>();
+        if (node["finalImageShapeVerifiedPairValleyAxisSearchRadiusScale"]) finalImageShapeVerifiedPairValleyAxisSearchRadiusScale = node["finalImageShapeVerifiedPairValleyAxisSearchRadiusScale"].as<float>();
+        if (node["finalImageShapeVerifiedPairValleyAxisMinDropFraction"]) finalImageShapeVerifiedPairValleyAxisMinDropFraction = node["finalImageShapeVerifiedPairValleyAxisMinDropFraction"].as<float>();
+        if (node["finalImageShapeVerifiedPairValleyAxisMinPeakBalance"]) finalImageShapeVerifiedPairValleyAxisMinPeakBalance = node["finalImageShapeVerifiedPairValleyAxisMinPeakBalance"].as<float>();
+        if (node["finalImageShapeVerifiedPairValleyAxisMinCenterAlignment"]) finalImageShapeVerifiedPairValleyAxisMinCenterAlignment = node["finalImageShapeVerifiedPairValleyAxisMinCenterAlignment"].as<float>();
+        if (node["finalImageShapeVerifiedPairValleyAxisUseWatershedCenters"]) finalImageShapeVerifiedPairValleyAxisUseWatershedCenters = node["finalImageShapeVerifiedPairValleyAxisUseWatershedCenters"].as<bool>();
+        if (node["finalImageShapeVerifiedPairValleySheetDarkRiseFraction"]) finalImageShapeVerifiedPairValleySheetDarkRiseFraction = node["finalImageShapeVerifiedPairValleySheetDarkRiseFraction"].as<float>();
+        if (node["finalImageShapeVerifiedPairValleySheetCrossRadiusScale"]) finalImageShapeVerifiedPairValleySheetCrossRadiusScale = node["finalImageShapeVerifiedPairValleySheetCrossRadiusScale"].as<float>();
+        if (node["finalImageShapeVerifiedPairValleySheetMinElongation"]) finalImageShapeVerifiedPairValleySheetMinElongation = node["finalImageShapeVerifiedPairValleySheetMinElongation"].as<float>();
+        if (node["finalImageShapeVerifiedPairValleySheetMinContinuity"]) finalImageShapeVerifiedPairValleySheetMinContinuity = node["finalImageShapeVerifiedPairValleySheetMinContinuity"].as<float>();
+        if (node["finalImageShapeVerifiedPairValleySheetMinSpanToGapRatio"]) finalImageShapeVerifiedPairValleySheetMinSpanToGapRatio = node["finalImageShapeVerifiedPairValleySheetMinSpanToGapRatio"].as<float>();
+        if (node["finalImageShapeVerifiedPairValleySheetFlankContrastFraction"]) finalImageShapeVerifiedPairValleySheetFlankContrastFraction = node["finalImageShapeVerifiedPairValleySheetFlankContrastFraction"].as<float>();
         if (node["finalImageShapePcaLongAxisMinStableLevelFraction"]) finalImageShapePcaLongAxisMinStableLevelFraction = node["finalImageShapePcaLongAxisMinStableLevelFraction"].as<float>();
+        if (node["finalImageShapePcaShortAxisMinStableLevelFraction"]) finalImageShapePcaShortAxisMinStableLevelFraction = node["finalImageShapePcaShortAxisMinStableLevelFraction"].as<float>();
         if (node["finalImageShapePcaDiagnosticsEnabled"]) finalImageShapePcaDiagnosticsEnabled = node["finalImageShapePcaDiagnosticsEnabled"].as<bool>();
         if (node["finalImageShapePcaMinAdjacentEigenGapFraction"]) finalImageShapePcaMinAdjacentEigenGapFraction = node["finalImageShapePcaMinAdjacentEigenGapFraction"].as<float>();
         if (node["finalImageShapePcaMinStableAxisDot"]) finalImageShapePcaMinStableAxisDot = node["finalImageShapePcaMinStableAxisDot"].as<float>();
@@ -4434,12 +4562,45 @@ public:
         if (node["seededWatershedLowRescueMinBaseCells"]) seededWatershedLowRescueMinBaseCells = node["seededWatershedLowRescueMinBaseCells"].as<int>();
         if (node["seededWatershedLowRescueMaxBaseCells"]) seededWatershedLowRescueMaxBaseCells = node["seededWatershedLowRescueMaxBaseCells"].as<int>();
         if (node["seededWatershedLowRescueClosePeakOverflowEnabled"]) seededWatershedLowRescueClosePeakOverflowEnabled = node["seededWatershedLowRescueClosePeakOverflowEnabled"].as<bool>();
+        if (node["seededWatershedLowRescueClosePeakOverflowMinRawDensityRatio"]) seededWatershedLowRescueClosePeakOverflowMinRawDensityRatio = node["seededWatershedLowRescueClosePeakOverflowMinRawDensityRatio"].as<float>();
         if (node["seededWatershedLowRescueClosePeakOverflowMaxAdded"]) seededWatershedLowRescueClosePeakOverflowMaxAdded = node["seededWatershedLowRescueClosePeakOverflowMaxAdded"].as<int>();
         if (node["seededWatershedLowRescueClosePeakOverflowMinDistance"]) seededWatershedLowRescueClosePeakOverflowMinDistance = node["seededWatershedLowRescueClosePeakOverflowMinDistance"].as<float>();
         if (node["seededWatershedLowRescueClosePeakOverflowMaxDistance"]) seededWatershedLowRescueClosePeakOverflowMaxDistance = node["seededWatershedLowRescueClosePeakOverflowMaxDistance"].as<float>();
         if (node["seededWatershedLowRescueClosePeakOverflowShallowPeakEnabled"]) seededWatershedLowRescueClosePeakOverflowShallowPeakEnabled = node["seededWatershedLowRescueClosePeakOverflowShallowPeakEnabled"].as<bool>();
         if (node["seededWatershedLowRescueClosePeakOverflowMaxValleyRatio"]) seededWatershedLowRescueClosePeakOverflowMaxValleyRatio = node["seededWatershedLowRescueClosePeakOverflowMaxValleyRatio"].as<float>();
         if (node["seededWatershedLowRescueClosePeakOverflowMinValleyDrop"]) seededWatershedLowRescueClosePeakOverflowMinValleyDrop = node["seededWatershedLowRescueClosePeakOverflowMinValleyDrop"].as<float>();
+        if (node["seededWatershedLowRescueClosePeakOverflowDensityRoutingEnabled"]) seededWatershedLowRescueClosePeakOverflowDensityRoutingEnabled = node["seededWatershedLowRescueClosePeakOverflowDensityRoutingEnabled"].as<bool>();
+        if (node["seededWatershedLowRescueClosePeakOverflowDensityRatioLow"]) seededWatershedLowRescueClosePeakOverflowDensityRatioLow = node["seededWatershedLowRescueClosePeakOverflowDensityRatioLow"].as<float>();
+        if (node["seededWatershedLowRescueClosePeakOverflowDensityRatioHigh"]) seededWatershedLowRescueClosePeakOverflowDensityRatioHigh = node["seededWatershedLowRescueClosePeakOverflowDensityRatioHigh"].as<float>();
+        if (node["seededWatershedLowRescueClosePeakOverflowDenseMinDistance"]) seededWatershedLowRescueClosePeakOverflowDenseMinDistance = node["seededWatershedLowRescueClosePeakOverflowDenseMinDistance"].as<float>();
+        if (node["seededWatershedLowRescueClosePeakOverflowDenseMaxDistance"]) seededWatershedLowRescueClosePeakOverflowDenseMaxDistance = node["seededWatershedLowRescueClosePeakOverflowDenseMaxDistance"].as<float>();
+        if (node["seededWatershedLowRescueClosePeakOverflowDenseMaxValleyRatio"]) seededWatershedLowRescueClosePeakOverflowDenseMaxValleyRatio = node["seededWatershedLowRescueClosePeakOverflowDenseMaxValleyRatio"].as<float>();
+        if (node["seededWatershedLowRescueClosePeakOverflowDenseMinValleyDrop"]) seededWatershedLowRescueClosePeakOverflowDenseMinValleyDrop = node["seededWatershedLowRescueClosePeakOverflowDenseMinValleyDrop"].as<float>();
+        if (node["seededWatershedLowRescueClosePeakAnchorEnabled"]) seededWatershedLowRescueClosePeakAnchorEnabled = node["seededWatershedLowRescueClosePeakAnchorEnabled"].as<bool>();
+        if (node["seededWatershedLowRescueValleySheetAuditEnabled"]) seededWatershedLowRescueValleySheetAuditEnabled = node["seededWatershedLowRescueValleySheetAuditEnabled"].as<bool>();
+        if (node["seededWatershedLowRescueValleySheetCrossRadius"]) seededWatershedLowRescueValleySheetCrossRadius = node["seededWatershedLowRescueValleySheetCrossRadius"].as<float>();
+        if (node["seededWatershedLowRescueValleySheetDarkRiseFraction"]) seededWatershedLowRescueValleySheetDarkRiseFraction = node["seededWatershedLowRescueValleySheetDarkRiseFraction"].as<float>();
+        if (node["seededWatershedLowRescueValleySheetGridHalfSize"]) seededWatershedLowRescueValleySheetGridHalfSize = node["seededWatershedLowRescueValleySheetGridHalfSize"].as<int>();
+        if (node["finalFinePeakRescueEnabled"]) finalFinePeakRescueEnabled = node["finalFinePeakRescueEnabled"].as<bool>();
+        if (node["finalFinePeakRescueDiagnosticOnly"]) finalFinePeakRescueDiagnosticOnly = node["finalFinePeakRescueDiagnosticOnly"].as<bool>();
+        if (node["finalFinePeakRescueSignalSigma"]) finalFinePeakRescueSignalSigma = node["finalFinePeakRescueSignalSigma"].as<float>();
+        if (node["finalFinePeakRescueBackgroundSigma"]) finalFinePeakRescueBackgroundSigma = node["finalFinePeakRescueBackgroundSigma"].as<float>();
+        if (node["finalFinePeakRescuePeakPercentile"]) finalFinePeakRescuePeakPercentile = node["finalFinePeakRescuePeakPercentile"].as<float>();
+        if (node["finalFinePeakRescueMinCenterDistance"]) finalFinePeakRescueMinCenterDistance = node["finalFinePeakRescueMinCenterDistance"].as<float>();
+        if (node["finalFinePeakRescueNmsDistance"]) finalFinePeakRescueNmsDistance = node["finalFinePeakRescueNmsDistance"].as<float>();
+        if (node["finalFinePeakRescueMaxCandidatesLogged"]) finalFinePeakRescueMaxCandidatesLogged = node["finalFinePeakRescueMaxCandidatesLogged"].as<int>();
+        if (node["finalFinePeakRescueMinContrastThresholdRatio"]) finalFinePeakRescueMinContrastThresholdRatio = node["finalFinePeakRescueMinContrastThresholdRatio"].as<float>();
+        if (node["finalFinePeakRescueMinRawSnr"]) finalFinePeakRescueMinRawSnr = node["finalFinePeakRescueMinRawSnr"].as<float>();
+        if (node["finalFinePeakRescueSupportNoiseMultiplier"]) finalFinePeakRescueSupportNoiseMultiplier = node["finalFinePeakRescueSupportNoiseMultiplier"].as<float>();
+        if (node["finalFinePeakRescueShellInnerRadius"]) finalFinePeakRescueShellInnerRadius = node["finalFinePeakRescueShellInnerRadius"].as<float>();
+        if (node["finalFinePeakRescueShellOuterRadius"]) finalFinePeakRescueShellOuterRadius = node["finalFinePeakRescueShellOuterRadius"].as<float>();
+        if (node["finalFinePeakRescueApertureRadiusXy"]) finalFinePeakRescueApertureRadiusXy = node["finalFinePeakRescueApertureRadiusXy"].as<int>();
+        if (node["finalFinePeakRescueApertureRadiusZ"]) finalFinePeakRescueApertureRadiusZ = node["finalFinePeakRescueApertureRadiusZ"].as<int>();
+        if (node["finalFinePeakRescueMinSupportVoxels"]) finalFinePeakRescueMinSupportVoxels = node["finalFinePeakRescueMinSupportVoxels"].as<int>();
+        if (node["finalFinePeakRescueMaxSupportVoxels"]) finalFinePeakRescueMaxSupportVoxels = node["finalFinePeakRescueMaxSupportVoxels"].as<int>();
+        if (node["finalFinePeakRescueMinPhysicalSpan"]) finalFinePeakRescueMinPhysicalSpan = node["finalFinePeakRescueMinPhysicalSpan"].as<float>();
+        if (node["finalFinePeakRescueRejectBoundarySupport"]) finalFinePeakRescueRejectBoundarySupport = node["finalFinePeakRescueRejectBoundarySupport"].as<bool>();
+        if (node["finalFinePeakRescueMaxAdded"]) finalFinePeakRescueMaxAdded = node["finalFinePeakRescueMaxAdded"].as<int>();
         if (node["finalDuplicateMergeDistance"]) finalDuplicateMergeDistance = node["finalDuplicateMergeDistance"].as<float>();
         if (node["finalMergeDistinctPeakGuardEnabled"]) finalMergeDistinctPeakGuardEnabled = node["finalMergeDistinctPeakGuardEnabled"].as<bool>();
         if (node["finalClusterCollapseDistinctPeakGuardEnabled"]) finalClusterCollapseDistinctPeakGuardEnabled = node["finalClusterCollapseDistinctPeakGuardEnabled"].as<bool>();
@@ -5888,12 +6049,45 @@ public:
         std::cout << "seededWatershedLowRescueMinBaseCells: " << seededWatershedLowRescueMinBaseCells << '\n';
         std::cout << "seededWatershedLowRescueMaxBaseCells: " << seededWatershedLowRescueMaxBaseCells << '\n';
         std::cout << "seededWatershedLowRescueClosePeakOverflowEnabled: " << seededWatershedLowRescueClosePeakOverflowEnabled << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakOverflowMinRawDensityRatio: " << seededWatershedLowRescueClosePeakOverflowMinRawDensityRatio << '\n';
         std::cout << "seededWatershedLowRescueClosePeakOverflowMaxAdded: " << seededWatershedLowRescueClosePeakOverflowMaxAdded << '\n';
         std::cout << "seededWatershedLowRescueClosePeakOverflowMinDistance: " << seededWatershedLowRescueClosePeakOverflowMinDistance << '\n';
         std::cout << "seededWatershedLowRescueClosePeakOverflowMaxDistance: " << seededWatershedLowRescueClosePeakOverflowMaxDistance << '\n';
         std::cout << "seededWatershedLowRescueClosePeakOverflowShallowPeakEnabled: " << seededWatershedLowRescueClosePeakOverflowShallowPeakEnabled << '\n';
         std::cout << "seededWatershedLowRescueClosePeakOverflowMaxValleyRatio: " << seededWatershedLowRescueClosePeakOverflowMaxValleyRatio << '\n';
         std::cout << "seededWatershedLowRescueClosePeakOverflowMinValleyDrop: " << seededWatershedLowRescueClosePeakOverflowMinValleyDrop << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakOverflowDensityRoutingEnabled: " << seededWatershedLowRescueClosePeakOverflowDensityRoutingEnabled << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakOverflowDensityRatioLow: " << seededWatershedLowRescueClosePeakOverflowDensityRatioLow << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakOverflowDensityRatioHigh: " << seededWatershedLowRescueClosePeakOverflowDensityRatioHigh << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakOverflowDenseMinDistance: " << seededWatershedLowRescueClosePeakOverflowDenseMinDistance << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakOverflowDenseMaxDistance: " << seededWatershedLowRescueClosePeakOverflowDenseMaxDistance << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakOverflowDenseMaxValleyRatio: " << seededWatershedLowRescueClosePeakOverflowDenseMaxValleyRatio << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakOverflowDenseMinValleyDrop: " << seededWatershedLowRescueClosePeakOverflowDenseMinValleyDrop << '\n';
+        std::cout << "seededWatershedLowRescueClosePeakAnchorEnabled: " << seededWatershedLowRescueClosePeakAnchorEnabled << '\n';
+        std::cout << "seededWatershedLowRescueValleySheetAuditEnabled: " << seededWatershedLowRescueValleySheetAuditEnabled << '\n';
+        std::cout << "seededWatershedLowRescueValleySheetCrossRadius: " << seededWatershedLowRescueValleySheetCrossRadius << '\n';
+        std::cout << "seededWatershedLowRescueValleySheetDarkRiseFraction: " << seededWatershedLowRescueValleySheetDarkRiseFraction << '\n';
+        std::cout << "seededWatershedLowRescueValleySheetGridHalfSize: " << seededWatershedLowRescueValleySheetGridHalfSize << '\n';
+        std::cout << "finalFinePeakRescueEnabled: " << finalFinePeakRescueEnabled << '\n';
+        std::cout << "finalFinePeakRescueDiagnosticOnly: " << finalFinePeakRescueDiagnosticOnly << '\n';
+        std::cout << "finalFinePeakRescueSignalSigma: " << finalFinePeakRescueSignalSigma << '\n';
+        std::cout << "finalFinePeakRescueBackgroundSigma: " << finalFinePeakRescueBackgroundSigma << '\n';
+        std::cout << "finalFinePeakRescuePeakPercentile: " << finalFinePeakRescuePeakPercentile << '\n';
+        std::cout << "finalFinePeakRescueMinCenterDistance: " << finalFinePeakRescueMinCenterDistance << '\n';
+        std::cout << "finalFinePeakRescueNmsDistance: " << finalFinePeakRescueNmsDistance << '\n';
+        std::cout << "finalFinePeakRescueMaxCandidatesLogged: " << finalFinePeakRescueMaxCandidatesLogged << '\n';
+        std::cout << "finalFinePeakRescueMinContrastThresholdRatio: " << finalFinePeakRescueMinContrastThresholdRatio << '\n';
+        std::cout << "finalFinePeakRescueMinRawSnr: " << finalFinePeakRescueMinRawSnr << '\n';
+        std::cout << "finalFinePeakRescueSupportNoiseMultiplier: " << finalFinePeakRescueSupportNoiseMultiplier << '\n';
+        std::cout << "finalFinePeakRescueShellInnerRadius: " << finalFinePeakRescueShellInnerRadius << '\n';
+        std::cout << "finalFinePeakRescueShellOuterRadius: " << finalFinePeakRescueShellOuterRadius << '\n';
+        std::cout << "finalFinePeakRescueApertureRadiusXy: " << finalFinePeakRescueApertureRadiusXy << '\n';
+        std::cout << "finalFinePeakRescueApertureRadiusZ: " << finalFinePeakRescueApertureRadiusZ << '\n';
+        std::cout << "finalFinePeakRescueMinSupportVoxels: " << finalFinePeakRescueMinSupportVoxels << '\n';
+        std::cout << "finalFinePeakRescueMaxSupportVoxels: " << finalFinePeakRescueMaxSupportVoxels << '\n';
+        std::cout << "finalFinePeakRescueMinPhysicalSpan: " << finalFinePeakRescueMinPhysicalSpan << '\n';
+        std::cout << "finalFinePeakRescueRejectBoundarySupport: " << finalFinePeakRescueRejectBoundarySupport << '\n';
+        std::cout << "finalFinePeakRescueMaxAdded: " << finalFinePeakRescueMaxAdded << '\n';
         std::cout << "dedupDistance: " << dedupDistance << '\n';
         std::cout << "dedupRadiusScale: " << dedupRadiusScale << '\n';
         std::cout << "adaptiveDedupEnabled: " << adaptiveDedupEnabled << '\n';
@@ -6171,6 +6365,7 @@ public:
         std::cout << "signalDensityDenseFinalConnectedBodyMergeMaxDirectionalDistanceRatio: " << signalDensityDenseFinalConnectedBodyMergeMaxDirectionalDistanceRatio << '\n';
         std::cout << "finalConnectedBodyMergeEnabled: " << finalConnectedBodyMergeEnabled << '\n';
         std::cout << "finalConnectedBodyMergeDiagnosticOnly: " << finalConnectedBodyMergeDiagnosticOnly << '\n';
+        std::cout << "finalConnectedBodyMergePreserveReanchoredPairs: " << finalConnectedBodyMergePreserveReanchoredPairs << '\n';
         std::cout << "finalConnectedBodyMergeMaxLowDensityFractionRatio: " << finalConnectedBodyMergeMaxLowDensityFractionRatio << '\n';
         std::cout << "finalConnectedBodyMergeMaxCenterDistanceRatio: " << finalConnectedBodyMergeMaxCenterDistanceRatio << '\n';
         std::cout << "finalConnectedBodyMergeMaxDirectionalDistanceRatio: " << finalConnectedBodyMergeMaxDirectionalDistanceRatio << '\n';
@@ -6187,6 +6382,8 @@ public:
         std::cout << "finalConnectedBodyMergeVetoMaxRawDensityRatio: " << finalConnectedBodyMergeVetoMaxRawDensityRatio << '\n';
         std::cout << "finalConnectedBodyMergeLowDensityOwnedValleyModeEnabled: " << finalConnectedBodyMergeLowDensityOwnedValleyModeEnabled << '\n';
         std::cout << "finalConnectedBodyMergeLowDensityOwnedValleyMaxRawDensityRatio: " << finalConnectedBodyMergeLowDensityOwnedValleyMaxRawDensityRatio << '\n';
+        std::cout << "finalConnectedBodyMergeLowDensityOwnedValleyVetoEnabled: " << finalConnectedBodyMergeLowDensityOwnedValleyVetoEnabled << '\n';
+        std::cout << "finalConnectedBodyMergeLowDensityOwnedValleyVetoMinRawDensityRatio: " << finalConnectedBodyMergeLowDensityOwnedValleyVetoMinRawDensityRatio << '\n';
         std::cout << "finalConnectedBodyMergeOwnedPeakValleyVetoEnabled: " << finalConnectedBodyMergeOwnedPeakValleyVetoEnabled << '\n';
         std::cout << "finalConnectedBodyMergeOwnedPeakValleyMaxRatio: " << finalConnectedBodyMergeOwnedPeakValleyMaxRatio << '\n';
         std::cout << "finalConnectedBodyMergeOwnedPeakValleyMinNormalizedSeparation: " << finalConnectedBodyMergeOwnedPeakValleyMinNormalizedSeparation << '\n';
@@ -6200,7 +6397,28 @@ public:
         std::cout << "finalImageShapeStableConnectedSupportEnabled: " << finalImageShapeStableConnectedSupportEnabled << '\n';
         std::cout << "finalImageShapeStableSupportPcaEnabled: " << finalImageShapeStableSupportPcaEnabled << '\n';
         std::cout << "finalImageShapeStableSupportPcaLongAxisFirstEnabled: " << finalImageShapeStableSupportPcaLongAxisFirstEnabled << '\n';
+        std::cout << "finalImageShapeStableSupportPcaShortAxisFirstEnabled: " << finalImageShapeStableSupportPcaShortAxisFirstEnabled << '\n';
+        std::cout << "finalImageShapePcaShortAxisPreserveInPlaneAxesEnabled: " << finalImageShapePcaShortAxisPreserveInPlaneAxesEnabled << '\n';
+        std::cout << "finalImageShapeVerifiedPeakSeedCentroidEnabled: " << finalImageShapeVerifiedPeakSeedCentroidEnabled << '\n';
+        std::cout << "finalImageShapeVerifiedPeakSeedMaxCentroidShiftRadiusRatio: " << finalImageShapeVerifiedPeakSeedMaxCentroidShiftRadiusRatio << '\n';
+        std::cout << "finalImageShapeVerifiedPairWatershedOwnershipEnabled: " << finalImageShapeVerifiedPairWatershedOwnershipEnabled << '\n';
+        std::cout << "finalImageShapeVerifiedPairWatershedRadiusScale: " << finalImageShapeVerifiedPairWatershedRadiusScale << '\n';
+        std::cout << "finalImageShapeVerifiedPairValleyAxisEnabled: " << finalImageShapeVerifiedPairValleyAxisEnabled << '\n';
+        std::cout << "finalImageShapeVerifiedPairValleyAxisMaxAngleDegrees: " << finalImageShapeVerifiedPairValleyAxisMaxAngleDegrees << '\n';
+        std::cout << "finalImageShapeVerifiedPairValleyAxisHalfProminenceFraction: " << finalImageShapeVerifiedPairValleyAxisHalfProminenceFraction << '\n';
+        std::cout << "finalImageShapeVerifiedPairValleyAxisSearchRadiusScale: " << finalImageShapeVerifiedPairValleyAxisSearchRadiusScale << '\n';
+        std::cout << "finalImageShapeVerifiedPairValleyAxisMinDropFraction: " << finalImageShapeVerifiedPairValleyAxisMinDropFraction << '\n';
+        std::cout << "finalImageShapeVerifiedPairValleyAxisMinPeakBalance: " << finalImageShapeVerifiedPairValleyAxisMinPeakBalance << '\n';
+        std::cout << "finalImageShapeVerifiedPairValleyAxisMinCenterAlignment: " << finalImageShapeVerifiedPairValleyAxisMinCenterAlignment << '\n';
+        std::cout << "finalImageShapeVerifiedPairValleyAxisUseWatershedCenters: " << finalImageShapeVerifiedPairValleyAxisUseWatershedCenters << '\n';
+        std::cout << "finalImageShapeVerifiedPairValleySheetDarkRiseFraction: " << finalImageShapeVerifiedPairValleySheetDarkRiseFraction << '\n';
+        std::cout << "finalImageShapeVerifiedPairValleySheetCrossRadiusScale: " << finalImageShapeVerifiedPairValleySheetCrossRadiusScale << '\n';
+        std::cout << "finalImageShapeVerifiedPairValleySheetMinElongation: " << finalImageShapeVerifiedPairValleySheetMinElongation << '\n';
+        std::cout << "finalImageShapeVerifiedPairValleySheetMinContinuity: " << finalImageShapeVerifiedPairValleySheetMinContinuity << '\n';
+        std::cout << "finalImageShapeVerifiedPairValleySheetMinSpanToGapRatio: " << finalImageShapeVerifiedPairValleySheetMinSpanToGapRatio << '\n';
+        std::cout << "finalImageShapeVerifiedPairValleySheetFlankContrastFraction: " << finalImageShapeVerifiedPairValleySheetFlankContrastFraction << '\n';
         std::cout << "finalImageShapePcaLongAxisMinStableLevelFraction: " << finalImageShapePcaLongAxisMinStableLevelFraction << '\n';
+        std::cout << "finalImageShapePcaShortAxisMinStableLevelFraction: " << finalImageShapePcaShortAxisMinStableLevelFraction << '\n';
         std::cout << "finalImageShapePcaDiagnosticsEnabled: " << finalImageShapePcaDiagnosticsEnabled << '\n';
         std::cout << "finalImageShapePcaMinAdjacentEigenGapFraction: " << finalImageShapePcaMinAdjacentEigenGapFraction << '\n';
         std::cout << "finalImageShapePcaMinStableAxisDot: " << finalImageShapePcaMinStableAxisDot << '\n';
