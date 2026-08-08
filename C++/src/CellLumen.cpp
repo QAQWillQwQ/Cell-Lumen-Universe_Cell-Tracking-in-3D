@@ -5194,6 +5194,29 @@ std::vector<CellLumen::DetectedCell> CellLumen::splitCellsByLocalZPeaks(
         std::max(zScale, config.cellLumen.finalZPeakSplitLocal3DCentroidHalfWindowScaled);
     const int local3DCentroidHalfWindowRaw =
         std::max(1, static_cast<int>(std::ceil(local3DCentroidHalfWindowScaled / zScale)));
+    const bool contrastNeighborPriorityEnabled =
+        config.cellLumen.finalZPeakSplitContrastNeighborPriorityEnabled;
+    std::vector<float> parentContrasts;
+    parentContrasts.reserve(cells.size());
+    for (const DetectedCell &candidate : cells)
+    {
+        if (std::isfinite(candidate.top10MinusShell))
+        {
+            parentContrasts.push_back(std::max(0.0f, candidate.top10MinusShell));
+        }
+    }
+    const float medianParentContrast = parentContrasts.empty()
+        ? 0.0f
+        : percentileFromValues(parentContrasts, 0.50f);
+    const float highNeighborContrast = medianParentContrast * std::max(
+        1.0f,
+        config.cellLumen.finalZPeakSplitContrastNeighborHighRatio);
+    const float contrastNeighborMaxDistanceSq = std::pow(
+        std::max(0.0f, config.cellLumen.finalZPeakSplitContrastNeighborMaxDistance),
+        2.0f);
+    const float contrastNeighborMinPeakDistanceSq = std::pow(
+        std::max(0.0f, config.cellLumen.finalZPeakSplitContrastNeighborMinPeakDistance),
+        2.0f);
 
     std::vector<DetectedCell> splitCells;
     splitCells.reserve(cells.size() + static_cast<size_t>(maxAdded));
@@ -5203,6 +5226,9 @@ std::vector<CellLumen::DetectedCell> CellLumen::splitCellsByLocalZPeaks(
         DetectedCell rhs;
         float priority = 0.0f;
         bool usedLocal3D = false;
+        cv::Point3f parentCenter{};
+        float parentMajor = 0.0f;
+        float parentContrast = 0.0f;
     };
     std::vector<SplitOption> prioritizedOptions;
     if (prioritizeCandidates)
@@ -5597,10 +5623,56 @@ std::vector<CellLumen::DetectedCell> CellLumen::splitCellsByLocalZPeaks(
                 {
                     const float secondaryScore =
                         std::min(firstPeak.score, secondPeak->score);
+                    bool contrastNeighborEvidence = false;
+                    if (contrastNeighborPriorityEnabled &&
+                        cell.top10MinusShell < highNeighborContrast)
+                    {
+                        for (const DetectedCell &neighbor : cells)
+                        {
+                            if (&neighbor == &cell ||
+                                neighbor.top10MinusShell < highNeighborContrast ||
+                                squaredDistance(cell.centerScaled, neighbor.centerScaled) >
+                                    contrastNeighborMaxDistanceSq)
+                            {
+                                continue;
+                            }
+                            const bool lhsIndependent =
+                                squaredDistance(lhs.centerScaled, neighbor.centerScaled) >=
+                                contrastNeighborMinPeakDistanceSq;
+                            const bool rhsIndependent =
+                                squaredDistance(rhs.centerScaled, neighbor.centerScaled) >=
+                                contrastNeighborMinPeakDistanceSq;
+                            if (lhsIndependent || rhsIndependent)
+                            {
+                                contrastNeighborEvidence = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (contrastNeighborPriorityEnabled &&
+                        config.cellLumen.finalZPeakSplitContrastNeighborRequired &&
+                        !contrastNeighborEvidence)
+                    {
+                        rejectedPriorityShift++;
+                        continue;
+                    }
                     const float priority =
                         peakShift + priorityScoreWeight * secondaryScore +
-                        (usedLocal3D ? 3.0f : 0.0f);
-                    prioritizedOptions.push_back({lhs, rhs, priority, usedLocal3D});
+                        (usedLocal3D ? 3.0f : 0.0f) +
+                        (contrastNeighborEvidence
+                            ? std::max(
+                                  0.0f,
+                                  config.cellLumen
+                                      .finalZPeakSplitContrastNeighborPriorityBoost)
+                            : 0.0f);
+                    prioritizedOptions.push_back({
+                        lhs,
+                        rhs,
+                        priority,
+                        usedLocal3D,
+                        cell.centerScaled,
+                        cell.majorRadius,
+                        cell.top10MinusShell});
                 }
             }
             else if (added < maxAdded)
@@ -5640,6 +5712,28 @@ std::vector<CellLumen::DetectedCell> CellLumen::splitCellsByLocalZPeaks(
                   [](const SplitOption &lhs, const SplitOption &rhs) {
             return lhs.priority > rhs.priority;
         });
+        // Keep image evidence visible while tuning the default-off low-quality
+        // route. The log contains measured candidates only and never GT data.
+        for (size_t optionIndex = 0; optionIndex < prioritizedOptions.size(); ++optionIndex)
+        {
+            const SplitOption &option = prioritizedOptions[optionIndex];
+            std::cout << "[CellLumen FinalZPeakSplit Option]"
+                      << " rank=" << (optionIndex + 1)
+                      << " priority=" << option.priority
+                      << " local3d=" << option.usedLocal3D
+                      << " parent=(" << option.parentCenter.x << ","
+                      << option.parentCenter.y << ","
+                      << option.parentCenter.z << ")"
+                      << " parent_major=" << option.parentMajor
+                      << " parent_contrast=" << option.parentContrast
+                      << " lhs=(" << option.lhs.centerScaled.x << ","
+                      << option.lhs.centerScaled.y << ","
+                      << option.lhs.centerScaled.z << ")"
+                      << " rhs=(" << option.rhs.centerScaled.x << ","
+                      << option.rhs.centerScaled.y << ","
+                      << option.rhs.centerScaled.z << ")"
+                      << std::endl;
+        }
         for (const SplitOption &option : prioritizedOptions)
         {
             bool selectedParent = false;
@@ -6277,13 +6371,59 @@ std::vector<CellLumen::DetectedCell> CellLumen::addZProfileRescueCandidates(
 
     std::vector<DetectedCell> output = cells;
     int added = 0;
+    int reanchoredParents = 0;
+    int addedParentCopies = 0;
     for (const RescueOption &option : options)
     {
         if (added >= maxAdded)
         {
             break;
         }
-        output.push_back(option.cell);
+        bool parentCopyAdded = false;
+        if (config.cellLumen.finalZProfileRescuePeakPairAddParentCopyEnabled &&
+            option.peakPair.passed &&
+            option.peakPair.parentZRaw >= 0)
+        {
+            for (const DetectedCell &existing : cells)
+            {
+                if (squaredDistance(existing.centerScaled, option.parentCenter) <= 1.0e-4f)
+                {
+                    DetectedCell parentCopy = existing;
+                    parentCopy.centerScaled.z =
+                        static_cast<float>(option.peakPair.parentZRaw) * zScale;
+                    parentCopy.zForCsv =
+                        static_cast<float>(option.peakPair.parentZRaw);
+                    parentCopy.majorRadius *= radiusScale;
+                    parentCopy.bRadius *= radiusScale;
+                    parentCopy.minorRadius *= radiusScale;
+                    annotateSignalStats(volume, parentCopy);
+                    output.push_back(parentCopy);
+                    parentCopyAdded = true;
+                    addedParentCopies++;
+                    break;
+                }
+            }
+        }
+        else if (config.cellLumen.finalZProfileRescuePeakPairReanchorParentEnabled &&
+            option.peakPair.passed &&
+            option.peakPair.parentZRaw >= 0)
+        {
+            for (DetectedCell &existing : output)
+            {
+                if (squaredDistance(existing.centerScaled, option.parentCenter) <= 1.0e-4f)
+                {
+                    existing.centerScaled.z =
+                        static_cast<float>(option.peakPair.parentZRaw) * zScale;
+                    existing.zForCsv = existing.centerScaled.z / zScale;
+                    reanchoredParents++;
+                    break;
+                }
+            }
+        }
+        if (!parentCopyAdded)
+        {
+            output.push_back(option.cell);
+        }
         added++;
     }
 
@@ -6304,6 +6444,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::addZProfileRescueCandidates(
               << " considered=" << considered
               << " options=" << options.size()
               << " added=" << added
+              << " reanchored_parents=" << reanchoredParents
+              << " added_parent_copies=" << addedParentCopies
               << " base_max_added=" << baseMaxAdded
               << " max_added=" << maxAdded
               << " evidence_boost=" << evidenceBoost
@@ -14563,6 +14705,305 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                   << " production=" << finePeakRescueProductionRequested
                   << std::endl;
     }
+
+    // Keep image-derived camera bounds frame scoped. The median across Z makes
+    // real cells too sparse to define a whole image side, while a persistent
+    // acquisition padding strip remains visible. Only a side whose profile
+    // starts below the robust threshold is changed; normal full-field images
+    // keep every configured bound and watershed decision exactly unchanged.
+    const bool adaptiveBoundaryRequested =
+        config.cellLumen.adaptiveAcquisitionBoundaryEnabled &&
+        !volume.empty() && !volume.front().empty();
+    bool adaptiveBoundaryDetected = false;
+    ScopedCellLumenConfigRestore adaptiveBoundaryRestore(
+        config.cellLumen,
+        adaptiveBoundaryRequested);
+    if (adaptiveBoundaryRequested)
+    {
+        const int rows = volume.front().rows;
+        const int cols = volume.front().cols;
+        std::vector<float> medianProjection;
+        medianProjection.reserve(static_cast<std::size_t>(rows) *
+                                 static_cast<std::size_t>(cols));
+        std::vector<float> zValues;
+        zValues.reserve(volume.size());
+        for (int y = 0; y < rows; ++y)
+        {
+            for (int x = 0; x < cols; ++x)
+            {
+                zValues.clear();
+                for (const cv::Mat &slice : volume)
+                {
+                    if (!slice.empty() && y < slice.rows && x < slice.cols)
+                    {
+                        const float value = slice.at<float>(y, x);
+                        if (std::isfinite(value))
+                        {
+                            zValues.push_back(value);
+                        }
+                    }
+                }
+                medianProjection.push_back(
+                    zValues.empty()
+                        ? 0.0f
+                        : percentileFromValues(zValues, 0.50f));
+            }
+        }
+
+        const float lowQuantile = clampf(
+            config.cellLumen.adaptiveAcquisitionBoundaryLowQuantile,
+            0.0f,
+            0.49f);
+        const float lowLevel = percentileFromValues(medianProjection, lowQuantile);
+        const float referenceLevel = percentileFromValues(medianProjection, 0.50f);
+        const float thresholdBlend = clampf(
+            config.cellLumen.adaptiveAcquisitionBoundaryThresholdBlend,
+            0.05f,
+            0.95f);
+        const float validThreshold =
+            lowLevel + thresholdBlend * (referenceLevel - lowLevel);
+
+        std::vector<float> xProfile(static_cast<std::size_t>(cols), 0.0f);
+        std::vector<float> yProfile(static_cast<std::size_t>(rows), 0.0f);
+        std::vector<float> profileValues;
+        profileValues.reserve(static_cast<std::size_t>(std::max(rows, cols)));
+        for (int x = 0; x < cols; ++x)
+        {
+            profileValues.clear();
+            for (int y = 0; y < rows; ++y)
+            {
+                profileValues.push_back(
+                    medianProjection[static_cast<std::size_t>(y) * cols + x]);
+            }
+            xProfile[static_cast<std::size_t>(x)] =
+                percentileFromValues(profileValues, 0.50f);
+        }
+        for (int y = 0; y < rows; ++y)
+        {
+            profileValues.clear();
+            for (int x = 0; x < cols; ++x)
+            {
+                profileValues.push_back(
+                    medianProjection[static_cast<std::size_t>(y) * cols + x]);
+            }
+            yProfile[static_cast<std::size_t>(y)] =
+                percentileFromValues(profileValues, 0.50f);
+        }
+
+        const int stableRun = std::max(
+            1,
+            config.cellLumen.adaptiveAcquisitionBoundaryMinStableRun);
+        auto firstStable = [&](const std::vector<float> &profile, bool reverse) {
+            const int count = static_cast<int>(profile.size());
+            for (int offset = 0; offset + stableRun <= count; ++offset)
+            {
+                bool stable = true;
+                for (int k = 0; k < stableRun; ++k)
+                {
+                    const int index = reverse ? count - 1 - offset - k : offset + k;
+                    if (profile[static_cast<std::size_t>(index)] < validThreshold)
+                    {
+                        stable = false;
+                        break;
+                    }
+                }
+                if (stable)
+                {
+                    return reverse ? count - offset : offset;
+                }
+            }
+            return reverse ? 0 : count;
+        };
+
+        const bool lowXPadding = !xProfile.empty() && xProfile.front() < validThreshold;
+        const bool highXPadding = !xProfile.empty() && xProfile.back() < validThreshold;
+        const bool lowYPadding = !yProfile.empty() && yProfile.front() < validThreshold;
+        const bool highYPadding = !yProfile.empty() && yProfile.back() < validThreshold;
+        const int inset = std::max(
+            0,
+            static_cast<int>(std::ceil(
+                std::max(0.0f, config.cellLumen.seededWatershedBackgroundSigma) *
+                std::max(0.0f, config.cellLumen.adaptiveAcquisitionBoundaryInsetSigmaScale))));
+        int inferredMinX = lowXPadding ? firstStable(xProfile, false) + inset : 0;
+        int inferredMaxX = highXPadding ? firstStable(xProfile, true) - 1 - inset : cols - 1;
+        int inferredMinY = lowYPadding ? firstStable(yProfile, false) + inset : 0;
+        int inferredMaxY = highYPadding ? firstStable(yProfile, true) - 1 - inset : rows - 1;
+        inferredMinX = std::clamp(inferredMinX, 0, cols - 1);
+        inferredMaxX = std::clamp(inferredMaxX, 0, cols - 1);
+        inferredMinY = std::clamp(inferredMinY, 0, rows - 1);
+        inferredMaxY = std::clamp(inferredMaxY, 0, rows - 1);
+
+        const int detectedSideCount =
+            static_cast<int>(lowXPadding) + static_cast<int>(highXPadding) +
+            static_cast<int>(lowYPadding) + static_cast<int>(highYPadding);
+        const int minDetectedSides = std::clamp(
+            config.cellLumen.adaptiveAcquisitionBoundaryMinDetectedSides, 1, 4);
+        const bool detectedPadding =
+            referenceLevel > lowLevel + 1.0e-6f &&
+            inferredMaxX >= inferredMinX &&
+            inferredMaxY >= inferredMinY &&
+            detectedSideCount >= minDetectedSides;
+        adaptiveBoundaryDetected = detectedPadding;
+        if (detectedPadding)
+        {
+            config.cellLumen.minOutputCenterX =
+                config.cellLumen.minOutputCenterX >= 0.0f
+                    ? std::max(config.cellLumen.minOutputCenterX,
+                               static_cast<float>(inferredMinX))
+                    : static_cast<float>(inferredMinX);
+            config.cellLumen.maxOutputCenterX =
+                config.cellLumen.maxOutputCenterX >= 0.0f
+                    ? std::min(config.cellLumen.maxOutputCenterX,
+                               static_cast<float>(inferredMaxX))
+                    : static_cast<float>(inferredMaxX);
+            config.cellLumen.minOutputCenterY =
+                config.cellLumen.minOutputCenterY >= 0.0f
+                    ? std::max(config.cellLumen.minOutputCenterY,
+                               static_cast<float>(inferredMinY))
+                    : static_cast<float>(inferredMinY);
+            config.cellLumen.maxOutputCenterY =
+                config.cellLumen.maxOutputCenterY >= 0.0f
+                    ? std::min(config.cellLumen.maxOutputCenterY,
+                               static_cast<float>(inferredMaxY))
+                    : static_cast<float>(inferredMaxY);
+            if (config.cellLumen
+                    .adaptiveAcquisitionBoundaryDisableCountWatershedPreference)
+            {
+                config.cellLumen.seededWatershedPreferBaseCountMin = -1;
+                config.cellLumen.seededWatershedPreferBaseCountMax = -1;
+            }
+            if (config.cellLumen
+                    .adaptiveAcquisitionBoundaryZProfileAdaptationEnabled)
+            {
+                if (config.cellLumen.adaptiveAcquisitionBoundaryZProfileDisableBlend >= 0.0f)
+                {
+                    config.cellLumen.signalDensityDisableFinalZProfileRescueAtBlend =
+                        config.cellLumen.adaptiveAcquisitionBoundaryZProfileDisableBlend;
+                }
+                if (config.cellLumen.adaptiveAcquisitionBoundaryZProfileHalfWindowScaled > 0.0f)
+                {
+                    config.cellLumen.finalZProfileRescueHalfWindowScaled =
+                        config.cellLumen.adaptiveAcquisitionBoundaryZProfileHalfWindowScaled;
+                }
+                if (config.cellLumen.adaptiveAcquisitionBoundaryZProfileMaxShiftScaled > 0.0f)
+                {
+                    config.cellLumen.finalZProfileRescueMaxShiftScaled =
+                        config.cellLumen.adaptiveAcquisitionBoundaryZProfileMaxShiftScaled;
+                }
+                if (config.cellLumen.adaptiveAcquisitionBoundaryZProfileMinScoreFraction >= 0.0f)
+                {
+                    config.cellLumen.finalZProfileRescueMinScoreFraction =
+                        config.cellLumen.adaptiveAcquisitionBoundaryZProfileMinScoreFraction;
+                }
+                if (config.cellLumen.adaptiveAcquisitionBoundaryZProfileParentMaxOffsetSlices >= 0.0f)
+                {
+                    config.cellLumen.finalZProfileRescuePeakPairParentMaxOffsetSlices =
+                        config.cellLumen.adaptiveAcquisitionBoundaryZProfileParentMaxOffsetSlices;
+                }
+                if (config.cellLumen.adaptiveAcquisitionBoundaryZProfileMinValleyProminence >= 0.0f)
+                {
+                    config.cellLumen.finalZProfileRescuePeakPairMinValleyProminence =
+                        config.cellLumen.adaptiveAcquisitionBoundaryZProfileMinValleyProminence;
+                }
+                config.cellLumen.finalZProfileRescuePeakPairReanchorParentEnabled =
+                    config.cellLumen.adaptiveAcquisitionBoundaryZProfileReanchorParentEnabled;
+            }
+            if (config.cellLumen.adaptiveAcquisitionBoundaryLowRescueDisableBlend >= 0.0f)
+            {
+                config.cellLumen.signalDensityDisableLowRescueAtBlend =
+                    config.cellLumen.adaptiveAcquisitionBoundaryLowRescueDisableBlend;
+            }
+            if (config.cellLumen.adaptiveAcquisitionBoundaryLowRescueMinVoxels > 0)
+            {
+                config.cellLumen.seededWatershedLowRescueMinVoxels =
+                    config.cellLumen.adaptiveAcquisitionBoundaryLowRescueMinVoxels;
+            }
+            if (config.cellLumen.adaptiveAcquisitionBoundaryLowRescueMinCandidateVoxels > 0)
+            {
+                config.cellLumen.seededWatershedLowRescueMinCandidateVoxels =
+                    config.cellLumen.adaptiveAcquisitionBoundaryLowRescueMinCandidateVoxels;
+            }
+            if (config.cellLumen.adaptiveAcquisitionBoundaryLowRescueMinTop10MinusShell >= 0.0f)
+            {
+                config.cellLumen.seededWatershedLowRescueMinTop10MinusShell =
+                    config.cellLumen.adaptiveAcquisitionBoundaryLowRescueMinTop10MinusShell;
+            }
+            if (config.cellLumen.adaptiveAcquisitionBoundaryLowRescueMaxAdded > 0)
+            {
+                config.cellLumen.seededWatershedLowRescueMaxAdded =
+                    config.cellLumen.adaptiveAcquisitionBoundaryLowRescueMaxAdded;
+            }
+            if (config.cellLumen
+                    .adaptiveAcquisitionBoundaryFinalImageShapeOutputVoxelZScale > 0.0f)
+            {
+                config.cellLumen.finalImageShapeOutputVoxelZScale =
+                    config.cellLumen
+                        .adaptiveAcquisitionBoundaryFinalImageShapeOutputVoxelZScale;
+            }
+            if (config.cellLumen
+                    .adaptiveAcquisitionBoundaryFinalMutualDuplicateOutputVoxelZScale > 0.0f)
+            {
+                config.cellLumen.finalMutualEllipsoidDuplicateOutputVoxelZScale =
+                    config.cellLumen
+                        .adaptiveAcquisitionBoundaryFinalMutualDuplicateOutputVoxelZScale;
+            }
+            if (config.cellLumen
+                    .adaptiveAcquisitionBoundaryShapeSupportAdaptationEnabled)
+            {
+                if (config.cellLumen.adaptiveAcquisitionBoundaryShapeSupportMaskRadiusScale > 0.0f)
+                {
+                    config.cellLumen.finalImageShapeSupportMaskRadiusScale =
+                        config.cellLumen
+                            .adaptiveAcquisitionBoundaryShapeSupportMaskRadiusScale;
+                }
+                if (config.cellLumen.adaptiveAcquisitionBoundaryShapeSupportMaxRadiusRatio > 0.0f)
+                {
+                    config.cellLumen.finalImageShapeSupportMaxRadiusRatio =
+                        config.cellLumen
+                            .adaptiveAcquisitionBoundaryShapeSupportMaxRadiusRatio;
+                }
+                if (config.cellLumen.adaptiveAcquisitionBoundaryShapeSupportRelativeSeedContrastFraction >= 0.0f)
+                {
+                    config.cellLumen.finalImageShapeSupportRelativeSeedContrastEnabled = true;
+                    config.cellLumen.finalImageShapeSupportRelativeSeedContrastFraction =
+                        config.cellLumen
+                            .adaptiveAcquisitionBoundaryShapeSupportRelativeSeedContrastFraction;
+                }
+                if (config.cellLumen.adaptiveAcquisitionBoundaryShapeSupportMaxApertureRetries >= 0)
+                {
+                    config.cellLumen.finalImageShapeSupportMaxApertureRetries =
+                        config.cellLumen
+                            .adaptiveAcquisitionBoundaryShapeSupportMaxApertureRetries;
+                }
+            }
+            if (config.cellLumen.adaptiveAcquisitionBoundaryMinOutputCenterZScaled >= 0.0f)
+            {
+                // A camera padding decision also proves this is not the Pos
+                // acquisition whose historical physical-Z lower bound was
+                // tuned separately. The replacement remains YAML supplied.
+                config.cellLumen.minOutputCenterZScaled =
+                    config.cellLumen.adaptiveAcquisitionBoundaryMinOutputCenterZScaled;
+            }
+        }
+        std::cout << "[CellLumen AdaptiveAcquisitionBoundary]"
+                  << " requested=1"
+                  << " detected=" << detectedPadding
+                  << " low_level=" << lowLevel
+                  << " reference_level=" << referenceLevel
+                  << " threshold=" << validThreshold
+                  << " sides=(" << lowXPadding << "," << highXPadding
+                  << "," << lowYPadding << "," << highYPadding << ")"
+                  << " side_count=" << detectedSideCount
+                  << " min_sides=" << minDetectedSides
+                  << " inferred_bounds=(" << inferredMinX << "," << inferredMaxX
+                  << "," << inferredMinY << "," << inferredMaxY << ")"
+                  << " inset=" << inset
+                  << " count_watershed_preference="
+                  << (config.cellLumen.seededWatershedPreferBaseCountMin > 0)
+                  << " z_profile_adaptation="
+                  << config.cellLumen.adaptiveAcquisitionBoundaryZProfileAdaptationEnabled
+                  << std::endl;
+    }
     // Pavac cells become smaller as the bright voxel occupancy rises. This
     // optional adapter measures that image evidence inside the configured
     // output area, then gradually changes only existing CellLumen size rules.
@@ -14906,6 +15347,25 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                 sparseConfig.finalLocalRefineRadius,
                 sparseConfig.signalDensityDenseFinalLocalRefineRadius);
         }
+        if (adaptiveBoundaryDetected &&
+            sparseConfig
+                .adaptiveAcquisitionBoundaryLocalRefineTailRoutingEnabled)
+        {
+            // Foreground occupancy approaches one in this padded low-quality
+            // acquisition and cannot select a localization radius. The
+            // intensity-tail ratio remains discriminative, so interpolate the
+            // two YAML endpoints with that measured continuous evidence.
+            const float lowTailRadius = std::max(
+                1.0f,
+                sparseConfig
+                    .adaptiveAcquisitionBoundaryLocalRefineLowTailRadius);
+            const float highTailRadius = std::max(
+                1.0f,
+                sparseConfig
+                    .adaptiveAcquisitionBoundaryLocalRefineHighTailRadius);
+            config.cellLumen.finalLocalRefineRadius =
+                lowTailRadius + tailBlend * (highTailRadius - lowTailRadius);
+        }
         if (sparseConfig.signalDensityDensePostRefineDuplicateMergeDistance >= 0.0f)
         {
             config.cellLumen.finalPostRefineDuplicateMergeDistance = blendFloat(
@@ -15227,6 +15687,7 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
 
     std::vector<DetectedCell> bestCells;
     float bestScore = -std::numeric_limits<float>::max();
+    std::vector<std::vector<DetectedCell>> percentileCandidateSets;
     std::vector<DetectedCell> watershedRescueCandidates;
     if (config.cellLumen.seededWatershedEnabled)
     {
@@ -15331,6 +15792,11 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
     for (float percentile : percentiles)
     {
         std::vector<DetectedCell> cells = detectCellsAtPercentile(volume, frameStem, percentile);
+        if (adaptiveBoundaryDetected &&
+            config.cellLumen.adaptiveAcquisitionBoundaryPercentileConsensusRescueEnabled)
+        {
+            percentileCandidateSets.push_back(cells);
+        }
         if (firstCandidateCellCount < 0)
         {
             firstCandidateCellCount = static_cast<int>(cells.size());
@@ -15396,6 +15862,134 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
             bestCells = std::move(cells);
             bestScore = score;
         }
+    }
+
+    if (adaptiveBoundaryDetected &&
+        config.cellLumen.adaptiveAcquisitionBoundaryPercentileConsensusRescueEnabled &&
+        percentileCandidateSets.size() > 1 && !bestCells.empty())
+    {
+        struct ConsensusCluster
+        {
+            DetectedCell representative;
+            cv::Point3f centerSum = cv::Point3f(0.0f, 0.0f, 0.0f);
+            int support = 0;
+        };
+        const float clusterDistance = std::max(
+            1.0f,
+            config.cellLumen
+                .adaptiveAcquisitionBoundaryPercentileConsensusClusterDistance);
+        const float clusterDistanceSq = clusterDistance * clusterDistance;
+        std::vector<ConsensusCluster> clusters;
+        for (const std::vector<DetectedCell> &candidateSet : percentileCandidateSets)
+        {
+            std::vector<unsigned char> used(clusters.size(), 0);
+            for (const DetectedCell &candidate : candidateSet)
+            {
+                int selected = -1;
+                float selectedDistance = clusterDistanceSq;
+                for (size_t clusterIndex = 0; clusterIndex < clusters.size(); ++clusterIndex)
+                {
+                    if (used[clusterIndex]) continue;
+                    const ConsensusCluster &cluster = clusters[clusterIndex];
+                    const cv::Point3f mean = cluster.centerSum *
+                        (1.0f / static_cast<float>(std::max(1, cluster.support)));
+                    const float distance = squaredDistance(candidate.centerScaled, mean);
+                    if (distance <= selectedDistance)
+                    {
+                        selectedDistance = distance;
+                        selected = static_cast<int>(clusterIndex);
+                    }
+                }
+                if (selected < 0)
+                {
+                    ConsensusCluster cluster;
+                    cluster.representative = candidate;
+                    cluster.centerSum = candidate.centerScaled;
+                    cluster.support = 1;
+                    clusters.push_back(cluster);
+                    used.push_back(1);
+                    continue;
+                }
+                ConsensusCluster &cluster = clusters[static_cast<size_t>(selected)];
+                used[static_cast<size_t>(selected)] = 1;
+                cluster.centerSum += candidate.centerScaled;
+                ++cluster.support;
+                if (candidate.top10MinusShell > cluster.representative.top10MinusShell)
+                {
+                    cluster.representative = candidate;
+                }
+            }
+        }
+
+        const int minSupport = std::max(
+            2,
+            config.cellLumen.adaptiveAcquisitionBoundaryPercentileConsensusMinSupport);
+        const float minCenterDistance = std::max(
+            1.0f,
+            config.cellLumen
+                .adaptiveAcquisitionBoundaryPercentileConsensusMinCenterDistance);
+        const float minCenterDistanceSq = minCenterDistance * minCenterDistance;
+        const int maxAdded = std::max(
+            0,
+            config.cellLumen.adaptiveAcquisitionBoundaryPercentileConsensusMaxAdded);
+        std::sort(clusters.begin(), clusters.end(),
+                  [](const ConsensusCluster &lhs, const ConsensusCluster &rhs) {
+                      if (lhs.support != rhs.support) return lhs.support > rhs.support;
+                      return lhs.representative.top10MinusShell >
+                          rhs.representative.top10MinusShell;
+                  });
+        int added = 0;
+        int rejectedSupport = 0;
+        int rejectedNear = 0;
+        for (const ConsensusCluster &cluster : clusters)
+        {
+            if (added >= maxAdded) break;
+            if (cluster.support < minSupport)
+            {
+                ++rejectedSupport;
+                continue;
+            }
+            const cv::Point3f consensusCenter = cluster.centerSum *
+                (1.0f / static_cast<float>(cluster.support));
+            bool nearExisting = false;
+            for (const DetectedCell &existing : bestCells)
+            {
+                if (squaredDistance(consensusCenter, existing.centerScaled) <
+                    minCenterDistanceSq)
+                {
+                    nearExisting = true;
+                    break;
+                }
+            }
+            if (nearExisting)
+            {
+                ++rejectedNear;
+                continue;
+            }
+            DetectedCell rescued = cluster.representative;
+            rescued.centerScaled = consensusCenter;
+            rescued.zForCsv = consensusCenter.z / effectiveZScaling();
+            annotateSignalStats(volume, rescued);
+            bestCells.push_back(rescued);
+            ++added;
+        }
+        std::sort(bestCells.begin(), bestCells.end(), detectedCellCenterYxzLess);
+        for (size_t i = 0; i < bestCells.size(); ++i)
+        {
+            bestCells[i].name = makeCellName(frameStem, static_cast<int>(i + 1));
+            bestCells[i].zForCsv = bestCells[i].centerScaled.z / effectiveZScaling();
+        }
+        std::cout << "[CellLumen PercentileConsensusRescue]"
+                  << " candidate_sets=" << percentileCandidateSets.size()
+                  << " clusters=" << clusters.size()
+                  << " min_support=" << minSupport
+                  << " cluster_distance=" << clusterDistance
+                  << " min_center_distance=" << minCenterDistance
+                  << " added=" << added
+                  << " rejected_support=" << rejectedSupport
+                  << " rejected_near=" << rejectedNear
+                  << " final_cells=" << bestCells.size()
+                  << std::endl;
     }
 
     // The connected-basin path deliberately does not use the historical early
@@ -16323,6 +16917,60 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
         std::cout << std::endl;
     }
 
+    float adaptiveBoundaryCenterDensityBlend = 0.0f;
+    float adaptiveBoundaryCenterDensityPerMegapixel = -1.0f;
+    if (adaptiveBoundaryDetected &&
+        config.cellLumen
+            .adaptiveAcquisitionBoundaryCenterDensityRoutingEnabled &&
+        !volume.empty() && !volume.front().empty())
+    {
+        const float imageMegapixels = std::max(
+            1.0e-6f,
+            static_cast<float>(volume.front().rows * volume.front().cols) /
+                1000000.0f);
+        adaptiveBoundaryCenterDensityPerMegapixel =
+            static_cast<float>(bestCells.size()) / imageMegapixels;
+        const float densityLow = config.cellLumen
+            .adaptiveAcquisitionBoundaryCenterDensityLowPerMegapixel;
+        const float densityHigh = std::max(
+            densityLow + 1.0e-6f,
+            config.cellLumen
+                .adaptiveAcquisitionBoundaryCenterDensityHighPerMegapixel);
+        const float linearDensityBlend = clampf(
+            (adaptiveBoundaryCenterDensityPerMegapixel - densityLow) /
+                (densityHigh - densityLow),
+            0.0f,
+            1.0f);
+        adaptiveBoundaryCenterDensityBlend =
+            linearDensityBlend * linearDensityBlend *
+            (3.0f - 2.0f * linearDensityBlend);
+
+        // Preserve the broad-tail route for unusually bright isolated fields,
+        // while allowing a narrow-tail but spatially crowded field to expand.
+        // The provisional count is normalized by image area and is not a GT or
+        // expected count, so the same evidence transfers across canvas sizes.
+        const float densityRadius =
+            config.cellLumen.adaptiveAcquisitionBoundaryLocalRefineLowTailRadius +
+            adaptiveBoundaryCenterDensityBlend *
+                (config.cellLumen
+                     .adaptiveAcquisitionBoundaryLocalRefineHighTailRadius -
+                 config.cellLumen
+                     .adaptiveAcquisitionBoundaryLocalRefineLowTailRadius);
+        config.cellLumen.finalLocalRefineRadius = std::max(
+            config.cellLumen.finalLocalRefineRadius,
+            densityRadius);
+        std::cout << "[CellLumen BoundaryCenterDensityRouting]"
+                  << " provisional_cells=" << bestCells.size()
+                  << " image_megapixels=" << imageMegapixels
+                  << " centers_per_megapixel="
+                  << adaptiveBoundaryCenterDensityPerMegapixel
+                  << " blend=" << adaptiveBoundaryCenterDensityBlend
+                  << " local_refine_radius="
+                  << config.cellLumen.finalLocalRefineRadius
+                  << std::endl;
+    }
+
+    std::vector<DetectedCell> deferredAdaptivePeakSplitCandidates;
     if (config.cellLumen.finalLocalRefineEnabled &&
         !bestCells.empty() &&
         !volume.empty())
@@ -16434,6 +17082,186 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
             refinedCenters++;
         }
 
+        int localPeakSnappedCenters = 0;
+        if (adaptiveBoundaryDetected &&
+            config.cellLumen.adaptiveAcquisitionBoundaryLocalPeakSnapEnabled)
+        {
+            const float snapRadiusXY = std::max(
+                1.0f,
+                config.cellLumen.adaptiveAcquisitionBoundaryLocalPeakSnapRadiusXY);
+            const float snapHalfWindowScaled = std::max(
+                zScale,
+                config.cellLumen.adaptiveAcquisitionBoundaryLocalPeakSnapHalfWindowScaled);
+            const float centroidRadiusXY = std::max(
+                1.0f,
+                config.cellLumen.adaptiveAcquisitionBoundaryLocalPeakSnapCentroidRadiusXY);
+            const float centroidHalfWindowScaled = std::max(
+                zScale,
+                config.cellLumen.adaptiveAcquisitionBoundaryLocalPeakSnapCentroidHalfWindowScaled);
+            const float minMove = std::max(
+                0.0f,
+                config.cellLumen.adaptiveAcquisitionBoundaryLocalPeakSnapMinMoveScaled);
+            const float maxMove = std::max(
+                minMove,
+                config.cellLumen.adaptiveAcquisitionBoundaryLocalPeakSnapMaxMoveScaled);
+            const int snapZRadius = std::max(
+                1,
+                static_cast<int>(std::ceil(snapHalfWindowScaled / zScale)));
+            const int centroidZRadius = std::max(
+                1,
+                static_cast<int>(std::ceil(centroidHalfWindowScaled / zScale)));
+            const float snapRadiusXYSq = snapRadiusXY * snapRadiusXY;
+            const float centroidRadiusXYSq = centroidRadiusXY * centroidRadiusXY;
+
+            for (DetectedCell &cell : bestCells)
+            {
+                const int centerZRaw = std::clamp(
+                    static_cast<int>(std::lround(cell.centerScaled.z / zScale)),
+                    0,
+                    Z - 1);
+                const int minX = std::max(
+                    0,
+                    static_cast<int>(std::floor(cell.centerScaled.x - snapRadiusXY)));
+                const int maxX = std::min(
+                    X - 1,
+                    static_cast<int>(std::ceil(cell.centerScaled.x + snapRadiusXY)));
+                const int minY = std::max(
+                    0,
+                    static_cast<int>(std::floor(cell.centerScaled.y - snapRadiusXY)));
+                const int maxY = std::min(
+                    Y - 1,
+                    static_cast<int>(std::ceil(cell.centerScaled.y + snapRadiusXY)));
+                const int minZ = std::max(0, centerZRaw - snapZRadius);
+                const int maxZ = std::min(Z - 1, centerZRaw + snapZRadius);
+
+                float peakValue = -std::numeric_limits<float>::infinity();
+                int peakX = -1;
+                int peakY = -1;
+                int peakZ = -1;
+                for (int z = minZ; z <= maxZ; ++z)
+                {
+                    const cv::Mat &slice = volume[static_cast<size_t>(z)];
+                    for (int y = minY; y <= maxY; ++y)
+                    {
+                        const float dy = static_cast<float>(y) - cell.centerScaled.y;
+                        const float *row = slice.ptr<float>(y);
+                        for (int x = minX; x <= maxX; ++x)
+                        {
+                            const float dx = static_cast<float>(x) - cell.centerScaled.x;
+                            if (dx * dx + dy * dy > snapRadiusXYSq ||
+                                !std::isfinite(row[x]) ||
+                                row[x] <= peakValue)
+                            {
+                                continue;
+                            }
+                            peakValue = row[x];
+                            peakX = x;
+                            peakY = y;
+                            peakZ = z;
+                        }
+                    }
+                }
+                if (peakX < 0)
+                {
+                    continue;
+                }
+
+                const cv::Point3f peakCenter(
+                    static_cast<float>(peakX),
+                    static_cast<float>(peakY),
+                    static_cast<float>(peakZ) * zScale);
+                const float peakMove = std::sqrt(
+                    squaredDistance(peakCenter, cell.centerScaled));
+                if (peakMove < minMove || peakMove > maxMove)
+                {
+                    continue;
+                }
+
+                std::vector<float> peakNeighborhood;
+                const int peakMinX = std::max(
+                    0,
+                    static_cast<int>(std::floor(static_cast<float>(peakX) - centroidRadiusXY)));
+                const int peakMaxX = std::min(
+                    X - 1,
+                    static_cast<int>(std::ceil(static_cast<float>(peakX) + centroidRadiusXY)));
+                const int peakMinY = std::max(
+                    0,
+                    static_cast<int>(std::floor(static_cast<float>(peakY) - centroidRadiusXY)));
+                const int peakMaxY = std::min(
+                    Y - 1,
+                    static_cast<int>(std::ceil(static_cast<float>(peakY) + centroidRadiusXY)));
+                const int peakMinZ = std::max(0, peakZ - centroidZRadius);
+                const int peakMaxZ = std::min(Z - 1, peakZ + centroidZRadius);
+                for (int z = peakMinZ; z <= peakMaxZ; ++z)
+                {
+                    const cv::Mat &slice = volume[static_cast<size_t>(z)];
+                    for (int y = peakMinY; y <= peakMaxY; ++y)
+                    {
+                        const float dy = static_cast<float>(y - peakY);
+                        const float *row = slice.ptr<float>(y);
+                        for (int x = peakMinX; x <= peakMaxX; ++x)
+                        {
+                            const float dx = static_cast<float>(x - peakX);
+                            if (dx * dx + dy * dy <= centroidRadiusXYSq &&
+                                std::isfinite(row[x]))
+                            {
+                                peakNeighborhood.push_back(row[x]);
+                            }
+                        }
+                    }
+                }
+                if (peakNeighborhood.size() < 20)
+                {
+                    continue;
+                }
+                const float peakCutoff = percentileFromValues(
+                    peakNeighborhood,
+                    std::max(quantile, 0.80f));
+                double weightSum = 0.0;
+                double sx = 0.0;
+                double sy = 0.0;
+                double sz = 0.0;
+                for (int z = peakMinZ; z <= peakMaxZ; ++z)
+                {
+                    const cv::Mat &slice = volume[static_cast<size_t>(z)];
+                    for (int y = peakMinY; y <= peakMaxY; ++y)
+                    {
+                        const float dy = static_cast<float>(y - peakY);
+                        const float *row = slice.ptr<float>(y);
+                        for (int x = peakMinX; x <= peakMaxX; ++x)
+                        {
+                            const float dx = static_cast<float>(x - peakX);
+                            const float value = row[x];
+                            if (dx * dx + dy * dy > centroidRadiusXYSq ||
+                                !std::isfinite(value) ||
+                                value < peakCutoff)
+                            {
+                                continue;
+                            }
+                            const double weight = std::max(
+                                1.0e-3,
+                                static_cast<double>(value - peakCutoff));
+                            weightSum += weight;
+                            sx += weight * static_cast<double>(x);
+                            sy += weight * static_cast<double>(y);
+                            sz += weight * static_cast<double>(z) * zScale;
+                        }
+                    }
+                }
+                if (weightSum <= 0.0)
+                {
+                    continue;
+                }
+                cell.centerScaled = cv::Point3f(
+                    static_cast<float>(sx / weightSum),
+                    static_cast<float>(sy / weightSum),
+                    static_cast<float>(sz / weightSum));
+                cell.zForCsv = cell.centerScaled.z / zScale;
+                annotateSignalStats(volume, cell);
+                localPeakSnappedCenters++;
+            }
+        }
+
         int postRefineMergedPairs = 0;
         int postRefineDistinctPeakGuardedPairs = 0;
         if (config.cellLumen.finalPostRefineDuplicateMergeDistance > 0.0f &&
@@ -16515,6 +17343,7 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                   << " blend=" << centerBlend
                   << " z_blend=" << zBlend
                   << " refined_centers=" << refinedCenters
+                  << " local_peak_snapped=" << localPeakSnappedCenters
                   << " post_refine_merged_pairs=" << postRefineMergedPairs
                   << " final_cells=" << bestCells.size();
         if (config.cellLumen.finalMergeDistinctPeakGuardEnabled &&
@@ -16525,6 +17354,43 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                       << postRefineDistinctPeakGuardedPairs;
         }
         std::cout << std::endl;
+    }
+
+    if (adaptiveBoundaryDetected &&
+        config.cellLumen.adaptiveAcquisitionBoundaryFinalZPeakSplitEnabled &&
+        !bestCells.empty())
+    {
+        // Audit against the pre-filter centers, but defer every addition until
+        // all legacy merge and deletion stages are complete. This prevents an
+        // extra recall candidate from changing a validated neighbor decision.
+        const bool previousEnabled = config.cellLumen.finalZPeakSplitEnabled;
+        config.cellLumen.finalZPeakSplitEnabled = true;
+        const std::vector<DetectedCell> audited =
+            splitCellsByLocalZPeaks(volume, bestCells, frameStem);
+        config.cellLumen.finalZPeakSplitEnabled = previousEnabled;
+        for (const DetectedCell &candidate : audited)
+        {
+            bool originalCenter = false;
+            for (const DetectedCell &existing : bestCells)
+            {
+                if (squaredDistance(candidate.centerScaled, existing.centerScaled) <=
+                    1.0e-4f)
+                {
+                    originalCenter = true;
+                    break;
+                }
+            }
+            if (!originalCenter)
+            {
+                deferredAdaptivePeakSplitCandidates.push_back(candidate);
+            }
+        }
+        std::cout << "[CellLumen DeferredAdaptivePeakSplit]"
+                  << " audited=" << audited.size()
+                  << " base=" << bestCells.size()
+                  << " deferred="
+                  << deferredAdaptivePeakSplitCandidates.size()
+                  << std::endl;
     }
 
     if (config.cellLumen.finalZColumnRefineBeforeCollapseEnabled)
@@ -16741,6 +17607,27 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                 bestCells[i].zForCsv = bestCells[i].centerScaled.z / effectiveZScaling();
             }
         }
+    }
+
+    if (adaptiveBoundaryDetected &&
+        config.cellLumen
+            .adaptiveAcquisitionBoundaryCenterDensityRoutingEnabled)
+    {
+        const float sparseValley = config.cellLumen
+            .adaptiveAcquisitionBoundarySparseZProfileMinValleyProminence;
+        const float denseValley = config.cellLumen
+            .adaptiveAcquisitionBoundaryDenseZProfileMinValleyProminence;
+        config.cellLumen.finalZProfileRescuePeakPairMinValleyProminence =
+            sparseValley + adaptiveBoundaryCenterDensityBlend *
+                               (denseValley - sparseValley);
+        std::cout << "[CellLumen BoundaryZValleyDensityRouting]"
+                  << " centers_per_megapixel="
+                  << adaptiveBoundaryCenterDensityPerMegapixel
+                  << " blend=" << adaptiveBoundaryCenterDensityBlend
+                  << " min_valley_prominence="
+                  << config.cellLumen
+                         .finalZProfileRescuePeakPairMinValleyProminence
+                  << std::endl;
     }
 
     const size_t beforeZProfileRescue = bestCells.size();
@@ -16981,6 +17868,124 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                       << std::endl;
         }
     }
+    if (adaptiveBoundaryDetected &&
+        config.cellLumen.adaptiveAcquisitionBoundaryRelationalPeakReanchorEnabled &&
+        !bestCells.empty())
+    {
+        const float zScale = effectiveZScaling();
+        const int zCount = static_cast<int>(volume.size());
+        const int radiusXy = std::max(
+            1,
+            static_cast<int>(std::ceil(config.cellLumen
+                .adaptiveAcquisitionBoundaryRelationalPeakRadiusXy)));
+        const int radiusZ = std::max(
+            1,
+            config.cellLumen
+                .adaptiveAcquisitionBoundaryRelationalPeakRadiusZSlices);
+        const float boundaryMargin = std::max(
+            0.0f,
+            config.cellLumen
+                .adaptiveAcquisitionBoundaryRelationalPeakBoundaryMarginSlices);
+        const float pairMaxXy = std::max(
+            0.0f,
+            config.cellLumen.adaptiveAcquisitionBoundaryRelationalPeakPairMaxXy);
+        const float pairMinZ = std::max(
+            0.0f,
+            config.cellLumen.adaptiveAcquisitionBoundaryRelationalPeakPairMinZScaled);
+        const float pairMaxZ = std::max(
+            pairMinZ,
+            config.cellLumen.adaptiveAcquisitionBoundaryRelationalPeakPairMaxZScaled);
+        const float maxMove = std::max(
+            0.0f,
+            config.cellLumen.adaptiveAcquisitionBoundaryRelationalPeakMaxMoveScaled);
+        std::vector<cv::Mat> smoothed;
+        smoothed.reserve(volume.size());
+        for (const cv::Mat &slice : volume)
+        {
+            cv::Mat output;
+            cv::GaussianBlur(slice, output, cv::Size(0, 0), 1.0, 1.0,
+                             cv::BORDER_REPLICATE);
+            smoothed.push_back(std::move(output));
+        }
+        const std::vector<DetectedCell> anchors = bestCells;
+        int boundaryMoved = 0;
+        int pairMoved = 0;
+        for (size_t cellIndex = 0; cellIndex < bestCells.size(); ++cellIndex)
+        {
+            DetectedCell &cell = bestCells[cellIndex];
+            const float rawZ = cell.zForCsv;
+            const bool nearBoundary =
+                rawZ <= boundaryMargin ||
+                rawZ >= static_cast<float>(zCount - 1) - boundaryMargin;
+            bool axialPair = false;
+            for (size_t otherIndex = 0; otherIndex < anchors.size(); ++otherIndex)
+            {
+                if (otherIndex == cellIndex) continue;
+                const float dx = anchors[otherIndex].centerScaled.x - cell.centerScaled.x;
+                const float dy = anchors[otherIndex].centerScaled.y - cell.centerScaled.y;
+                const float xy = std::sqrt(dx * dx + dy * dy);
+                const float dz = std::abs(
+                    anchors[otherIndex].zForCsv - rawZ) * zScale;
+                if (xy <= pairMaxXy && dz >= pairMinZ && dz <= pairMaxZ)
+                {
+                    axialPair = true;
+                    break;
+                }
+            }
+            if (!nearBoundary && !axialPair) continue;
+
+            const int centerX = std::clamp(
+                static_cast<int>(std::lround(cell.centerScaled.x)),
+                0, volume.front().cols - 1);
+            const int centerY = std::clamp(
+                static_cast<int>(std::lround(cell.centerScaled.y)),
+                0, volume.front().rows - 1);
+            const int centerZ = std::clamp(
+                static_cast<int>(std::lround(rawZ)), 0, zCount - 1);
+            const int x0 = std::max(0, centerX - radiusXy);
+            const int x1 = std::min(volume.front().cols - 1, centerX + radiusXy);
+            const int y0 = std::max(0, centerY - radiusXy);
+            const int y1 = std::min(volume.front().rows - 1, centerY + radiusXy);
+            const int z0 = std::max(0, centerZ - radiusZ);
+            const int z1 = std::min(zCount - 1, centerZ + radiusZ);
+            int peakX = centerX, peakY = centerY, peakZ = centerZ;
+            float peakValue = -std::numeric_limits<float>::infinity();
+            for (int z = z0; z <= z1; ++z)
+                for (int y = y0; y <= y1; ++y)
+                {
+                    const float *row = smoothed[static_cast<size_t>(z)].ptr<float>(y);
+                    for (int x = x0; x <= x1; ++x)
+                    {
+                        if (row[x] > peakValue)
+                        {
+                            peakValue = row[x];
+                            peakX = x; peakY = y; peakZ = z;
+                        }
+                    }
+                }
+            cv::Point3f target = cell.centerScaled;
+            target.z = static_cast<float>(peakZ) * zScale;
+            if (axialPair && !nearBoundary)
+            {
+                target.x = static_cast<float>(peakX);
+                target.y = static_cast<float>(peakY);
+            }
+            const float move = std::sqrt(squaredDistance(target, cell.centerScaled));
+            if (move <= maxMove + 1.0e-4f)
+            {
+                cell.centerScaled = target;
+                cell.zForCsv = static_cast<float>(peakZ);
+                annotateSignalStats(volume, cell);
+                if (nearBoundary) ++boundaryMoved;
+                else ++pairMoved;
+            }
+        }
+        std::cout << "[CellLumen RelationalPeakReanchor]"
+                  << " boundary_moved=" << boundaryMoved
+                  << " axial_pair_moved=" << pairMoved
+                  << " final_cells=" << bestCells.size()
+                  << std::endl;
+    }
     const bool finalStableShapePassEnabled =
         config.cellLumen.finalImageShapeStableConnectedSupportEnabled;
     // Center cleanup was validated with the historical shape estimator. Keep
@@ -17042,6 +18047,50 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                   << " restored_pairs=" << restoredPairs
                   << " final_cells=" << bestCells.size()
                   << std::endl;
+    }
+    if (!deferredAdaptivePeakSplitCandidates.empty())
+    {
+        bestCells.insert(
+            bestCells.end(),
+            deferredAdaptivePeakSplitCandidates.begin(),
+            deferredAdaptivePeakSplitCandidates.end());
+        std::sort(bestCells.begin(), bestCells.end(), detectedCellCenterYxzLess);
+        for (size_t index = 0; index < bestCells.size(); ++index)
+        {
+            bestCells[index].name = makeCellName(
+                frameStem,
+                static_cast<int>(index + 1));
+            bestCells[index].zForCsv =
+                bestCells[index].centerScaled.z / effectiveZScaling();
+        }
+        std::cout << "[CellLumen DeferredAdaptivePeakSplit]"
+                  << " appended="
+                  << deferredAdaptivePeakSplitCandidates.size()
+                  << " final_cells=" << bestCells.size()
+                  << std::endl;
+    }
+    if (adaptiveBoundaryDetected &&
+        config.cellLumen
+            .adaptiveAcquisitionBoundaryLateZProfileParentCopyEnabled)
+    {
+        const bool previousParentCopy =
+            config.cellLumen.finalZProfileRescuePeakPairAddParentCopyEnabled;
+        const bool previousReanchor =
+            config.cellLumen.finalZProfileRescuePeakPairReanchorParentEnabled;
+        const float previousValley =
+            config.cellLumen.finalZProfileRescuePeakPairMinValleyProminence;
+        config.cellLumen.finalZProfileRescuePeakPairAddParentCopyEnabled = true;
+        config.cellLumen.finalZProfileRescuePeakPairReanchorParentEnabled = false;
+        config.cellLumen.finalZProfileRescuePeakPairMinValleyProminence =
+            config.cellLumen
+                .adaptiveAcquisitionBoundaryLateZProfileMinValleyProminence;
+        bestCells = addZProfileRescueCandidates(volume, bestCells, frameStem);
+        config.cellLumen.finalZProfileRescuePeakPairAddParentCopyEnabled =
+            previousParentCopy;
+        config.cellLumen.finalZProfileRescuePeakPairReanchorParentEnabled =
+            previousReanchor;
+        config.cellLumen.finalZProfileRescuePeakPairMinValleyProminence =
+            previousValley;
     }
     if (finalStableShapePassEnabled)
     {

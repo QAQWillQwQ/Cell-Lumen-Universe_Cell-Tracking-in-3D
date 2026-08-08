@@ -1631,6 +1631,100 @@ public:
     float minOutputCenterZScaled = -1.0f;
     float maxOutputCenterZScaled = -1.0f;
 
+    // Some microscopy exports contain a zero or very dark padding strip along
+    // only part of the camera boundary. Background subtraction turns the sharp
+    // padding transition into a false bright ridge. This default-off path uses
+    // the across-Z median image to infer those padded sides from image evidence
+    // and never relies on a dataset name, frame number, or fixed crop width.
+    bool adaptiveAcquisitionBoundaryEnabled = false;
+    float adaptiveAcquisitionBoundaryLowQuantile = 0.05f;
+    float adaptiveAcquisitionBoundaryThresholdBlend = 0.50f;
+    int adaptiveAcquisitionBoundaryMinStableRun = 3;
+    // A single dark microscope edge can be normal optical falloff rather than
+    // acquisition padding. Keep legacy one-side behavior by default; low-quality
+    // profiles may require multiple independently detected sides in YAML.
+    int adaptiveAcquisitionBoundaryMinDetectedSides = 1;
+    float adaptiveAcquisitionBoundaryInsetSigmaScale = 1.0f;
+    // The historical count window can otherwise replace a clean percentile
+    // result with hundreds of ridge fragments. This independent switch is used
+    // only when the image-derived padded boundary was actually detected.
+    bool adaptiveAcquisitionBoundaryDisableCountWatershedPreference = false;
+    // Low-quality padded acquisitions can need a wider physical axial audit,
+    // but applying it to every normal frame would revisit already validated
+    // Pos decisions. These default-off endpoints are copied into the working
+    // frame config only after the same image-derived boundary evidence fires.
+    bool adaptiveAcquisitionBoundaryZProfileAdaptationEnabled = false;
+    float adaptiveAcquisitionBoundaryZProfileDisableBlend = -1.0f;
+    float adaptiveAcquisitionBoundaryZProfileHalfWindowScaled = -1.0f;
+    float adaptiveAcquisitionBoundaryZProfileMaxShiftScaled = -1.0f;
+    float adaptiveAcquisitionBoundaryZProfileMinScoreFraction = -1.0f;
+    float adaptiveAcquisitionBoundaryZProfileParentMaxOffsetSlices = -1.0f;
+    float adaptiveAcquisitionBoundaryZProfileMinValleyProminence = -1.0f;
+    bool adaptiveAcquisitionBoundaryZProfileReanchorParentEnabled = false;
+    bool adaptiveAcquisitionBoundaryZProfileAddParentCopyEnabled = false;
+    // Extremely dim padded acquisitions can look globally dense because most
+    // voxels sit above a tiny background tail. These overrides keep low rescue
+    // available only after acquisition boundary evidence has fired.
+    float adaptiveAcquisitionBoundaryLowRescueDisableBlend = -1.0f;
+    int adaptiveAcquisitionBoundaryLowRescueMinVoxels = -1;
+    int adaptiveAcquisitionBoundaryLowRescueMinCandidateVoxels = -1;
+    float adaptiveAcquisitionBoundaryLowRescueMinTop10MinusShell = -1.0f;
+    int adaptiveAcquisitionBoundaryLowRescueMaxAdded = -1;
+    // Default-off localization repair for extremely dim padded acquisitions.
+    // It snaps an already detected center to a measured local 3D maximum; it
+    // does not create candidates or use a target cell count.
+    bool adaptiveAcquisitionBoundaryLocalPeakSnapEnabled = false;
+    float adaptiveAcquisitionBoundaryLocalPeakSnapRadiusXY = 40.0f;
+    float adaptiveAcquisitionBoundaryLocalPeakSnapHalfWindowScaled = 70.0f;
+    float adaptiveAcquisitionBoundaryLocalPeakSnapCentroidRadiusXY = 12.0f;
+    float adaptiveAcquisitionBoundaryLocalPeakSnapCentroidHalfWindowScaled = 14.0f;
+    float adaptiveAcquisitionBoundaryLocalPeakSnapMinMoveScaled = 10.0f;
+    float adaptiveAcquisitionBoundaryLocalPeakSnapMaxMoveScaled = 60.0f;
+    bool adaptiveAcquisitionBoundaryFinalZPeakSplitEnabled = false;
+    bool adaptiveAcquisitionBoundaryLocalRefineTailRoutingEnabled = false;
+    float adaptiveAcquisitionBoundaryLocalRefineLowTailRadius = 10.0f;
+    float adaptiveAcquisitionBoundaryLocalRefineHighTailRadius = 40.0f;
+    // Padded low-quality sequences can have a narrow intensity tail in both
+    // sparse and crowded fields. This optional route uses provisional centers
+    // per image area, never an expected or GT cell count, to widen center
+    // localization and relax axial valley evidence continuously with density.
+    bool adaptiveAcquisitionBoundaryCenterDensityRoutingEnabled = false;
+    float adaptiveAcquisitionBoundaryCenterDensityLowPerMegapixel = 125.0f;
+    float adaptiveAcquisitionBoundaryCenterDensityHighPerMegapixel = 140.0f;
+    float adaptiveAcquisitionBoundarySparseZProfileMinValleyProminence = 0.12f;
+    float adaptiveAcquisitionBoundaryDenseZProfileMinValleyProminence = 0.009f;
+    bool adaptiveAcquisitionBoundaryLateZProfileParentCopyEnabled = false;
+    float adaptiveAcquisitionBoundaryLateZProfileMinValleyProminence = 0.009f;
+    float adaptiveAcquisitionBoundaryFinalImageShapeOutputVoxelZScale = -1.0f;
+    float adaptiveAcquisitionBoundaryFinalMutualDuplicateOutputVoxelZScale = -1.0f;
+    bool adaptiveAcquisitionBoundaryShapeSupportAdaptationEnabled = false;
+    float adaptiveAcquisitionBoundaryShapeSupportMaskRadiusScale = -1.0f;
+    float adaptiveAcquisitionBoundaryShapeSupportMaxRadiusRatio = -1.0f;
+    float adaptiveAcquisitionBoundaryShapeSupportRelativeSeedContrastFraction = -1.0f;
+    int adaptiveAcquisitionBoundaryShapeSupportMaxApertureRetries = -1;
+    float adaptiveAcquisitionBoundaryMinOutputCenterZScaled = -1.0f;
+    // Very dim nuclei can disappear from the single percentile selected by
+    // the legacy score even though the same independent peak survives across
+    // several lower thresholds. This default-off rescue is evaluated only
+    // after acquisition padding was found from image evidence. It therefore
+    // cannot change established full-field datasets.
+    bool adaptiveAcquisitionBoundaryPercentileConsensusRescueEnabled = false;
+    int adaptiveAcquisitionBoundaryPercentileConsensusMinSupport = 3;
+    float adaptiveAcquisitionBoundaryPercentileConsensusClusterDistance = 18.0f;
+    float adaptiveAcquisitionBoundaryPercentileConsensusMinCenterDistance = 18.0f;
+    int adaptiveAcquisitionBoundaryPercentileConsensusMaxAdded = 8;
+    // Re-anchor only two image-defined cases after final count cleanup: a
+    // center close to the first or last Z slice, and a close XY pair separated
+    // strongly along Z. Normal isolated centers are never moved.
+    bool adaptiveAcquisitionBoundaryRelationalPeakReanchorEnabled = false;
+    float adaptiveAcquisitionBoundaryRelationalPeakRadiusXy = 12.0f;
+    int adaptiveAcquisitionBoundaryRelationalPeakRadiusZSlices = 3;
+    float adaptiveAcquisitionBoundaryRelationalPeakBoundaryMarginSlices = 5.0f;
+    float adaptiveAcquisitionBoundaryRelationalPeakPairMaxXy = 12.0f;
+    float adaptiveAcquisitionBoundaryRelationalPeakPairMinZScaled = 30.0f;
+    float adaptiveAcquisitionBoundaryRelationalPeakPairMaxZScaled = 60.0f;
+    float adaptiveAcquisitionBoundaryRelationalPeakMaxMoveScaled = 20.0f;
+
     // This switch adjusts only CellLumen size rules from the measured bright
     // voxel fraction. It is off by default so every existing YAML keeps the
     // same candidate thresholds and merge distances.
@@ -2236,6 +2330,15 @@ public:
     bool finalZPeakSplitPrioritizeCandidates = false;
     float finalZPeakSplitPriorityMinPeakShiftScaled = 0.0f;
     float finalZPeakSplitPriorityScoreWeight = 0.02f;
+    // A weak satellite beside an unusually strong merged body can represent a
+    // second dim cell. This default-off relation ranks only measured 3D peaks
+    // that stay spatially independent from the strong neighbor.
+    bool finalZPeakSplitContrastNeighborPriorityEnabled = false;
+    bool finalZPeakSplitContrastNeighborRequired = false;
+    float finalZPeakSplitContrastNeighborHighRatio = 3.0f;
+    float finalZPeakSplitContrastNeighborMaxDistance = 70.0f;
+    float finalZPeakSplitContrastNeighborMinPeakDistance = 18.0f;
+    float finalZPeakSplitContrastNeighborPriorityBoost = 100.0f;
     // The normal z-peak split stage runs before later cleanup/collapse. Sparse
     // early frames can also need a tiny add-only split after collapse, where two
     // close z-separated cells may have become one final center. Both switches
@@ -2282,6 +2385,12 @@ public:
     // only the rescued XY center to the positive high-quantile mass on its own
     // slice. This changes localization, never evidence acceptance.
     bool finalZProfileRescuePeakPairRefineXyEnabled = false;
+    // A merged center lies between the two measured peaks. After the pair has
+    // passed all balance and valley checks, this optional step moves the old
+    // center back onto the measured parent peak while the rescue owns the other
+    // peak. False keeps historical add-only behavior exactly unchanged.
+    bool finalZProfileRescuePeakPairReanchorParentEnabled = false;
+    bool finalZProfileRescuePeakPairAddParentCopyEnabled = false;
     bool finalBrightPairMidpointRescueEnabled = false;
     int finalBrightPairMidpointRescueMinCells = -1;
     int finalBrightPairMidpointRescueMaxCells = -1;
@@ -4324,6 +4433,66 @@ public:
         if (node["maxOutputCenterY"]) maxOutputCenterY = node["maxOutputCenterY"].as<float>();
         if (node["minOutputCenterZScaled"]) minOutputCenterZScaled = node["minOutputCenterZScaled"].as<float>();
         if (node["maxOutputCenterZScaled"]) maxOutputCenterZScaled = node["maxOutputCenterZScaled"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryEnabled"]) adaptiveAcquisitionBoundaryEnabled = node["adaptiveAcquisitionBoundaryEnabled"].as<bool>();
+        if (node["adaptiveAcquisitionBoundaryLowQuantile"]) adaptiveAcquisitionBoundaryLowQuantile = node["adaptiveAcquisitionBoundaryLowQuantile"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryThresholdBlend"]) adaptiveAcquisitionBoundaryThresholdBlend = node["adaptiveAcquisitionBoundaryThresholdBlend"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryMinStableRun"]) adaptiveAcquisitionBoundaryMinStableRun = node["adaptiveAcquisitionBoundaryMinStableRun"].as<int>();
+        if (node["adaptiveAcquisitionBoundaryMinDetectedSides"]) adaptiveAcquisitionBoundaryMinDetectedSides = node["adaptiveAcquisitionBoundaryMinDetectedSides"].as<int>();
+        if (node["adaptiveAcquisitionBoundaryInsetSigmaScale"]) adaptiveAcquisitionBoundaryInsetSigmaScale = node["adaptiveAcquisitionBoundaryInsetSigmaScale"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryDisableCountWatershedPreference"]) adaptiveAcquisitionBoundaryDisableCountWatershedPreference = node["adaptiveAcquisitionBoundaryDisableCountWatershedPreference"].as<bool>();
+        if (node["adaptiveAcquisitionBoundaryZProfileAdaptationEnabled"]) adaptiveAcquisitionBoundaryZProfileAdaptationEnabled = node["adaptiveAcquisitionBoundaryZProfileAdaptationEnabled"].as<bool>();
+        if (node["adaptiveAcquisitionBoundaryZProfileDisableBlend"]) adaptiveAcquisitionBoundaryZProfileDisableBlend = node["adaptiveAcquisitionBoundaryZProfileDisableBlend"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryZProfileHalfWindowScaled"]) adaptiveAcquisitionBoundaryZProfileHalfWindowScaled = node["adaptiveAcquisitionBoundaryZProfileHalfWindowScaled"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryZProfileMaxShiftScaled"]) adaptiveAcquisitionBoundaryZProfileMaxShiftScaled = node["adaptiveAcquisitionBoundaryZProfileMaxShiftScaled"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryZProfileMinScoreFraction"]) adaptiveAcquisitionBoundaryZProfileMinScoreFraction = node["adaptiveAcquisitionBoundaryZProfileMinScoreFraction"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryZProfileParentMaxOffsetSlices"]) adaptiveAcquisitionBoundaryZProfileParentMaxOffsetSlices = node["adaptiveAcquisitionBoundaryZProfileParentMaxOffsetSlices"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryZProfileMinValleyProminence"]) adaptiveAcquisitionBoundaryZProfileMinValleyProminence = node["adaptiveAcquisitionBoundaryZProfileMinValleyProminence"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryZProfileReanchorParentEnabled"]) adaptiveAcquisitionBoundaryZProfileReanchorParentEnabled = node["adaptiveAcquisitionBoundaryZProfileReanchorParentEnabled"].as<bool>();
+        if (node["adaptiveAcquisitionBoundaryZProfileAddParentCopyEnabled"]) adaptiveAcquisitionBoundaryZProfileAddParentCopyEnabled = node["adaptiveAcquisitionBoundaryZProfileAddParentCopyEnabled"].as<bool>();
+        if (node["adaptiveAcquisitionBoundaryLowRescueDisableBlend"]) adaptiveAcquisitionBoundaryLowRescueDisableBlend = node["adaptiveAcquisitionBoundaryLowRescueDisableBlend"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryLowRescueMinVoxels"]) adaptiveAcquisitionBoundaryLowRescueMinVoxels = node["adaptiveAcquisitionBoundaryLowRescueMinVoxels"].as<int>();
+        if (node["adaptiveAcquisitionBoundaryLowRescueMinCandidateVoxels"]) adaptiveAcquisitionBoundaryLowRescueMinCandidateVoxels = node["adaptiveAcquisitionBoundaryLowRescueMinCandidateVoxels"].as<int>();
+        if (node["adaptiveAcquisitionBoundaryLowRescueMinTop10MinusShell"]) adaptiveAcquisitionBoundaryLowRescueMinTop10MinusShell = node["adaptiveAcquisitionBoundaryLowRescueMinTop10MinusShell"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryLowRescueMaxAdded"]) adaptiveAcquisitionBoundaryLowRescueMaxAdded = node["adaptiveAcquisitionBoundaryLowRescueMaxAdded"].as<int>();
+        if (node["adaptiveAcquisitionBoundaryLocalPeakSnapEnabled"]) adaptiveAcquisitionBoundaryLocalPeakSnapEnabled = node["adaptiveAcquisitionBoundaryLocalPeakSnapEnabled"].as<bool>();
+        if (node["adaptiveAcquisitionBoundaryLocalPeakSnapRadiusXY"]) adaptiveAcquisitionBoundaryLocalPeakSnapRadiusXY = node["adaptiveAcquisitionBoundaryLocalPeakSnapRadiusXY"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryLocalPeakSnapHalfWindowScaled"]) adaptiveAcquisitionBoundaryLocalPeakSnapHalfWindowScaled = node["adaptiveAcquisitionBoundaryLocalPeakSnapHalfWindowScaled"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryLocalPeakSnapCentroidRadiusXY"]) adaptiveAcquisitionBoundaryLocalPeakSnapCentroidRadiusXY = node["adaptiveAcquisitionBoundaryLocalPeakSnapCentroidRadiusXY"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryLocalPeakSnapCentroidHalfWindowScaled"]) adaptiveAcquisitionBoundaryLocalPeakSnapCentroidHalfWindowScaled = node["adaptiveAcquisitionBoundaryLocalPeakSnapCentroidHalfWindowScaled"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryLocalPeakSnapMinMoveScaled"]) adaptiveAcquisitionBoundaryLocalPeakSnapMinMoveScaled = node["adaptiveAcquisitionBoundaryLocalPeakSnapMinMoveScaled"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryLocalPeakSnapMaxMoveScaled"]) adaptiveAcquisitionBoundaryLocalPeakSnapMaxMoveScaled = node["adaptiveAcquisitionBoundaryLocalPeakSnapMaxMoveScaled"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryFinalZPeakSplitEnabled"]) adaptiveAcquisitionBoundaryFinalZPeakSplitEnabled = node["adaptiveAcquisitionBoundaryFinalZPeakSplitEnabled"].as<bool>();
+        if (node["adaptiveAcquisitionBoundaryLocalRefineTailRoutingEnabled"]) adaptiveAcquisitionBoundaryLocalRefineTailRoutingEnabled = node["adaptiveAcquisitionBoundaryLocalRefineTailRoutingEnabled"].as<bool>();
+        if (node["adaptiveAcquisitionBoundaryLocalRefineLowTailRadius"]) adaptiveAcquisitionBoundaryLocalRefineLowTailRadius = node["adaptiveAcquisitionBoundaryLocalRefineLowTailRadius"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryLocalRefineHighTailRadius"]) adaptiveAcquisitionBoundaryLocalRefineHighTailRadius = node["adaptiveAcquisitionBoundaryLocalRefineHighTailRadius"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryCenterDensityRoutingEnabled"]) adaptiveAcquisitionBoundaryCenterDensityRoutingEnabled = node["adaptiveAcquisitionBoundaryCenterDensityRoutingEnabled"].as<bool>();
+        if (node["adaptiveAcquisitionBoundaryCenterDensityLowPerMegapixel"]) adaptiveAcquisitionBoundaryCenterDensityLowPerMegapixel = node["adaptiveAcquisitionBoundaryCenterDensityLowPerMegapixel"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryCenterDensityHighPerMegapixel"]) adaptiveAcquisitionBoundaryCenterDensityHighPerMegapixel = node["adaptiveAcquisitionBoundaryCenterDensityHighPerMegapixel"].as<float>();
+        if (node["adaptiveAcquisitionBoundarySparseZProfileMinValleyProminence"]) adaptiveAcquisitionBoundarySparseZProfileMinValleyProminence = node["adaptiveAcquisitionBoundarySparseZProfileMinValleyProminence"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryDenseZProfileMinValleyProminence"]) adaptiveAcquisitionBoundaryDenseZProfileMinValleyProminence = node["adaptiveAcquisitionBoundaryDenseZProfileMinValleyProminence"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryLateZProfileParentCopyEnabled"]) adaptiveAcquisitionBoundaryLateZProfileParentCopyEnabled = node["adaptiveAcquisitionBoundaryLateZProfileParentCopyEnabled"].as<bool>();
+        if (node["adaptiveAcquisitionBoundaryLateZProfileMinValleyProminence"]) adaptiveAcquisitionBoundaryLateZProfileMinValleyProminence = node["adaptiveAcquisitionBoundaryLateZProfileMinValleyProminence"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryFinalImageShapeOutputVoxelZScale"]) adaptiveAcquisitionBoundaryFinalImageShapeOutputVoxelZScale = node["adaptiveAcquisitionBoundaryFinalImageShapeOutputVoxelZScale"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryFinalMutualDuplicateOutputVoxelZScale"]) adaptiveAcquisitionBoundaryFinalMutualDuplicateOutputVoxelZScale = node["adaptiveAcquisitionBoundaryFinalMutualDuplicateOutputVoxelZScale"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryShapeSupportAdaptationEnabled"]) adaptiveAcquisitionBoundaryShapeSupportAdaptationEnabled = node["adaptiveAcquisitionBoundaryShapeSupportAdaptationEnabled"].as<bool>();
+        if (node["adaptiveAcquisitionBoundaryShapeSupportMaskRadiusScale"]) adaptiveAcquisitionBoundaryShapeSupportMaskRadiusScale = node["adaptiveAcquisitionBoundaryShapeSupportMaskRadiusScale"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryShapeSupportMaxRadiusRatio"]) adaptiveAcquisitionBoundaryShapeSupportMaxRadiusRatio = node["adaptiveAcquisitionBoundaryShapeSupportMaxRadiusRatio"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryShapeSupportRelativeSeedContrastFraction"]) adaptiveAcquisitionBoundaryShapeSupportRelativeSeedContrastFraction = node["adaptiveAcquisitionBoundaryShapeSupportRelativeSeedContrastFraction"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryShapeSupportMaxApertureRetries"]) adaptiveAcquisitionBoundaryShapeSupportMaxApertureRetries = node["adaptiveAcquisitionBoundaryShapeSupportMaxApertureRetries"].as<int>();
+        if (node["adaptiveAcquisitionBoundaryMinOutputCenterZScaled"]) adaptiveAcquisitionBoundaryMinOutputCenterZScaled = node["adaptiveAcquisitionBoundaryMinOutputCenterZScaled"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryPercentileConsensusRescueEnabled"]) adaptiveAcquisitionBoundaryPercentileConsensusRescueEnabled = node["adaptiveAcquisitionBoundaryPercentileConsensusRescueEnabled"].as<bool>();
+        if (node["adaptiveAcquisitionBoundaryPercentileConsensusMinSupport"]) adaptiveAcquisitionBoundaryPercentileConsensusMinSupport = node["adaptiveAcquisitionBoundaryPercentileConsensusMinSupport"].as<int>();
+        if (node["adaptiveAcquisitionBoundaryPercentileConsensusClusterDistance"]) adaptiveAcquisitionBoundaryPercentileConsensusClusterDistance = node["adaptiveAcquisitionBoundaryPercentileConsensusClusterDistance"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryPercentileConsensusMinCenterDistance"]) adaptiveAcquisitionBoundaryPercentileConsensusMinCenterDistance = node["adaptiveAcquisitionBoundaryPercentileConsensusMinCenterDistance"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryPercentileConsensusMaxAdded"]) adaptiveAcquisitionBoundaryPercentileConsensusMaxAdded = node["adaptiveAcquisitionBoundaryPercentileConsensusMaxAdded"].as<int>();
+        if (node["adaptiveAcquisitionBoundaryRelationalPeakReanchorEnabled"]) adaptiveAcquisitionBoundaryRelationalPeakReanchorEnabled = node["adaptiveAcquisitionBoundaryRelationalPeakReanchorEnabled"].as<bool>();
+        if (node["adaptiveAcquisitionBoundaryRelationalPeakRadiusXy"]) adaptiveAcquisitionBoundaryRelationalPeakRadiusXy = node["adaptiveAcquisitionBoundaryRelationalPeakRadiusXy"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryRelationalPeakRadiusZSlices"]) adaptiveAcquisitionBoundaryRelationalPeakRadiusZSlices = node["adaptiveAcquisitionBoundaryRelationalPeakRadiusZSlices"].as<int>();
+        if (node["adaptiveAcquisitionBoundaryRelationalPeakBoundaryMarginSlices"]) adaptiveAcquisitionBoundaryRelationalPeakBoundaryMarginSlices = node["adaptiveAcquisitionBoundaryRelationalPeakBoundaryMarginSlices"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryRelationalPeakPairMaxXy"]) adaptiveAcquisitionBoundaryRelationalPeakPairMaxXy = node["adaptiveAcquisitionBoundaryRelationalPeakPairMaxXy"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryRelationalPeakPairMinZScaled"]) adaptiveAcquisitionBoundaryRelationalPeakPairMinZScaled = node["adaptiveAcquisitionBoundaryRelationalPeakPairMinZScaled"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryRelationalPeakPairMaxZScaled"]) adaptiveAcquisitionBoundaryRelationalPeakPairMaxZScaled = node["adaptiveAcquisitionBoundaryRelationalPeakPairMaxZScaled"].as<float>();
+        if (node["adaptiveAcquisitionBoundaryRelationalPeakMaxMoveScaled"]) adaptiveAcquisitionBoundaryRelationalPeakMaxMoveScaled = node["adaptiveAcquisitionBoundaryRelationalPeakMaxMoveScaled"].as<float>();
         if (node["signalDensityAdaptationEnabled"]) signalDensityAdaptationEnabled = node["signalDensityAdaptationEnabled"].as<bool>();
         if (node["signalDensityIntensityThreshold"]) signalDensityIntensityThreshold = node["signalDensityIntensityThreshold"].as<float>();
         if (node["signalDensityLowFraction"]) signalDensityLowFraction = node["signalDensityLowFraction"].as<float>();
@@ -4676,6 +4845,12 @@ public:
         if (node["finalZPeakSplitPrioritizeCandidates"]) finalZPeakSplitPrioritizeCandidates = node["finalZPeakSplitPrioritizeCandidates"].as<bool>();
         if (node["finalZPeakSplitPriorityMinPeakShiftScaled"]) finalZPeakSplitPriorityMinPeakShiftScaled = node["finalZPeakSplitPriorityMinPeakShiftScaled"].as<float>();
         if (node["finalZPeakSplitPriorityScoreWeight"]) finalZPeakSplitPriorityScoreWeight = node["finalZPeakSplitPriorityScoreWeight"].as<float>();
+        if (node["finalZPeakSplitContrastNeighborPriorityEnabled"]) finalZPeakSplitContrastNeighborPriorityEnabled = node["finalZPeakSplitContrastNeighborPriorityEnabled"].as<bool>();
+        if (node["finalZPeakSplitContrastNeighborRequired"]) finalZPeakSplitContrastNeighborRequired = node["finalZPeakSplitContrastNeighborRequired"].as<bool>();
+        if (node["finalZPeakSplitContrastNeighborHighRatio"]) finalZPeakSplitContrastNeighborHighRatio = node["finalZPeakSplitContrastNeighborHighRatio"].as<float>();
+        if (node["finalZPeakSplitContrastNeighborMaxDistance"]) finalZPeakSplitContrastNeighborMaxDistance = node["finalZPeakSplitContrastNeighborMaxDistance"].as<float>();
+        if (node["finalZPeakSplitContrastNeighborMinPeakDistance"]) finalZPeakSplitContrastNeighborMinPeakDistance = node["finalZPeakSplitContrastNeighborMinPeakDistance"].as<float>();
+        if (node["finalZPeakSplitContrastNeighborPriorityBoost"]) finalZPeakSplitContrastNeighborPriorityBoost = node["finalZPeakSplitContrastNeighborPriorityBoost"].as<float>();
         if (node["finalZPeakSplitBeforeCollapseEnabled"]) finalZPeakSplitBeforeCollapseEnabled = node["finalZPeakSplitBeforeCollapseEnabled"].as<bool>();
         if (node["finalPostCollapseZPeakSplitEnabled"]) finalPostCollapseZPeakSplitEnabled = node["finalPostCollapseZPeakSplitEnabled"].as<bool>();
         if (node["finalZProfileRescueAddEnabled"]) finalZProfileRescueAddEnabled = node["finalZProfileRescueAddEnabled"].as<bool>();
@@ -4703,6 +4878,8 @@ public:
         if (node["finalZProfileRescuePeakPairMinPeakBalance"]) finalZProfileRescuePeakPairMinPeakBalance = node["finalZProfileRescuePeakPairMinPeakBalance"].as<float>();
         if (node["finalZProfileRescuePeakPairMinValleyProminence"]) finalZProfileRescuePeakPairMinValleyProminence = node["finalZProfileRescuePeakPairMinValleyProminence"].as<float>();
         if (node["finalZProfileRescuePeakPairRefineXyEnabled"]) finalZProfileRescuePeakPairRefineXyEnabled = node["finalZProfileRescuePeakPairRefineXyEnabled"].as<bool>();
+        if (node["finalZProfileRescuePeakPairReanchorParentEnabled"]) finalZProfileRescuePeakPairReanchorParentEnabled = node["finalZProfileRescuePeakPairReanchorParentEnabled"].as<bool>();
+        if (node["finalZProfileRescuePeakPairAddParentCopyEnabled"]) finalZProfileRescuePeakPairAddParentCopyEnabled = node["finalZProfileRescuePeakPairAddParentCopyEnabled"].as<bool>();
         if (node["finalBrightPairMidpointRescueEnabled"]) finalBrightPairMidpointRescueEnabled = node["finalBrightPairMidpointRescueEnabled"].as<bool>();
         if (node["finalBrightPairMidpointRescueMinCells"]) finalBrightPairMidpointRescueMinCells = node["finalBrightPairMidpointRescueMinCells"].as<int>();
         if (node["finalBrightPairMidpointRescueMaxCells"]) finalBrightPairMidpointRescueMaxCells = node["finalBrightPairMidpointRescueMaxCells"].as<int>();
@@ -6135,6 +6312,12 @@ public:
         std::cout << "finalZPeakSplitPrioritizeCandidates: " << finalZPeakSplitPrioritizeCandidates << '\n';
         std::cout << "finalZPeakSplitPriorityMinPeakShiftScaled: " << finalZPeakSplitPriorityMinPeakShiftScaled << '\n';
         std::cout << "finalZPeakSplitPriorityScoreWeight: " << finalZPeakSplitPriorityScoreWeight << '\n';
+        std::cout << "finalZPeakSplitContrastNeighborPriorityEnabled: " << finalZPeakSplitContrastNeighborPriorityEnabled << '\n';
+        std::cout << "finalZPeakSplitContrastNeighborRequired: " << finalZPeakSplitContrastNeighborRequired << '\n';
+        std::cout << "finalZPeakSplitContrastNeighborHighRatio: " << finalZPeakSplitContrastNeighborHighRatio << '\n';
+        std::cout << "finalZPeakSplitContrastNeighborMaxDistance: " << finalZPeakSplitContrastNeighborMaxDistance << '\n';
+        std::cout << "finalZPeakSplitContrastNeighborMinPeakDistance: " << finalZPeakSplitContrastNeighborMinPeakDistance << '\n';
+        std::cout << "finalZPeakSplitContrastNeighborPriorityBoost: " << finalZPeakSplitContrastNeighborPriorityBoost << '\n';
         std::cout << "finalZPeakSplitBeforeCollapseEnabled: " << finalZPeakSplitBeforeCollapseEnabled << '\n';
         std::cout << "finalPostCollapseZPeakSplitEnabled: " << finalPostCollapseZPeakSplitEnabled << '\n';
         std::cout << "finalZProfileRescueAddEnabled: " << finalZProfileRescueAddEnabled << '\n';
@@ -6154,6 +6337,8 @@ public:
         std::cout << "finalZProfileRescuePeakPairMinPeakBalance: " << finalZProfileRescuePeakPairMinPeakBalance << '\n';
         std::cout << "finalZProfileRescuePeakPairMinValleyProminence: " << finalZProfileRescuePeakPairMinValleyProminence << '\n';
         std::cout << "finalZProfileRescuePeakPairRefineXyEnabled: " << finalZProfileRescuePeakPairRefineXyEnabled << '\n';
+        std::cout << "finalZProfileRescuePeakPairReanchorParentEnabled: " << finalZProfileRescuePeakPairReanchorParentEnabled << '\n';
+        std::cout << "finalZProfileRescuePeakPairAddParentCopyEnabled: " << finalZProfileRescuePeakPairAddParentCopyEnabled << '\n';
         std::cout << "finalBrightPairMidpointRescueEnabled: " << finalBrightPairMidpointRescueEnabled << '\n';
         std::cout << "finalBrightPairMidpointRescueMinCells: " << finalBrightPairMidpointRescueMinCells << '\n';
         std::cout << "finalBrightPairMidpointRescueMaxCells: " << finalBrightPairMidpointRescueMaxCells << '\n';
@@ -6318,6 +6503,53 @@ public:
         std::cout << "maxOutputCenterX: " << maxOutputCenterX << '\n';
         std::cout << "minOutputCenterY: " << minOutputCenterY << '\n';
         std::cout << "maxOutputCenterY: " << maxOutputCenterY << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryEnabled: " << adaptiveAcquisitionBoundaryEnabled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLowQuantile: " << adaptiveAcquisitionBoundaryLowQuantile << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryThresholdBlend: " << adaptiveAcquisitionBoundaryThresholdBlend << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryMinStableRun: " << adaptiveAcquisitionBoundaryMinStableRun << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryMinDetectedSides: " << adaptiveAcquisitionBoundaryMinDetectedSides << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryInsetSigmaScale: " << adaptiveAcquisitionBoundaryInsetSigmaScale << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryDisableCountWatershedPreference: " << adaptiveAcquisitionBoundaryDisableCountWatershedPreference << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryZProfileAdaptationEnabled: " << adaptiveAcquisitionBoundaryZProfileAdaptationEnabled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryZProfileDisableBlend: " << adaptiveAcquisitionBoundaryZProfileDisableBlend << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryZProfileHalfWindowScaled: " << adaptiveAcquisitionBoundaryZProfileHalfWindowScaled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryZProfileMaxShiftScaled: " << adaptiveAcquisitionBoundaryZProfileMaxShiftScaled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryZProfileMinScoreFraction: " << adaptiveAcquisitionBoundaryZProfileMinScoreFraction << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryZProfileParentMaxOffsetSlices: " << adaptiveAcquisitionBoundaryZProfileParentMaxOffsetSlices << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryZProfileMinValleyProminence: " << adaptiveAcquisitionBoundaryZProfileMinValleyProminence << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryZProfileReanchorParentEnabled: " << adaptiveAcquisitionBoundaryZProfileReanchorParentEnabled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryZProfileAddParentCopyEnabled: " << adaptiveAcquisitionBoundaryZProfileAddParentCopyEnabled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLowRescueDisableBlend: " << adaptiveAcquisitionBoundaryLowRescueDisableBlend << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLowRescueMinVoxels: " << adaptiveAcquisitionBoundaryLowRescueMinVoxels << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLowRescueMinCandidateVoxels: " << adaptiveAcquisitionBoundaryLowRescueMinCandidateVoxels << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLowRescueMinTop10MinusShell: " << adaptiveAcquisitionBoundaryLowRescueMinTop10MinusShell << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLowRescueMaxAdded: " << adaptiveAcquisitionBoundaryLowRescueMaxAdded << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLocalPeakSnapEnabled: " << adaptiveAcquisitionBoundaryLocalPeakSnapEnabled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLocalPeakSnapRadiusXY: " << adaptiveAcquisitionBoundaryLocalPeakSnapRadiusXY << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLocalPeakSnapHalfWindowScaled: " << adaptiveAcquisitionBoundaryLocalPeakSnapHalfWindowScaled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLocalPeakSnapCentroidRadiusXY: " << adaptiveAcquisitionBoundaryLocalPeakSnapCentroidRadiusXY << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLocalPeakSnapCentroidHalfWindowScaled: " << adaptiveAcquisitionBoundaryLocalPeakSnapCentroidHalfWindowScaled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLocalPeakSnapMinMoveScaled: " << adaptiveAcquisitionBoundaryLocalPeakSnapMinMoveScaled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLocalPeakSnapMaxMoveScaled: " << adaptiveAcquisitionBoundaryLocalPeakSnapMaxMoveScaled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryFinalZPeakSplitEnabled: " << adaptiveAcquisitionBoundaryFinalZPeakSplitEnabled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLocalRefineTailRoutingEnabled: " << adaptiveAcquisitionBoundaryLocalRefineTailRoutingEnabled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLocalRefineLowTailRadius: " << adaptiveAcquisitionBoundaryLocalRefineLowTailRadius << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLocalRefineHighTailRadius: " << adaptiveAcquisitionBoundaryLocalRefineHighTailRadius << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryCenterDensityRoutingEnabled: " << adaptiveAcquisitionBoundaryCenterDensityRoutingEnabled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryCenterDensityLowPerMegapixel: " << adaptiveAcquisitionBoundaryCenterDensityLowPerMegapixel << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryCenterDensityHighPerMegapixel: " << adaptiveAcquisitionBoundaryCenterDensityHighPerMegapixel << '\n';
+        std::cout << "adaptiveAcquisitionBoundarySparseZProfileMinValleyProminence: " << adaptiveAcquisitionBoundarySparseZProfileMinValleyProminence << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryDenseZProfileMinValleyProminence: " << adaptiveAcquisitionBoundaryDenseZProfileMinValleyProminence << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLateZProfileParentCopyEnabled: " << adaptiveAcquisitionBoundaryLateZProfileParentCopyEnabled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryLateZProfileMinValleyProminence: " << adaptiveAcquisitionBoundaryLateZProfileMinValleyProminence << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryFinalImageShapeOutputVoxelZScale: " << adaptiveAcquisitionBoundaryFinalImageShapeOutputVoxelZScale << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryFinalMutualDuplicateOutputVoxelZScale: " << adaptiveAcquisitionBoundaryFinalMutualDuplicateOutputVoxelZScale << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryShapeSupportAdaptationEnabled: " << adaptiveAcquisitionBoundaryShapeSupportAdaptationEnabled << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryShapeSupportMaskRadiusScale: " << adaptiveAcquisitionBoundaryShapeSupportMaskRadiusScale << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryShapeSupportMaxRadiusRatio: " << adaptiveAcquisitionBoundaryShapeSupportMaxRadiusRatio << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryShapeSupportRelativeSeedContrastFraction: " << adaptiveAcquisitionBoundaryShapeSupportRelativeSeedContrastFraction << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryShapeSupportMaxApertureRetries: " << adaptiveAcquisitionBoundaryShapeSupportMaxApertureRetries << '\n';
+        std::cout << "adaptiveAcquisitionBoundaryMinOutputCenterZScaled: " << adaptiveAcquisitionBoundaryMinOutputCenterZScaled << '\n';
         std::cout << "signalDensityAdaptationEnabled: " << signalDensityAdaptationEnabled << '\n';
         std::cout << "signalDensityIntensityThreshold: " << signalDensityIntensityThreshold << '\n';
         std::cout << "signalDensityLowFraction: " << signalDensityLowFraction << '\n';
