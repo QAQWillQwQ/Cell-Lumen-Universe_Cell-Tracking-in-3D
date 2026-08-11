@@ -4,6 +4,42 @@ Organization date: 2026-07-30
 
 Latest documentation update: 2026-08-03
 
+## August 9 active archive update
+
+The archive now contains 378 YAML files. The 97 numbered configs added after the
+August 3 snapshot cover Pos7/8, unified Pos5 work, and original low-quality
+data. Their original YAML filenames and every `vNNN` identifier remain
+unchanged.
+
+Three flattened milestone YAML files that previously lived beside the active
+ComprehensiveBest entry were moved into `01_best_history`. Their filenames and
+bytes are unchanged, bringing that category from 8 to 11 files.
+
+Compatibility symlinks remain under `../Pos1` for those three historical entry
+names. Existing Pos7/8 and unified overlay configs still resolve their original
+`base_config` paths. A full Pavac YAML path audit after organization found 0
+broken base-config edges.
+
+Four category folders received shorter purpose names:
+
+| Previous folder | Current folder |
+| --- | --- |
+| `08_pos7_pos8` | `08_pos7&8` |
+| `09_unified` | `09_unified&pos5` |
+| `10_original_low_quality` | `10_original_lowQ` |
+| `ShapeAudit_20260801` | `11_shape` |
+
+No YAML algorithm value changed. All filename-only `base_config` links stay
+inside their category and remain valid. Documentation and indexes were updated
+to the new folder names.
+
+`ACTIVE_YAML_OUTPUT_MANIFEST.csv` now provides exact config-to-output evidence
+for active branches. A row is mapped only when the output `run.log` records the
+exact YAML basename. Result fields remain empty unless a separate validation
+record proves them. Original low-quality runs that existed only in temporary
+directories remain `unmapped`; their paths and result counts were not recreated
+from memory.
+
 ## August 3 unified archive update
 
 The Pos0 center history, Pos1 center history, and August 1 shape audit are now collected under this one directory. The archive contains 278 YAML files:
@@ -17,7 +53,7 @@ The Pos0 center history, Pos1 center history, and August 1 shape audit are now c
 - 40 Pos0 center configs
 - 21 shape configs
 
-The old Pos0 `07_f107_tests` folder became `07_pos0_center`. The shape audit remains `ShapeAudit_20260801`. Original version identifiers were preserved.
+The old Pos0 `07_f107_tests` folder became `07_pos0_center`. The shape audit remains `11_shape`. Original version identifiers were preserved.
 
 Milestones with reliable actual outputs received a `🟣` filename prefix. The selected current best received `⚜️`. Corresponding output directories on the external drive received the same marker. `MILESTONE_INDEX.md` is the authoritative exact YAML to output mapping; uncertain historical runs remain unmarked.
 

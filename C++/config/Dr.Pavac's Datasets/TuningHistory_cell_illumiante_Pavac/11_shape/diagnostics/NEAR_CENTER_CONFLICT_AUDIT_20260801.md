@@ -98,5 +98,5 @@ Merging the lower support cell 023 would make M003 missing under the current met
 
 ## Artifacts
 
-- Full 70 pair CSV: `/Users/wangyiding/CellUniverse/C++/config/Dr.Pavac's Datasets/ShapeAudit_20260801/diagnostics/NEAR_CENTER_CONFLICT_AUDIT_F149_V015_20260801.csv`
-- Focused f86 pair CSV: `/Users/wangyiding/CellUniverse/C++/config/Dr.Pavac's Datasets/ShapeAudit_20260801/diagnostics/NEAR_CENTER_CONFLICT_F86_V007_PAIR_20260801.csv`
+- Full 70 pair CSV: `/Users/wangyiding/CellUniverse/C++/config/Dr.Pavac's Datasets/11_shape/diagnostics/NEAR_CENTER_CONFLICT_AUDIT_F149_V015_20260801.csv`
+- Focused f86 pair CSV: `/Users/wangyiding/CellUniverse/C++/config/Dr.Pavac's Datasets/11_shape/diagnostics/NEAR_CENTER_CONFLICT_F86_V007_PAIR_20260801.csv`

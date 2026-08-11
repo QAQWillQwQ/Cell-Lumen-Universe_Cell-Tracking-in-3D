@@ -1,12 +1,23 @@
 # Pavac Cell Lumen 里程碑索引
 
-更新日期：2026-08-04
+更新日期：2026-08-09
 
 本文件只标记有可靠实验输出或明确历史价值的参数。`⚜️` 表示当前最佳，`🟣` 表示曾经跨过关键门槛的历史里程碑。没有可靠运行记录的历史 YAML 不根据文件名猜测结果。
 
 外置硬盘输出根目录：
 
 `/Volumes/T9/🦠Cell Universe/🟣Output/⚡️CellLumen_AllRun🧪/❇️Pavac_Dataset`
+
+## 2026-08-09 活动阶段证据入口
+
+- `VERIFIED_ACTIVE_RESULTS.csv` 只收录已有验证文件证明的结果。
+- `ACTIVE_YAML_OUTPUT_MANIFEST.csv` 记录新阶段 YAML 与 `run.log` 的精确对应。
+- `ACTIVE_YAML_COVERAGE.md` 列出没有持久化输出证据的 YAML。
+- `00_verified_links` 提供带 `GT/Miss/Extra` 的只读别名，原始 YAML 文件名与版本号不变。
+
+当前 original 低质量交付 YAML 是
+`../Original_LowQuiality_Dataset/Cell_illuminate_yaml/🟣LowQualityTailRoute_08082026.1822.yaml`。
+挂载输出中尚未找到它的精确 `run.log + initial.csv + validation` 组合，因此本索引不根据对话记忆填写中心数字。它保持 `unmapped`，等待持久化证据补齐。
 
 ## ⚜️ 2026-08-04 当前最佳
 
@@ -17,7 +28,7 @@
 | Pos0、Pos1 | `../Pos1/⚜️CellLuminate_DensityValleySupport_08012026.2254.yaml` | `841a1a4dcd80060f61ecd78049695722b92e812bc161b18db00d911977400f08` | 21 帧，854/854，0 missing，92 unmatched；当前二进制输出与 v019 冻结 CSV 21/21 byte-identical |
 | Pos7 | `../Pos7/⚜️CellLuminate_GeneralizedRecallShape_08042026.0147.yaml` | `fba1d72f372d15adc300061092572f6fe84cd11f606302d068f1fe8994e9f576` | 4 帧，56/56，0 missing，5 unmatched |
 | Pos8 | `../Pos8/⚜️CellLuminate_GeneralizedRecallShape_08042026.0147.yaml` | `b92da3d22b6a50b168558356e44640cf36bb1d9f681e2ab200826aed040b9fc3` | 5 帧，214/214，0 missing，8 unmatched |
-| 倾斜长椭球审核 | `ShapeAudit_20260801/PAVAC_v037_shape_stable_support_v021_long_axis_first_20260803.yaml` | `3bbc2dcff6cb4141d6d71fbdcf5f4bc0a6cebfe3babb01ca5fb2fa98bb7d9597` | Pos7 f33：25 个细胞中 21 个非零旋转；15/15 个显著长椭球长轴通过独立像素审核 |
+| 倾斜长椭球审核 | `11_shape/PAVAC_v037_shape_stable_support_v021_long_axis_first_20260803.yaml` | `3bbc2dcff6cb4141d6d71fbdcf5f4bc0a6cebfe3babb01ca5fb2fa98bb7d9597` | Pos7 f33：25 个细胞中 21 个非零旋转；15/15 个显著长椭球长轴通过独立像素审核 |
 
 合并中心结果：30 个当前 GT 帧、1,124 个 GT 中心、1,124 matched、0 missing、105 unmatched detections。去除明确未完成的 Pos1 frame 149 后为 29 帧、849/849、0 missing、43 unmatched。匹配规则为一对一、18 scaled pixel、Z scale 4、dense fraction 0，并使用最大匹配数内的最小总距离配对。
 
@@ -83,11 +94,11 @@ Pos7/Pos8 入口都只继承冻结的 Pos1 独立参数，并在自己的文件�
 | frame 149 召回 | `01_best_history/🟣POS1_best_20260729.2224.yaml` | `Pos1_output/🟣20260729_frame149_final_best_2224_GT275_Miss0_Extra62` | frame 149 在 18 像素规则下首次达到 275/275，0 missing；GT 明确未完成，62 unmatched 不等于 62 个已证实假阳性。 |
 | 全局中心基础 | `01_best_history/🟣POS1_best_20260730.2113.yaml` | `Pos1_output/🟣20260730_v135_deep_overlap_peak_guard_regression_GT594_Miss0_Extra90` 与 `Pos0_output/🟣20260730_v135_deep_overlap_peak_guard_regression_GT82_Miss0_Extra8` | 当时全部 676 个已知 GT 中心零漏检，合计 98 unmatched。 |
 | 连通亮团里程碑 | `01_best_history/🟣POS1_best_20260731.0218.yaml` | `Pos1_output/🟣20260731_final_standalone_v142_regression_GT319_Miss0_Extra7`、`Pos0_output/🟣20260731_final_standalone_v142_regression_GT82_Miss0_Extra3`、`Pos1_output/🟣20260731_final_standalone_v142_f149_GT275_Miss0_Extra62` | 676/676，0 missing，72 unmatched。frame 25 达到 18/18、0 extra。 |
-| 密度拥有谷值 | `01_best_history/🟣CellLuminate_DensityOwnedValley_08012026.2106.yaml` 与 `ShapeAudit_20260801/🟣PAVAC_v037_shape_stable_support_v014_density_owned_valley_directional20_20260801.yaml` | `Regression/🟣20260801_v037_shape_v014_density_owned_valley_all21_GT854_Miss0_Extra124` | GT 扩展到 21 帧、854 个中心后仍保持零漏检；unmatched 从 v011 的 169 降到 124。 |
+| 密度拥有谷值 | `01_best_history/🟣CellLuminate_DensityOwnedValley_08012026.2106.yaml` 与 `11_shape/🟣PAVAC_v037_shape_stable_support_v014_density_owned_valley_directional20_20260801.yaml` | `Regression/🟣20260801_v037_shape_v014_density_owned_valley_all21_GT854_Miss0_Extra124` | GT 扩展到 21 帧、854 个中心后仍保持零漏检；unmatched 从 v011 的 169 降到 124。 |
 | Pos0 自适应中心基础 | `07_pos0_center/center_stage_sweep_20260731/🟣POS0_v037_center_density055_to150_zero_miss_20260801.yaml` | `Diagnostics/🟣20260801_v037_density055_to150_zero_miss` | 通过图像密度自动调节候选召回和中心移动范围，成为后续 21 帧统一参数的中心基础。 |
-| 稳定连通支撑形体 | `ShapeAudit_20260801/🟣PAVAC_v037_shape_stable_support_v011_wide_midpoint_directional20_20260801.yaml` | `Regression/🟣20260801_v037_shape_v011_wide_midpoint_directional20_all21_GT854_Miss0_Extra169` | 第一套完整 21 帧、零漏检且启用稳定三维支撑形体的回归。 |
-| 分离证据传递 | `ShapeAudit_20260801/🟣PAVAC_v037_shape_stable_support_v018_density_owned_valley_mutual_separation_transfer_20260801.yaml` | `Regression/🟣20260801_v037_shape_v018_mutual_separation_transfer_all21_GT854_Miss0_Extra97` | 保持 854/854 的同时，把 unmatched 从 124 进一步降到 97。 |
-| 最佳参数链 | `ShapeAudit_20260801/🟣PAVAC_v037_shape_stable_support_v019_density_owned_valley_mutual_density_transfer_20260801.yaml` | 与上面的 `⚜️` 完整输出相同 | 将拥有谷值证据限制到足够密集的图像区域，得到当时 0 missing、92 unmatched 的最好平衡；当前仍是 Pos0/Pos1 冻结基线。 |
+| 稳定连通支撑形体 | `11_shape/🟣PAVAC_v037_shape_stable_support_v011_wide_midpoint_directional20_20260801.yaml` | `Regression/🟣20260801_v037_shape_v011_wide_midpoint_directional20_all21_GT854_Miss0_Extra169` | 第一套完整 21 帧、零漏检且启用稳定三维支撑形体的回归。 |
+| 分离证据传递 | `11_shape/🟣PAVAC_v037_shape_stable_support_v018_density_owned_valley_mutual_separation_transfer_20260801.yaml` | `Regression/🟣20260801_v037_shape_v018_mutual_separation_transfer_all21_GT854_Miss0_Extra97` | 保持 854/854 的同时，把 unmatched 从 124 进一步降到 97。 |
+| 最佳参数链 | `11_shape/🟣PAVAC_v037_shape_stable_support_v019_density_owned_valley_mutual_density_transfer_20260801.yaml` | 与上面的 `⚜️` 完整输出相同 | 将拥有谷值证据限制到足够密集的图像区域，得到当时 0 missing、92 unmatched 的最好平衡；当前仍是 Pos0/Pos1 冻结基线。 |
 
 ## 没有被提升为里程碑的实验
 
