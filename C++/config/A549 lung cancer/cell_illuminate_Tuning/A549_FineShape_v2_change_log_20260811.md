@@ -111,3 +111,63 @@ Frozen V1 regression after the V2 implementation:
 - A real GUI launch cannot be automated inside the restricted Codex process because macOS pasteboard and display services are denied there. The signed bundle is ready for a normal user-session launch and manual A549 review.
 
 The V2 result remains marked as a human-review candidate because the dataset has no complete ground truth for every weak protrusion.
+
+## Center-only V4 failure audit
+
+V4 was kept as a separate experiment and was not allowed to replace V1, V2,
+or V3. Human review of frames 3 and 6 showed that removing the automatic body
+bound made both axial caps and exterior noise substantially worse.
+
+- Frame 3 V4 evidence body contained 71,170 voxels, while the strict protrusion
+  stage added only 7 voxels. The first and last retained body slices still held
+  3,517 and 2,979 pixels before the next slice changed directly to zero.
+- Frame 6 V4 evidence body contained 69,366 voxels, while the strict protrusion
+  stage added zero voxels. Its terminal slices still held 3,695 and 3,620 pixels
+  before the next slice changed directly to zero.
+- The low-threshold slice method used a five-by-five closing operation, filled
+  the complete outer contour, accepted only 12 percent propagated overlap, and
+  allowed a 0.15 through 4.0 adjacent-slice area ratio. A thin noise bridge could
+  therefore make a large dark region part of the filled body.
+- The axial score was `sum(contrast) / sqrt(area)`, which is also
+  `mean(contrast) * sqrt(area)`. It rewarded a sufficiently large contour even
+  when its actual supported-pixel density was low.
+- Four-times linear Z interpolation only sampled the incorrect binary cutoff
+  more densely. It could not infer a curved cap after a large terminal slice
+  was changed directly to zero.
+
+V4 remains available only to reproduce this experiment. It is not a best
+result and must not be selected as the default A549 method.
+
+## Shrinkable ellipsoid V5
+
+Files:
+
+- `tools/prototype_a549_fine_shape_soft_bound_v5.py`
+- `A549_cell_illuminate_FineShape_ShrinkableEllipsoid_v5_20260811.yaml`
+
+V5 implements the corrected relationship requested after the V4 visual audit:
+
+1. The V4 TIFF contour is retained as an auditable irregular evidence proposal.
+2. The per-frame automatic Cell Lumen ellipsoid is reconstructed from the TIFF
+   detection CSV, never from the manual initial CSV or a fixed A549 radius.
+3. The main body is `evidence body INTERSECT automatic ellipsoid upper bound`.
+   It can therefore retreat into real inward concavities, while main-body noise
+   cannot grow beyond the automatic bound.
+4. Physical V2 geodesic protrusion growth is restarted from the clipped body.
+   Only this independently validated protrusion field may extend beyond the
+   upper bound.
+5. Separate evidence, upper-bound, clipped-body, protrusion, and union TIFFs are
+   written so future reviews can inspect every decision.
+
+Frame 3 first V5 run:
+
+- Irregular evidence proposal: 71,170 voxels.
+- Automatic ellipsoid upper bound: 60,128 voxels.
+- Clipped irregular body: 49,930 voxels, with zero body voxels outside the
+  upper bound.
+- V2 validated protrusions: 14,803 voxels.
+- Final union: 64,733 voxels.
+
+The new switches are false by default in code. Only the standalone V5 YAML sets
+`fineTopologyShrinkableEllipsoidEnabled: true` and uses a relative automatic
+upper-bound scale of 1.0. V1 through V4 files remain unchanged.
