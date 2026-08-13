@@ -27,6 +27,11 @@ import prototype_a549_fine_shape_v2 as core
 import prototype_a549_fine_shape_center_only_v4 as center_only
 
 
+AXIAL_EVIDENCE_GATE_EMPTY_ERROR = (
+    "Center-only axial evidence gate rejected every body slice"
+)
+
+
 @dataclass(frozen=True)
 class Candidate:
     source_index: int
@@ -53,6 +58,10 @@ class Proposal:
     body: np.ndarray
     union: np.ndarray
     score: np.ndarray
+    candidate_axial_seed_fallback_used: bool
+    candidate_axial_seed_normal_fraction: float
+    candidate_axial_seed_fallback_fraction: float
+    candidate_axial_seed_applied_fraction: float
     error: str = ""
 
 
@@ -198,6 +207,21 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--center-body-min-area-ratio", type=float, default=0.15)
     parser.add_argument("--center-body-max-area-ratio", type=float, default=4.0)
     parser.add_argument("--center-body-min-axial-evidence-fraction", type=float, default=0.30)
+    parser.add_argument(
+        "--candidate-axial-seed-fallback-enabled",
+        action="store_true",
+        default=False,
+    )
+    parser.add_argument(
+        "--candidate-axial-seed-fallback-fraction",
+        type=float,
+        default=0.20,
+    )
+    parser.add_argument(
+        "--surface-continuous-bound-v3-sidecar-enabled",
+        action="store_true",
+        default=False,
+    )
     parser.add_argument("--upper-bound-scale", type=float, default=1.0)
     parser.add_argument("--multi-instance-enabled", action="store_true", default=False)
     parser.add_argument("--competitive-ownership-enabled", action="store_true", default=False)
@@ -217,6 +241,7 @@ def validate_args(args: argparse.Namespace) -> None:
         raise ValueError("Multi-instance output requires --competitive-ownership-enabled")
     if args.upper_bound_scale <= 0.0 or not np.isfinite(args.upper_bound_scale):
         raise ValueError("upper_bound_scale must be finite and positive")
+    validate_candidate_axial_seed_fallback(args)
     for name in ("reconciliation_min_evidence_iou", "reconciliation_min_evidence_containment"):
         value = float(getattr(args, name))
         if not 0.0 <= value <= 1.0:
@@ -226,6 +251,25 @@ def validate_args(args: argparse.Namespace) -> None:
     ):
         raise ValueError(
             "Reconciliation apply requires --reconciliation-enabled without diagnostic-only"
+        )
+
+
+def validate_candidate_axial_seed_fallback(args: argparse.Namespace) -> None:
+    """Validate the opt-in retry without changing the default-off path."""
+
+    if not args.candidate_axial_seed_fallback_enabled:
+        return
+    normal_fraction = float(args.center_body_min_axial_evidence_fraction)
+    fallback_fraction = float(args.candidate_axial_seed_fallback_fraction)
+    if (
+        not np.isfinite(fallback_fraction)
+        or fallback_fraction < 0.0
+        or fallback_fraction >= normal_fraction
+    ):
+        raise ValueError(
+            "candidate_axial_seed_fallback_fraction must be finite and in "
+            "[0, center_body_min_axial_evidence_fraction); 0.20 is the "
+            "recommended Pavac late-frame starting value"
         )
 
 
@@ -333,23 +377,18 @@ def build_proposal(
     candidate: Candidate,
     args: argparse.Namespace,
 ) -> Proposal:
-    evidence_global, _axial_evidence, _metrics = center_only.center_only_body(
+    (
+        evidence_global,
+        _axial_evidence,
+        _metrics,
+        fallback_used,
+        applied_axial_fraction,
+    ) = center_only_body_with_candidate_axial_seed_fallback(
         contrast,
         low,
         high,
-        center_x=candidate.x,
-        center_y=candidate.y,
-        center_z=candidate.z,
-        close_radius=args.center_body_close_radius_pixels,
-        min_slice_area=args.center_body_min_slice_area,
-        seed_tolerance=args.center_body_seed_tolerance_pixels,
-        propagation_dilation=args.center_body_propagation_dilation_pixels,
-        min_overlap=args.center_body_min_overlap,
-        min_area_ratio=args.center_body_min_area_ratio,
-        max_area_ratio=args.center_body_max_area_ratio,
-        min_axial_evidence_fraction=args.center_body_min_axial_evidence_fraction,
-        min_lateral_support_voxels=args.min_lateral_support_voxels,
-        local_density_radius=args.local_density_radius,
+        candidate,
+        args,
     )
     evidence_roi, evidence = crop_nonzero(evidence_global)
     upper_roi, upper_local, score_local = rotated_ellipsoid_upper_bound(
@@ -376,7 +415,70 @@ def build_proposal(
         body=body,
         union=body.copy(),
         score=score,
+        candidate_axial_seed_fallback_used=fallback_used,
+        candidate_axial_seed_normal_fraction=float(
+            args.center_body_min_axial_evidence_fraction
+        ),
+        candidate_axial_seed_fallback_fraction=float(
+            args.candidate_axial_seed_fallback_fraction
+        ),
+        candidate_axial_seed_applied_fraction=applied_axial_fraction,
     )
+
+
+def center_only_body_with_candidate_axial_seed_fallback(
+    contrast: np.ndarray,
+    low: np.ndarray,
+    high: np.ndarray,
+    candidate: Candidate,
+    args: argparse.Namespace,
+) -> tuple[np.ndarray, np.ndarray, list[dict[str, float | int]], bool, float]:
+    """Retry only the known empty axial seed gate with an explicit lower limit."""
+
+    normal_fraction = float(args.center_body_min_axial_evidence_fraction)
+    common_arguments = {
+        "center_x": candidate.x,
+        "center_y": candidate.y,
+        "center_z": candidate.z,
+        "close_radius": args.center_body_close_radius_pixels,
+        "min_slice_area": args.center_body_min_slice_area,
+        "seed_tolerance": args.center_body_seed_tolerance_pixels,
+        "propagation_dilation": args.center_body_propagation_dilation_pixels,
+        "min_overlap": args.center_body_min_overlap,
+        "min_area_ratio": args.center_body_min_area_ratio,
+        "max_area_ratio": args.center_body_max_area_ratio,
+        "min_lateral_support_voxels": args.min_lateral_support_voxels,
+        "local_density_radius": args.local_density_radius,
+    }
+    try:
+        body, axial_evidence, metrics = center_only.center_only_body(
+            contrast,
+            low,
+            high,
+            min_axial_evidence_fraction=normal_fraction,
+            **common_arguments,
+        )
+        return body, axial_evidence, metrics, False, normal_fraction
+    except RuntimeError as exc:
+        if (
+            not args.candidate_axial_seed_fallback_enabled
+            or str(exc) != AXIAL_EVIDENCE_GATE_EMPTY_ERROR
+        ):
+            raise
+
+    fallback_fraction = float(args.candidate_axial_seed_fallback_fraction)
+    # A dim center slice can sit below the normal axial fraction in late dense
+    # frames even while the same center-led contour run has valid TIFF evidence.
+    # This opt-in retry changes only that one threshold. Every other exception,
+    # and a retry that still fails, continues to abort the complete frame.
+    body, axial_evidence, metrics = center_only.center_only_body(
+        contrast,
+        low,
+        high,
+        min_axial_evidence_fraction=fallback_fraction,
+        **common_arguments,
+    )
+    return body, axial_evidence, metrics, True, fallback_fraction
 
 
 def evidence_pair_metrics(left: Proposal, right: Proposal) -> tuple[int, int, int, float, float]:
@@ -497,6 +599,22 @@ def assign_ownership(
             "source_names": "|".join(members),
             "source_indices": "|".join(str(proposals[index].candidate.source_index) for index in member_indices),
             "source_count": len(member_indices),
+            "candidate_axial_seed_fallback_used": int(any(
+                proposals[index].candidate_axial_seed_fallback_used
+                for index in member_indices
+            )),
+            "candidate_axial_seed_normal_fraction": "|".join(
+                f"{proposals[index].candidate_axial_seed_normal_fraction:g}"
+                for index in member_indices
+            ),
+            "candidate_axial_seed_fallback_fraction": "|".join(
+                f"{proposals[index].candidate_axial_seed_fallback_fraction:g}"
+                for index in member_indices
+            ),
+            "candidate_axial_seed_applied_fraction": "|".join(
+                f"{proposals[index].candidate_axial_seed_applied_fraction:g}"
+                for index in member_indices
+            ),
         })
     # An earlier instance may lose contested voxels to a later lower-score
     # instance. Metrics are measured only after every competition is complete.
@@ -530,6 +648,102 @@ def write_reconciled_csv(
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
+
+
+def write_continuous_bound_v3_sidecar(
+    path: Path,
+    proposals: list[Proposal],
+    groups: list[list[int]],
+    apply_reconciliation: bool,
+    args: argparse.Namespace,
+) -> None:
+    """Save compact pre-bound evidence for the display-only continuous mesh.
+
+    The scientific label TIFF contains the hard evidence/PCA intersection, so
+    it cannot recover the two continuous operands needed to remove artificial
+    planar caps. This optional numeric sidecar stores each sparse evidence ROI
+    and the original rotated PCA geometry without pickle or full-frame masks.
+    """
+
+    if not proposals:
+        raise ValueError("FineShape V3 sidecar requires at least one proposal")
+    effective_groups = (
+        groups if apply_reconciliation else [[index] for index in range(len(proposals))]
+    )
+    rois = np.asarray(
+        [
+            [
+                proposal.evidence_roi.z0,
+                proposal.evidence_roi.z1,
+                proposal.evidence_roi.y0,
+                proposal.evidence_roi.y1,
+                proposal.evidence_roi.x0,
+                proposal.evidence_roi.x1,
+            ]
+            for proposal in proposals
+        ],
+        dtype=np.int32,
+    )
+    evidence_shapes = np.asarray(
+        [proposal.evidence.shape for proposal in proposals],
+        dtype=np.int32,
+    )
+    packed_parts = [
+        np.packbits(
+            np.asarray(proposal.evidence, dtype=np.uint8).reshape(-1),
+            bitorder="big",
+        )
+        for proposal in proposals
+    ]
+    evidence_offsets = np.zeros(len(packed_parts) + 1, dtype=np.int64)
+    evidence_offsets[1:] = np.cumsum(
+        [part.size for part in packed_parts],
+        dtype=np.int64,
+    )
+    evidence_packed = np.concatenate(packed_parts).astype(np.uint8, copy=False)
+    geometry = np.asarray(
+        [
+            [
+                proposal.candidate.x,
+                proposal.candidate.y,
+                proposal.candidate.z,
+                proposal.candidate.radius_a,
+                proposal.candidate.radius_b,
+                proposal.candidate.radius_c,
+                proposal.candidate.theta_x,
+                proposal.candidate.theta_y,
+                proposal.candidate.theta_z,
+            ]
+            for proposal in proposals
+        ],
+        dtype=np.float64,
+    )
+    group_label_ids = np.arange(1, len(effective_groups) + 1, dtype=np.int32)
+    group_offsets = np.zeros(len(effective_groups) + 1, dtype=np.int64)
+    group_offsets[1:] = np.cumsum(
+        [len(group) for group in effective_groups],
+        dtype=np.int64,
+    )
+    group_source_positions = np.asarray(
+        [index for group in effective_groups for index in group],
+        dtype=np.int32,
+    )
+    # Version 1 is the first fixed V3 sidecar protocol. Every array is numeric
+    # so Studio can always load it with allow_pickle=False and validate bounds.
+    np.savez_compressed(
+        path,
+        format_version=np.asarray(1, dtype=np.int32),
+        rois=rois,
+        evidence_shapes=evidence_shapes,
+        evidence_offsets=evidence_offsets,
+        evidence_packed=evidence_packed,
+        geometry=geometry,
+        group_label_ids=group_label_ids,
+        group_offsets=group_offsets,
+        group_source_positions=group_source_positions,
+        z_scale=np.asarray(args.z_scale, dtype=np.float64),
+        upper_bound_scale=np.asarray(args.upper_bound_scale, dtype=np.float64),
+    )
 
 
 def main() -> None:
@@ -608,6 +822,16 @@ def main() -> None:
         )
         provenance_rows = [row for row in instance_rows if int(row["source_count"]) > 1]
         write_csv(args.output_dir / "reconciliation_provenance.csv", provenance_rows)
+    if args.surface_continuous_bound_v3_sidecar_enabled:
+        # This file is only a source for a derived display/export mesh. The
+        # integer labels, detector CSV and competitive ownership stay unchanged.
+        write_continuous_bound_v3_sidecar(
+            args.output_dir / "instance_surface_sources_v3.npz",
+            proposals,
+            groups,
+            apply_reconciliation,
+            args,
+        )
 
     with (args.output_dir / "summary.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
@@ -630,6 +854,20 @@ def main() -> None:
             ("reconciliation_enabled", int(args.reconciliation_enabled)),
             ("reconciliation_apply", int(apply_reconciliation)),
             ("reconciliation_groups", sum(1 for group in groups if len(group) > 1)),
+            ("candidate_axial_seed_fallback_enabled", int(
+                args.candidate_axial_seed_fallback_enabled
+            )),
+            ("candidate_axial_seed_normal_fraction",
+                args.center_body_min_axial_evidence_fraction),
+            ("candidate_axial_seed_fallback_fraction",
+                args.candidate_axial_seed_fallback_fraction),
+            ("candidate_axial_seed_fallback_used_count", sum(
+                int(proposal.candidate_axial_seed_fallback_used)
+                for proposal in proposals
+            )),
+            ("surface_continuous_bound_v3_sidecar_enabled", int(
+                args.surface_continuous_bound_v3_sidecar_enabled
+            )),
             # V1 intentionally exports measured bodies only. Record that fact
             # in the scientific sidecar so an empty protrusion volume cannot be
             # misread later as a failed attempt to model A549-like appendages.
