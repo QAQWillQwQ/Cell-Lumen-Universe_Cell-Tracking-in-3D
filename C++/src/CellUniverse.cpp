@@ -1,6 +1,7 @@
 #include "../includes/CellUniverse.hpp"
 #include "../includes/ImageHandler.hpp"
 #include "../includes/CellLumen.hpp"
+#include "../includes/StandaloneRuntimeProfileSelector.hpp"
 #include <set>
 #include <cmath>
 #include <algorithm>
@@ -2407,7 +2408,9 @@ CellUniverse::CellUniverse(std::map<std::string, std::vector<Ellipsoid>> initial
                            int firstFrame,
                            int continueFrom)
 : config(config), outputPath(outputPath), firstFrame(firstFrame),
-  imagePaths(imagePaths), initialCells(initialCells), continueFrom(continueFrom)
+  imagePaths(imagePaths), initialCells(initialCells),
+  runtimeInitialPriorCsvPath(config.cellLumen.initialPriorCsvPath),
+  continueFrom(continueFrom)
 {
     std::cout << "[Frame Intensity Scale] enabled="
               << config.simulation.frame_intensity_normalization_enabled
@@ -13310,6 +13313,7 @@ void CellUniverse::prepareFrame(int frameIndex)
     {
         throw std::invalid_argument("prepareFrame: invalid frame index");
     }
+    applyRawPixelRuntimeProfileForFrame(frameIndex);
     applyRuntimeDensityProfileForFrame(frameIndex, "prepare");
     if (frames[frameIndex].hasImageStacks()) {
         return;  // already loaded
@@ -13418,6 +13422,181 @@ void CellUniverse::prepareFrame(int frameIndex)
     frames[frameIndex].loadImageStacks(real_frame);
     frames[frameIndex].setSignalMap(std::move(signalMap));
     prepareSignalCentersForFrame(frameIndex, real_frame, true);
+}
+
+void CellUniverse::applyRawPixelRuntimeProfileForFrame(int frameIndex)
+{
+    const StandaloneRuntimeProfileSelectorConfig selectorConfig =
+        config.standaloneRuntimeProfileSelector;
+    if (!selectorConfig.enabled ||
+        !selectorConfig.trackingPerFrameReselectionEnabled)
+    {
+        return;
+    }
+    if (frameIndex < 0 || static_cast<size_t>(frameIndex) >= imagePaths.size())
+    {
+        throw std::invalid_argument(
+            "applyRawPixelRuntimeProfileForFrame: invalid frame index");
+    }
+
+    // Per-frame tracking dispatch is intentionally raw-only. A pilot would
+    // need a detection with some profile before selecting that same profile,
+    // creating a circular and expensive scheduler. Fail closed if a future
+    // YAML adds pilot evidence instead of silently changing semantics.
+    if (StandaloneRuntimeProfileSelector::requiresPilotEvidence(selectorConfig))
+    {
+        std::cerr << "[WARN] CellLumen tracking per-frame pixel selector "
+                  << "kept current profile because pilot evidence is required"
+                  << " frame=" << (firstFrame + frameIndex)
+                  << " current=" << config.runtimeDensityActiveProfile
+                  << " config_changed=0\n";
+        return;
+    }
+
+    StandaloneRuntimeProfileSelection selection;
+    try
+    {
+        selection = StandaloneRuntimeProfileSelector::selectFromFile(
+            imagePaths[static_cast<size_t>(frameIndex)],
+            {},
+            selectorConfig,
+            std::cout,
+            std::cerr);
+    }
+    catch (const std::exception &error)
+    {
+        std::cerr << "[WARN] CellLumen tracking per-frame pixel selector "
+                  << "kept current profile"
+                  << " frame=" << (firstFrame + frameIndex)
+                  << " current=" << config.runtimeDensityActiveProfile
+                  << " error=\"" << error.what() << "\""
+                  << " config_changed=0\n";
+        return;
+    }
+    catch (...)
+    {
+        std::cerr << "[WARN] CellLumen tracking per-frame pixel selector "
+                  << "kept current profile after unknown error"
+                  << " frame=" << (firstFrame + frameIndex)
+                  << " current=" << config.runtimeDensityActiveProfile
+                  << " config_changed=0\n";
+        return;
+    }
+
+    const int absoluteFrame = firstFrame + frameIndex;
+    if (selection.ambiguous || selection.selectedProfile.empty())
+    {
+        std::cerr << "[WARN] CellLumen tracking per-frame pixel selector "
+                  << "kept current profile"
+                  << " frame=" << absoluteFrame
+                  << " current=" << config.runtimeDensityActiveProfile
+                  << " reason=" << selection.reason
+                  << " config_changed=0\n";
+        return;
+    }
+
+    const std::string selectedName = selection.selectedProfile;
+    if (selectedName == config.runtimeDensityActiveProfile)
+    {
+        frames[static_cast<size_t>(frameIndex)].setSimulationConfig(
+            config.simulation);
+        std::cout << "[CellLumen Tracking PerFrame Profile]"
+                  << " frame=" << absoluteFrame
+                  << " selected=" << selectedName
+                  << " reason=" << selection.reason
+                  << " config_changed=0"
+                  << " evidence=raw_pixels\n";
+        return;
+    }
+
+    const auto selected = std::find_if(
+        config.runtimeDensityProfiles.begin(),
+        config.runtimeDensityProfiles.end(),
+        [&selectedName](const BaseConfig::RuntimeDensityProfile &profile) {
+            return profile.name == selectedName;
+        });
+    if (selected == config.runtimeDensityProfiles.end())
+    {
+        std::cerr << "[WARN] CellLumen tracking per-frame pixel selector "
+                  << "kept current profile because selected profile is missing"
+                  << " frame=" << absoluteFrame
+                  << " selected=" << selectedName
+                  << " current=" << config.runtimeDensityActiveProfile
+                  << " config_changed=0\n";
+        return;
+    }
+
+    BaseConfig selectedConfig;
+    selectedConfig.explodeConfig(selected->expandedConfig);
+
+    // Profile expansion owns image-processing and Cell Lumen parameters.
+    // Keep only live process state and the top-level routing table. Physical Z
+    // coordinates are already in the calibration selected before lineage
+    // construction, so changing their scale halfway through a track would
+    // invalidate every existing center.
+    const auto runtimeProfiles = config.runtimeDensityProfiles;
+    const bool runtimeEnabled = config.runtimeDensityProfileSelectionEnabled;
+    const std::string runtimeMetric = config.runtimeDensityProfileMetric;
+    const std::string runtimeDefault = config.runtimeDensityDefaultProfile;
+    const StandaloneProfileShadowRouterConfig shadowRouter =
+        config.standaloneProfileShadowRouter;
+    const StandaloneCandidateLedgerConfig candidateLedger =
+        config.standaloneCandidateLedger;
+
+    const int runtimeZSlices = config.simulation.z_slices;
+    const float runtimeZScaling = config.simulation.z_scaling;
+    const int parallelThreads = config.simulation.parallel_threads;
+    const int parallelMinSlices = config.simulation.parallel_min_slices;
+    const int resumeFrom = config.simulation.resume_from;
+    const std::string resumeSourceDir = config.simulation.resume_source_dir;
+    const std::string randomSeed = config.simulation.random_seed;
+    const float authoredZScaling = selectedConfig.simulation.z_scaling;
+
+    selectedConfig.runtimeDensityProfiles = runtimeProfiles;
+    selectedConfig.runtimeDensityProfileSelectionEnabled = runtimeEnabled;
+    selectedConfig.runtimeDensityProfileMetric = runtimeMetric;
+    selectedConfig.runtimeDensityDefaultProfile = runtimeDefault;
+    selectedConfig.runtimeDensityActiveProfile = selectedName;
+    selectedConfig.standaloneProfileShadowRouter = shadowRouter;
+    selectedConfig.standaloneCandidateLedger = candidateLedger;
+    selectedConfig.standaloneRuntimeProfileSelector = selectorConfig;
+
+    selectedConfig.simulation.z_slices = runtimeZSlices;
+    selectedConfig.simulation.z_scaling = runtimeZScaling;
+    selectedConfig.simulation.parallel_threads = parallelThreads;
+    selectedConfig.simulation.parallel_min_slices = parallelMinSlices;
+    selectedConfig.simulation.resume_from = resumeFrom;
+    selectedConfig.simulation.resume_source_dir = resumeSourceDir;
+    selectedConfig.simulation.random_seed = randomSeed;
+    if (!runtimeInitialPriorCsvPath.empty())
+    {
+        selectedConfig.cellLumen.initialPriorCsvPath =
+            runtimeInitialPriorCsvPath;
+    }
+
+    config = std::move(selectedConfig);
+    if (config.cell)
+    {
+        config.cell->maxZ =
+            static_cast<float>(config.simulation.z_slices) - 1.0f;
+        Ellipsoid::cellConfig = *config.cell;
+    }
+    frames[static_cast<size_t>(frameIndex)].setSimulationConfig(
+        config.simulation);
+
+    std::cout << "[CellLumen Tracking PerFrame Profile]"
+              << " frame=" << absoluteFrame
+              << " selected=" << selectedName
+              << " reason=" << selection.reason
+              << " config_changed=1"
+              << " evidence=raw_pixels"
+              << " authored_z_scaling=" << authoredZScaling
+              << " locked_z_scaling=" << runtimeZScaling
+              << " initial_prior_path="
+              << (runtimeInitialPriorCsvPath.empty()
+                      ? "<empty>"
+                      : runtimeInitialPriorCsvPath)
+              << '\n';
 }
 
 float CellUniverse::computeFrameMedianNearestNeighbor(int frameIndex) const

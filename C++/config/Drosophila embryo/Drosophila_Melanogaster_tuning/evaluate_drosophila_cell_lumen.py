@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import argparse
 import csv
+import datetime
+import hashlib
 import json
 import math
 import os
@@ -10,7 +12,24 @@ import cv2
 import numpy as np
 
 
-DEFAULT_DATASET = "/Volumes/T9/🦠Cell Universe/💿Data/In_Use/Developing Drosophila Melanogaster embryo 7.08G"
+DEFAULT_DATASET = "/Volumes/T9/🦠Cell Universe/💿Data/Developing Drosophila Melanogaster embryo 7.08G"
+
+
+def file_metadata(path):
+    stat = os.stat(path)
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return {
+        "path": path,
+        "size_bytes": stat.st_size,
+        "mtime_ns": stat.st_mtime_ns,
+        "mtime_utc": datetime.datetime.fromtimestamp(
+            stat.st_mtime, tz=datetime.timezone.utc
+        ).isoformat(),
+        "sha256": digest.hexdigest(),
+    }
 
 
 def read_stack(path):
@@ -83,24 +102,42 @@ def scaled_distance(a, b, z_scale):
     return math.sqrt(dx * dx + dy * dy + dz * dz)
 
 
-def greedy_match(gt, detections, z_scale, threshold):
-    pairs = []
-    for gi, g in enumerate(gt):
-        for di, d in enumerate(detections):
-            pairs.append((scaled_distance(g, d, z_scale), gi, di))
-    pairs.sort(key=lambda item: item[0])
+def maximum_cardinality_match(gt, detections, z_scale, threshold):
+    # A nearest-first greedy pass can report a false miss when an early GT takes
+    # the only candidate available to a neighboring GT.  TRA acceptance is a
+    # one-to-one coverage question, so use an augmenting-path maximum matching.
+    adjacency = []
+    for g in gt:
+        candidates = []
+        for di, detection in enumerate(detections):
+            distance = scaled_distance(g, detection, z_scale)
+            if distance <= threshold:
+                candidates.append((distance, di))
+        candidates.sort()
+        adjacency.append(candidates)
 
-    used_gt = set()
-    used_det = set()
+    detection_to_gt = {}
+
+    def augment(gt_index, seen_detections):
+        for _, detection_index in adjacency[gt_index]:
+            if detection_index in seen_detections:
+                continue
+            seen_detections.add(detection_index)
+            previous_gt = detection_to_gt.get(detection_index)
+            if previous_gt is None or augment(previous_gt, seen_detections):
+                detection_to_gt[detection_index] = gt_index
+                return True
+        return False
+
+    # Constrained GT first reduces reassignment and gives deterministic results.
+    for gt_index in sorted(range(len(gt)), key=lambda index: (len(adjacency[index]), index)):
+        augment(gt_index, set())
+
     matches = []
-    for dist, gi, di in pairs:
-        if dist > threshold:
-            break
-        if gi in used_gt or di in used_det:
-            continue
-        used_gt.add(gi)
-        used_det.add(di)
-        matches.append((dist, gt[gi], detections[di]))
+    for detection_index, gt_index in detection_to_gt.items():
+        distance = scaled_distance(gt[gt_index], detections[detection_index], z_scale)
+        matches.append((distance, gt[gt_index], detections[detection_index]))
+    matches.sort(key=lambda item: item[0])
 
     nearest = []
     for g in gt:
@@ -171,15 +208,34 @@ def evaluate(args):
     os.makedirs(args.report_dir, exist_ok=True)
 
     frame_rows = []
-    lineage_rows = [lineage_summary(args.dataset_root, seq) for seq in sequences]
+    gt_sources = {}
+    gt_lineage_sources = {}
+    prediction_sources = {}
+    lineage_rows = []
+    for seq in sequences:
+        lineage_path = os.path.join(
+            args.dataset_root, f"{seq}_GT", "TRA", "man_track.txt"
+        )
+        gt_lineage_sources[f"seq{seq}"] = file_metadata(lineage_path)
+        lineage_rows.append(lineage_summary(args.dataset_root, seq))
     for seq in sequences:
         for frame in frames:
+            gt_path = os.path.join(
+                args.dataset_root, f"{seq}_GT", "TRA", f"man_track{frame:03d}.tif"
+            )
+            gt_sources[f"seq{seq}_frame{frame:03d}"] = file_metadata(gt_path)
             gt = gt_centroids(args.dataset_root, seq, frame)
             csv_path = os.path.join(args.run_dir, f"seq{seq}", f"frame{frame:03d}.csv")
+            if os.path.exists(csv_path):
+                prediction_sources[f"seq{seq}_frame{frame:03d}"] = file_metadata(csv_path)
             detections = detections_from_csv(csv_path)
             for threshold in thresholds:
-                matches, nearest = greedy_match(gt, detections, args.z_scale, threshold)
+                matches, nearest = maximum_cardinality_match(
+                    gt, detections, args.z_scale, threshold
+                )
                 finite_nearest = [d for d in nearest if math.isfinite(d)]
+                match_distances = [match[0] for match in matches]
+                nearest_covered = sum(distance <= threshold for distance in nearest)
                 frame_rows.append({
                     "sequence": seq,
                     "frame": frame,
@@ -189,8 +245,16 @@ def evaluate(args):
                     "matched_gt": len(matches),
                     "recall_on_labeled_gt": len(matches) / len(gt) if gt else 0.0,
                     "unmatched_gt": len(gt) - len(matches),
+                    # TRA marks only a sparse tracked subset in these sequences.
+                    # An unmatched prediction can still be a visible real nucleus,
+                    # so do not call this biological false positive / extra.
+                    "detections_unmatched_to_sparse_tra": len(detections) - len(matches),
+                    "sparse_tra_match_fraction_of_detections": len(matches) / len(detections) if detections else 0.0,
+                    "gt_with_any_detection_in_radius": nearest_covered,
                     "median_nearest_scaled_px": float(np.median(finite_nearest)) if finite_nearest else None,
                     "p90_nearest_scaled_px": float(np.percentile(finite_nearest, 90)) if finite_nearest else None,
+                    "max_nearest_scaled_px": max(finite_nearest) if finite_nearest else None,
+                    "max_matched_distance_scaled_px": max(match_distances) if match_distances else None,
                 })
 
     frame_csv = os.path.join(args.report_dir, "evaluation_frame_summary.csv")
@@ -203,9 +267,31 @@ def evaluate(args):
     with open(lineage_json, "w") as handle:
         json.dump(lineage_rows, handle, indent=2)
 
+    evaluation_manifest = {
+        "evaluated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "dataset_root": args.dataset_root,
+        "run_dir": args.run_dir,
+        "sequences": sequences,
+        "frames": frames,
+        "z_scale": args.z_scale,
+        "matching_thresholds_scaled_px": thresholds,
+        "matcher": "maximum-cardinality one-to-one within scaled Euclidean radius",
+        "gt_scope_warning": (
+            "TRA is a sparse tracked subset. Predictions unmatched to TRA are not "
+            "automatically biological false positives."
+        ),
+        "gt_sources": gt_sources,
+        "gt_lineage_sources": gt_lineage_sources,
+        "prediction_sources": prediction_sources,
+    }
+    manifest_json = os.path.join(args.report_dir, "evaluation_manifest.json")
+    with open(manifest_json, "w") as handle:
+        json.dump(evaluation_manifest, handle, indent=2)
+
     print(json.dumps({
         "frame_summary_csv": frame_csv,
         "lineage_summary_json": lineage_json,
+        "evaluation_manifest_json": manifest_json,
         "lineage": lineage_rows,
         "rows": frame_rows,
     }, indent=2))

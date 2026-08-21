@@ -7,6 +7,7 @@
 #include "Frame.hpp"
 
 #include <filesystem>
+#include <memory>
 #include <optional>
 #include <string>
 #include <vector>
@@ -14,6 +15,25 @@
 class CellLumen
 {
 public:
+    struct IrregularSupportRun
+    {
+        int z = 0;
+        int y = 0;
+        int x0 = 0;
+        int x1 = -1;
+    };
+
+    struct IrregularSupportMask
+    {
+        int schemaVersion = 1;
+        int zSlices = 0;
+        int rows = 0;
+        int cols = 0;
+        int mergedLabel = 0;
+        int voxelCount = 0;
+        std::vector<IrregularSupportRun> runs;
+    };
+
     struct DetectedCell
     {
         std::string name;
@@ -62,6 +82,11 @@ public:
         // The identifiers affect no output unless the corresponding default
         // off YAML protection is explicitly enabled.
         std::vector<int> connectedBodyDistinctPeakPairIds;
+        // Optional exact image support from an applied irregular watershed
+        // merge. Shared immutable RLE keeps normal DetectedCell copies cheap;
+        // every legacy path leaves this null and remains byte-compatible at
+        // the CSV/output boundary.
+        std::shared_ptr<const IrregularSupportMask> irregularSupportMask;
         EmbryoBrightTracker::Comp3DStat component{};
     };
 
@@ -81,7 +106,8 @@ public:
     CellLumen(BaseConfig config, const fs::path &outputDir);
 
     std::vector<DetectedCell> detectCellsForFrame(const fs::path &imageFile,
-                                                  bool printCellDetails = false);
+                                                  bool printCellDetails = false,
+                                                  bool exportFineShape = true);
 
     std::vector<DetectedCell> buildInitialCsvForFrame(const fs::path &imageFile,
                                                       const fs::path &csvOutputPath);
@@ -109,6 +135,13 @@ private:
         std::vector<float> splitSourceVoxelFractions;
         // Dense split label -> dense merged label. Index zero is background.
         std::vector<int> splitToMerged;
+        // Qualified per-seed candidates before biological priors.  The
+        // irregular-body reconciler uses this compact mapping to replace only
+        // the primary seeds belonging to one proven connected body.  Keeping
+        // the original seed labels avoids a second watershed pass and lets an
+        // ambiguous group fall back to the exact legacy candidate set.
+        std::vector<DetectedCell> seedCellsBeforePriors;
+        std::vector<int> seedLabelsBeforePriors;
     };
 
     struct DatasetProfile
@@ -151,7 +184,8 @@ private:
     float estimateBackgroundValue(const std::vector<cv::Mat> &volume) const;
     int computeMinComponentVoxels() const;
     std::vector<DetectedCell> detectCellsInVolume(const std::vector<cv::Mat> &volume,
-                                                  const std::string &frameStem);
+                                                  const std::string &frameStem,
+                                                  const fs::path &imageFile);
     std::vector<DetectedCell> detectCellsAtPercentile(const std::vector<cv::Mat> &volume,
                                                       const std::string &frameStem,
                                                       float percentileHigh) const;
@@ -159,7 +193,15 @@ private:
         const std::vector<cv::Mat> &volume,
         const std::string &frameStem,
         SeededWatershedArtifacts *artifacts = nullptr) const;
-    std::vector<cv::Mat> buildLocalContrastVolume(const std::vector<cv::Mat> &volume) const;
+    std::vector<DetectedCell> reconcileIrregularWatershedBodies(
+        const std::vector<cv::Mat> &volume,
+        const std::string &frameStem,
+        const std::vector<DetectedCell> &legacyCells,
+        const SeededWatershedArtifacts &artifacts) const;
+    std::vector<cv::Mat> buildLocalContrastVolume(
+        const std::vector<cv::Mat> &volume,
+        float *normalizerOut = nullptr,
+        bool *cropContextAppliedOut = nullptr) const;
     // This contrast stack is built only when a merge-protection switch is
     // enabled. Keeping it separate from seeded-watershed contrast avoids any
     // numerical or runtime change for existing default-off dataset configs.
@@ -218,6 +260,14 @@ private:
                                                                  const std::vector<DetectedCell> &cells,
                                                                  const std::string &frameStem) const;
     float computeInitialPriorClusterLinkDistance(float fallbackDistance) const;
+    float computeImageAdaptiveClusterDistance(
+        const std::vector<DetectedCell> &cells,
+        float fallbackDistance,
+        float minDistance,
+        float maxDistance,
+        float radiusScale,
+        float nearestNeighborScale,
+        const char *mode) const;
     float computeAdaptiveFinalClusterDistance(
         const std::vector<DetectedCell> &cells,
         float fallbackDistance) const;

@@ -11,6 +11,9 @@
 #include "Ellipsoid.hpp"
 #include "CellUniverse.hpp"
 #include "CellLumen.hpp"
+#include "StandaloneCandidateLedger.hpp"
+#include "StandaloneProfileShadowRouter.hpp"
+#include "StandaloneRuntimeProfileSelector.hpp"
 #include "ImageHandler.hpp"
 #include "LineageTreeCreator.hpp"
 #include <chrono>
@@ -182,10 +185,107 @@ void applyRuntimeOverrides(BaseConfig &config)
               << std::endl;
 }
 
+bool applyStandaloneRuntimeProfile(BaseConfig &config,
+                                   const std::string &selectedProfile,
+                                   bool preserveExplicitInitialPriorOverride)
+{
+    if (selectedProfile.empty()) {
+        return false;
+    }
+
+    const auto selected = std::find_if(
+        config.runtimeDensityProfiles.begin(),
+        config.runtimeDensityProfiles.end(),
+        [&selectedProfile](const BaseConfig::RuntimeDensityProfile &profile) {
+            return profile.name == selectedProfile;
+        });
+    if (selected == config.runtimeDensityProfiles.end()) {
+        std::cerr << "[WARN] CellLumen standalone runtime profile selector "
+                  << "kept default profile because selected profile is not "
+                  << "present in expanded runtime profiles: "
+                  << selectedProfile << " config_changed=0\n";
+        return false;
+    }
+
+    if (config.runtimeDensityActiveProfile == selectedProfile) {
+        std::cout << "[CellLumen Standalone Runtime Profile Apply]"
+                  << " selectedProfile=" << selectedProfile
+                  << " config_changed=0\n";
+        return true;
+    }
+
+    BaseConfig selectedConfig;
+    selectedConfig.explodeConfig(selected->expandedConfig);
+
+    // Profile expansion contains the authored algorithm parameters, while
+    // these values belong to this live standalone process. Preserve them so
+    // routing cannot silently discard CLI priors, observers, seed, or thread
+    // limits. This mirrors the tracking scheduler's established replacement
+    // boundary without using its frame number or tracked-cell history.
+    const auto runtimeProfiles = config.runtimeDensityProfiles;
+    const bool runtimeEnabled = config.runtimeDensityProfileSelectionEnabled;
+    const std::string runtimeMetric = config.runtimeDensityProfileMetric;
+    const std::string runtimeDefault = config.runtimeDensityDefaultProfile;
+    const StandaloneProfileShadowRouterConfig shadowRouter =
+        config.standaloneProfileShadowRouter;
+    const StandaloneCandidateLedgerConfig candidateLedger =
+        config.standaloneCandidateLedger;
+    const StandaloneRuntimeProfileSelectorConfig runtimeSelector =
+        config.standaloneRuntimeProfileSelector;
+
+    const int parallelThreads = config.simulation.parallel_threads;
+    const int parallelMinSlices = config.simulation.parallel_min_slices;
+    const int resumeFrom = config.simulation.resume_from;
+    const std::string resumeSourceDir = config.simulation.resume_source_dir;
+    const std::string randomSeed = config.simulation.random_seed;
+    const bool initialPriorEnabled =
+        config.cellLumen.initialPriorClusterCollapseEnabled;
+    const std::string initialPriorPath =
+        config.cellLumen.initialPriorCsvPath;
+
+    selectedConfig.runtimeDensityProfiles = runtimeProfiles;
+    selectedConfig.runtimeDensityProfileSelectionEnabled = runtimeEnabled;
+    selectedConfig.runtimeDensityProfileMetric = runtimeMetric;
+    selectedConfig.runtimeDensityDefaultProfile = runtimeDefault;
+    selectedConfig.runtimeDensityActiveProfile = selectedProfile;
+    selectedConfig.standaloneProfileShadowRouter = shadowRouter;
+    selectedConfig.standaloneCandidateLedger = candidateLedger;
+    selectedConfig.standaloneRuntimeProfileSelector = runtimeSelector;
+
+    // Z calibration belongs to the selected microscopy profile. Preserving the
+    // default profile here made a valid Drosophila selection silently run with
+    // Pavac spacing. Cell Lumen refreshes z_slices from the loaded stack, so
+    // neither authored Z value is a process-only runtime override.
+    selectedConfig.simulation.parallel_threads = parallelThreads;
+    selectedConfig.simulation.parallel_min_slices = parallelMinSlices;
+    selectedConfig.simulation.resume_from = resumeFrom;
+    selectedConfig.simulation.resume_source_dir = resumeSourceDir;
+    selectedConfig.simulation.random_seed = randomSeed;
+    // A fifth standalone CLI argument is an explicit runtime override and must
+    // survive profile replacement. Without that argument, the selected
+    // profile's own image-independent starting prior is authoritative. Always
+    // copying the Pavac default here silently disabled the proven C. elegans
+    // early-body collapse after the pixel selector had chosen the CE profile.
+    if (preserveExplicitInitialPriorOverride)
+    {
+        selectedConfig.cellLumen.initialPriorClusterCollapseEnabled =
+            initialPriorEnabled;
+        selectedConfig.cellLumen.initialPriorCsvPath = initialPriorPath;
+    }
+
+    config = std::move(selectedConfig);
+    if (config.cell) {
+        Ellipsoid::cellConfig = *config.cell;
+    }
+    std::cout << "[CellLumen Standalone Runtime Profile Apply]"
+              << " selectedProfile=" << selectedProfile
+              << " config_changed=1\n";
+    return true;
+}
+
 void applyTrackingInitialPriorOverride(BaseConfig &config, const Args &args)
 {
-    if (!config.cellLumen.initialPriorClusterCollapseEnabled ||
-        args.initial.empty())
+    if (args.initial.empty())
     {
         return;
     }
@@ -207,6 +307,8 @@ void applyTrackingInitialPriorOverride(BaseConfig &config, const Args &args)
               << " path=" << config.cellLumen.initialPriorCsvPath
               << " previous=" << (previousPath.empty() ? "<empty>" : previousPath)
               << " previous_exists=" << previousExists
+              << " collapse_enabled="
+              << config.cellLumen.initialPriorClusterCollapseEnabled
               << " reason=portable_cell_lumen_initial_prior"
               << std::endl;
 }
@@ -394,11 +496,136 @@ int main(int argc, char *argv[])
             config.cellLumen.initialPriorClusterCollapseEnabled = true;
         }
         applyRuntimeOverrides(config);
-        config.printConfig();
-
         fs::create_directories(args.output);
+
+        if (config.standaloneRuntimeProfileSelector.enabled)
+        {
+            std::vector<StandaloneRuntimeProfilePilotCell> pilotCells;
+            try
+            {
+                const bool needsPilot =
+                    StandaloneRuntimeProfileSelector::requiresPilotEvidence(
+                        config.standaloneRuntimeProfileSelector);
+                if (needsPilot)
+                {
+                    // Pilot geometry comes only from the current image. It is
+                    // constructed solely when an authored rule asks for a
+                    // pilot_* feature; raw-only dispatch cannot be blocked by
+                    // a default-profile detection failure.
+                    CellLumen pilotLumen(config, fs::path(args.output));
+                    const std::vector<CellLumen::DetectedCell> pilotDetections =
+                        pilotLumen.detectCellsForFrame(
+                            fs::path(args.inputFile), false, false);
+                    pilotCells.reserve(pilotDetections.size());
+                    for (const auto &cell : pilotDetections)
+                    {
+                        pilotCells.push_back({
+                            cell.centerScaled.x,
+                            cell.centerScaled.y,
+                            cell.centerScaled.z,
+                            cell.majorRadius,
+                            cell.bRadius,
+                            cell.minorRadius
+                        });
+                    }
+                }
+                else
+                {
+                    std::cout << "[CellLumen Standalone Runtime Profile Pilot]"
+                              << " required=0 skipped=raw_only_rules\n";
+                }
+                const StandaloneRuntimeProfileSelection selection =
+                    StandaloneRuntimeProfileSelector::selectFromFile(
+                        fs::path(args.inputFile),
+                        pilotCells,
+                        config.standaloneRuntimeProfileSelector,
+                        std::cout,
+                        std::cerr);
+                if (!selection.ambiguous) {
+                    applyStandaloneRuntimeProfile(
+                        config,
+                        selection.selectedProfile,
+                        !args.initialPriorCsv.empty());
+                } else {
+                    std::cerr << "[WARN] CellLumen standalone runtime profile "
+                              << "selector kept default profile: reason="
+                              << selection.reason << " config_changed=0\n";
+                }
+            }
+            catch (const std::exception &error)
+            {
+                // Only rules that explicitly require pilot evidence can enter
+                // this path. Keep the established default profile on failure.
+                std::cerr << "[WARN] CellLumen standalone runtime profile "
+                          << "selector pilot failed; kept default profile: "
+                          << error.what() << " config_changed=0\n";
+            }
+            catch (...)
+            {
+                std::cerr << "[WARN] CellLumen standalone runtime profile "
+                          << "selector pilot failed with unknown error; kept "
+                          << "default profile config_changed=0\n";
+            }
+        }
+
+        config.printConfig();
         CellLumen cellLumen(config, fs::path(args.output));
-        cellLumen.buildInitialCsvForFrame(fs::path(args.inputFile), fs::path(args.csvOutput));
+        const std::vector<CellLumen::DetectedCell> cells =
+            cellLumen.buildInitialCsvForFrame(
+                fs::path(args.inputFile), fs::path(args.csvOutput));
+        if (config.standaloneProfileShadowRouter.enabled)
+        {
+            // Run only after the legacy CSV and preview path has completed.
+            // The observer receives copies of measured geometry and has no
+            // reference to CellLumen or BaseConfig, so it cannot alter either.
+            std::vector<StandaloneProfileShadowPilotCell> pilotCells;
+            pilotCells.reserve(cells.size());
+            for (const auto &cell : cells)
+            {
+                pilotCells.push_back({
+                    cell.centerScaled.x,
+                    cell.centerScaled.y,
+                    cell.centerScaled.z,
+                    cell.majorRadius,
+                    cell.bRadius,
+                    cell.minorRadius
+                });
+            }
+            StandaloneProfileShadowRouter::observeAndLog(
+                fs::path(args.inputFile),
+                pilotCells,
+                config.standaloneProfileShadowRouter,
+                std::cout,
+                std::cerr);
+        }
+        if (config.standaloneCandidateLedger.enabled)
+        {
+            // This second observer is additive evidence only. It receives a
+            // const copy of existing centers and writes a separate ledger
+            // after the legacy CSV is complete, so it cannot remove, move, or
+            // append any Cell Lumen result.
+            std::vector<StandaloneCandidateLedgerExistingCell> existingCells;
+            existingCells.reserve(cells.size());
+            for (const auto &cell : cells)
+            {
+                existingCells.push_back({
+                    cell.centerScaled.x,
+                    cell.centerScaled.y,
+                    cell.zForCsv,
+                    cell.majorRadius,
+                    cell.bRadius,
+                    cell.minorRadius
+                });
+            }
+            StandaloneCandidateLedger::observeAndWrite(
+                fs::path(args.inputFile),
+                fs::path(args.output),
+                existingCells,
+                config.simulation.z_scaling,
+                config.standaloneCandidateLedger,
+                std::cout,
+                std::cerr);
+        }
         return 0;
     }
 
@@ -416,7 +643,6 @@ int main(int argc, char *argv[])
     // load config
     BaseConfig config;
     loadConfig(args.config, config);
-    applyTrackingInitialPriorOverride(config, args);
 
     // CLI resume args (from run_celluniverse.sh INI preset) override whatever
     // was parsed from the YAML. Use argv-based detection so "absent CLI arg"
@@ -429,14 +655,105 @@ int main(int argc, char *argv[])
     }
 
     applyRuntimeOverrides(config);
+
+    // Resolve one frame with the conservative top-level configuration, then
+    // choose the initial acquisition/phase profile from that frame's pixels
+    // before any tracking state is created. Physical Z calibration is locked
+    // here; an explicitly enabled raw-pixel scheduler may still change the
+    // algorithm phase profile before later frames are loaded. The selected
+    // initial profile may carry its own Z calibration and preprocessing, so
+    // paths are resolved again afterward.
+    // No dataset name, path token, frame number, or annotation is evidence.
+    PathVec imageFilePaths = ImageHandler::getImageFilePaths(args.input, args.firstFrame, args.lastFrame, config);
+    if (config.standaloneRuntimeProfileSelector.enabled && !imageFilePaths.empty())
+    {
+        std::vector<StandaloneRuntimeProfilePilotCell> pilotCells;
+        try
+        {
+            const bool needsPilot =
+                StandaloneRuntimeProfileSelector::requiresPilotEvidence(
+                    config.standaloneRuntimeProfileSelector);
+            if (needsPilot)
+            {
+                // A future profile may explicitly author pilot_* evidence. In
+                // that case use an output-free detection on the first image,
+                // matching standalone semantics. Current unified rules are
+                // raw-only and therefore skip this extra pass.
+                CellLumen pilotLumen(config, fs::path(args.output));
+                const std::vector<CellLumen::DetectedCell> pilotDetections =
+                    pilotLumen.detectCellsForFrame(
+                        imageFilePaths.front(), false, false);
+                pilotCells.reserve(pilotDetections.size());
+                for (const auto &cell : pilotDetections)
+                {
+                    pilotCells.push_back({
+                        cell.centerScaled.x,
+                        cell.centerScaled.y,
+                        cell.centerScaled.z,
+                        cell.majorRadius,
+                        cell.bRadius,
+                        cell.minorRadius
+                    });
+                }
+            }
+            else
+            {
+                std::cout << "[CellLumen Tracking Runtime Profile Pilot]"
+                          << " required=0 skipped=raw_only_rules\n";
+            }
+
+            const StandaloneRuntimeProfileSelection selection =
+                StandaloneRuntimeProfileSelector::selectFromFile(
+                    imageFilePaths.front(),
+                    pilotCells,
+                    config.standaloneRuntimeProfileSelector,
+                    std::cout,
+                    std::cerr);
+            if (!selection.ambiguous)
+            {
+                const bool applied = applyStandaloneRuntimeProfile(
+                    config, selection.selectedProfile, false);
+                std::cout << "[CellLumen Tracking Acquisition Profile]"
+                          << " initial_selected=" << selection.selectedProfile
+                          << " z_calibration_locked=1"
+                          << " per_frame_reselection="
+                          << config.standaloneRuntimeProfileSelector
+                                 .trackingPerFrameReselectionEnabled
+                          << " config_applied=" << applied
+                          << " evidence=first_frame_raw_pixels\n";
+                imageFilePaths = ImageHandler::getImageFilePaths(
+                    args.input, args.firstFrame, args.lastFrame, config);
+            }
+            else
+            {
+                std::cerr << "[WARN] CellLumen tracking acquisition selector "
+                          << "kept default profile: reason="
+                          << selection.reason
+                          << " config_changed=0\n";
+            }
+        }
+        catch (const std::exception &error)
+        {
+            std::cerr << "[WARN] CellLumen tracking acquisition selector "
+                      << "kept default profile: " << error.what()
+                      << " config_changed=0\n";
+        }
+        catch (...)
+        {
+            std::cerr << "[WARN] CellLumen tracking acquisition selector "
+                      << "kept default profile after unknown error"
+                      << " config_changed=0\n";
+        }
+    }
+
+    // The required tracking initial.csv is a legal runtime prior and replaces
+    // any non-portable authored path only after acquisition profile selection.
+    applyTrackingInitialPriorOverride(config, args);
     config.printConfig();
 
     if (config.cellType == "ellipsoid" && config.cell) {
         Ellipsoid::cellConfig = *config.cell;
     }
-
-    // load file paths
-    PathVec imageFilePaths = ImageHandler::getImageFilePaths(args.input, args.firstFrame, args.lastFrame, config);
 
     // load cells
     std::string firstFrameFile;
@@ -463,7 +780,10 @@ int main(int argc, char *argv[])
     CellUniverse lineage = CellUniverse(cells, imageFilePaths, config, args.output, args.firstFrame, args.continueFrom);
     const bool prepareAnalyzeOneFrame =
         (config.simulation.prepare_analyze_one_frame ||
-         (config.cellLumen.enabled && config.cellLumen.fusionEnabled)) &&
+         (config.cellLumen.enabled && config.cellLumen.fusionEnabled) ||
+         (config.standaloneRuntimeProfileSelector.enabled &&
+          config.standaloneRuntimeProfileSelector
+              .trackingPerFrameReselectionEnabled)) &&
         !config.simulation.quit_after_preprocessing;
     if (prepareAnalyzeOneFrame) {
         std::cout << "[INFO] prepare_analyze_one_frame=true; each frame will be prepared immediately before optimize()."
@@ -471,6 +791,15 @@ int main(int argc, char *argv[])
         if (config.cellLumen.enabled && config.cellLumen.fusionEnabled &&
             !config.simulation.prepare_analyze_one_frame) {
             std::cout << "[INFO] cell_lumen.fusionEnabled=true; forcing per-frame prepare so raw CellLumen rescue runs before optimization."
+                      << std::endl;
+        }
+        if (config.standaloneRuntimeProfileSelector.enabled &&
+            config.standaloneRuntimeProfileSelector
+                .trackingPerFrameReselectionEnabled &&
+            !config.simulation.prepare_analyze_one_frame) {
+            std::cout << "[INFO] tracking pixel profile reselection enabled; "
+                      << "forcing per-frame prepare so each selected profile "
+                      << "preprocesses its own raw frame."
                       << std::endl;
         }
     } else {

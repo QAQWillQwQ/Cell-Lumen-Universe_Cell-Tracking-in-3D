@@ -1,6 +1,9 @@
 #include "../includes/CellLumen.hpp"
 #include "../includes/CsvHandler.hpp"
 #include "../includes/ImageHandler.hpp"
+#include "../includes/IrregularBodyReconciler.hpp"
+#include "../includes/StandaloneCandidateLedger.hpp"
+#include "../includes/TemporalMedianPeakRescue.hpp"
 
 #include <algorithm>
 #include <array>
@@ -246,6 +249,97 @@ float stackMeanValue(const std::vector<cv::Mat> &volume)
     }
     if (count == 0) return 0.0f;
     return static_cast<float>(sum / static_cast<double>(count));
+}
+
+struct CropContextEvidence
+{
+    bool applied = false;
+    int geometrySides = 0;
+    float bestEdgeContinuity = 0.0f;
+    float minimumEdgeContinuity = 0.0f;
+};
+
+CropContextEvidence evaluateCropContextEvidence(
+    const std::vector<cv::Mat> &volume,
+    const CellLumenConfig &settings)
+{
+    CropContextEvidence evidence;
+    evidence.minimumEdgeContinuity = std::clamp(
+        settings.seededWatershedCropContextMinEdgeContinuity,
+        0.0f,
+        1.0f);
+    if (volume.empty() || volume.front().empty())
+    {
+        return evidence;
+    }
+
+    const int rows = volume.front().rows;
+    const int cols = volume.front().cols;
+    const int stripWidth = std::max(2, std::min(16, std::min(rows, cols) / 64));
+    const float boundTolerance = 1.0f;
+    const bool touchesLeft =
+        settings.minOutputCenterX >= 0.0f &&
+        settings.minOutputCenterX <= boundTolerance;
+    const bool touchesRight =
+        settings.maxOutputCenterX >= 0.0f &&
+        settings.maxOutputCenterX >= static_cast<float>(cols - 1) - boundTolerance;
+    const bool touchesTop =
+        settings.minOutputCenterY >= 0.0f &&
+        settings.minOutputCenterY <= boundTolerance;
+    const bool touchesBottom =
+        settings.maxOutputCenterY >= 0.0f &&
+        settings.maxOutputCenterY >= static_cast<float>(rows - 1) - boundTolerance;
+
+    auto stripMean = [&](int x, int y, int width, int height) {
+        double sum = 0.0;
+        std::size_t samples = 0;
+        const cv::Rect roi(x, y, width, height);
+        for (const auto &slice : volume)
+        {
+            sum += cv::mean(slice(roi))[0];
+            ++samples;
+        }
+        return samples > 0 ? sum / static_cast<double>(samples) : 0.0;
+    };
+    auto continuity = [](double edgeMean, double neighborMean) {
+        const double denominator = std::abs(edgeMean) + std::abs(neighborMean) + 1e-12;
+        return static_cast<float>(1.0 - std::abs(edgeMean - neighborMean) / denominator);
+    };
+
+    auto includeContinuity = [&](float value) {
+        evidence.bestEdgeContinuity = std::max(evidence.bestEdgeContinuity, value);
+        ++evidence.geometrySides;
+    };
+    if (cols >= 2 * stripWidth && touchesLeft)
+    {
+        includeContinuity(continuity(
+            stripMean(0, 0, stripWidth, rows),
+            stripMean(stripWidth, 0, stripWidth, rows)));
+    }
+    if (cols >= 2 * stripWidth && touchesRight)
+    {
+        includeContinuity(continuity(
+            stripMean(cols - stripWidth, 0, stripWidth, rows),
+            stripMean(cols - 2 * stripWidth, 0, stripWidth, rows)));
+    }
+    if (rows >= 2 * stripWidth && touchesTop)
+    {
+        includeContinuity(continuity(
+            stripMean(0, 0, cols, stripWidth),
+            stripMean(0, stripWidth, cols, stripWidth)));
+    }
+    if (rows >= 2 * stripWidth && touchesBottom)
+    {
+        includeContinuity(continuity(
+            stripMean(0, rows - stripWidth, cols, stripWidth),
+            stripMean(0, rows - 2 * stripWidth, cols, stripWidth)));
+    }
+
+    evidence.applied =
+        settings.seededWatershedCropContextAdaptationEnabled &&
+        evidence.geometrySides > 0 &&
+        evidence.bestEdgeContinuity >= evidence.minimumEdgeContinuity;
+    return evidence;
 }
 
 std::vector<cv::Mat> loadCellLumenRawStack(const fs::path &imageFile)
@@ -534,6 +628,16 @@ void writeCellLumenTiffStack(const fs::path &path,
                              const std::vector<cv::Mat> &stack,
                              int compression = 1)
 {
+    const auto removeIncompleteOutput = [&path]() {
+        std::error_code cleanupError;
+        fs::remove(path, cleanupError);
+        if (cleanupError)
+        {
+            std::cerr << "[WARN] CellLumen could not remove incomplete TIFF: "
+                      << path << " error=" << cleanupError.message()
+                      << std::endl;
+        }
+    };
     std::vector<cv::Mat> output;
     output.reserve(stack.size());
 
@@ -566,7 +670,21 @@ void writeCellLumenTiffStack(const fs::path &path,
     const std::vector<int> params = {
         cv::IMWRITE_TIFF_COMPRESSION, compression
     };
-    if (!cv::imwritemulti(path.string(), output, params))
+    const auto tryWrite = [&](const std::vector<int> &writeParams) {
+        try
+        {
+            return cv::imwritemulti(path.string(), output, writeParams);
+        }
+        catch (...)
+        {
+            // OpenCV normally reports a libtiff write error by returning
+            // false, but some codecs throw after already opening the target.
+            // Apply the same partial-file cleanup on both failure routes.
+            removeIncompleteOutput();
+            throw;
+        }
+    };
+    if (!tryWrite(params))
     {
         if (compression != 1)
         {
@@ -580,11 +698,15 @@ void writeCellLumenTiffStack(const fs::path &path,
             const std::vector<int> fallbackParams = {
                 cv::IMWRITE_TIFF_COMPRESSION, 1
             };
-            if (cv::imwritemulti(path.string(), output, fallbackParams))
+            if (tryWrite(fallbackParams))
             {
                 return;
             }
         }
+        // libtiff can leave a truncated file behind when the destination runs
+        // out of space. Never let a later Studio load mistake that partial
+        // artifact for a valid preview from this completed center run.
+        removeIncompleteOutput();
         throw std::runtime_error("Failed to write CellLumen TIFF stack: " + path.string());
     }
 }
@@ -1366,9 +1488,14 @@ CellLumen::DatasetProfile CellLumen::inferDatasetProfile(const fs::path &imageFi
     profile.seedSplitSeparation = std::max(8.0f, minMajor * 1.10f);
     profile.dedupDistance = std::max(5.0f, minMajor * 0.90f);
 
-    const std::string imagePath = toLowerCopy(imageFile.string());
-    if (imagePath.find("simulated_nuclei_hl60 cells_stained_with_hoechst") != std::string::npos ||
-        imagePath.find("fluo-n3dh-sim+") != std::string::npos)
+    // Unified dispatch explicitly disables the old path-name shortcut. This
+    // branch is left intact for every existing dataset YAML, while the new
+    // selector uses only pixel evidence and an output-free pilot.
+    const std::string imagePath = config.cellLumen.legacyDatasetPathInferenceDisabled
+        ? std::string() : toLowerCopy(imageFile.string());
+    if (!config.cellLumen.legacyDatasetPathInferenceDisabled &&
+        (imagePath.find("simulated_nuclei_hl60 cells_stained_with_hoechst") != std::string::npos ||
+         imagePath.find("fluo-n3dh-sim+") != std::string::npos))
     {
         profile.label = "hl60_sim";
         profile.effectiveZScaling = 0.200f / 0.125f;
@@ -1379,8 +1506,9 @@ CellLumen::DatasetProfile CellLumen::inferDatasetProfile(const fs::path &imageFi
         return profile;
     }
 
-    if (imagePath.find("c.elegans_developing embryo_fluo-n3dh-ce_training") != std::string::npos ||
-        imagePath.find("fluo-n3dh-ce") != std::string::npos)
+    if (!config.cellLumen.legacyDatasetPathInferenceDisabled &&
+        (imagePath.find("c.elegans_developing embryo_fluo-n3dh-ce_training") != std::string::npos ||
+         imagePath.find("fluo-n3dh-ce") != std::string::npos))
     {
         profile.label = "celegans_embryo";
         profile.minHighSeedVoxels = std::max(profile.minHighSeedVoxels, 14);
@@ -1776,8 +1904,19 @@ std::vector<EmbryoBrightTracker::Comp3DStat> CellLumen::extractLocalMaximumSeeds
 }
 
 std::vector<cv::Mat> CellLumen::buildLocalContrastVolume(
-    const std::vector<cv::Mat> &volume) const
+    const std::vector<cv::Mat> &volume,
+    float *normalizerOut,
+    bool *cropContextAppliedOut) const
 {
+    if (normalizerOut != nullptr)
+    {
+        *normalizerOut = 0.0f;
+    }
+    if (cropContextAppliedOut != nullptr)
+    {
+        *cropContextAppliedOut = false;
+    }
+
     std::vector<cv::Mat> contrast;
     contrast.reserve(volume.size());
     if (volume.empty())
@@ -1810,10 +1949,29 @@ std::vector<cv::Mat> CellLumen::buildLocalContrastVolume(
         contrast.push_back(local);
     }
 
-    float normalizer = stackPercentile(contrast, 0.995f, true);
+    const CropContextEvidence cropEvidence =
+        evaluateCropContextEvidence(volume, config.cellLumen);
+    const bool cropContextApplied = cropEvidence.applied;
+    if (cropContextAppliedOut != nullptr)
+    {
+        *cropContextAppliedOut = cropContextApplied;
+    }
+
+    const float configuredNormalizerQuantile = cropContextApplied
+        ? config.cellLumen.seededWatershedCropContextNormalizerQuantile
+        : config.cellLumen.seededWatershedContrastNormalizerQuantile;
+    const float normalizerQuantile = clampf(
+        configuredNormalizerQuantile,
+        0.50f,
+        1.0f);
+    float normalizer = stackPercentile(contrast, normalizerQuantile, true);
     if (normalizer <= 1e-6f)
     {
         normalizer = std::max(1.0f, stackMaxValue(contrast));
+    }
+    if (normalizerOut != nullptr)
+    {
+        *normalizerOut = normalizer;
     }
 
     for (auto &slice : contrast)
@@ -1826,7 +1984,14 @@ std::vector<cv::Mat> CellLumen::buildLocalContrastVolume(
     std::cout << "[CellLumen SeededWatershed Contrast]"
               << " signal_sigma=" << signalSigma
               << " background_sigma=" << backgroundSigma
+              << " normalizer_quantile=" << normalizerQuantile
               << " normalizer=" << normalizer
+              << " crop_context_enabled="
+              << config.cellLumen.seededWatershedCropContextAdaptationEnabled
+              << " crop_geometry_sides=" << cropEvidence.geometrySides
+              << " crop_edge_continuity=" << cropEvidence.bestEdgeContinuity
+              << " crop_edge_continuity_min=" << cropEvidence.minimumEdgeContinuity
+              << " crop_context_applied=" << cropContextApplied
               << std::endl;
     return contrast;
 }
@@ -1884,7 +2049,15 @@ std::vector<cv::Mat> CellLumen::buildFinalMergeGuardContrastVolume(
         contrast.push_back(local);
     }
 
-    float normalizer = stackPercentile(contrast, 0.995f, true);
+    const CropContextEvidence cropEvidence =
+        evaluateCropContextEvidence(volume, config.cellLumen);
+    const float normalizerQuantile = std::clamp(
+        cropEvidence.applied
+            ? config.cellLumen.seededWatershedCropContextNormalizerQuantile
+            : config.cellLumen.seededWatershedContrastNormalizerQuantile,
+        0.50f,
+        1.0f);
+    float normalizer = stackPercentile(contrast, normalizerQuantile, true);
     if (normalizer <= 1e-6f)
     {
         normalizer = std::max(1.0f, stackMaxValue(contrast));
@@ -1899,6 +2072,18 @@ std::vector<cv::Mat> CellLumen::buildFinalMergeGuardContrastVolume(
         }
         cv::max(slice, 0.0f, slice);
     }
+    std::cout << "[CellLumen FinalMergeGuard Contrast]"
+              << " signal_sigma=" << signalSigma
+              << " background_sigma=" << backgroundSigma
+              << " normalizer_quantile=" << normalizerQuantile
+              << " normalizer=" << normalizer
+              << " unclipped="
+              << (config.cellLumen.finalMergeDistinctPeakUnclippedContrastEnabled ||
+                  keepUnclipped)
+              << " crop_geometry_sides=" << cropEvidence.geometrySides
+              << " crop_edge_continuity=" << cropEvidence.bestEdgeContinuity
+              << " crop_context_applied=" << cropEvidence.applied
+              << std::endl;
     return contrast;
 }
 
@@ -2122,7 +2307,12 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
         return {};
     }
 
-    const std::vector<cv::Mat> contrast = buildLocalContrastVolume(volume);
+    float contrastNormalizer = 0.0f;
+    bool cropContextApplied = false;
+    const std::vector<cv::Mat> contrast = buildLocalContrastVolume(
+        volume,
+        &contrastNormalizer,
+        &cropContextApplied);
     if (contrast.empty())
     {
         return {};
@@ -2138,10 +2328,13 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
         stackPercentile(contrast,
                         clampf(config.cellLumen.seededWatershedSeedPercentile / 100.0f, 0.0f, 1.0f),
                         true));
+    const float effectiveMaskPercentile = cropContextApplied
+        ? config.cellLumen.seededWatershedCropContextMaskPercentile
+        : config.cellLumen.seededWatershedMaskPercentile;
     float maskThreshold = std::max(
         config.cellLumen.seededWatershedMaskThresholdFloor,
         stackPercentile(contrast,
-                        clampf(config.cellLumen.seededWatershedMaskPercentile / 100.0f, 0.0f, 1.0f),
+                        clampf(effectiveMaskPercentile / 100.0f, 0.0f, 1.0f),
                         true));
     maskThreshold = std::min(maskThreshold, seedThreshold * 0.95f);
     if (artifacts != nullptr)
@@ -2308,6 +2501,10 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
                   << " peaks=" << peaks.size()
                   << " seed_threshold=" << seedThreshold
                   << " mask_threshold=" << maskThreshold
+                  << " raw_seed_threshold=" << seedThreshold * contrastNormalizer
+                  << " raw_mask_threshold=" << maskThreshold * contrastNormalizer
+                  << " mask_percentile=" << effectiveMaskPercentile
+                  << " crop_context_applied=" << cropContextApplied
                   << std::endl;
         return {};
     }
@@ -2792,6 +2989,12 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
         if (artifacts != nullptr)
         {
             qualifiedSeeds[i] = 1;
+            // Save the exact qualified seed candidate before biological priors.
+            // The irregular-body path can then replace only seeds belonging to
+            // one supported connected group.  No voxel data is copied here and
+            // the legacy return value below remains unchanged.
+            artifacts->seedCellsBeforePriors.push_back(cell);
+            artifacts->seedLabelsBeforePriors.push_back(static_cast<int>(i + 1));
         }
         cells.push_back(cell);
     }
@@ -3225,6 +3428,10 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
               << " seeds=" << seeds.size()
               << " seed_threshold=" << seedThreshold
               << " mask_threshold=" << maskThreshold
+              << " raw_seed_threshold=" << seedThreshold * contrastNormalizer
+              << " raw_mask_threshold=" << maskThreshold * contrastNormalizer
+              << " mask_percentile=" << effectiveMaskPercentile
+              << " crop_context_applied=" << cropContextApplied
               << " min_seed_distance=" << minSeedDistance
               << " close_seed_min_distance=" << closeSeedMinDistance
               << " min_valley_drop=" << minValleyDrop
@@ -3242,6 +3449,477 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsBySeededWatershed(
               << std::endl;
 
     return cells;
+}
+
+std::vector<CellLumen::DetectedCell> CellLumen::reconcileIrregularWatershedBodies(
+    const std::vector<cv::Mat> &volume,
+    const std::string &frameStem,
+    const std::vector<DetectedCell> &legacyCells,
+    const SeededWatershedArtifacts &artifacts) const
+{
+    const auto &settings = config.cellLumen;
+    if (!settings.irregularBodyReconcileEnabled)
+    {
+        return legacyCells;
+    }
+
+    const size_t expectedVoxels =
+        static_cast<size_t>(std::max(0, artifacts.zSlices)) *
+        static_cast<size_t>(std::max(0, artifacts.rows)) *
+        static_cast<size_t>(std::max(0, artifacts.cols));
+    const bool artifactsComplete =
+        !volume.empty() &&
+        artifacts.zSlices == static_cast<int>(volume.size()) &&
+        artifacts.rows == volume.front().rows &&
+        artifacts.cols == volume.front().cols &&
+        artifacts.splitLabels.size() == expectedVoxels &&
+        artifacts.mergedLabels.size() == expectedVoxels &&
+        artifacts.splitSourceSeedLabels.size() == artifacts.splitCells.size() + 1 &&
+        artifacts.splitIsPrimary.size() == artifacts.splitCells.size() + 1 &&
+        artifacts.splitSourceVoxelFractions.size() == artifacts.splitCells.size() + 1 &&
+        artifacts.splitToMerged.size() == artifacts.splitCells.size() + 1 &&
+        artifacts.seedCellsBeforePriors.size() == artifacts.seedLabelsBeforePriors.size();
+    if (!artifactsComplete)
+    {
+        std::cout << "[CellLumen IrregularBody] enabled=1 selected=legacy"
+                  << " reason=incomplete_artifacts"
+                  << " legacy_cells=" << legacyCells.size()
+                  << std::endl;
+        return legacyCells;
+    }
+
+    const float background = estimateBackgroundValue(volume);
+    std::vector<IrregularBodyReconciler::CandidateView> splitCandidates;
+    splitCandidates.reserve(artifacts.splitCells.size());
+    for (size_t label = 1; label <= artifacts.splitCells.size(); ++label)
+    {
+        const DetectedCell &cell = artifacts.splitCells[label - 1];
+        IrregularBodyReconciler::CandidateView candidate;
+        candidate.splitLabel = static_cast<int>(label);
+        candidate.sourceSeedLabel = artifacts.splitSourceSeedLabels[label];
+        candidate.mergedLabel = artifacts.splitToMerged[label];
+        candidate.primary = artifacts.splitIsPrimary[label] != 0;
+        candidate.sourceVoxelFraction = artifacts.splitSourceVoxelFractions[label];
+        candidate.centerX = cell.centerScaled.x;
+        candidate.centerY = cell.centerScaled.y;
+        candidate.centerZScaled = cell.centerScaled.z;
+        candidate.voxelCount = cell.voxelCount;
+        candidate.meanIntensity = cell.meanIntensity;
+        candidate.localBackground = background;
+        splitCandidates.push_back(candidate);
+    }
+
+    std::vector<IrregularBodyReconciler::CandidateView> mergedCandidates;
+    mergedCandidates.reserve(artifacts.mergedCells.size());
+    for (size_t label = 1; label <= artifacts.mergedCells.size(); ++label)
+    {
+        const DetectedCell &cell = artifacts.mergedCells[label - 1];
+        IrregularBodyReconciler::CandidateView candidate;
+        candidate.splitLabel = static_cast<int>(label);
+        candidate.mergedLabel = static_cast<int>(label);
+        candidate.centerX = cell.centerScaled.x;
+        candidate.centerY = cell.centerScaled.y;
+        candidate.centerZScaled = cell.centerScaled.z;
+        candidate.voxelCount = cell.voxelCount;
+        candidate.meanIntensity = cell.meanIntensity;
+        candidate.localBackground = background;
+        mergedCandidates.push_back(candidate);
+    }
+
+    IrregularBodyReconciler::InputView input;
+    input.zSlices = artifacts.zSlices;
+    input.rows = artifacts.rows;
+    input.cols = artifacts.cols;
+    input.zScale = effectiveZScaling();
+    input.splitLabels = &artifacts.splitLabels;
+    input.mergedLabels = &artifacts.mergedLabels;
+    input.rawIntensityAt = [&volume](int z, int y, int x) {
+        return volume[static_cast<size_t>(z)].ptr<float>(y)[x];
+    };
+    input.splitCandidates = &splitCandidates;
+    input.mergedCandidates = &mergedCandidates;
+
+    IrregularBodyReconciler::Config reconcileConfig;
+    reconcileConfig.enabled = settings.irregularBodyReconcileEnabled;
+    reconcileConfig.diagnosticOnly = settings.irregularBodyReconcileDiagnosticOnly;
+    reconcileConfig.apply = settings.irregularBodyReconcileApply;
+    reconcileConfig.minPrimarySeeds = settings.irregularBodyReconcileMinPrimarySeeds;
+    reconcileConfig.maxPrimarySeeds = settings.irregularBodyReconcileMaxPrimarySeeds;
+    reconcileConfig.minSupportVoxels = settings.irregularBodyReconcileMinSupportVoxels;
+    reconcileConfig.maxSupportVoxelsForPath =
+        settings.irregularBodyReconcileMaxSupportVoxelsForPath;
+    reconcileConfig.rejectBoundaryContact = settings.irregularBodyReconcileRejectBoundaryTouch;
+    reconcileConfig.minMergedElongation = settings.irregularBodyReconcileMinMergedElongation;
+    reconcileConfig.minSeedAxisAlignment = settings.irregularBodyReconcileMinSeedAxisAlignment;
+    reconcileConfig.minPcaVariance = settings.irregularBodyReconcileMinPcaVariance;
+    reconcileConfig.bridgeSampleStepPhysical =
+        settings.irregularBodyReconcileBridgeSampleStepPhysical;
+    reconcileConfig.minBridgeInteriorSamples =
+        settings.irregularBodyReconcileMinBridgeInteriorSamples;
+    reconcileConfig.bridgeSampleThresholdFraction =
+        settings.irregularBodyReconcileBridgeSampleThresholdFraction;
+    reconcileConfig.minBridgeContinuity = settings.irregularBodyReconcileMinBridgeContinuity;
+    reconcileConfig.minBridgeValleyRatio = settings.irregularBodyReconcileMinBridgeValleyRatio;
+    reconcileConfig.maxBridgePathDetourRatio =
+        settings.irregularBodyReconcileMaxBridgePathDetourRatio;
+    reconcileConfig.softEvidenceV3Enabled =
+        settings.irregularBodyReconcileSoftEvidenceV3Enabled;
+    reconcileConfig.softEvidenceQuantile =
+        settings.irregularBodyReconcileSoftEvidenceQuantile;
+    reconcileConfig.softEvidenceMaxWeakBridgeFraction =
+        settings.irregularBodyReconcileSoftEvidenceMaxWeakBridgeFraction;
+    reconcileConfig.softEvidenceMaxWeakRunFraction =
+        settings.irregularBodyReconcileSoftEvidenceMaxWeakRunFraction;
+    reconcileConfig.softEvidenceMinSupportVoxelsPerTreeLength =
+        settings.irregularBodyReconcileSoftEvidenceMinSupportVoxelsPerTreeLength;
+    reconcileConfig.softEvidenceMinBoundingBoxOccupancy =
+        settings.irregularBodyReconcileSoftEvidenceMinBoundingBoxOccupancy;
+    reconcileConfig.softEvidenceMinGroupScore =
+        settings.irregularBodyReconcileSoftEvidenceMinGroupScore;
+    reconcileConfig.adaptiveEvidenceV4Enabled =
+        settings.irregularBodyReconcileAdaptiveEvidenceV4Enabled;
+    reconcileConfig.adaptiveEvidenceBoundaryPenalty =
+        settings.irregularBodyReconcileAdaptiveEvidenceBoundaryPenalty;
+    reconcileConfig.adaptiveEvidenceShapeAmbiguityWeight =
+        settings.irregularBodyReconcileAdaptiveEvidenceShapeAmbiguityWeight;
+    reconcileConfig.adaptiveEvidenceAxialCrowdingWeight =
+        settings.irregularBodyReconcileAdaptiveEvidenceAxialCrowdingWeight;
+
+    IrregularBodyReconciler::Result result;
+    try
+    {
+        result = IrregularBodyReconciler::evaluate(input, reconcileConfig);
+    }
+    catch (const std::exception &error)
+    {
+        // This is an experimental optional repair.  Invalid evidence must never
+        // turn a previously successful Cell Lumen frame into a failed frame.
+        std::cout << "[CellLumen IrregularBody] enabled=1 selected=legacy"
+                  << " reason=evaluator_error"
+                  << " error=" << error.what()
+                  << std::endl;
+        return legacyCells;
+    }
+
+    for (const auto &decision : result.groups)
+    {
+        std::cout << "[CellLumen IrregularBody Group]"
+                  << " merged_label=" << decision.mergedLabel
+                  << " primary_seeds=" << decision.metrics.primarySeedCount
+                  << " support_voxels=" << decision.metrics.supportVoxelCount
+                  << " boundary=" << decision.metrics.touchesBoundary
+                  << " elongation=" << decision.metrics.elongation
+                  << " principal_axis_x=" << decision.metrics.principalAxis[0]
+                  << " principal_axis_y=" << decision.metrics.principalAxis[1]
+                  << " principal_axis_z=" << decision.metrics.principalAxis[2]
+                  << " min_seed_axis_alignment=" << decision.metrics.minSeedAxisAlignment
+                  << " mean_seed_axis_alignment=" << decision.metrics.meanSeedAxisAlignment
+                  << " bridge_continuity=" << decision.metrics.minBridgeContinuity
+                  << " bridge_valley_ratio=" << decision.metrics.minBridgeValleyRatio
+                  << " max_bridge_detour=" << decision.metrics.maxBridgePathDetourRatio
+                  << " evaluated_bridges=" << decision.metrics.evaluatedBridges
+                  << " v3=" << settings.irregularBodyReconcileSoftEvidenceV3Enabled
+                  << " v4=" << settings.irregularBodyReconcileAdaptiveEvidenceV4Enabled
+                  << " bridge_continuity_q="
+                  << decision.metrics.bridgeContinuityQuantile
+                  << " bridge_valley_q=" << decision.metrics.bridgeValleyQuantile
+                  << " bridge_detour_q=" << decision.metrics.bridgeDetourQuantile
+                  << " bridge_weak_run_q="
+                  << decision.metrics.bridgeWeakRunQuantile
+                  << " weak_bridges=" << decision.metrics.weakBridges
+                  << " unavailable_bridges="
+                  << decision.metrics.unavailableBridges
+                  << " catastrophic_bridges="
+                  << decision.metrics.catastrophicBridges
+                  << " adaptive_reference_bridges="
+                  << decision.metrics.adaptiveReferenceBridges
+                  << " adaptive_cross_section_bridges="
+                  << decision.metrics.adaptiveCrossSectionBridges
+                  << " adaptive_cross_section_weak_bridges="
+                  << decision.metrics.adaptiveCrossSectionWeakBridges
+                  << " adaptive_cross_section_catastrophic_bridges="
+                  << decision.metrics.adaptiveCrossSectionCatastrophicBridges
+                  << " measured_bridge_fraction="
+                  << decision.metrics.measuredBridgeFraction
+                  << " bridge_cross_section_lower_tail_q="
+                  << decision.metrics.bridgeCrossSectionLowerTailQuantile
+                  << " bridge_cross_section_narrow_run_q="
+                  << decision.metrics.bridgeCrossSectionNarrowRunQuantile
+                  << " selected_bridges=" << decision.metrics.selectedBridges
+                  << " support_per_tree_length="
+                  << decision.metrics.supportVoxelsPerTreeLength
+                  << " bbox_occupancy=" << decision.metrics.boundingBoxOccupancy
+                  << " support_density_score="
+                  << decision.metrics.supportDensityScore
+                  << " local_shell_samples="
+                  << decision.metrics.localShellSamples
+                  << " local_shell_background="
+                  << decision.metrics.localShellBackground
+                  << " shape_ambiguity_score="
+                  << decision.metrics.shapeAmbiguityScore
+                  << " axial_sampling_confidence="
+                  << decision.metrics.axialSamplingConfidence
+                  << " boundary_contact_fraction="
+                  << decision.metrics.boundaryContactFraction
+                  << " boundary_evidence_multiplier="
+                  << decision.metrics.boundaryEvidenceMultiplier
+                  << " group_score=" << decision.metrics.groupEvidenceScore
+                  << " mass_center_valid="
+                  << decision.metrics.intensityMassCenterValid
+                  << " mass_center_x=" << decision.metrics.intensityMassCenter[0]
+                  << " mass_center_y=" << decision.metrics.intensityMassCenter[1]
+                  << " mass_center_z=" << decision.metrics.intensityMassCenter[2]
+                  << " recommended="
+                  << (decision.recommendedChoice ==
+                              IrregularBodyReconciler::Choice::UseMergedBody
+                          ? "merge" : "legacy")
+                  << " applied="
+                  << (decision.appliedChoice ==
+                              IrregularBodyReconciler::Choice::UseMergedBody
+                          ? "merge" : "legacy")
+                  << " reason_bits=" << decision.reasonBits
+                  << std::endl;
+    }
+
+    if (result.appliedMergedGroups == 0)
+    {
+        std::cout << "[CellLumen IrregularBody] enabled=1"
+                  << " diagnostic_only=" << settings.irregularBodyReconcileDiagnosticOnly
+                  << " apply=" << settings.irregularBodyReconcileApply
+                  << " groups=" << result.groups.size()
+                  << " recommended_groups=" << result.recommendedMergedGroups
+                  << " applied_groups=0"
+                  << " selected=legacy"
+                  << std::endl;
+        return legacyCells;
+    }
+
+    std::map<int, bool> selectedMergedLabels;
+    std::map<int, const IrregularBodyReconciler::GroupDecision *>
+        selectedMergedDecisions;
+    for (const auto &decision : result.groups)
+    {
+        if (decision.appliedChoice == IrregularBodyReconciler::Choice::UseMergedBody)
+        {
+            selectedMergedLabels[decision.mergedLabel] = true;
+            selectedMergedDecisions[decision.mergedLabel] = &decision;
+        }
+    }
+    if (settings.irregularBodyReconcileMaxAppliedGroups > 0 &&
+        static_cast<int>(selectedMergedLabels.size()) >
+            settings.irregularBodyReconcileMaxAppliedGroups)
+    {
+        std::cout << "[CellLumen IrregularBody] enabled=1 selected=legacy"
+                  << " reason=frame_group_limit"
+                  << " applied_groups=" << selectedMergedLabels.size()
+                  << " max_groups=" << settings.irregularBodyReconcileMaxAppliedGroups
+                  << std::endl;
+        return legacyCells;
+    }
+
+    std::map<int, int> selectedMergedBySeed;
+    for (size_t splitLabel = 1; splitLabel < artifacts.splitToMerged.size(); ++splitLabel)
+    {
+        if (artifacts.splitIsPrimary[splitLabel] == 0)
+        {
+            continue;
+        }
+        const int mergedLabel = artifacts.splitToMerged[splitLabel];
+        if (selectedMergedLabels.count(mergedLabel) == 0)
+        {
+            continue;
+        }
+        const int seedLabel = artifacts.splitSourceSeedLabels[splitLabel];
+        const auto inserted = selectedMergedBySeed.emplace(seedLabel, mergedLabel);
+        if (!inserted.second && inserted.first->second != mergedLabel)
+        {
+            std::cout << "[CellLumen IrregularBody] enabled=1 selected=legacy"
+                      << " reason=seed_maps_to_multiple_groups"
+                      << " seed_label=" << seedLabel
+                      << std::endl;
+            return legacyCells;
+        }
+    }
+
+    int expectedCenterReduction = 0;
+    for (const auto &selected : selectedMergedLabels)
+    {
+        int sourceSeeds = 0;
+        for (const auto &seed : selectedMergedBySeed)
+        {
+            sourceSeeds += seed.second == selected.first ? 1 : 0;
+        }
+        if (sourceSeeds < 2)
+        {
+            std::cout << "[CellLumen IrregularBody] enabled=1 selected=legacy"
+                      << " reason=selected_group_has_too_few_sources"
+                      << " merged_label=" << selected.first
+                      << std::endl;
+            return legacyCells;
+        }
+        expectedCenterReduction += sourceSeeds - 1;
+    }
+    const float expectedReductionFraction =
+        static_cast<float>(expectedCenterReduction) /
+        static_cast<float>(std::max<size_t>(1, artifacts.seedCellsBeforePriors.size()));
+    if (expectedReductionFraction >
+        std::max(0.0f, settings.irregularBodyReconcileMaxCenterReductionFraction))
+    {
+        std::cout << "[CellLumen IrregularBody] enabled=1 selected=legacy"
+                  << " reason=frame_reduction_limit"
+                  << " expected_reduction=" << expectedCenterReduction
+                  << " reduction_fraction=" << expectedReductionFraction
+                  << " max_fraction="
+                  << settings.irregularBodyReconcileMaxCenterReductionFraction
+                  << std::endl;
+        return legacyCells;
+    }
+
+    std::vector<DetectedCell> hybridBeforePriors;
+    hybridBeforePriors.reserve(
+        artifacts.seedCellsBeforePriors.size() -
+        static_cast<size_t>(expectedCenterReduction));
+    for (size_t i = 0; i < artifacts.seedCellsBeforePriors.size(); ++i)
+    {
+        const int seedLabel = artifacts.seedLabelsBeforePriors[i];
+        if (selectedMergedBySeed.count(seedLabel) == 0)
+        {
+            hybridBeforePriors.push_back(artifacts.seedCellsBeforePriors[i]);
+        }
+    }
+    for (const auto &selected : selectedMergedLabels)
+    {
+        const int mergedLabel = selected.first;
+        if (mergedLabel <= 0 ||
+            mergedLabel > static_cast<int>(artifacts.mergedCells.size()))
+        {
+            std::cout << "[CellLumen IrregularBody] enabled=1 selected=legacy"
+                      << " reason=missing_selected_merged_candidate"
+                      << " merged_label=" << mergedLabel
+                      << std::endl;
+            return legacyCells;
+        }
+        DetectedCell mergedCell =
+            artifacts.mergedCells[static_cast<size_t>(mergedLabel - 1)];
+        const auto decisionIt = selectedMergedDecisions.find(mergedLabel);
+        if (settings.irregularBodyReconcileSoftEvidenceV3Enabled &&
+            decisionIt != selectedMergedDecisions.end() &&
+            decisionIt->second->metrics.intensityMassCenterValid)
+        {
+            // Use the same measured support mask that justified the merge.
+            // Positive raw-image mass moves a tadpole toward its large bright
+            // head and leaves a uniformly bright long body at its full-body
+            // midpoint.  No ellipsoid center constraint is applied here.
+            const auto &center =
+                decisionIt->second->metrics.intensityMassCenter;
+            mergedCell.centerScaled = cv::Point3f(
+                static_cast<float>(center[0]),
+                static_cast<float>(center[1]),
+                static_cast<float>(center[2]));
+            mergedCell.zForCsv = mergedCell.centerScaled.z / effectiveZScaling();
+        }
+        if (settings.irregularBodyReconcileSupportMaskSidecarEnabled)
+        {
+            auto support = std::make_shared<IrregularSupportMask>();
+            support->zSlices = artifacts.zSlices;
+            support->rows = artifacts.rows;
+            support->cols = artifacts.cols;
+            support->mergedLabel = mergedLabel;
+            for (int z = 0; z < artifacts.zSlices; ++z)
+            {
+                for (int y = 0; y < artifacts.rows; ++y)
+                {
+                    int runStart = -1;
+                    for (int x = 0; x < artifacts.cols; ++x)
+                    {
+                        const size_t linearIndex =
+                            (static_cast<size_t>(z) *
+                                 static_cast<size_t>(artifacts.rows) +
+                             static_cast<size_t>(y)) *
+                                static_cast<size_t>(artifacts.cols) +
+                            static_cast<size_t>(x);
+                        const bool belongs =
+                            artifacts.mergedLabels[linearIndex] == mergedLabel;
+                        if (belongs && runStart < 0)
+                        {
+                            runStart = x;
+                        }
+                        if (runStart >= 0 && (!belongs || x + 1 == artifacts.cols))
+                        {
+                            const int runEnd = belongs && x + 1 == artifacts.cols
+                                ? x : x - 1;
+                            support->runs.push_back({z, y, runStart, runEnd});
+                            support->voxelCount += runEnd - runStart + 1;
+                            runStart = -1;
+                        }
+                    }
+                }
+            }
+            const int expectedSupportVoxels =
+                decisionIt != selectedMergedDecisions.end()
+                ? decisionIt->second->metrics.supportVoxelCount
+                : mergedCell.voxelCount;
+            if (support->voxelCount > 0 &&
+                support->voxelCount == expectedSupportVoxels)
+            {
+                mergedCell.irregularSupportMask = std::move(support);
+            }
+            else
+            {
+                // A stale or inconsistent artifact must never be serialized as
+                // scientific geometry. Keeping the pointer null makes the
+                // downstream FineTopology stage use its established ellipsoid
+                // evidence path for this cell.
+                std::cout << "[CellLumen IrregularSupport] attached=0"
+                          << " merged_label=" << mergedLabel
+                          << " measured_voxels=" << support->voxelCount
+                          << " expected_voxels=" << expectedSupportVoxels
+                          << " reason=support_count_mismatch"
+                          << std::endl;
+            }
+        }
+        hybridBeforePriors.push_back(std::move(mergedCell));
+    }
+
+    std::vector<DetectedCell> reconciled = applyBiologicalPriors(
+        hybridBeforePriors,
+        volume,
+        "seeded_watershed_irregular_body");
+    std::sort(reconciled.begin(), reconciled.end(), detectedCellCenterYxzLess);
+    for (size_t i = 0; i < reconciled.size(); ++i)
+    {
+        reconciled[i].name = makeCellName(frameStem, static_cast<int>(i + 1));
+        reconciled[i].zForCsv = reconciled[i].centerScaled.z / effectiveZScaling();
+    }
+
+    const int actualReduction =
+        static_cast<int>(legacyCells.size()) - static_cast<int>(reconciled.size());
+    if (actualReduction < 0 || actualReduction > expectedCenterReduction)
+    {
+        std::cout << "[CellLumen IrregularBody] enabled=1 selected=legacy"
+                  << " reason=unexpected_post_prior_count"
+                  << " expected_max_reduction=" << expectedCenterReduction
+                  << " actual_reduction=" << actualReduction
+                  << std::endl;
+        return legacyCells;
+    }
+
+    std::cout << "[CellLumen IrregularBody] enabled=1"
+              << " diagnostic_only=0 apply=1"
+              << " groups=" << result.groups.size()
+              << " recommended_groups=" << result.recommendedMergedGroups
+              << " applied_groups=" << result.appliedMergedGroups
+              << " before_cells=" << legacyCells.size()
+              << " after_cells=" << reconciled.size()
+              << " expected_reduction=" << expectedCenterReduction
+              << " actual_reduction=" << actualReduction
+              << " center_mode="
+              << (settings.irregularBodyReconcileSoftEvidenceV3Enabled
+                      ? "support_mask_positive_intensity_mass"
+                      : "connected_body_contrast_mass")
+              << " selected=hybrid_irregular_body"
+              << std::endl;
+    return reconciled;
 }
 
 std::vector<EmbryoBrightTracker::Comp3DStat> CellLumen::collapseNearbySeeds(
@@ -5163,6 +5841,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::splitCellsByLocalZPeaks(
     const int X = volume[0].cols;
     const int maxAdded = std::max(0, config.cellLumen.finalZPeakSplitMaxAdded);
     const bool addOnly = config.cellLumen.finalZPeakSplitAddOnlyEnabled;
+    const bool addOnlyBestChildOnly =
+        addOnly && config.cellLumen.finalZPeakSplitAddOnlyBestChildOnly;
     const float minMajor = std::max(0.0f, config.cellLumen.finalZPeakSplitMinMajorRadius);
     const float radiusXY = std::max(3.0f, config.cellLumen.finalZPeakSplitRadiusXY);
     const float radiusXYSq = radiusXY * radiusXY;
@@ -5244,6 +5924,18 @@ std::vector<CellLumen::DetectedCell> CellLumen::splitCellsByLocalZPeaks(
     int rejectedSeparation = 0;
     int rejectedShift = 0;
     int rejectedPriorityShift = 0;
+
+    const auto minDistanceSqToPublished = [](const DetectedCell &candidate,
+                                             const std::vector<DetectedCell> &published) {
+        float bestDistanceSq = std::numeric_limits<float>::max();
+        for (const DetectedCell &existing : published)
+        {
+            bestDistanceSq = std::min(
+                bestDistanceSq,
+                squaredDistance(candidate.centerScaled, existing.centerScaled));
+        }
+        return bestDistanceSq;
+    };
 
     for (const DetectedCell &cell : cells)
     {
@@ -5613,8 +6305,11 @@ std::vector<CellLumen::DetectedCell> CellLumen::splitCellsByLocalZPeaks(
                     const float dz = candidate.centerScaled.z - cell.centerScaled.z;
                     return std::sqrt(dx * dx + dy * dy + dz * dz);
                 };
-                const float peakShift =
-                    std::max(peakDistance(lhs), peakDistance(rhs));
+                const float peakShift = addOnlyBestChildOnly
+                    ? std::sqrt(std::max(
+                          minDistanceSqToPublished(lhs, cells),
+                          minDistanceSqToPublished(rhs, cells)))
+                    : std::max(peakDistance(lhs), peakDistance(rhs));
                 if (peakShift < priorityMinPeakShift)
                 {
                     rejectedPriorityShift++;
@@ -5677,11 +6372,17 @@ std::vector<CellLumen::DetectedCell> CellLumen::splitCellsByLocalZPeaks(
             }
             else if (added < maxAdded)
             {
-                splitCells.push_back(lhs);
+                const DetectedCell &selected =
+                    addOnlyBestChildOnly &&
+                            minDistanceSqToPublished(rhs, cells) >
+                                minDistanceSqToPublished(lhs, cells)
+                        ? rhs
+                        : lhs;
+                splitCells.push_back(selected);
                 added++;
                 parentSplitRecorded = true;
             }
-            if (!prioritizeCandidates && added < maxAdded)
+            if (!prioritizeCandidates && !addOnlyBestChildOnly && added < maxAdded)
             {
                 splitCells.push_back(rhs);
                 added++;
@@ -5737,13 +6438,23 @@ std::vector<CellLumen::DetectedCell> CellLumen::splitCellsByLocalZPeaks(
         for (const SplitOption &option : prioritizedOptions)
         {
             bool selectedParent = false;
-            if (added < maxAdded)
+            if (addOnlyBestChildOnly && added < maxAdded)
+            {
+                const float lhsNovelty =
+                    minDistanceSqToPublished(option.lhs, splitCells);
+                const float rhsNovelty =
+                    minDistanceSqToPublished(option.rhs, splitCells);
+                splitCells.push_back(rhsNovelty > lhsNovelty ? option.rhs : option.lhs);
+                added++;
+                selectedParent = true;
+            }
+            else if (added < maxAdded)
             {
                 splitCells.push_back(option.lhs);
                 added++;
                 selectedParent = true;
             }
-            if (added < maxAdded)
+            if (!addOnlyBestChildOnly && added < maxAdded)
             {
                 splitCells.push_back(option.rhs);
                 added++;
@@ -5784,6 +6495,7 @@ std::vector<CellLumen::DetectedCell> CellLumen::splitCellsByLocalZPeaks(
               << " added=" << added
               << " max_added=" << maxAdded
               << " add_only=" << addOnly
+              << " add_only_best_child=" << addOnlyBestChildOnly
               << " prioritize=" << prioritizeCandidates
               << " prioritized_candidates=" << prioritizedOptions.size()
               << " rejected_parent_signal=" << rejectedParentSignal
@@ -5866,6 +6578,15 @@ std::vector<CellLumen::DetectedCell> CellLumen::addZProfileRescueCandidates(
     const int X = volume[0].cols;
     const float radiusXY = std::max(1.0f, config.cellLumen.finalZProfileRescueRadiusXY);
     const float radiusXYSq = radiusXY * radiusXY;
+    float peakPairRefineRadiusXY = radiusXY;
+    if (config.cellLumen.finalZProfileRescuePeakPairRefineXyRadius > 0.0f)
+    {
+        peakPairRefineRadiusXY = std::max(
+            1.0f,
+            config.cellLumen.finalZProfileRescuePeakPairRefineXyRadius);
+    }
+    const float peakPairRefineRadiusXYSq =
+        peakPairRefineRadiusXY * peakPairRefineRadiusXY;
     const float halfWindowScaled =
         std::max(zScale, config.cellLumen.finalZProfileRescueHalfWindowScaled);
     const int zWindow = std::max(1, static_cast<int>(std::ceil(halfWindowScaled / zScale)));
@@ -6154,20 +6875,36 @@ std::vector<CellLumen::DetectedCell> CellLumen::addZProfileRescueCandidates(
                 bestPeakPairEvidence.candidateZRaw,
                 0,
                 Z - 1);
+            const int refineMinX = std::max(
+                0,
+                static_cast<int>(std::floor(
+                    cell.centerScaled.x - peakPairRefineRadiusXY)));
+            const int refineMaxX = std::min(
+                X - 1,
+                static_cast<int>(std::ceil(
+                    cell.centerScaled.x + peakPairRefineRadiusXY)));
+            const int refineMinY = std::max(
+                0,
+                static_cast<int>(std::floor(
+                    cell.centerScaled.y - peakPairRefineRadiusXY)));
+            const int refineMaxY = std::min(
+                Y - 1,
+                static_cast<int>(std::ceil(
+                    cell.centerScaled.y + peakPairRefineRadiusXY)));
             std::vector<float> candidateValues;
             candidateValues.reserve(static_cast<size_t>(
-                std::max(1, maxY - minY + 1) *
-                std::max(1, maxX - minX + 1)));
+                std::max(1, refineMaxY - refineMinY + 1) *
+                std::max(1, refineMaxX - refineMinX + 1)));
             const cv::Mat &candidateSlice =
                 volume[static_cast<size_t>(candidateZRaw)];
-            for (int y = minY; y <= maxY; ++y)
+            for (int y = refineMinY; y <= refineMaxY; ++y)
             {
                 const float dy = static_cast<float>(y) - cell.centerScaled.y;
                 const float *row = candidateSlice.ptr<float>(y);
-                for (int x = minX; x <= maxX; ++x)
+                for (int x = refineMinX; x <= refineMaxX; ++x)
                 {
                     const float dx = static_cast<float>(x) - cell.centerScaled.x;
-                    if (dx * dx + dy * dy <= radiusXYSq &&
+                    if (dx * dx + dy * dy <= peakPairRefineRadiusXYSq &&
                         std::isfinite(row[x]))
                     {
                         candidateValues.push_back(row[x]);
@@ -6182,15 +6919,15 @@ std::vector<CellLumen::DetectedCell> CellLumen::addZProfileRescueCandidates(
                 double totalWeight = 0.0;
                 double sx = 0.0;
                 double sy = 0.0;
-                for (int y = minY; y <= maxY; ++y)
+                for (int y = refineMinY; y <= refineMaxY; ++y)
                 {
                     const float dy = static_cast<float>(y) - cell.centerScaled.y;
                     const float *row = candidateSlice.ptr<float>(y);
-                    for (int x = minX; x <= maxX; ++x)
+                    for (int x = refineMinX; x <= refineMaxX; ++x)
                     {
                         const float dx = static_cast<float>(x) - cell.centerScaled.x;
                         const float value = row[x];
-                        if (dx * dx + dy * dy > radiusXYSq ||
+                        if (dx * dx + dy * dy > peakPairRefineRadiusXYSq ||
                             !std::isfinite(value) ||
                             value <= candidateCutoff)
                         {
@@ -6210,9 +6947,10 @@ std::vector<CellLumen::DetectedCell> CellLumen::addZProfileRescueCandidates(
                     float dx = refinedX - cell.centerScaled.x;
                     float dy = refinedY - cell.centerScaled.y;
                     const float distance = std::sqrt(dx * dx + dy * dy);
-                    if (distance > radiusXY && distance > 1.0e-6f)
+                    if (distance > peakPairRefineRadiusXY &&
+                        distance > 1.0e-6f)
                     {
-                        const float scale = radiusXY / distance;
+                        const float scale = peakPairRefineRadiusXY / distance;
                         dx *= scale;
                         dy *= scale;
                         refinedX = cell.centerScaled.x + dx;
@@ -6479,6 +7217,11 @@ std::vector<CellLumen::DetectedCell> CellLumen::addZProfileRescueCandidates(
                   << " peak_pair_xy_refine="
                   << config.cellLumen
                          .finalZProfileRescuePeakPairRefineXyEnabled
+                  << " peak_pair_xy_refine_radius="
+                  << peakPairRefineRadiusXY
+                  << " peak_pair_xy_refine_uses_signal_tail_radius="
+                  << config.cellLumen
+                         .finalZProfileRescuePeakPairRefineXyUseSignalTailRadius
                   << " peak_pair_xy_refined_options="
                   << peakPairXyRefinedOptions;
     }
@@ -7049,11 +7792,16 @@ float CellLumen::computeInitialPriorClusterLinkDistance(float fallbackDistance) 
     }
 }
 
-float CellLumen::computeAdaptiveFinalClusterDistance(
+float CellLumen::computeImageAdaptiveClusterDistance(
     const std::vector<DetectedCell> &cells,
-    float fallbackDistance) const
+    float fallbackDistance,
+    float configuredMinDistance,
+    float configuredMaxDistance,
+    float radiusScale,
+    float nearestNeighborScale,
+    const char *mode) const
 {
-    if (!config.cellLumen.finalAdaptiveClusterDistanceEnabled || cells.size() < 2)
+    if (cells.size() < 2)
     {
         return fallbackDistance;
     }
@@ -7164,7 +7912,7 @@ float CellLumen::computeAdaptiveFinalClusterDistance(
     {
         distanceEstimates.push_back(
             medianEquivalentRadius *
-            std::max(0.0f, config.cellLumen.finalAdaptiveClusterDistanceRadiusScale));
+            std::max(0.0f, radiusScale));
     }
     if (robustSpacing > 0.0f)
     {
@@ -7172,7 +7920,7 @@ float CellLumen::computeAdaptiveFinalClusterDistance(
             robustSpacing *
             std::max(
                 0.0f,
-                config.cellLumen.finalAdaptiveClusterDistanceNearestNeighborScale));
+                nearestNeighborScale));
     }
     if (distanceEstimates.empty())
     {
@@ -7186,14 +7934,15 @@ float CellLumen::computeAdaptiveFinalClusterDistance(
     const float estimatedDistance = *std::min_element(
         distanceEstimates.begin(), distanceEstimates.end());
     const float minDistance =
-        std::max(1.0f, config.cellLumen.finalAdaptiveClusterDistanceMin);
+        std::max(1.0f, configuredMinDistance);
     const float maxDistance = std::max(
-        minDistance, config.cellLumen.finalAdaptiveClusterDistanceMax);
+        minDistance, configuredMaxDistance);
     const float adaptiveDistance =
         clampf(estimatedDistance, minDistance, maxDistance);
 
     std::cout << "[CellLumen AdaptiveClusterDistance]"
               << " enabled=1"
+              << " mode=" << (mode == nullptr ? "unspecified" : mode)
               << " candidates=" << cells.size()
               << " median_equivalent_radius=" << medianEquivalentRadius
               << " duplicate_spacing_cutoff=" << duplicateSpacingCutoff
@@ -7203,16 +7952,32 @@ float CellLumen::computeAdaptiveFinalClusterDistance(
               << " total_spacing_samples=" << nearestDistances.size()
               << " robust_spacing=" << robustSpacing
               << " spacing_source=" << spacingSource
-              << " radius_scale="
-              << config.cellLumen.finalAdaptiveClusterDistanceRadiusScale
-              << " nearest_neighbor_scale="
-              << config.cellLumen.finalAdaptiveClusterDistanceNearestNeighborScale
+              << " radius_scale=" << radiusScale
+              << " nearest_neighbor_scale=" << nearestNeighborScale
               << " estimated_distance=" << estimatedDistance
               << " min_distance=" << minDistance
               << " max_distance=" << maxDistance
               << " link_distance=" << adaptiveDistance
               << std::endl;
     return adaptiveDistance;
+}
+
+float CellLumen::computeAdaptiveFinalClusterDistance(
+    const std::vector<DetectedCell> &cells,
+    float fallbackDistance) const
+{
+    if (!config.cellLumen.finalAdaptiveClusterDistanceEnabled)
+    {
+        return fallbackDistance;
+    }
+    return computeImageAdaptiveClusterDistance(
+        cells,
+        fallbackDistance,
+        config.cellLumen.finalAdaptiveClusterDistanceMin,
+        config.cellLumen.finalAdaptiveClusterDistanceMax,
+        config.cellLumen.finalAdaptiveClusterDistanceRadiusScale,
+        config.cellLumen.finalAdaptiveClusterDistanceNearestNeighborScale,
+        "final");
 }
 
 std::optional<CellLumen::ClusterDensityShape> CellLumen::measureClusterDensityShape(
@@ -7509,9 +8274,27 @@ std::vector<CellLumen::DetectedCell> CellLumen::collapseClusteredCandidates(
 
     const float configuredLinkDistance =
         std::max(1.0f, config.cellLumen.finalClusterCentroidCollapseLinkDistance);
-    float linkDistance = initialPriorMode
-        ? computeInitialPriorClusterLinkDistance(configuredLinkDistance)
-        : configuredLinkDistance;
+    float linkDistance = configuredLinkDistance;
+    if (initialPriorMode &&
+        config.cellLumen.initialPriorClusterCollapseImageScaleEnabled)
+    {
+        // Current candidates are the only scale source in this mode. It takes
+        // precedence over initialPriorCsvPath so unified configs never depend
+        // on a machine path or any externally supplied cell centers.
+        linkDistance = computeImageAdaptiveClusterDistance(
+            annotated,
+            configuredLinkDistance,
+            config.cellLumen.initialPriorClusterCollapseMinLinkDistance,
+            config.cellLumen.initialPriorClusterCollapseMaxLinkDistance,
+            config.cellLumen.initialPriorClusterCollapseImageRadiusScale,
+            config.cellLumen.initialPriorClusterCollapseImageNearestNeighborScale,
+            "initial_image");
+    }
+    else if (initialPriorMode)
+    {
+        linkDistance = computeInitialPriorClusterLinkDistance(
+            configuredLinkDistance);
+    }
     if (!initialPriorMode && config.cellLumen.finalAdaptiveClusterDistanceEnabled)
     {
         // This opt-in path responds only to candidates in the current image.
@@ -14128,9 +14911,12 @@ std::vector<CellLumen::DetectedCell> CellLumen::filterMutuallyContainedEllipsoid
     // neighbors themselves satisfy the same strict mutual containment rule.
     std::vector<size_t> rank(cells.size());
     std::iota(rank.begin(), rank.end(), 0);
+    const bool preferSupportMass =
+        config.cellLumen.finalMutualEllipsoidDuplicatePreferSupportMass;
     std::stable_sort(rank.begin(), rank.end(),
-                     [&cells, &distinctPeakCenterSupportPenalty](size_t lhs,
-                                                                 size_t rhs) {
+                     [&cells,
+                      &distinctPeakCenterSupportPenalty,
+                      preferSupportMass](size_t lhs, size_t rhs) {
         const float leftCenterSupportPenalty =
             distinctPeakCenterSupportPenalty[lhs];
         const float rightCenterSupportPenalty =
@@ -14142,6 +14928,28 @@ std::vector<CellLumen::DetectedCell> CellLumen::filterMutuallyContainedEllipsoid
         }
         const DetectedCell &left = cells[lhs];
         const DetectedCell &right = cells[rhs];
+        if (preferSupportMass)
+        {
+            const auto supportMass = [](const DetectedCell &cell) {
+                const double spatialVolume =
+                    static_cast<double>(std::max(1.0f, cell.majorRadius)) *
+                    static_cast<double>(std::max(1.0f, cell.bRadius)) *
+                    static_cast<double>(std::max(1.0f, cell.minorRadius));
+                const double signal = std::max(
+                    1.0,
+                    static_cast<double>(std::isfinite(cell.meanIntensity)
+                        ? cell.meanIntensity
+                        : 1.0f));
+                return spatialVolume * signal;
+            };
+            const double leftMass = supportMass(left);
+            const double rightMass = supportMass(right);
+            const double massScale = std::max({1.0, leftMass, rightMass});
+            if (std::abs(leftMass - rightMass) > 1.0e-9 * massScale)
+            {
+                return leftMass > rightMass;
+            }
+        }
         const float leftMean = std::isfinite(left.meanIntensity)
             ? left.meanIntensity
             : -std::numeric_limits<float>::infinity();
@@ -14288,6 +15096,7 @@ std::vector<CellLumen::DetectedCell> CellLumen::filterMutuallyContainedEllipsoid
                      .finalMutualEllipsoidDuplicateDistinctPeakOwnEllipsoidTolerance
               << " max_containment=" << maxContainment
               << " output_z_scale=" << outputZScale
+              << " prefer_support_mass=" << preferSupportMass
               << " mode="
               << (completeLinkEnabled
                       ? "greedy_complete_link_survivor"
@@ -14686,7 +15495,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::addFinalFinePeakRescueCandidates
 
 std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
     const std::vector<cv::Mat> &volume,
-    const std::string &frameStem)
+    const std::string &frameStem,
+    const fs::path &imageFile)
 {
     // Keep diagnostic intent independent from the frame-scoped density
     // scheduler. Density routing may replace the working configuration while
@@ -15190,6 +16000,49 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
         const float rawDensityRatio = rawDensityRatioValid
             ? brightFraction / sparseConfig.signalDensityLowFraction
             : -1.0f;
+        if (sparseConfig.seededWatershedCropContextAdaptationEnabled &&
+            sparseConfig.seededWatershedCropContextMaskDensityRoutingEnabled &&
+            rawDensityRatioValid)
+        {
+            // A continuous occupancy route selects the support-mask endpoint;
+            // crop evidence is evaluated later by the watershed itself. Thus
+            // this measured value is inert for a full acquisition even when
+            // the same runtime profile and YAML are used for both inputs.
+            const float ratioLow =
+                sparseConfig.seededWatershedCropContextMaskDensityRatioLow;
+            const float ratioHigh = std::max(
+                ratioLow + 1.0e-6f,
+                sparseConfig.seededWatershedCropContextMaskDensityRatioHigh);
+            const float linearMaskBlend = clampf(
+                (rawDensityRatio - ratioLow) / (ratioHigh - ratioLow),
+                0.0f,
+                1.0f);
+            const float maskBlend =
+                linearMaskBlend * linearMaskBlend *
+                (3.0f - 2.0f * linearMaskBlend);
+            const float sparseMaskPercentile = clampf(
+                sparseConfig.seededWatershedCropContextSparseMaskPercentile,
+                0.0f,
+                100.0f);
+            const float denseMaskPercentile = clampf(
+                sparseConfig.seededWatershedCropContextMaskPercentile,
+                0.0f,
+                100.0f);
+            config.cellLumen.seededWatershedCropContextMaskPercentile =
+                sparseMaskPercentile + maskBlend *
+                    (denseMaskPercentile - sparseMaskPercentile);
+            std::cout << "[CellLumen CropMaskDensityRouting]"
+                      << " raw_density_ratio=" << rawDensityRatio
+                      << " ratio_low=" << ratioLow
+                      << " ratio_high=" << ratioHigh
+                      << " blend=" << maskBlend
+                      << " sparse_mask_percentile=" << sparseMaskPercentile
+                      << " dense_mask_percentile=" << denseMaskPercentile
+                      << " resolved_mask_percentile="
+                      << config.cellLumen
+                             .seededWatershedCropContextMaskPercentile
+                      << std::endl;
+        }
         if (sparseConfig
                 .seededWatershedLowRescueClosePeakOverflowDensityRoutingEnabled &&
             rawDensityRatioValid)
@@ -15365,6 +16218,18 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                     .adaptiveAcquisitionBoundaryLocalRefineHighTailRadius);
             config.cellLumen.finalLocalRefineRadius =
                 lowTailRadius + tailBlend * (highTailRadius - lowTailRadius);
+            if (sparseConfig
+                    .finalZProfileRescuePeakPairRefineXyUseSignalTailRadius)
+            {
+                // Freeze this raw-image route into the peak-pair-only field.
+                // Later center-density routing may legitimately change the
+                // general local-refine radius, but must not widen late rescue
+                // localization in a low-tail frame.
+                config.cellLumen.finalZProfileRescuePeakPairRefineXyRadius =
+                    std::max(
+                        sparseConfig.finalZProfileRescueRadiusXY,
+                        config.cellLumen.finalLocalRefineRadius);
+            }
         }
         if (sparseConfig.signalDensityDensePostRefineDuplicateMergeDistance >= 0.0f)
         {
@@ -15692,7 +16557,11 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
     if (config.cellLumen.seededWatershedEnabled)
     {
         std::vector<DetectedCell> watershedCells;
-        if (config.cellLumen.seededWatershedConnectedBasinMergeEnabled)
+        const bool connectedBasinEnabled =
+            config.cellLumen.seededWatershedConnectedBasinMergeEnabled;
+        const bool irregularBodyEnabled =
+            config.cellLumen.irregularBodyReconcileEnabled;
+        if (connectedBasinEnabled || irregularBodyEnabled)
         {
             // Artifact construction performs additional full-volume connected-
             // component passes. Even the artifact holder is scoped to this opt-in
@@ -15704,7 +16573,7 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
             const size_t legacyPerSeedCount = watershedCells.size();
             const size_t rawConnectedBasinCount = watershedArtifacts.mergedCells.size();
             const bool connectedBasinsAvailable = !watershedArtifacts.mergedCells.empty();
-            if (connectedBasinsAvailable)
+            if (connectedBasinEnabled && connectedBasinsAvailable)
             {
                 // The artifact builder groups every face-connected qualified
                 // watershed region, allowing multiple internal peaks of one large
@@ -15725,15 +16594,32 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                         watershedCells[i].centerScaled.z / effectiveZScaling();
                 }
             }
+            else if (irregularBodyEnabled)
+            {
+                // The irregular path consumes both hypotheses from this same
+                // watershed call and replaces only evidence-supported groups.
+                // Connected-basin-all keeps precedence when both experimental
+                // switches are accidentally enabled, avoiding two merge passes.
+                watershedCells = reconcileIrregularWatershedBodies(
+                    volume,
+                    frameStem,
+                    watershedCells,
+                    watershedArtifacts);
+            }
 
-            std::cout << "[CellLumen SeededWatershed ConnectedBasinMerge]"
-                      << " enabled=1"
-                      << " before_per_seed_cells=" << legacyPerSeedCount
-                      << " raw_connected_basins=" << rawConnectedBasinCount
-                      << " after_cells=" << watershedCells.size()
-                      << " selected="
-                      << (connectedBasinsAvailable ? "connected_basins" : "legacy_per_seed_fallback")
-                      << std::endl;
+            if (connectedBasinEnabled)
+            {
+                std::cout << "[CellLumen SeededWatershed ConnectedBasinMerge]"
+                          << " enabled=1"
+                          << " before_per_seed_cells=" << legacyPerSeedCount
+                          << " raw_connected_basins=" << rawConnectedBasinCount
+                          << " after_cells=" << watershedCells.size()
+                          << " selected="
+                          << (connectedBasinsAvailable
+                                  ? "connected_basins"
+                                  : "legacy_per_seed_fallback")
+                          << std::endl;
+            }
         }
         else
         {
@@ -15770,7 +16656,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                       << std::endl;
 
             if (config.cellLumen.seededWatershedPreferOverPercentile &&
-                !config.cellLumen.seededWatershedConnectedBasinMergeEnabled)
+                !config.cellLumen.seededWatershedConnectedBasinMergeEnabled &&
+                !config.cellLumen.irregularBodyReconcileEnabled)
             {
                 watershedCells = filterFinalOutputCenterRange(watershedCells, frameStem);
                 watershedCells = mergeFinalAxialDuplicateCandidates(
@@ -15921,8 +16808,12 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
             }
         }
 
+        // Support one is allowed only when an experimental YAML explicitly
+        // requests it. This exposes the full percentile candidate ledger for
+        // recall auditing; the established default remains three and all
+        // existing configurations therefore keep their exact behavior.
         const int minSupport = std::max(
-            2,
+            1,
             config.cellLumen.adaptiveAcquisitionBoundaryPercentileConsensusMinSupport);
         const float minCenterDistance = std::max(
             1.0f,
@@ -15997,7 +16888,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
     // evaluated, so all downstream rescue, refinement, and artifact filters run
     // through the same code path. The switch-off branch retains the legacy early
     // return exactly, preserving established dataset behavior and performance.
-    if (config.cellLumen.seededWatershedConnectedBasinMergeEnabled &&
+    if ((config.cellLumen.seededWatershedConnectedBasinMergeEnabled ||
+         config.cellLumen.irregularBodyReconcileEnabled) &&
         config.cellLumen.seededWatershedPreferOverPercentile &&
         !watershedRescueCandidates.empty())
     {
@@ -16007,7 +16899,10 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                   << " reason=prefer_over_percentile"
                   << " percentile_cells=" << percentileCellCount
                   << " watershed_cells=" << watershedRescueCandidates.size()
-                  << " selected=seeded_watershed_connected_basin"
+                  << " selected="
+                  << (config.cellLumen.seededWatershedConnectedBasinMergeEnabled
+                          ? "seeded_watershed_connected_basin"
+                          : "seeded_watershed_irregular_body")
                   << " downstream_filters=enabled"
                   << std::endl;
     }
@@ -16041,7 +16936,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
 
     if (!selectedWatershedEmptyFallback &&
         !watershedRescueCandidates.empty() &&
-        !(config.cellLumen.seededWatershedConnectedBasinMergeEnabled &&
+        !((config.cellLumen.seededWatershedConnectedBasinMergeEnabled ||
+           config.cellLumen.irregularBodyReconcileEnabled) &&
           config.cellLumen.seededWatershedPreferOverPercentile) &&
         config.cellLumen.seededWatershedPreferBaseCountMin > 0 &&
         config.cellLumen.seededWatershedPreferBaseCountMax >= config.cellLumen.seededWatershedPreferBaseCountMin)
@@ -16197,41 +17093,308 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
         const size_t rawLowRescueCandidateCount = lowRescueCandidates.size();
 
         int refinedCenters = 0;
+        int refineOwnedCandidates = 0;
+        int refineUnownedCandidates = 0;
+        struct LowRescueRefinePeakPairProposal
+        {
+            size_t ownerIndex = 0;
+            DetectedCell originalCell;
+            cv::Point3f originalPeakRaw{};
+            cv::Point3f refinedPeakRaw{};
+            float centerShift = 0.0f;
+            float peakSeparation = 0.0f;
+            float peakBalance = 0.0f;
+            float valleyRatio = 1.0f;
+            float valleyDrop = 0.0f;
+            float score = 0.0f;
+        };
+        std::vector<LowRescueRefinePeakPairProposal>
+            lowRescueRefinePeakPairProposals;
+        int lowRescueRefinePeakPairConsidered = 0;
+        int lowRescueRefinePeakPairAccepted = 0;
+        int lowRescueRefinePeakPairAdded = 0;
         if (config.cellLumen.seededWatershedLowRescueRefineEnabled &&
             !lowRescueCandidates.empty())
         {
             const float refineDistance =
                 std::max(1.0f, config.cellLumen.seededWatershedLowRescueRefineDistance);
             const float refineDistanceSq = refineDistance * refineDistance;
-            for (DetectedCell &cell : bestCells)
+            if (config.cellLumen
+                    .seededWatershedLowRescueRefineExclusiveOwnershipEnabled)
             {
-                double totalWeight = 0.0;
-                double sx = 0.0;
-                double sy = 0.0;
-                double sz = 0.0;
-                int contributors = 0;
+                // The legacy loop below lets one low-threshold candidate
+                // contribute to every nearby center. In a dense embryo that
+                // can pull several distinct seeds onto the exact same weighted
+                // centroid. Exclusive nearest ownership retains the useful
+                // lower-threshold center evidence without duplicating it.
+                std::vector<double> totalWeights(bestCells.size(), 0.0);
+                std::vector<double> sumsX(bestCells.size(), 0.0);
+                std::vector<double> sumsY(bestCells.size(), 0.0);
+                std::vector<double> sumsZ(bestCells.size(), 0.0);
+                std::vector<int> ownedCandidateCounts(bestCells.size(), 0);
+                const bool peakPairAuditEnabled =
+                    config.cellLumen
+                        .seededWatershedLowRescueRefinePeakPairPreserveEnabled &&
+                    !volume.empty();
+                const std::vector<cv::Mat> peakPairContrast =
+                    peakPairAuditEnabled
+                        ? buildFinalMergeGuardContrastVolume(volume)
+                        : std::vector<cv::Mat>{};
                 for (const DetectedCell &candidate : lowRescueCandidates)
                 {
-                    if (squaredDistance(cell.centerScaled, candidate.centerScaled) > refineDistanceSq)
+                    size_t nearestIndex = bestCells.size();
+                    float nearestDistanceSq = refineDistanceSq;
+                    for (size_t cellIndex = 0; cellIndex < bestCells.size(); ++cellIndex)
+                    {
+                        const float distanceSq = squaredDistance(
+                            bestCells[cellIndex].centerScaled,
+                            candidate.centerScaled);
+                        if (distanceSq <= nearestDistanceSq)
+                        {
+                            nearestDistanceSq = distanceSq;
+                            nearestIndex = cellIndex;
+                        }
+                    }
+
+                    if (nearestIndex == bestCells.size())
+                    {
+                        ++refineUnownedCandidates;
+                        continue;
+                    }
+
+                    const double weight = static_cast<double>(
+                        std::max(1, candidate.voxelCount));
+                    totalWeights[nearestIndex] += weight;
+                    sumsX[nearestIndex] +=
+                        weight * static_cast<double>(candidate.centerScaled.x);
+                    sumsY[nearestIndex] +=
+                        weight * static_cast<double>(candidate.centerScaled.y);
+                    sumsZ[nearestIndex] +=
+                        weight * static_cast<double>(candidate.centerScaled.z);
+                    ++ownedCandidateCounts[nearestIndex];
+                    ++refineOwnedCandidates;
+                }
+
+                for (size_t cellIndex = 0; cellIndex < bestCells.size(); ++cellIndex)
+                {
+                    const double totalWeight = totalWeights[cellIndex];
+                    if (totalWeight <= 0.0)
                     {
                         continue;
                     }
-                    const double weight = static_cast<double>(
-                        std::max(1, candidate.voxelCount));
-                    totalWeight += weight;
-                    sx += weight * static_cast<double>(candidate.centerScaled.x);
-                    sy += weight * static_cast<double>(candidate.centerScaled.y);
-                    sz += weight * static_cast<double>(candidate.centerScaled.z);
-                    contributors++;
+                    DetectedCell &cell = bestCells[cellIndex];
+                    DetectedCell refinedCell = cell;
+                    refinedCell.centerScaled.x =
+                        static_cast<float>(sumsX[cellIndex] / totalWeight);
+                    refinedCell.centerScaled.y =
+                        static_cast<float>(sumsY[cellIndex] / totalWeight);
+                    refinedCell.centerScaled.z =
+                        static_cast<float>(sumsZ[cellIndex] / totalWeight);
+                    refinedCell.zForCsv =
+                        refinedCell.centerScaled.z / effectiveZScaling();
+
+                    if (peakPairAuditEnabled)
+                    {
+                        const float centerShiftSq = squaredDistance(
+                            cell.centerScaled, refinedCell.centerScaled);
+                        if (centerShiftSq > 1.0e-6f)
+                        {
+                            ++lowRescueRefinePeakPairConsidered;
+                            cv::Point3f originalPeakRaw{};
+                            cv::Point3f refinedPeakRaw{};
+                            float peakSeparation = 0.0f;
+                            float peakBalance = 0.0f;
+                            float valleyRatio = 1.0f;
+                            float valleyDrop = 0.0f;
+                            const bool preserve = shouldPreserveDistinctPeakPair(
+                                peakPairContrast,
+                                cell,
+                                refinedCell,
+                                &originalPeakRaw,
+                                &refinedPeakRaw,
+                                &peakSeparation,
+                                &peakBalance,
+                                &valleyRatio,
+                                &valleyDrop);
+                            const float centerShift = std::sqrt(centerShiftSq);
+                            std::cout
+                                << "[CellLumen LowRescue RefinePeakPair Evidence]"
+                                << " owner_index=" << cellIndex
+                                << " original_center=("
+                                << cell.centerScaled.x << ","
+                                << cell.centerScaled.y << ","
+                                << cell.centerScaled.z << ")"
+                                << " refined_center=("
+                                << refinedCell.centerScaled.x << ","
+                                << refinedCell.centerScaled.y << ","
+                                << refinedCell.centerScaled.z << ")"
+                                << " center_shift=" << centerShift
+                                << " owned_candidates="
+                                << ownedCandidateCounts[cellIndex]
+                                << " owned_weight=" << totalWeight
+                                << " original_voxels=" << cell.voxelCount
+                                << " original_radii=(" << cell.majorRadius
+                                << "," << cell.bRadius
+                                << "," << cell.minorRadius << ")"
+                                << " original_top10_minus_shell="
+                                << cell.top10MinusShell
+                                << " original_peak=(" << originalPeakRaw.x
+                                << "," << originalPeakRaw.y
+                                << "," << originalPeakRaw.z << ")"
+                                << " refined_peak=(" << refinedPeakRaw.x
+                                << "," << refinedPeakRaw.y
+                                << "," << refinedPeakRaw.z << ")"
+                                << " peak_separation=" << peakSeparation
+                                << " peak_balance=" << peakBalance
+                                << " valley_ratio=" << valleyRatio
+                                << " valley_drop=" << valleyDrop
+                                << " preserve=" << preserve
+                                << std::endl;
+                            if (preserve)
+                            {
+                                ++lowRescueRefinePeakPairAccepted;
+                                const float score =
+                                    peakBalance *
+                                    std::max(0.0f, 1.0f - valleyRatio) *
+                                    std::max(1.0f, peakSeparation);
+                                lowRescueRefinePeakPairProposals.push_back({
+                                    cellIndex,
+                                    cell,
+                                    originalPeakRaw,
+                                    refinedPeakRaw,
+                                    centerShift,
+                                    peakSeparation,
+                                    peakBalance,
+                                    valleyRatio,
+                                    valleyDrop,
+                                    score
+                                });
+                            }
+                        }
+                    }
+
+                    cell = std::move(refinedCell);
+                    ++refinedCenters;
                 }
 
-                if (contributors > 0 && totalWeight > 0.0)
+                if (config.cellLumen
+                        .seededWatershedLowRescueRefinePeakPairPreserveApplyEnabled &&
+                    !lowRescueRefinePeakPairProposals.empty())
                 {
-                    cell.centerScaled.x = static_cast<float>(sx / totalWeight);
-                    cell.centerScaled.y = static_cast<float>(sy / totalWeight);
-                    cell.centerScaled.z = static_cast<float>(sz / totalWeight);
-                    cell.zForCsv = cell.centerScaled.z / effectiveZScaling();
-                    refinedCenters++;
+                    std::sort(
+                        lowRescueRefinePeakPairProposals.begin(),
+                        lowRescueRefinePeakPairProposals.end(),
+                        [](const LowRescueRefinePeakPairProposal &left,
+                           const LowRescueRefinePeakPairProposal &right) {
+                            if (std::abs(left.score - right.score) > 1.0e-6f)
+                            {
+                                return left.score > right.score;
+                            }
+                            return left.centerShift > right.centerShift;
+                        });
+                    const int maxAdded = std::max(
+                        0,
+                        config.cellLumen
+                            .seededWatershedLowRescueRefinePeakPairPreserveMaxAdded);
+                    int nextPairId = 0;
+                    for (const DetectedCell &existing : bestCells)
+                    {
+                        nextPairId = std::max(
+                            nextPairId, existing.verifiedRescuePairId + 1);
+                    }
+                    for (const LowRescueRefinePeakPairProposal &proposal :
+                         lowRescueRefinePeakPairProposals)
+                    {
+                        if (lowRescueRefinePeakPairAdded >= maxAdded)
+                        {
+                            break;
+                        }
+                        if (proposal.ownerIndex >= bestCells.size())
+                        {
+                            continue;
+                        }
+
+                        DetectedCell preservedOriginal = proposal.originalCell;
+                        DetectedCell &refinedOwner = bestCells[proposal.ownerIndex];
+                        preservedOriginal.verifiedRescuePairId = nextPairId;
+                        refinedOwner.verifiedRescuePairId = nextPairId;
+                        preservedOriginal.verifiedPeakAnchorValid = true;
+                        refinedOwner.verifiedPeakAnchorValid = true;
+                        const float zScale = effectiveZScaling();
+                        preservedOriginal.verifiedPeakAnchorScaled = cv::Point3f(
+                            proposal.originalPeakRaw.x,
+                            proposal.originalPeakRaw.y,
+                            proposal.originalPeakRaw.z * zScale);
+                        refinedOwner.verifiedPeakAnchorScaled = cv::Point3f(
+                            proposal.refinedPeakRaw.x,
+                            proposal.refinedPeakRaw.y,
+                            proposal.refinedPeakRaw.z * zScale);
+                        bestCells.push_back(std::move(preservedOriginal));
+                        ++nextPairId;
+                        ++lowRescueRefinePeakPairAdded;
+                        std::cout
+                            << "[CellLumen LowRescue RefinePeakPair Added]"
+                            << " index=" << lowRescueRefinePeakPairAdded
+                            << " owner_index=" << proposal.ownerIndex
+                            << " center_shift=" << proposal.centerShift
+                            << " peak_separation=" << proposal.peakSeparation
+                            << " peak_balance=" << proposal.peakBalance
+                            << " valley_ratio=" << proposal.valleyRatio
+                            << " valley_drop=" << proposal.valleyDrop
+                            << std::endl;
+                    }
+                }
+
+                if (peakPairAuditEnabled)
+                {
+                    std::cout
+                        << "[CellLumen LowRescue RefinePeakPair]"
+                        << " enabled=1"
+                        << " apply="
+                        << config.cellLumen
+                               .seededWatershedLowRescueRefinePeakPairPreserveApplyEnabled
+                        << " considered="
+                        << lowRescueRefinePeakPairConsidered
+                        << " accepted=" << lowRescueRefinePeakPairAccepted
+                        << " added=" << lowRescueRefinePeakPairAdded
+                        << " max_added="
+                        << config.cellLumen
+                               .seededWatershedLowRescueRefinePeakPairPreserveMaxAdded
+                        << std::endl;
+                }
+            }
+            else
+            {
+                for (DetectedCell &cell : bestCells)
+                {
+                    double totalWeight = 0.0;
+                    double sx = 0.0;
+                    double sy = 0.0;
+                    double sz = 0.0;
+                    int contributors = 0;
+                    for (const DetectedCell &candidate : lowRescueCandidates)
+                    {
+                        if (squaredDistance(cell.centerScaled, candidate.centerScaled) > refineDistanceSq)
+                        {
+                            continue;
+                        }
+                        const double weight = static_cast<double>(
+                            std::max(1, candidate.voxelCount));
+                        totalWeight += weight;
+                        sx += weight * static_cast<double>(candidate.centerScaled.x);
+                        sy += weight * static_cast<double>(candidate.centerScaled.y);
+                        sz += weight * static_cast<double>(candidate.centerScaled.z);
+                        contributors++;
+                    }
+
+                    if (contributors > 0 && totalWeight > 0.0)
+                    {
+                        cell.centerScaled.x = static_cast<float>(sx / totalWeight);
+                        cell.centerScaled.y = static_cast<float>(sy / totalWeight);
+                        cell.centerScaled.z = static_cast<float>(sz / totalWeight);
+                        cell.zForCsv = cell.centerScaled.z / effectiveZScaling();
+                        refinedCenters++;
+                    }
                 }
             }
         }
@@ -16808,6 +17971,11 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
                   << " min_candidate_voxels=" << config.cellLumen.seededWatershedLowRescueMinCandidateVoxels
                   << " min_top10_minus_shell=" << config.cellLumen.seededWatershedLowRescueMinTop10MinusShell
                   << " refined_centers=" << refinedCenters
+                  << " refine_exclusive_ownership="
+                  << config.cellLumen
+                         .seededWatershedLowRescueRefineExclusiveOwnershipEnabled
+                  << " refine_owned_candidates=" << refineOwnedCandidates
+                  << " refine_unowned_candidates=" << refineUnownedCandidates
                   << " refine_distance=" << config.cellLumen.seededWatershedLowRescueRefineDistance
                   << " rejected_near_existing=" << rejectedNearExisting
                   << " rejected_small=" << rejectedSmall
@@ -18112,6 +19280,720 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsInVolume(
             refineFinalCellShapesFromImage(volume, bestCells, true);
         }
     }
+    if (config.cellLumen.finalMultiscaleCandidateRescueEnabled)
+    {
+        const CropContextEvidence cropEvidence =
+            evaluateCropContextEvidence(volume, config.cellLumen);
+        const bool routeAllowed =
+            !config.cellLumen.finalMultiscaleCandidateRescueRequireCropContext ||
+            cropEvidence.applied;
+        if (!routeAllowed)
+        {
+            std::cout << "[CellLumen FinalMultiscaleCandidateRescue]"
+                      << " enabled=1 applied=0"
+                      << " reason=crop_context_inactive"
+                      << " require_crop_context=1"
+                      << " crop_geometry_sides=" << cropEvidence.geometrySides
+                      << " crop_edge_continuity="
+                      << cropEvidence.bestEdgeContinuity
+                      << std::endl;
+        }
+        else
+        {
+            std::vector<StandaloneCandidateLedgerExistingCell> existingCells;
+            existingCells.reserve(bestCells.size());
+            for (const DetectedCell &cell : bestCells)
+            {
+                existingCells.push_back({
+                    cell.centerScaled.x,
+                    cell.centerScaled.y,
+                    cell.zForCsv,
+                    cell.majorRadius,
+                    cell.bRadius,
+                    cell.minorRadius
+                });
+            }
+
+            // The same analyzer used by the read-only standalone ledger is
+            // reused here so promotion cannot silently use a different peak,
+            // persistence, support, or ownership definition. Every threshold
+            // remains configurable under standalone_candidate_ledger.
+            StandaloneCandidateLedgerConfig ledgerConfig =
+                config.standaloneCandidateLedger;
+            // analyzeVolume keeps the observer's disabled fast path. The live
+            // rescue has its own independent opt-in above, so enable only this
+            // local copy without turning on the CSV observer.
+            ledgerConfig.enabled = true;
+            const StandaloneCandidateLedgerResult ledger =
+                StandaloneCandidateLedger::analyzeVolume(
+                    volume,
+                    existingCells,
+                    effectiveZScaling(),
+                    ledgerConfig);
+            const int maxAdded = std::max(
+                0,
+                config.cellLumen.finalMultiscaleCandidateRescueMaxAdded);
+            const bool useSeedCenter = config.cellLumen
+                .finalMultiscaleCandidateRescueUseSeedCenter;
+            const bool representedPeakPairWaiverEnabled = config.cellLumen
+                .finalMultiscaleCandidateRescueRepresentedPeakPairWaiverEnabled;
+            const bool representedPeakPairWaiverRequireQuantitativeReady =
+                config.cellLumen
+                    .finalMultiscaleCandidateRescueRepresentedPeakPairWaiverRequireQuantitativeReady;
+            const int maxAddedPerOwner = std::max(
+                0,
+                config.cellLumen.finalMultiscaleCandidateRescueMaxAddedPerOwner);
+            std::vector<cv::Mat> representedPeakPairContrast;
+            if (representedPeakPairWaiverEnabled)
+            {
+                representedPeakPairContrast =
+                    buildFinalMergeGuardContrastVolume(volume, true);
+            }
+            const float minimumAddedDistance = std::max(
+                0.0,
+                ledgerConfig.existingCenterDistance);
+            const float minimumAddedDistanceSq =
+                minimumAddedDistance * minimumAddedDistance;
+            int added = 0;
+            int rejectedAddedNeighbor = 0;
+            int rejectedOutputRange = 0;
+            int rejectedOutsideCloseCompetition = 0;
+            int rejectedOwnerBudget = 0;
+            int representedWaiverConsidered = 0;
+            int representedWaiverAccepted = 0;
+            int representedWaiverRejected = 0;
+            const float maxExistingDistance = config.cellLumen
+                .finalMultiscaleCandidateRescueMaxExistingDistance;
+            const size_t rescueOwnerCellCount = bestCells.size();
+            std::vector<int> addedPerOwner(rescueOwnerCellCount, 0);
+            for (const StandaloneCandidateLedgerEntry &entry : ledger.entries)
+            {
+                const bool quantitativeReady =
+                    entry.supportVoxelCount >= ledgerConfig.minSupportVoxels &&
+                    entry.supportVoxelCount <= ledgerConfig.maxSupportVoxels &&
+                    entry.supportPhysicalSpan >=
+                        ledgerConfig.minSupportPhysicalSpan &&
+                    entry.persistentScaleCount >=
+                        ledgerConfig.minPersistentScales &&
+                    entry.dogProminence >= ledgerConfig.readyDogProminence &&
+                    entry.localRawSnr >= ledgerConfig.readyLocalSnr;
+                const bool representedOrSharedSupport =
+                    entry.status == "represented_by_existing" ||
+                    entry.status == "same_support_as_stronger_peak";
+                const bool waiverCandidate =
+                    representedPeakPairWaiverEnabled &&
+                    representedOrSharedSupport &&
+                    (!representedPeakPairWaiverRequireQuantitativeReady ||
+                     quantitativeReady);
+                if (!entry.supplementalReady && !waiverCandidate)
+                {
+                    continue;
+                }
+
+                const float selectedX = static_cast<float>(
+                    useSeedCenter ? entry.seedX : entry.centroidX);
+                const float selectedY = static_cast<float>(
+                    useSeedCenter ? entry.seedY : entry.centroidY);
+                const float selectedZRaw = static_cast<float>(
+                    useSeedCenter ? entry.seedZRaw : entry.centroidZRaw);
+                const cv::Point3f centerScaled(
+                    selectedX,
+                    selectedY,
+                    selectedZRaw * effectiveZScaling());
+                const float initialRadius = std::max(
+                    1.0f,
+                    0.5f * static_cast<float>(entry.supportPhysicalSpan));
+                DetectedCell candidate;
+                candidate.centerScaled = centerScaled;
+                candidate.zForCsv = selectedZRaw;
+                candidate.majorRadius = initialRadius;
+                candidate.bRadius = std::max(
+                    1.0f,
+                    initialRadius /
+                        static_cast<float>(std::max(1.0, entry.pcaAspect)));
+                candidate.minorRadius = candidate.bRadius;
+                candidate.voxelCount = entry.supportVoxelCount;
+
+                size_t ownerIndex = std::numeric_limits<size_t>::max();
+                float ownerDistanceSq =
+                    std::numeric_limits<float>::infinity();
+                for (size_t cellIndex = 0;
+                     cellIndex < rescueOwnerCellCount;
+                     ++cellIndex)
+                {
+                    const float distanceSq = squaredDistance(
+                        centerScaled, bestCells[cellIndex].centerScaled);
+                    if (distanceSq < ownerDistanceSq)
+                    {
+                        ownerDistanceSq = distanceSq;
+                        ownerIndex = cellIndex;
+                    }
+                }
+                const float ownerDistance = std::isfinite(ownerDistanceSq)
+                    ? std::sqrt(ownerDistanceSq)
+                    : std::numeric_limits<float>::infinity();
+
+                float peakSeparation = -1.0f;
+                float peakBalance = -1.0f;
+                float valleyRatio = -1.0f;
+                float valleyDrop = -1.0f;
+                bool representedWaiverPreserve = false;
+                if (!entry.supplementalReady && waiverCandidate)
+                {
+                    ++representedWaiverConsidered;
+                    if (ownerIndex != std::numeric_limits<size_t>::max() &&
+                        !representedPeakPairContrast.empty())
+                    {
+                        representedWaiverPreserve = shouldPreserveDistinctPeakPair(
+                            representedPeakPairContrast,
+                            bestCells[ownerIndex],
+                            candidate,
+                            nullptr,
+                            nullptr,
+                            &peakSeparation,
+                            &peakBalance,
+                            &valleyRatio,
+                            &valleyDrop);
+                    }
+                    if (representedWaiverPreserve)
+                    {
+                        ++representedWaiverAccepted;
+                    }
+                    else
+                    {
+                        ++representedWaiverRejected;
+                    }
+                }
+
+                const auto logEvidence = [&](const char *action) {
+                    std::cout
+                        << "[CellLumen FinalMultiscaleCandidateRescue Evidence]"
+                        << " seed=(" << entry.seedX << "," << entry.seedY
+                        << "," << entry.seedZRaw << ")"
+                        << " centroid=(" << entry.centroidX << ","
+                        << entry.centroidY << "," << entry.centroidZRaw << ")"
+                        << " selected_center=(" << selectedX << ","
+                        << selectedY << "," << selectedZRaw << ")"
+                        << " center_source="
+                        << (useSeedCenter ? "seed" : "support_centroid")
+                        << " ledger_status=" << entry.status
+                        << " represented_by_existing="
+                        << entry.representedByExisting
+                        << " supplemental_ready=" << entry.supplementalReady
+                        << " quantitative_ready=" << quantitativeReady
+                        << " dog_prominence=" << entry.dogProminence
+                        << " local_raw_snr=" << entry.localRawSnr
+                        << " persistent_scales=" << entry.persistentScaleCount
+                        << " support_voxels=" << entry.supportVoxelCount
+                        << " support_span=" << entry.supportPhysicalSpan
+                        << " ledger_nearest_existing_distance="
+                        << entry.nearestExistingDistance
+                        << " owner_index="
+                        << (ownerIndex == std::numeric_limits<size_t>::max()
+                                ? -1
+                                : static_cast<int>(ownerIndex))
+                        << " owner_distance=" << ownerDistance
+                        << " peak_separation=" << peakSeparation
+                        << " peak_balance=" << peakBalance
+                        << " valley_ratio=" << valleyRatio
+                        << " valley_drop=" << valleyDrop
+                        << " represented_waiver_preserve="
+                        << representedWaiverPreserve
+                        << " represented_waiver_require_quantitative_ready="
+                        << representedPeakPairWaiverRequireQuantitativeReady
+                        << " action=" << action
+                        << std::endl;
+                };
+
+                if (!entry.supplementalReady && waiverCandidate &&
+                    !representedWaiverPreserve)
+                {
+                    logEvidence("rejected_represented_peak_pair_waiver");
+                    continue;
+                }
+
+                if (maxExistingDistance >= 0.0f &&
+                    entry.nearestExistingDistance > maxExistingDistance)
+                {
+                    ++rejectedOutsideCloseCompetition;
+                    logEvidence("rejected_not_close_competition");
+                    continue;
+                }
+
+                if (maxAddedPerOwner > 0 &&
+                    ownerIndex != std::numeric_limits<size_t>::max() &&
+                    addedPerOwner[ownerIndex] >= maxAddedPerOwner)
+                {
+                    ++rejectedOwnerBudget;
+                    logEvidence("rejected_owner_budget");
+                    continue;
+                }
+
+                const bool outsideOutputRange =
+                    (config.cellLumen.minOutputCenterX >= 0.0f &&
+                     centerScaled.x < config.cellLumen.minOutputCenterX) ||
+                    (config.cellLumen.maxOutputCenterX >= 0.0f &&
+                     centerScaled.x > config.cellLumen.maxOutputCenterX) ||
+                    (config.cellLumen.minOutputCenterY >= 0.0f &&
+                     centerScaled.y < config.cellLumen.minOutputCenterY) ||
+                    (config.cellLumen.maxOutputCenterY >= 0.0f &&
+                     centerScaled.y > config.cellLumen.maxOutputCenterY) ||
+                    (config.cellLumen.minOutputCenterZScaled >= 0.0f &&
+                     centerScaled.z < config.cellLumen.minOutputCenterZScaled) ||
+                    (config.cellLumen.maxOutputCenterZScaled >= 0.0f &&
+                     centerScaled.z > config.cellLumen.maxOutputCenterZScaled);
+                if (outsideOutputRange)
+                {
+                    ++rejectedOutputRange;
+                    logEvidence("rejected_output_range");
+                    continue;
+                }
+
+                bool nearAddedCandidate = false;
+                for (size_t cellIndex = 0;
+                     cellIndex < bestCells.size();
+                     ++cellIndex)
+                {
+                    if (representedWaiverPreserve && cellIndex == ownerIndex)
+                    {
+                        continue;
+                    }
+                    if (squaredDistance(
+                            centerScaled,
+                            bestCells[cellIndex].centerScaled) <=
+                        minimumAddedDistanceSq)
+                    {
+                        nearAddedCandidate = true;
+                        break;
+                    }
+                }
+                if (nearAddedCandidate)
+                {
+                    ++rejectedAddedNeighbor;
+                    logEvidence("rejected_added_neighbor");
+                    continue;
+                }
+                if (added >= maxAdded)
+                {
+                    continue;
+                }
+
+                annotateSignalStats(volume, candidate);
+                bestCells.push_back(candidate);
+                if (ownerIndex != std::numeric_limits<size_t>::max())
+                {
+                    ++addedPerOwner[ownerIndex];
+                }
+                ++added;
+                logEvidence(
+                    representedWaiverPreserve
+                        ? "added_represented_peak_pair_waiver"
+                        : "added");
+            }
+
+            if (added > 0)
+            {
+                std::sort(
+                    bestCells.begin(), bestCells.end(), detectedCellCenterYxzLess);
+                for (size_t index = 0; index < bestCells.size(); ++index)
+                {
+                    bestCells[index].name = makeCellName(
+                        frameStem, static_cast<int>(index + 1));
+                }
+                if (finalStableShapePassEnabled)
+                {
+                    refineFinalCellShapesFromImage(volume, bestCells, true);
+                }
+            }
+            std::cout << "[CellLumen FinalMultiscaleCandidateRescue]"
+                      << " enabled=1 applied=1"
+                      << " require_crop_context="
+                      << config.cellLumen
+                             .finalMultiscaleCandidateRescueRequireCropContext
+                      << " crop_geometry_sides=" << cropEvidence.geometrySides
+                      << " crop_edge_continuity="
+                      << cropEvidence.bestEdgeContinuity
+                      << " raw_local_maxima=" << ledger.rawLocalMaximumCount
+                      << " ledger_entries=" << ledger.entries.size()
+                      << " supplemental_ready="
+                      << ledger.supplementalReadyCount
+                      << " added=" << added
+                      << " max_added=" << maxAdded
+                      << " rejected_added_neighbor="
+                      << rejectedAddedNeighbor
+                      << " rejected_output_range=" << rejectedOutputRange
+                      << " rejected_not_close_competition="
+                      << rejectedOutsideCloseCompetition
+                      << " rejected_owner_budget=" << rejectedOwnerBudget
+                      << " use_seed_center=" << useSeedCenter
+                      << " represented_peak_pair_waiver_enabled="
+                      << representedPeakPairWaiverEnabled
+                      << " represented_peak_pair_waiver_require_quantitative_ready="
+                      << representedPeakPairWaiverRequireQuantitativeReady
+                      << " max_added_per_owner=" << maxAddedPerOwner
+                      << " represented_waiver_considered="
+                      << representedWaiverConsidered
+                      << " represented_waiver_accepted="
+                      << representedWaiverAccepted
+                      << " represented_waiver_rejected="
+                      << representedWaiverRejected
+                      << " peak_percentile=" << ledgerConfig.peakPercentile
+                      << " min_persistent_scales="
+                      << ledgerConfig.minPersistentScales
+                      << " ready_dog_prominence="
+                      << ledgerConfig.readyDogProminence
+                      << " ready_local_snr=" << ledgerConfig.readyLocalSnr
+                      << " min_support_voxels="
+                      << ledgerConfig.minSupportVoxels
+                      << " min_support_span="
+                      << ledgerConfig.minSupportPhysicalSpan
+                      << " existing_center_distance="
+                      << ledgerConfig.existingCenterDistance
+                      << " max_existing_distance=" << maxExistingDistance
+                      << " final_cells=" << bestCells.size()
+                      << std::endl;
+        }
+    }
+    // This final rescue is legal only when the same raw-image padding test has
+    // already proved a bounded acquisition field. It never examines a dataset
+    // name, frame count, lineage, or annotation. A numeric sibling sequence is
+    // resolved beside the current TIFF and every configured threshold remains
+    // default-off for existing profiles.
+    if (config.cellLumen.finalTemporalMedianPeakRescueEnabled)
+    {
+        if (!adaptiveBoundaryDetected)
+        {
+            std::cout << "[CellLumen TemporalMedianPeakRescue] enabled=1"
+                      << " applied=0 reason=image_boundary_route_inactive"
+                      << std::endl;
+        }
+        else
+        {
+            try
+            {
+                TemporalMedianPeakRescueConfig rescueConfig;
+                rescueConfig.enabled = true;
+                rescueConfig.halfWindow =
+                    config.cellLumen.finalTemporalMedianPeakRescueHalfWindow;
+                rescueConfig.minFrames =
+                    config.cellLumen.finalTemporalMedianPeakRescueMinFrames;
+                rescueConfig.normalizeLowPercentile =
+                    config.cellLumen.finalTemporalMedianPeakRescueNormalizeLowPercentile;
+                rescueConfig.normalizeHighPercentile =
+                    config.cellLumen.finalTemporalMedianPeakRescueNormalizeHighPercentile;
+                rescueConfig.signalSigmaXy =
+                    config.cellLumen.finalTemporalMedianPeakRescueSignalSigmaXy;
+                rescueConfig.signalSigmaZ =
+                    config.cellLumen.finalTemporalMedianPeakRescueSignalSigmaZ;
+                rescueConfig.backgroundSigmaXy =
+                    config.cellLumen.finalTemporalMedianPeakRescueBackgroundSigmaXy;
+                rescueConfig.backgroundSigmaZ =
+                    config.cellLumen.finalTemporalMedianPeakRescueBackgroundSigmaZ;
+                rescueConfig.localMaxRadiusXy =
+                    config.cellLumen.finalTemporalMedianPeakRescueLocalMaxRadiusXy;
+                rescueConfig.localMaxRadiusZ =
+                    config.cellLumen.finalTemporalMedianPeakRescueLocalMaxRadiusZ;
+                rescueConfig.boundaryMargin =
+                    config.cellLumen.finalTemporalMedianPeakRescueBoundaryMargin;
+                rescueConfig.minExistingDistance =
+                    config.cellLumen.finalTemporalMedianPeakRescueMinExistingDistance;
+                rescueConfig.maxAdded =
+                    config.cellLumen.finalTemporalMedianPeakRescueMaxAdded;
+                rescueConfig.coarseSignalSigmaXy =
+                    config.cellLumen.finalTemporalMedianPeakRescueCoarseSignalSigmaXy;
+                rescueConfig.coarseSignalSigmaZ =
+                    config.cellLumen.finalTemporalMedianPeakRescueCoarseSignalSigmaZ;
+                rescueConfig.coarseBackgroundSigmaXy =
+                    config.cellLumen.finalTemporalMedianPeakRescueCoarseBackgroundSigmaXy;
+                rescueConfig.coarseBackgroundSigmaZ =
+                    config.cellLumen.finalTemporalMedianPeakRescueCoarseBackgroundSigmaZ;
+                rescueConfig.coarseMaxAdded =
+                    config.cellLumen.finalTemporalMedianPeakRescueCoarseMaxAdded;
+                rescueConfig.evidenceFilterEnabled =
+                    config.cellLumen.finalTemporalMedianPeakRescueEvidenceFilterEnabled;
+                rescueConfig.crossScaleMaxDistance =
+                    config.cellLumen.finalTemporalMedianPeakRescueCrossScaleMaxDistance;
+                rescueConfig.temporalRankFraction =
+                    config.cellLumen.finalTemporalMedianPeakRescueTemporalRankFraction;
+                rescueConfig.minPersistentFrameFraction =
+                    config.cellLumen.finalTemporalMedianPeakRescueMinPersistentFrameFraction;
+                rescueConfig.existingOwnershipDistance =
+                    config.cellLumen.finalTemporalMedianPeakRescueExistingOwnershipDistance;
+                rescueConfig.candidateCompetitionDistance =
+                    config.cellLumen.finalTemporalMedianPeakRescueCandidateCompetitionDistance;
+                rescueConfig.supportThresholdFraction =
+                    config.cellLumen.finalTemporalMedianPeakRescueSupportThresholdFraction;
+                rescueConfig.adaptiveScoreMadMultiplier =
+                    config.cellLumen.finalTemporalMedianPeakRescueAdaptiveScoreMadMultiplier;
+                rescueConfig.adaptiveScoreMinPool =
+                    config.cellLumen.finalTemporalMedianPeakRescueAdaptiveScoreMinPool;
+                rescueConfig.auditCandidateLedger =
+                    config.cellLumen.finalTemporalMedianPeakRescueAuditCandidateLedger;
+                rescueConfig.adaptiveOwnershipBySupportRadius =
+                    config.cellLumen.finalTemporalMedianPeakRescueAdaptiveOwnershipBySupportRadius;
+                rescueConfig.adaptiveOwnershipRadiusFraction =
+                    config.cellLumen.finalTemporalMedianPeakRescueAdaptiveOwnershipRadiusFraction;
+                rescueConfig.supportMassRelocalization =
+                    config.cellLumen.finalTemporalMedianPeakRescueSupportMassRelocalization;
+                rescueConfig.supplementalDistanceMadMultiplier =
+                    config.cellLumen.finalTemporalMedianPeakRescueSupplementalDistanceMadMultiplier;
+                rescueConfig.supplementalSupportDensityMadMultiplier =
+                    config.cellLumen.finalTemporalMedianPeakRescueSupplementalSupportDensityMadMultiplier;
+                rescueConfig.fineOnlySnrMadMultiplier =
+                    config.cellLumen.finalTemporalMedianPeakRescueFineOnlySnrMadMultiplier;
+                rescueConfig.targetTrackScoreMadMultiplier =
+                    config.cellLumen.finalTemporalMedianPeakRescueTargetTrackScoreMadMultiplier;
+                rescueConfig.minSupportSpanQuantile =
+                    config.cellLumen.finalTemporalMedianPeakRescueMinSupportSpanQuantile;
+                rescueConfig.fineOnlyResponseGapEnabled =
+                    config.cellLumen.finalTemporalMedianPeakRescueFineOnlyResponseGapEnabled;
+                rescueConfig.ownedZCorrectionEnabled =
+                    config.cellLumen.finalTemporalMedianPeakRescueOwnedZCorrectionEnabled;
+
+                TemporalMedianPeakRescueBounds bounds;
+                bounds.minX = config.cellLumen.minOutputCenterX >= 0.0f
+                    ? static_cast<int>(std::ceil(config.cellLumen.minOutputCenterX)) : 0;
+                bounds.maxX = config.cellLumen.maxOutputCenterX >= 0.0f
+                    ? static_cast<int>(std::floor(config.cellLumen.maxOutputCenterX))
+                    : volume.front().cols - 1;
+                bounds.minY = config.cellLumen.minOutputCenterY >= 0.0f
+                    ? static_cast<int>(std::ceil(config.cellLumen.minOutputCenterY)) : 0;
+                bounds.maxY = config.cellLumen.maxOutputCenterY >= 0.0f
+                    ? static_cast<int>(std::floor(config.cellLumen.maxOutputCenterY))
+                    : volume.front().rows - 1;
+                std::vector<TemporalMedianPeakExistingCenter> existing;
+                existing.reserve(bestCells.size());
+                const float zScale = std::max(1.0e-6f, effectiveZScaling());
+                for (const DetectedCell &cell : bestCells)
+                {
+                    existing.push_back({cell.centerScaled.x,
+                                        cell.centerScaled.y,
+                                        cell.centerScaled.z / zScale,
+                                        std::max({static_cast<double>(cell.majorRadius),
+                                                  static_cast<double>(cell.bRadius),
+                                                  static_cast<double>(cell.minorRadius)})});
+                }
+                const auto rescue = TemporalMedianPeakRescue::analyzeNeighboringFrames(
+                    imageFile, volume, existing, zScale, bounds, rescueConfig);
+                const std::size_t before = bestCells.size();
+                const float fallbackRadius = std::max(
+                    1.0f,
+                    config.cellLumen.finalTemporalMedianPeakRescueFallbackRadius);
+                int fineRank = 0;
+                int coarseRank = 0;
+                for (const auto &peak : rescue.candidates)
+                {
+                    const int scaleRank = peak.coarseScale
+                        ? ++coarseRank : ++fineRank;
+                    if (scaleRank <= 10)
+                    {
+                        std::cout << "[CellLumen TemporalMedianPeakRescue Candidate]"
+                                  << " scale=" << (peak.coarseScale ? "coarse" : "fine")
+                                  << " rank=" << scaleRank
+                                  << " center_raw=(" << peak.x << "," << peak.y
+                                  << "," << peak.zRaw << ")"
+                                  << " score=" << peak.score
+                                  << " broad_score=" << peak.broadScore
+                                  << " target_score=" << peak.targetScore
+                                  << " positive_fraction=" << peak.positiveFrameFraction
+                                  << " peak_fraction=" << peak.peakFrameFraction
+                                  << " mad_ratio=" << peak.temporalMadRatio
+                                  << " local_positive_fraction="
+                                  << peak.localPositiveFraction
+                                  << " trajectory_residual=" << peak.trajectoryResidual
+                                  << " trajectory_span=" << peak.trajectorySpan
+                                  << " trajectory_efficiency="
+                                  << peak.trajectoryEfficiency
+                                  << " cross_scale_distance="
+                                  << peak.crossScaleDistance
+                                  << " median_coarse_rank_fraction="
+                                  << peak.medianCoarseRankFraction
+                                  << " persistent_coarse_fraction="
+                                  << peak.persistentCoarseFrameFraction
+                                  << " raw_robust_snr=" << peak.rawRobustSnr
+                                  << " support_voxels=" << peak.supportVoxelCount
+                                  << " support_span=" << peak.supportPhysicalSpan
+                                  << " evidence_score=" << peak.evidenceScore
+                                  << std::endl;
+                    }
+                    DetectedCell candidate;
+                    candidate.centerScaled = cv::Point3f(
+                        static_cast<float>(peak.x),
+                        static_cast<float>(peak.y),
+                        static_cast<float>(peak.zRaw * zScale));
+                    candidate.zForCsv = static_cast<float>(peak.zRaw);
+                    candidate.majorRadius = fallbackRadius;
+                    candidate.bRadius = fallbackRadius;
+                    candidate.minorRadius = fallbackRadius;
+                    annotateSignalStats(volume, candidate);
+                    bestCells.push_back(std::move(candidate));
+                }
+                if (rescueConfig.auditCandidateLedger)
+                {
+                    int auditRank = 0;
+                    for (const auto &peak : rescue.evidenceAuditCandidates)
+                    {
+                        std::cout << "[CellLumen TemporalMedianPeakRescue Audit]"
+                                  << " rank=" << ++auditRank
+                                  << " center_raw=(" << peak.x << "," << peak.y
+                                  << "," << peak.zRaw << ")"
+                                  << " disposition=" << peak.evidenceDisposition
+                                  << " fine_score=" << peak.score
+                                  << " broad_score=" << peak.broadScore
+                                  << " target_score=" << peak.targetScore
+                                  << " positive_fraction=" << peak.positiveFrameFraction
+                                  << " peak_fraction=" << peak.peakFrameFraction
+                                  << " temporal_mad_ratio=" << peak.temporalMadRatio
+                                  << " local_positive_fraction="
+                                  << peak.localPositiveFraction
+                                  << " trajectory_residual=" << peak.trajectoryResidual
+                                  << " trajectory_span=" << peak.trajectorySpan
+                                  << " trajectory_efficiency="
+                                  << peak.trajectoryEfficiency
+                                  << " cross_scale_distance="
+                                  << peak.crossScaleDistance
+                                  << " median_coarse_rank_fraction="
+                                  << peak.medianCoarseRankFraction
+                                  << " target_coarse_rank_fraction="
+                                  << peak.targetCoarseRankFraction
+                                  << " target_frame_x=" << peak.targetFrameX
+                                  << " target_frame_y=" << peak.targetFrameY
+                                  << " target_frame_z=" << peak.targetFrameZRaw
+                                  << " projected_target_x="
+                                  << peak.projectedTargetX
+                                  << " projected_target_y="
+                                  << peak.projectedTargetY
+                                  << " projected_target_z="
+                                  << peak.projectedTargetZRaw
+                                  << " coarse_trajectory_residual="
+                                  << peak.coarseTrajectoryResidual
+                                  << " coarse_trajectory_efficiency="
+                                  << peak.coarseTrajectoryEfficiency
+                                  << " coarse_trajectory_frames="
+                                  << peak.coarseTrajectoryFrameCount
+                                  << " linked_target_x=" << peak.linkedTargetX
+                                  << " linked_target_y=" << peak.linkedTargetY
+                                  << " linked_target_z=" << peak.linkedTargetZRaw
+                                  << " linked_trajectory_residual="
+                                  << peak.linkedTrajectoryResidual
+                                  << " linked_trajectory_efficiency="
+                                  << peak.linkedTrajectoryEfficiency
+                                  << " linked_trajectory_frames="
+                                  << peak.linkedTrajectoryFrameCount
+                                  << " persistent_coarse_fraction="
+                                  << peak.persistentCoarseFrameFraction
+                                  << " raw_robust_snr=" << peak.rawRobustSnr
+                                  << " support_voxels=" << peak.supportVoxelCount
+                                  << " support_span=" << peak.supportPhysicalSpan
+                                  << " support_bbox_density="
+                                  << peak.supportBoundingBoxDensity
+                                  << " support_mass_x="
+                                  << peak.supportMassCentroidX
+                                  << " support_mass_y="
+                                  << peak.supportMassCentroidY
+                                  << " support_mass_z="
+                                  << peak.supportMassCentroidZRaw
+                                  << " nearest_existing_distance="
+                                  << peak.nearestExistingDistance
+                                  << " boundary_distance=" << peak.boundaryDistance
+                                  << " evidence_score=" << peak.evidenceScore
+                                  << std::endl;
+                    }
+                }
+                if (rescueConfig.ownedZCorrectionEnabled &&
+                    bestCells.size() != before && finalStableShapePassEnabled)
+                    refineFinalCellShapesFromImage(volume, bestCells, true);
+                for (const auto &correction : rescue.centerCorrections)
+                {
+                    if (correction.existingIndex >= before) continue;
+                    DetectedCell &cell = bestCells[correction.existingIndex];
+                    const float oldZRaw = cell.centerScaled.z / zScale;
+                    cell.centerScaled.z = static_cast<float>(
+                        correction.zRaw * zScale);
+                    cell.zForCsv = static_cast<float>(correction.zRaw);
+                    std::cout << "[CellLumen TemporalMedianPeakRescue ZCorrection]"
+                              << " existing_index=" << correction.existingIndex
+                              << " old_z_raw=" << oldZRaw
+                              << " new_z_raw=" << correction.zRaw
+                              << " evidence_score=" << correction.evidenceScore
+                              << std::endl;
+                }
+                std::sort(bestCells.begin(), bestCells.end(), detectedCellCenterYxzLess);
+                for (std::size_t index = 0; index < bestCells.size(); ++index)
+                    bestCells[index].name = makeCellName(
+                        frameStem, static_cast<int>(index + 1));
+                if (!rescueConfig.ownedZCorrectionEnabled &&
+                    bestCells.size() != before && finalStableShapePassEnabled)
+                    refineFinalCellShapesFromImage(volume, bestCells, true);
+                std::cout << "[CellLumen TemporalMedianPeakRescue] enabled=1"
+                          << " applied=1"
+                          << " sequence_frames=" << rescue.sequenceFrameCount
+                          << " target_index=" << rescue.targetFrameIndex
+                          << " fine_local_maxima=" << rescue.fineLocalMaximumCount
+                          << " coarse_local_maxima=" << rescue.coarseLocalMaximumCount
+                          << " evidence_filter=" << rescueConfig.evidenceFilterEnabled
+                          << " evidence_eligible=" << rescue.evidenceEligibleCount
+                          << " evidence_rejected_owned="
+                          << rescue.evidenceRejectedOwnedCount
+                          << " evidence_rejected_persistence="
+                          << rescue.evidenceRejectedPersistenceCount
+                          << " evidence_rejected_cross_scale="
+                          << rescue.evidenceRejectedCrossScaleCount
+                          << " evidence_rejected_adaptive="
+                          << rescue.evidenceRejectedAdaptiveCount
+                          << " evidence_competition_merged="
+                          << rescue.evidenceCompetitionMergedCount
+                          << " adaptive_evidence_cutoff="
+                          << rescue.adaptiveEvidenceCutoff
+                          << " evidence_score_min=" << rescue.evidenceScoreMin
+                          << " evidence_score_median="
+                          << rescue.evidenceScoreMedian
+                          << " evidence_score_max=" << rescue.evidenceScoreMax
+                          << " evidence_score_mad=" << rescue.evidenceScoreMad
+                          << " evidence_largest_gap=" << rescue.evidenceLargestGap
+                          << " evidence_natural_cluster_size="
+                          << rescue.evidenceNaturalClusterSize
+                          << " evidence_fine_only_audit="
+                          << rescue.evidenceFineOnlyAuditCount
+                          << " evidence_distance_supplement="
+                          << rescue.evidenceDistanceSupplementCount
+                          << " evidence_distance_cutoff="
+                          << rescue.evidenceDistanceSupplementCutoff
+                          << " evidence_support_supplement="
+                          << rescue.evidenceSupportSupplementCount
+                          << " evidence_support_cutoff="
+                          << rescue.evidenceSupportSupplementCutoff
+                          << " evidence_fine_only_published="
+                          << rescue.evidenceFineOnlyPublishedCount
+                          << " evidence_fine_only_snr_cutoff="
+                          << rescue.evidenceFineOnlySnrCutoff
+                          << " evidence_target_track_published="
+                          << rescue.evidenceTargetTrackPublishedCount
+                          << " evidence_target_track_cutoff="
+                          << rescue.evidenceTargetTrackScoreCutoff
+                          << " evidence_support_span_cutoff="
+                          << rescue.evidenceSupportSpanCutoff
+                          << " evidence_rejected_short_span="
+                          << rescue.evidenceRejectedShortSpanCount
+                          << " evidence_fine_only_response_published="
+                          << rescue.evidenceFineOnlyResponsePublishedCount
+                          << " evidence_fine_only_response_cutoff="
+                          << rescue.evidenceFineOnlyResponseCutoff
+                          << " evidence_z_corrections="
+                          << rescue.evidenceZCorrectionCount
+                          << " added=" << bestCells.size() - before
+                          << " final_cells=" << bestCells.size()
+                          << " bounds=(" << bounds.minX << "," << bounds.maxX
+                          << "," << bounds.minY << "," << bounds.maxY << ")"
+                          << std::endl;
+            }
+            catch (const std::exception &error)
+            {
+                std::cerr << "[CellLumen TemporalMedianPeakRescue Warning] "
+                          << error.what() << " output_changed=0" << std::endl;
+            }
+        }
+    }
     return bestCells;
 }
 
@@ -18149,8 +20031,12 @@ void CellLumen::exportFineShapeMasks(const fs::path &imageFile,
                                      const std::vector<cv::Mat> &volume,
                                      const std::vector<DetectedCell> &cells) const
 {
-    if (!config.cellLumen.fineShapeModelEnabled ||
-        !config.cellLumen.fineShapeModelExportCsv)
+    const bool exportLegacyFineShape =
+        config.cellLumen.fineShapeModelEnabled &&
+        config.cellLumen.fineShapeModelExportCsv;
+    const bool exportIrregularSupport =
+        config.cellLumen.irregularBodyReconcileSupportMaskSidecarEnabled;
+    if (!exportLegacyFineShape && !exportIrregularSupport)
     {
         return;
     }
@@ -18163,6 +20049,86 @@ void CellLumen::exportFineShapeMasks(const fs::path &imageFile,
     const int rows = volume.front().rows;
     const int cols = volume.front().cols;
     if (zCount <= 0 || rows <= 0 || cols <= 0)
+    {
+        return;
+    }
+
+    const fs::path maskDir = outputDir / "fine_shape_masks";
+    fs::create_directories(maskDir);
+    const std::string frameStem = imageFile.stem().string();
+    if (exportIrregularSupport)
+    {
+        const fs::path sidecarPath =
+            maskDir / (frameStem + "_irregular_support_v1.csv");
+        std::ofstream sidecar(sidecarPath);
+        if (!sidecar.is_open())
+        {
+            throw std::runtime_error(
+                "Failed to open irregular support sidecar " + sidecarPath.string());
+        }
+        sidecar
+            << "schema_version,frame,z_slices,rows,cols,cell_name,merged_label,"
+               "support_voxels,run_count,z,y,x0,x1\n";
+        size_t exportedSupportCells = 0;
+        size_t exportedRuns = 0;
+        size_t exportedVoxels = 0;
+        for (const DetectedCell &cell : cells)
+        {
+            const auto &support = cell.irregularSupportMask;
+            if (!support)
+            {
+                continue;
+            }
+            bool valid = support->schemaVersion == 1 &&
+                support->zSlices == zCount && support->rows == rows &&
+                support->cols == cols && support->mergedLabel > 0 &&
+                support->voxelCount > 0 && !support->runs.empty();
+            int measuredVoxels = 0;
+            for (const IrregularSupportRun &run : support->runs)
+            {
+                valid = valid && run.z >= 0 && run.z < zCount &&
+                    run.y >= 0 && run.y < rows && run.x0 >= 0 &&
+                    run.x0 <= run.x1 && run.x1 < cols;
+                if (valid)
+                {
+                    measuredVoxels += run.x1 - run.x0 + 1;
+                }
+            }
+            valid = valid && measuredVoxels == support->voxelCount;
+            if (!valid)
+            {
+                std::cout << "[CellLumen IrregularSupportSidecar] cell="
+                          << cell.name
+                          << " exported=0 reason=invalid_support_bounds_or_count"
+                          << std::endl;
+                continue;
+            }
+            for (const IrregularSupportRun &run : support->runs)
+            {
+                sidecar << "cell_lumen_irregular_support_rle_v1,"
+                        << csvCell(frameStem) << ","
+                        << zCount << "," << rows << "," << cols << ","
+                        << csvCell(cell.name) << ","
+                        << support->mergedLabel << ","
+                        << support->voxelCount << ","
+                        << support->runs.size() << ","
+                        << run.z << "," << run.y << ","
+                        << run.x0 << "," << run.x1 << "\n";
+            }
+            ++exportedSupportCells;
+            exportedRuns += support->runs.size();
+            exportedVoxels += static_cast<size_t>(support->voxelCount);
+        }
+        std::cout << "[CellLumen IrregularSupportSidecar] enabled=1"
+                  << " frame=" << imageFile.filename().string()
+                  << " cells=" << exportedSupportCells
+                  << " runs=" << exportedRuns
+                  << " voxels=" << exportedVoxels
+                  << " schema=cell_lumen_irregular_support_rle_v1"
+                  << " path=" << sidecarPath
+                  << std::endl;
+    }
+    if (!exportLegacyFineShape)
     {
         return;
     }
@@ -18181,9 +20147,6 @@ void CellLumen::exportFineShapeMasks(const fs::path &imageFile,
                                                   1.0f);
     const int maxVoxelsPerCell = config.cellLumen.fineShapeModelMaxVoxelsPerCell;
 
-    const fs::path maskDir = outputDir / "fine_shape_masks";
-    fs::create_directories(maskDir);
-    const std::string frameStem = imageFile.stem().string();
     const fs::path summaryPath = maskDir / (frameStem + "_fine_shape_summary.csv");
     const fs::path runsPath = maskDir / (frameStem + "_fine_shape_runs.csv");
 
@@ -19068,7 +21031,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::buildInitialCsvForFrame(
     }
 
     const std::string frameStem = imageFile.stem().string();
-    std::vector<DetectedCell> cells = detectCellsInVolume(realFrame, frameStem);
+    std::vector<DetectedCell> cells = detectCellsInVolume(
+        realFrame, frameStem, imageFile);
     logElapsed("detect_cells");
 
     std::cout << "[CellLumen Result] frame=" << imageFile.filename().string()
@@ -19091,7 +21055,29 @@ std::vector<CellLumen::DetectedCell> CellLumen::buildInitialCsvForFrame(
 
     saveInitialCsv(csvOutputPath, imageFile.filename().string(), cells);
     exportFineShapeMasks(imageFile, realFrame, cells);
-    saveFrameOutputs(imageFile, realFrame, cells);
+    try
+    {
+        saveFrameOutputs(imageFile, realFrame, cells);
+    }
+    catch (const std::exception &error)
+    {
+        // Center CSV and FineShape sidecars are the primary algorithm output
+        // and were durably written above. Preview stacks are optional review
+        // artifacts, so an I/O failure (most commonly a full disk) must not
+        // masquerade as a detector or 3D-model crash after successful work.
+        std::cerr << "[WARN] CellLumen optional preview export failed; "
+                  << "csv_preserved=1 fine_shape_preserved=1 frame="
+                  << imageFile.filename().string()
+                  << " error=" << error.what()
+                  << std::endl;
+    }
+    catch (...)
+    {
+        std::cerr << "[WARN] CellLumen optional preview export failed with "
+                  << "unknown error; csv_preserved=1 fine_shape_preserved=1 frame="
+                  << imageFile.filename().string()
+                  << std::endl;
+    }
     logElapsed("save_csv_and_preview_images");
     std::cout << "[CellLumen Timing Summary] frame=" << imageFile.filename().string()
               << " detected_cells=" << cells.size()
@@ -19104,7 +21090,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::buildInitialCsvForFrame(
 
 std::vector<CellLumen::DetectedCell> CellLumen::detectCellsForFrame(
     const fs::path &imageFile,
-    bool printCellDetails)
+    bool printCellDetails,
+    bool exportFineShape)
 {
     using Clock = std::chrono::steady_clock;
     const auto totalStart = Clock::now();
@@ -19137,7 +21124,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsForFrame(
     }
 
     const std::string frameStem = imageFile.stem().string();
-    std::vector<DetectedCell> cells = detectCellsInVolume(realFrame, frameStem);
+    std::vector<DetectedCell> cells = detectCellsInVolume(
+        realFrame, frameStem, imageFile);
 
     std::cout << "[CellLumen Fusion Result] frame=" << imageFile.filename().string()
               << " detected_cells=" << cells.size()
@@ -19162,6 +21150,13 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsForFrame(
         }
     }
 
-    exportFineShapeMasks(imageFile, realFrame, cells);
+    // The default-off standalone runtime selector needs one output-free pilot
+    // pass. Existing callers keep the historical export behavior through the
+    // default true argument, while the pilot cannot leave mask artifacts that
+    // might be mistaken for the final selected profile.
+    if (exportFineShape)
+    {
+        exportFineShapeMasks(imageFile, realFrame, cells);
+    }
     return cells;
 }

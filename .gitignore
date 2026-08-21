@@ -399,3 +399,29 @@ C++/ChangeLog/
 
 # Local algorithm debugging notes
 **/ALGORITHM_ERROR_LOG.md
+
+# Local CMake build trees and generated build metadata.
+# Keep source, YAML parameters and CSV inputs in Git; build products stay local.
+/C++/build/
+/C++/build-*/
+/C++/build_*/
+/C++/cmake-build-*/
+/C++/.cmake-build-*/
+/C++/CMakeFiles/
+/C++/CMakeCache.txt
+/C++/CTestTestfile.cmake
+/C++/cmake_install.cmake
+/C++/compile_commands.json
+
+# Local scratch experiments. Promote accepted YAML/CSV files into C++/config
+# before committing them.
+/C++/tmp/
+
+# Documentation and conversation/experience notes remain local for now.
+# Existing historical files already tracked by Git are not removed by this rule.
+/C++/docs/
+
+# Local tuning reports and frozen-run manifests stored beside parameter YAMLs.
+# YAML/CSV files in C++/config remain trackable.
+/C++/config/**/*.md
+/C++/config/**/*SHA256*.txt

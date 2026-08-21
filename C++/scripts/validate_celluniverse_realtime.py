@@ -19,16 +19,11 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
 from validate_embryo_centers import (  # noqa: E402
+    DEFAULT_GT,
     match_centers,
     point_distance,
     read_gt,
     read_prediction,
-)
-
-
-DEFAULT_GT = (
-    "/Users/wangyiding/CellUniverse/C++/config/C.elegans developing embryo/"
-    "C.elegans_initial/ground_truth/embryo_FixedGroundTruth.csv"
 )
 
 
@@ -50,12 +45,23 @@ def checkpoint_path(run_dir: Path, frame: int) -> Path:
     return run_dir / "checkpoints" / f"frame_{frame:03d}.txt"
 
 
-def evaluate_frame(cells_csv: Path, gt_csv: Path, frame: int, threshold: float) -> dict[str, object]:
+def evaluate_frame(
+    cells_csv: Path,
+    gt_csv: Path,
+    frame: int,
+    threshold: float,
+    z_scale: float = 7.0,
+) -> dict[str, object]:
     pred = read_prediction(cells_csv, frame)
-    gt = read_gt(gt_csv, frame)
-    pair_pred, pair_gt, matched = match_centers(pred, gt, threshold)
+    gt = read_gt(gt_csv, frame, z_scale=z_scale)
+    pair_pred, pair_gt, matched = match_centers(
+        pred,
+        gt,
+        threshold,
+        z_scale=z_scale,
+    )
     distances = [
-        point_distance(pred[pred_index], gt[gt_index])
+        point_distance(pred[pred_index], gt[gt_index], z_scale=z_scale)
         for pred_index, gt_index in enumerate(pair_pred)
         if gt_index != -1
     ]
@@ -187,8 +193,14 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--frames", default="0-85")
-    parser.add_argument("--gt", type=Path, default=Path(DEFAULT_GT))
+    parser.add_argument("--gt", type=Path, default=DEFAULT_GT)
     parser.add_argument("--threshold", type=float, default=20.0)
+    parser.add_argument(
+        "--z-scale",
+        type=float,
+        default=7.0,
+        help="XY-equivalent spacing between adjacent raw TIFF Z slices (default: 7)",
+    )
     parser.add_argument("--watch", action="store_true")
     parser.add_argument("--poll-sec", type=float, default=2.0)
     parser.add_argument("--timeout-sec", type=float, default=0.0)
@@ -213,7 +225,13 @@ def main() -> int:
         if not checkpoint.exists():
             print(f"f{frame:03d} WAIT missing_checkpoint={checkpoint}", flush=True)
             continue
-        row = evaluate_frame(cells_csv, args.gt, frame, args.threshold)
+        row = evaluate_frame(
+            cells_csv,
+            args.gt,
+            frame,
+            args.threshold,
+            z_scale=args.z_scale,
+        )
         rows.append(row)
         if args.summary_csv:
             write_summary(args.summary_csv, rows)

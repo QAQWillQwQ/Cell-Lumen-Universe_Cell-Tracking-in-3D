@@ -16,6 +16,9 @@
 #include <sstream>
 #include <iomanip>
 #include "yaml-cpp/yaml.h"
+#include "StandaloneCandidateLedgerTypes.hpp"
+#include "StandaloneProfileShadowTypes.hpp"
+#include "StandaloneRuntimeProfileSelectorTypes.hpp"
 #include <iostream>
 
 inline std::uint32_t &cellUniverseRandomSeedValue()
@@ -322,6 +325,120 @@ inline YAML::Node loadConfigYamlNode(const std::string &path)
     }
     runtimeProfiles["profiles"] = profileList;
     runtime["runtime_density_profiles"] = runtimeProfiles;
+
+    // Standalone routing starts as an observer only. Keep its evidence rules
+    // separate from expanded_config so there is no code path from a shadow
+    // recommendation to a live parameter replacement.
+    YAML::Node standaloneShadow;
+    standaloneShadow["enabled"] =
+        meta["standalone_profile_shadow_enabled"]
+            ? meta["standalone_profile_shadow_enabled"].as<bool>()
+            : false;
+    standaloneShadow["use_pilot_metrics"] =
+        meta["standalone_profile_shadow_use_pilot_metrics"]
+            ? meta["standalone_profile_shadow_use_pilot_metrics"].as<bool>()
+            : true;
+    standaloneShadow["ambiguity_margin"] =
+        meta["standalone_profile_shadow_ambiguity_margin"]
+            ? meta["standalone_profile_shadow_ambiguity_margin"].as<double>()
+            : 0.08;
+    standaloneShadow["min_evidence_coverage"] =
+        meta["standalone_profile_shadow_min_evidence_coverage"]
+            ? meta["standalone_profile_shadow_min_evidence_coverage"].as<double>()
+            : 0.55;
+    standaloneShadow["min_recommended_score"] =
+        meta["standalone_profile_shadow_min_recommended_score"]
+            ? meta["standalone_profile_shadow_min_recommended_score"].as<double>()
+            : 0.55;
+    if (meta["standalone_profile_shadow_rules"]) {
+        standaloneShadow["profiles"] =
+            YAML::Clone(meta["standalone_profile_shadow_rules"]);
+    }
+    runtime["standalone_profile_shadow_router"] = standaloneShadow;
+
+    // The multiscale ledger is another observer-only path. Unified metadata
+    // may enable it for an audit, but no profile expansion can turn its
+    // evidence into live centers or parameter changes.
+    YAML::Node candidateLedger;
+    candidateLedger["enabled"] =
+        meta["standalone_candidate_ledger_enabled"]
+            ? meta["standalone_candidate_ledger_enabled"].as<bool>()
+            : false;
+    candidateLedger["write_csv"] =
+        meta["standalone_candidate_ledger_write_csv"]
+            ? meta["standalone_candidate_ledger_write_csv"].as<bool>()
+            : true;
+    if (meta["standalone_candidate_ledger_sigma_xy"]) {
+        candidateLedger["sigma_xy"] =
+            YAML::Clone(meta["standalone_candidate_ledger_sigma_xy"]);
+    }
+    // Live final-candidate promotion can deliberately reuse the same ledger
+    // evidence while the CSV observer stays disabled. Unified YAML therefore
+    // needs an explicit, optional route for its ready/support thresholds. A
+    // missing key still leaves BaseConfig's historical default untouched.
+#define COPY_LEDGER_META(meta_name, yaml_name) \
+    if (meta[meta_name]) candidateLedger[yaml_name] = YAML::Clone(meta[meta_name])
+    COPY_LEDGER_META(
+        "standalone_candidate_ledger_peak_percentile",
+        "peak_percentile");
+    COPY_LEDGER_META(
+        "standalone_candidate_ledger_ready_dog_prominence",
+        "ready_dog_prominence");
+    COPY_LEDGER_META(
+        "standalone_candidate_ledger_ready_local_snr",
+        "ready_local_snr");
+    COPY_LEDGER_META(
+        "standalone_candidate_ledger_min_support_voxels",
+        "min_support_voxels");
+    COPY_LEDGER_META(
+        "standalone_candidate_ledger_min_support_physical_span",
+        "min_support_physical_span");
+    COPY_LEDGER_META(
+        "standalone_candidate_ledger_min_persistent_scales",
+        "min_persistent_scales");
+    COPY_LEDGER_META(
+        "standalone_candidate_ledger_existing_center_distance",
+        "existing_center_distance");
+#undef COPY_LEDGER_META
+    runtime["standalone_candidate_ledger"] = candidateLedger;
+
+    // Live standalone profile replacement is a separate, stricter opt-in.
+    // It is never inferred from the tracking scheduler switch because a
+    // one-frame command has no legal frame index or tracked-cell history.
+    YAML::Node standaloneRuntimeSelector;
+    standaloneRuntimeSelector["enabled"] =
+        meta["standalone_runtime_profile_selection_enabled"]
+            ? meta["standalone_runtime_profile_selection_enabled"].as<bool>()
+            : false;
+    standaloneRuntimeSelector["tracking_per_frame_reselection_enabled"] =
+        meta["tracking_runtime_profile_reselection_enabled"]
+            ? meta["tracking_runtime_profile_reselection_enabled"].as<bool>()
+            : false;
+    standaloneRuntimeSelector["min_raw_feature_rules"] =
+        meta["standalone_runtime_profile_min_raw_feature_rules"]
+            ? meta["standalone_runtime_profile_min_raw_feature_rules"].as<int>()
+            : 1;
+    standaloneRuntimeSelector["min_pilot_feature_rules"] =
+        meta["standalone_runtime_profile_min_pilot_feature_rules"]
+            ? meta["standalone_runtime_profile_min_pilot_feature_rules"].as<int>()
+            : 1;
+    standaloneRuntimeSelector["soft_fallback_enabled"] =
+        meta["standalone_runtime_profile_soft_fallback_enabled"]
+            ? meta["standalone_runtime_profile_soft_fallback_enabled"].as<bool>()
+            : false;
+    standaloneRuntimeSelector["soft_fallback_min_score"] =
+        meta["standalone_runtime_profile_soft_fallback_min_score"]
+            ? meta["standalone_runtime_profile_soft_fallback_min_score"].as<double>()
+            : 0.70;
+    standaloneRuntimeSelector["soft_fallback_min_margin"] =
+        meta["standalone_runtime_profile_soft_fallback_min_margin"]
+            ? meta["standalone_runtime_profile_soft_fallback_min_margin"].as<double>()
+            : 0.08;
+    if (meta["standalone_runtime_profile_rules"]) {
+        standaloneRuntimeSelector["profiles"] =
+            YAML::Clone(meta["standalone_runtime_profile_rules"]);
+    }
+    runtime["standalone_runtime_profile_selector"] = standaloneRuntimeSelector;
     return runtime;
 }
 
@@ -1570,6 +1687,10 @@ public:
     // component initialization can use biological priors without changing the
     // Cell Universe tracking loop.
     bool enabled = false;
+    // The first Cell Lumen implementation recognized a few datasets from the
+    // input path. Unified configs can opt out so routing is based only on raw
+    // image evidence. False keeps every older YAML exactly as before.
+    bool legacyDatasetPathInferenceDisabled = false;
     std::vector<float> percentiles{};
     float geometricCenterBlend = -1.0f;
 
@@ -2070,6 +2191,54 @@ public:
     // False preserves both the legacy per-seed result and its lower artifact
     // construction cost for every existing dataset configuration.
     bool seededWatershedConnectedBasinMergeEnabled = false;
+    // Experimental irregular-body reconciliation.  Unlike the all-or-nothing
+    // connected-basin option, this evaluates each face-connected watershed
+    // group and keeps the old per-seed result unless elongation, measured
+    // support paths and raw-intensity bridge evidence all support one body. All
+    // three switches are required before a YAML can change candidate count.
+    bool irregularBodyReconcileEnabled = false;
+    bool irregularBodyReconcileDiagnosticOnly = true;
+    bool irregularBodyReconcileApply = false;
+    int irregularBodyReconcileMinPrimarySeeds = 2;
+    int irregularBodyReconcileMaxPrimarySeeds = 16;
+    int irregularBodyReconcileMinSupportVoxels = 20;
+    int irregularBodyReconcileMaxSupportVoxelsForPath = 250000;
+    bool irregularBodyReconcileRejectBoundaryTouch = true;
+    float irregularBodyReconcileMinMergedElongation = 1.8f;
+    float irregularBodyReconcileMinSeedAxisAlignment = 0.80f;
+    float irregularBodyReconcileMinPcaVariance = 1.0e-6f;
+    float irregularBodyReconcileBridgeSampleStepPhysical = 1.0f;
+    int irregularBodyReconcileMinBridgeInteriorSamples = 3;
+    float irregularBodyReconcileBridgeSampleThresholdFraction = 0.30f;
+    float irregularBodyReconcileMinBridgeContinuity = 0.70f;
+    float irregularBodyReconcileMinBridgeValleyRatio = 0.25f;
+    float irregularBodyReconcileMaxBridgePathDetourRatio = 3.0f;
+    // Default-off V3 replaces the global-PCA/all-bridges hard decision with a
+    // local support-tree group score. The V2 fields above remain its evidence
+    // targets, so old YAMLs preserve their exact behavior and output.
+    bool irregularBodyReconcileSoftEvidenceV3Enabled = false;
+    float irregularBodyReconcileSoftEvidenceQuantile = 0.20f;
+    float irregularBodyReconcileSoftEvidenceMaxWeakBridgeFraction = 0.50f;
+    float irregularBodyReconcileSoftEvidenceMaxWeakRunFraction = 0.40f;
+    float irregularBodyReconcileSoftEvidenceMinSupportVoxelsPerTreeLength = 2.0f;
+    float irregularBodyReconcileSoftEvidenceMinBoundingBoxOccupancy = 0.25f;
+    float irregularBodyReconcileSoftEvidenceMinGroupScore = 0.62f;
+    // Default-off V4 keeps the V3 support-tree topology but derives bridge
+    // references from current raw endpoint evidence and scores cropped bodies
+    // continuously. Existing V2/V3 YAMLs never enter this path.
+    bool irregularBodyReconcileAdaptiveEvidenceV4Enabled = false;
+    float irregularBodyReconcileAdaptiveEvidenceBoundaryPenalty = 0.08f;
+    float irregularBodyReconcileAdaptiveEvidenceShapeAmbiguityWeight = 0.24f;
+    float irregularBodyReconcileAdaptiveEvidenceAxialCrowdingWeight = 0.28f;
+    // Persist the exact accepted connected support as a versioned RLE sidecar
+    // for the independent FineTopology process. This never changes the legacy
+    // ellipsoid CSV and is deliberately separate from applying a center merge.
+    bool irregularBodyReconcileSupportMaskSidecarEnabled = false;
+    // Whole-frame safety gates protect the no-miss priority.  If one frame
+    // contains too many supported groups or would remove too many centers,
+    // the entire experimental reconciliation is discarded for that frame.
+    int irregularBodyReconcileMaxAppliedGroups = 64;
+    float irregularBodyReconcileMaxCenterReductionFraction = 0.35f;
     // Optional image-derived shape fit for a connected watershed basin. The
     // local-contrast weighted second moments determine only the three axis
     // ratios; a common scale then makes the ellipsoid volume equal the basin's
@@ -2087,6 +2256,27 @@ public:
     int seededWatershedPreferBaseCountMax = -1;
     float seededWatershedSignalSigma = 1.0f;
     float seededWatershedBackgroundSigma = 12.0f;
+    // Quantile used to normalize the local-contrast volume before the
+    // percentile/floor thresholds below. Keeping the historical 0.995 default
+    // makes this an opt-in acquisition-context control for existing YAMLs.
+    float seededWatershedContrastNormalizerQuantile = 0.995f;
+    // Optional repair for an acquisition that ends at the configured output
+    // ROI while its outer pixel band remains continuous with the neighboring
+    // band (a data-derived crop cue, rather than a path or image-width rule).
+    // Disabled by default so every existing YAML keeps historical thresholds.
+    bool seededWatershedCropContextAdaptationEnabled = false;
+    float seededWatershedCropContextNormalizerQuantile = 0.9890f;
+    float seededWatershedCropContextMaskPercentile = 88.0f;
+    // A sparse cropped field can need a tighter support mask than a crowded
+    // cropped field: the broad low threshold may join two otherwise distinct
+    // dim bodies. This optional route interpolates two YAML endpoints from
+    // measured foreground occupancy. It only changes the crop-context mask;
+    // full acquisitions and all existing YAMLs retain byte-compatible output.
+    bool seededWatershedCropContextMaskDensityRoutingEnabled = false;
+    float seededWatershedCropContextSparseMaskPercentile = 94.0f;
+    float seededWatershedCropContextMaskDensityRatioLow = 0.35f;
+    float seededWatershedCropContextMaskDensityRatioHigh = 0.50f;
+    float seededWatershedCropContextMinEdgeContinuity = 0.80f;
     float seededWatershedSeedPercentile = 99.25f;
     float seededWatershedMaskPercentile = 94.0f;
     float seededWatershedSeedThresholdFloor = 0.08f;
@@ -2131,6 +2321,18 @@ public:
     float seededWatershedLowRescueCloseSeedMinDistance = -1.0f;
     float seededWatershedLowRescueMinValleyDrop = -1.0f;
     bool seededWatershedLowRescueRefineEnabled = false;
+    // Assign every low-threshold candidate to at most one nearest published
+    // center before refinement.  The legacy radius-neighborhood averaging is
+    // preserved when this opt-in switch is false.
+    bool seededWatershedLowRescueRefineExclusiveOwnershipEnabled = false;
+    // Exclusive ownership can legitimately move a published seed from one
+    // image peak onto a neighboring low-threshold basin.  This default-off
+    // observer checks the pre-refine and proposed centers against the same
+    // local two-peak evidence used by the later merge guards.  Apply remains
+    // independently disabled so evidence collection cannot change output.
+    bool seededWatershedLowRescueRefinePeakPairPreserveEnabled = false;
+    bool seededWatershedLowRescueRefinePeakPairPreserveApplyEnabled = false;
+    int seededWatershedLowRescueRefinePeakPairPreserveMaxAdded = 0;
     float seededWatershedLowRescueRefineDistance = 24.0f;
     float seededWatershedLowRescueMinDistance = 40.0f;
     int seededWatershedLowRescueMinCandidateVoxels = 2000;
@@ -2200,6 +2402,72 @@ public:
     float finalFinePeakRescueMinPhysicalSpan = 14.0f;
     bool finalFinePeakRescueRejectBoundarySupport = true;
     int finalFinePeakRescueMaxAdded = 4;
+    // A final multiscale observer can promote only candidates that independently
+    // pass persistent-scale, local-noise, connected-support, and ownership
+    // evidence. The analyzer itself remains diagnostic-only; this separate
+    // default-off switch is the only path allowed to append its ready rows.
+    bool finalMultiscaleCandidateRescueEnabled = false;
+    bool finalMultiscaleCandidateRescueRequireCropContext = false;
+    int finalMultiscaleCandidateRescueMaxAdded = 1;
+    float finalMultiscaleCandidateRescueMaxExistingDistance = -1.0f;
+    // The support centroid is the historical promotion center. A multiscale
+    // peak can own an asymmetric support cloud, so this separate opt-in keeps
+    // the stable DoG seed instead. The represented waiver remains independent:
+    // a candidate inside an existing ellipsoid still needs local two-peak and
+    // valley evidence before it may coexist with its nearest owner.
+    bool finalMultiscaleCandidateRescueUseSeedCenter = false;
+    bool finalMultiscaleCandidateRescueRepresentedPeakPairWaiverEnabled = false;
+    // Keep the established support/persistence/SNR ready gate by default.
+    // A separate experiment may let represented candidates rely on the raw
+    // seed plus the still-mandatory local peak-pair/saddle proof instead.
+    bool finalMultiscaleCandidateRescueRepresentedPeakPairWaiverRequireQuantitativeReady = true;
+    // Zero preserves the historical unlimited behavior. A positive value is
+    // a frame-local safety budget after ownership and image evidence pass.
+    int finalMultiscaleCandidateRescueMaxAddedPerOwner = 0;
+    // A sequence-local rescue can expose nuclei that are below the usable
+    // contrast of one Original frame but remain spatially persistent in the
+    // neighboring raw TIFFs. The module is default-off, dataset agnostic, and
+    // is allowed to run only after an independent image-boundary route fires.
+    bool finalTemporalMedianPeakRescueEnabled = false;
+    int finalTemporalMedianPeakRescueHalfWindow = 3;
+    int finalTemporalMedianPeakRescueMinFrames = 4;
+    float finalTemporalMedianPeakRescueNormalizeLowPercentile = 20.0f;
+    float finalTemporalMedianPeakRescueNormalizeHighPercentile = 99.9f;
+    float finalTemporalMedianPeakRescueSignalSigmaXy = 2.5f;
+    float finalTemporalMedianPeakRescueSignalSigmaZ = 0.8f;
+    float finalTemporalMedianPeakRescueBackgroundSigmaXy = 9.0f;
+    float finalTemporalMedianPeakRescueBackgroundSigmaZ = 2.5f;
+    int finalTemporalMedianPeakRescueLocalMaxRadiusXy = 4;
+    int finalTemporalMedianPeakRescueLocalMaxRadiusZ = 1;
+    int finalTemporalMedianPeakRescueBoundaryMargin = 0;
+    float finalTemporalMedianPeakRescueMinExistingDistance = 12.0f;
+    int finalTemporalMedianPeakRescueMaxAdded = 100;
+    float finalTemporalMedianPeakRescueCoarseSignalSigmaXy = 4.0f;
+    float finalTemporalMedianPeakRescueCoarseSignalSigmaZ = 1.0f;
+    float finalTemporalMedianPeakRescueCoarseBackgroundSigmaXy = 12.0f;
+    float finalTemporalMedianPeakRescueCoarseBackgroundSigmaZ = 3.0f;
+    int finalTemporalMedianPeakRescueCoarseMaxAdded = 10;
+    float finalTemporalMedianPeakRescueFallbackRadius = 8.0f;
+    bool finalTemporalMedianPeakRescueEvidenceFilterEnabled = false;
+    float finalTemporalMedianPeakRescueCrossScaleMaxDistance = 18.0f;
+    float finalTemporalMedianPeakRescueTemporalRankFraction = 0.03f;
+    float finalTemporalMedianPeakRescueMinPersistentFrameFraction = 0.70f;
+    float finalTemporalMedianPeakRescueExistingOwnershipDistance = 18.0f;
+    float finalTemporalMedianPeakRescueCandidateCompetitionDistance = 24.0f;
+    float finalTemporalMedianPeakRescueSupportThresholdFraction = 0.35f;
+    float finalTemporalMedianPeakRescueAdaptiveScoreMadMultiplier = 2.5f;
+    int finalTemporalMedianPeakRescueAdaptiveScoreMinPool = 8;
+    bool finalTemporalMedianPeakRescueAuditCandidateLedger = false;
+    bool finalTemporalMedianPeakRescueAdaptiveOwnershipBySupportRadius = false;
+    float finalTemporalMedianPeakRescueAdaptiveOwnershipRadiusFraction = 0.40f;
+    bool finalTemporalMedianPeakRescueSupportMassRelocalization = false;
+    float finalTemporalMedianPeakRescueSupplementalDistanceMadMultiplier = -1.0f;
+    float finalTemporalMedianPeakRescueSupplementalSupportDensityMadMultiplier = -1.0f;
+    float finalTemporalMedianPeakRescueFineOnlySnrMadMultiplier = -1.0f;
+    float finalTemporalMedianPeakRescueTargetTrackScoreMadMultiplier = -1.0f;
+    float finalTemporalMedianPeakRescueMinSupportSpanQuantile = -1.0f;
+    bool finalTemporalMedianPeakRescueFineOnlyResponseGapEnabled = false;
+    bool finalTemporalMedianPeakRescueOwnedZCorrectionEnabled = false;
     float finalDuplicateMergeDistance = -1.0f;
     // Real dim neighboring cells can be closer than the historical final merge
     // distance. This default-off guard checks the image for two separate local
@@ -2309,6 +2577,11 @@ public:
     int finalZPeakSplitMaxCells = -1;
     int finalZPeakSplitMaxAdded = 2;
     bool finalZPeakSplitAddOnlyEnabled = false;
+    // Add-only split normally publishes both measured daughters alongside the
+    // original center.  This optional mode keeps just the daughter that is
+    // least represented by the current center set, preserving the original
+    // while spending one rescue slot per independent image peak.
+    bool finalZPeakSplitAddOnlyBestChildOnly = false;
     float finalZPeakSplitMinMajorRadius = 22.0f;
     float finalZPeakSplitRadiusXY = 24.0f;
     float finalZPeakSplitQuantile = 0.82f;
@@ -2385,6 +2658,14 @@ public:
     // only the rescued XY center to the positive high-quantile mass on its own
     // slice. This changes localization, never evidence acceptance.
     bool finalZProfileRescuePeakPairRefineXyEnabled = false;
+    // A negative value preserves the historical behavior by inheriting the
+    // profile-evidence radius above.  An explicit radius changes only the XY
+    // centroid of an already accepted peak-pair rescue.
+    float finalZProfileRescuePeakPairRefineXyRadius = -1.0f;
+    // Reuse the raw signal-tail aperture before later density routing changes
+    // the general local-refine radius. This remains default-off and never
+    // changes which Z-profile peaks pass their balance and valley checks.
+    bool finalZProfileRescuePeakPairRefineXyUseSignalTailRadius = false;
     // A merged center lies between the two measured peaks. After the pair has
     // passed all balance and valley checks, this optional step moves the old
     // center back onto the measured parent peak while the rescue owns the other
@@ -2435,6 +2716,14 @@ public:
     // spacing scale to choose a cluster-collapse distance. It never reads GT.
     bool initialPriorClusterCollapseEnabled = false;
     std::string initialPriorCsvPath = "";
+    // Prefer current-image size and spacing evidence over an initial.csv when
+    // this opt-in switch is set. This keeps the established early-embryo
+    // density/valley safeguards while making the collapse portable and usable
+    // when no annotation-like center file exists. Existing YAMLs retain the
+    // initial.csv behavior because the default is false.
+    bool initialPriorClusterCollapseImageScaleEnabled = false;
+    float initialPriorClusterCollapseImageRadiusScale = 1.0f;
+    float initialPriorClusterCollapseImageNearestNeighborScale = 0.65f;
     int initialPriorClusterCollapseMinCells = 1;
     int initialPriorClusterCollapseMaxCells = 90;
     int initialPriorClusterCollapseMinClusterSize = 2;
@@ -2534,6 +2823,10 @@ public:
     float finalMutualEllipsoidDuplicateOutputVoxelZScale = -1.0f;
     bool finalMutualEllipsoidDuplicateCompleteLinkEnabled = true;
     bool finalMutualEllipsoidDuplicateRequireImageFitted = true;
+    // Default keeps the historical brightness-first survivor. Sparse large
+    // bodies may contain a small, sharper internal basin, so opt-in profiles
+    // can rank eligible duplicates by image-supported ellipsoid mass first.
+    bool finalMutualEllipsoidDuplicatePreferSupportMass = false;
     bool finalMutualEllipsoidDuplicatePreserveReanchoredPairs = true;
     // A later ellipsoid pass must not delete a pair that the earlier
     // connected-body pass already separated using broad local peaks with a
@@ -4376,6 +4669,7 @@ public:
     void explodeConfig(const YAML::Node& node) {
         if (!node) return;
         if (node["enabled"]) enabled = node["enabled"].as<bool>();
+        if (node["legacyDatasetPathInferenceDisabled"]) legacyDatasetPathInferenceDisabled = node["legacyDatasetPathInferenceDisabled"].as<bool>();
         if (node["percentiles"] && node["percentiles"].IsSequence()) {
             percentiles.clear();
             for (const auto &value : node["percentiles"]) {
@@ -4681,6 +4975,37 @@ public:
         if (node["seededWatershedPreferOverPercentile"]) seededWatershedPreferOverPercentile = node["seededWatershedPreferOverPercentile"].as<bool>();
         if (node["seededWatershedFallbackWhenPercentileEmptyEnabled"]) seededWatershedFallbackWhenPercentileEmptyEnabled = node["seededWatershedFallbackWhenPercentileEmptyEnabled"].as<bool>();
         if (node["seededWatershedConnectedBasinMergeEnabled"]) seededWatershedConnectedBasinMergeEnabled = node["seededWatershedConnectedBasinMergeEnabled"].as<bool>();
+        if (node["irregularBodyReconcileEnabled"]) irregularBodyReconcileEnabled = node["irregularBodyReconcileEnabled"].as<bool>();
+        if (node["irregularBodyReconcileDiagnosticOnly"]) irregularBodyReconcileDiagnosticOnly = node["irregularBodyReconcileDiagnosticOnly"].as<bool>();
+        if (node["irregularBodyReconcileApply"]) irregularBodyReconcileApply = node["irregularBodyReconcileApply"].as<bool>();
+        if (node["irregularBodyReconcileMinPrimarySeeds"]) irregularBodyReconcileMinPrimarySeeds = node["irregularBodyReconcileMinPrimarySeeds"].as<int>();
+        if (node["irregularBodyReconcileMaxPrimarySeeds"]) irregularBodyReconcileMaxPrimarySeeds = node["irregularBodyReconcileMaxPrimarySeeds"].as<int>();
+        if (node["irregularBodyReconcileMinSupportVoxels"]) irregularBodyReconcileMinSupportVoxels = node["irregularBodyReconcileMinSupportVoxels"].as<int>();
+        if (node["irregularBodyReconcileMaxSupportVoxelsForPath"]) irregularBodyReconcileMaxSupportVoxelsForPath = node["irregularBodyReconcileMaxSupportVoxelsForPath"].as<int>();
+        if (node["irregularBodyReconcileRejectBoundaryTouch"]) irregularBodyReconcileRejectBoundaryTouch = node["irregularBodyReconcileRejectBoundaryTouch"].as<bool>();
+        if (node["irregularBodyReconcileMinMergedElongation"]) irregularBodyReconcileMinMergedElongation = node["irregularBodyReconcileMinMergedElongation"].as<float>();
+        if (node["irregularBodyReconcileMinSeedAxisAlignment"]) irregularBodyReconcileMinSeedAxisAlignment = node["irregularBodyReconcileMinSeedAxisAlignment"].as<float>();
+        if (node["irregularBodyReconcileMinPcaVariance"]) irregularBodyReconcileMinPcaVariance = node["irregularBodyReconcileMinPcaVariance"].as<float>();
+        if (node["irregularBodyReconcileBridgeSampleStepPhysical"]) irregularBodyReconcileBridgeSampleStepPhysical = node["irregularBodyReconcileBridgeSampleStepPhysical"].as<float>();
+        if (node["irregularBodyReconcileMinBridgeInteriorSamples"]) irregularBodyReconcileMinBridgeInteriorSamples = node["irregularBodyReconcileMinBridgeInteriorSamples"].as<int>();
+        if (node["irregularBodyReconcileBridgeSampleThresholdFraction"]) irregularBodyReconcileBridgeSampleThresholdFraction = node["irregularBodyReconcileBridgeSampleThresholdFraction"].as<float>();
+        if (node["irregularBodyReconcileMinBridgeContinuity"]) irregularBodyReconcileMinBridgeContinuity = node["irregularBodyReconcileMinBridgeContinuity"].as<float>();
+        if (node["irregularBodyReconcileMinBridgeValleyRatio"]) irregularBodyReconcileMinBridgeValleyRatio = node["irregularBodyReconcileMinBridgeValleyRatio"].as<float>();
+        if (node["irregularBodyReconcileMaxBridgePathDetourRatio"]) irregularBodyReconcileMaxBridgePathDetourRatio = node["irregularBodyReconcileMaxBridgePathDetourRatio"].as<float>();
+        if (node["irregularBodyReconcileSoftEvidenceV3Enabled"]) irregularBodyReconcileSoftEvidenceV3Enabled = node["irregularBodyReconcileSoftEvidenceV3Enabled"].as<bool>();
+        if (node["irregularBodyReconcileSoftEvidenceQuantile"]) irregularBodyReconcileSoftEvidenceQuantile = node["irregularBodyReconcileSoftEvidenceQuantile"].as<float>();
+        if (node["irregularBodyReconcileSoftEvidenceMaxWeakBridgeFraction"]) irregularBodyReconcileSoftEvidenceMaxWeakBridgeFraction = node["irregularBodyReconcileSoftEvidenceMaxWeakBridgeFraction"].as<float>();
+        if (node["irregularBodyReconcileSoftEvidenceMaxWeakRunFraction"]) irregularBodyReconcileSoftEvidenceMaxWeakRunFraction = node["irregularBodyReconcileSoftEvidenceMaxWeakRunFraction"].as<float>();
+        if (node["irregularBodyReconcileSoftEvidenceMinSupportVoxelsPerTreeLength"]) irregularBodyReconcileSoftEvidenceMinSupportVoxelsPerTreeLength = node["irregularBodyReconcileSoftEvidenceMinSupportVoxelsPerTreeLength"].as<float>();
+        if (node["irregularBodyReconcileSoftEvidenceMinBoundingBoxOccupancy"]) irregularBodyReconcileSoftEvidenceMinBoundingBoxOccupancy = node["irregularBodyReconcileSoftEvidenceMinBoundingBoxOccupancy"].as<float>();
+        if (node["irregularBodyReconcileSoftEvidenceMinGroupScore"]) irregularBodyReconcileSoftEvidenceMinGroupScore = node["irregularBodyReconcileSoftEvidenceMinGroupScore"].as<float>();
+        if (node["irregularBodyReconcileAdaptiveEvidenceV4Enabled"]) irregularBodyReconcileAdaptiveEvidenceV4Enabled = node["irregularBodyReconcileAdaptiveEvidenceV4Enabled"].as<bool>();
+        if (node["irregularBodyReconcileAdaptiveEvidenceBoundaryPenalty"]) irregularBodyReconcileAdaptiveEvidenceBoundaryPenalty = node["irregularBodyReconcileAdaptiveEvidenceBoundaryPenalty"].as<float>();
+        if (node["irregularBodyReconcileAdaptiveEvidenceShapeAmbiguityWeight"]) irregularBodyReconcileAdaptiveEvidenceShapeAmbiguityWeight = node["irregularBodyReconcileAdaptiveEvidenceShapeAmbiguityWeight"].as<float>();
+        if (node["irregularBodyReconcileAdaptiveEvidenceAxialCrowdingWeight"]) irregularBodyReconcileAdaptiveEvidenceAxialCrowdingWeight = node["irregularBodyReconcileAdaptiveEvidenceAxialCrowdingWeight"].as<float>();
+        if (node["irregularBodyReconcileSupportMaskSidecarEnabled"]) irregularBodyReconcileSupportMaskSidecarEnabled = node["irregularBodyReconcileSupportMaskSidecarEnabled"].as<bool>();
+        if (node["irregularBodyReconcileMaxAppliedGroups"]) irregularBodyReconcileMaxAppliedGroups = node["irregularBodyReconcileMaxAppliedGroups"].as<int>();
+        if (node["irregularBodyReconcileMaxCenterReductionFraction"]) irregularBodyReconcileMaxCenterReductionFraction = node["irregularBodyReconcileMaxCenterReductionFraction"].as<float>();
         if (node["seededWatershedAutoBodyShapeEnabled"]) seededWatershedAutoBodyShapeEnabled = node["seededWatershedAutoBodyShapeEnabled"].as<bool>();
         if (node["seededWatershedAutoBodyShapeMinVoxels"]) seededWatershedAutoBodyShapeMinVoxels = node["seededWatershedAutoBodyShapeMinVoxels"].as<int>();
         if (node["seededWatershedRescueEnabled"]) seededWatershedRescueEnabled = node["seededWatershedRescueEnabled"].as<bool>();
@@ -4688,6 +5013,15 @@ public:
         if (node["seededWatershedPreferBaseCountMax"]) seededWatershedPreferBaseCountMax = node["seededWatershedPreferBaseCountMax"].as<int>();
         if (node["seededWatershedSignalSigma"]) seededWatershedSignalSigma = node["seededWatershedSignalSigma"].as<float>();
         if (node["seededWatershedBackgroundSigma"]) seededWatershedBackgroundSigma = node["seededWatershedBackgroundSigma"].as<float>();
+        if (node["seededWatershedContrastNormalizerQuantile"]) seededWatershedContrastNormalizerQuantile = node["seededWatershedContrastNormalizerQuantile"].as<float>();
+        if (node["seededWatershedCropContextAdaptationEnabled"]) seededWatershedCropContextAdaptationEnabled = node["seededWatershedCropContextAdaptationEnabled"].as<bool>();
+        if (node["seededWatershedCropContextNormalizerQuantile"]) seededWatershedCropContextNormalizerQuantile = node["seededWatershedCropContextNormalizerQuantile"].as<float>();
+        if (node["seededWatershedCropContextMaskPercentile"]) seededWatershedCropContextMaskPercentile = node["seededWatershedCropContextMaskPercentile"].as<float>();
+        if (node["seededWatershedCropContextMaskDensityRoutingEnabled"]) seededWatershedCropContextMaskDensityRoutingEnabled = node["seededWatershedCropContextMaskDensityRoutingEnabled"].as<bool>();
+        if (node["seededWatershedCropContextSparseMaskPercentile"]) seededWatershedCropContextSparseMaskPercentile = node["seededWatershedCropContextSparseMaskPercentile"].as<float>();
+        if (node["seededWatershedCropContextMaskDensityRatioLow"]) seededWatershedCropContextMaskDensityRatioLow = node["seededWatershedCropContextMaskDensityRatioLow"].as<float>();
+        if (node["seededWatershedCropContextMaskDensityRatioHigh"]) seededWatershedCropContextMaskDensityRatioHigh = node["seededWatershedCropContextMaskDensityRatioHigh"].as<float>();
+        if (node["seededWatershedCropContextMinEdgeContinuity"]) seededWatershedCropContextMinEdgeContinuity = node["seededWatershedCropContextMinEdgeContinuity"].as<float>();
         if (node["seededWatershedSeedPercentile"]) seededWatershedSeedPercentile = node["seededWatershedSeedPercentile"].as<float>();
         if (node["seededWatershedMaskPercentile"]) seededWatershedMaskPercentile = node["seededWatershedMaskPercentile"].as<float>();
         if (node["seededWatershedSeedThresholdFloor"]) seededWatershedSeedThresholdFloor = node["seededWatershedSeedThresholdFloor"].as<float>();
@@ -4721,6 +5055,10 @@ public:
         if (node["seededWatershedLowRescueCloseSeedMinDistance"]) seededWatershedLowRescueCloseSeedMinDistance = node["seededWatershedLowRescueCloseSeedMinDistance"].as<float>();
         if (node["seededWatershedLowRescueMinValleyDrop"]) seededWatershedLowRescueMinValleyDrop = node["seededWatershedLowRescueMinValleyDrop"].as<float>();
         if (node["seededWatershedLowRescueRefineEnabled"]) seededWatershedLowRescueRefineEnabled = node["seededWatershedLowRescueRefineEnabled"].as<bool>();
+        if (node["seededWatershedLowRescueRefineExclusiveOwnershipEnabled"]) seededWatershedLowRescueRefineExclusiveOwnershipEnabled = node["seededWatershedLowRescueRefineExclusiveOwnershipEnabled"].as<bool>();
+        if (node["seededWatershedLowRescueRefinePeakPairPreserveEnabled"]) seededWatershedLowRescueRefinePeakPairPreserveEnabled = node["seededWatershedLowRescueRefinePeakPairPreserveEnabled"].as<bool>();
+        if (node["seededWatershedLowRescueRefinePeakPairPreserveApplyEnabled"]) seededWatershedLowRescueRefinePeakPairPreserveApplyEnabled = node["seededWatershedLowRescueRefinePeakPairPreserveApplyEnabled"].as<bool>();
+        if (node["seededWatershedLowRescueRefinePeakPairPreserveMaxAdded"]) seededWatershedLowRescueRefinePeakPairPreserveMaxAdded = node["seededWatershedLowRescueRefinePeakPairPreserveMaxAdded"].as<int>();
         if (node["seededWatershedLowRescueRefineDistance"]) seededWatershedLowRescueRefineDistance = node["seededWatershedLowRescueRefineDistance"].as<float>();
         if (node["seededWatershedLowRescueMinDistance"]) seededWatershedLowRescueMinDistance = node["seededWatershedLowRescueMinDistance"].as<float>();
         if (node["seededWatershedLowRescueMinCandidateVoxels"]) seededWatershedLowRescueMinCandidateVoxels = node["seededWatershedLowRescueMinCandidateVoxels"].as<int>();
@@ -4770,6 +5108,54 @@ public:
         if (node["finalFinePeakRescueMinPhysicalSpan"]) finalFinePeakRescueMinPhysicalSpan = node["finalFinePeakRescueMinPhysicalSpan"].as<float>();
         if (node["finalFinePeakRescueRejectBoundarySupport"]) finalFinePeakRescueRejectBoundarySupport = node["finalFinePeakRescueRejectBoundarySupport"].as<bool>();
         if (node["finalFinePeakRescueMaxAdded"]) finalFinePeakRescueMaxAdded = node["finalFinePeakRescueMaxAdded"].as<int>();
+        if (node["finalMultiscaleCandidateRescueEnabled"]) finalMultiscaleCandidateRescueEnabled = node["finalMultiscaleCandidateRescueEnabled"].as<bool>();
+        if (node["finalMultiscaleCandidateRescueRequireCropContext"]) finalMultiscaleCandidateRescueRequireCropContext = node["finalMultiscaleCandidateRescueRequireCropContext"].as<bool>();
+        if (node["finalMultiscaleCandidateRescueMaxAdded"]) finalMultiscaleCandidateRescueMaxAdded = node["finalMultiscaleCandidateRescueMaxAdded"].as<int>();
+        if (node["finalMultiscaleCandidateRescueMaxExistingDistance"]) finalMultiscaleCandidateRescueMaxExistingDistance = node["finalMultiscaleCandidateRescueMaxExistingDistance"].as<float>();
+        if (node["finalMultiscaleCandidateRescueUseSeedCenter"]) finalMultiscaleCandidateRescueUseSeedCenter = node["finalMultiscaleCandidateRescueUseSeedCenter"].as<bool>();
+        if (node["finalMultiscaleCandidateRescueRepresentedPeakPairWaiverEnabled"]) finalMultiscaleCandidateRescueRepresentedPeakPairWaiverEnabled = node["finalMultiscaleCandidateRescueRepresentedPeakPairWaiverEnabled"].as<bool>();
+        if (node["finalMultiscaleCandidateRescueRepresentedPeakPairWaiverRequireQuantitativeReady"]) finalMultiscaleCandidateRescueRepresentedPeakPairWaiverRequireQuantitativeReady = node["finalMultiscaleCandidateRescueRepresentedPeakPairWaiverRequireQuantitativeReady"].as<bool>();
+        if (node["finalMultiscaleCandidateRescueMaxAddedPerOwner"]) finalMultiscaleCandidateRescueMaxAddedPerOwner = node["finalMultiscaleCandidateRescueMaxAddedPerOwner"].as<int>();
+        if (node["finalTemporalMedianPeakRescueEnabled"]) finalTemporalMedianPeakRescueEnabled = node["finalTemporalMedianPeakRescueEnabled"].as<bool>();
+        if (node["finalTemporalMedianPeakRescueHalfWindow"]) finalTemporalMedianPeakRescueHalfWindow = node["finalTemporalMedianPeakRescueHalfWindow"].as<int>();
+        if (node["finalTemporalMedianPeakRescueMinFrames"]) finalTemporalMedianPeakRescueMinFrames = node["finalTemporalMedianPeakRescueMinFrames"].as<int>();
+        if (node["finalTemporalMedianPeakRescueNormalizeLowPercentile"]) finalTemporalMedianPeakRescueNormalizeLowPercentile = node["finalTemporalMedianPeakRescueNormalizeLowPercentile"].as<float>();
+        if (node["finalTemporalMedianPeakRescueNormalizeHighPercentile"]) finalTemporalMedianPeakRescueNormalizeHighPercentile = node["finalTemporalMedianPeakRescueNormalizeHighPercentile"].as<float>();
+        if (node["finalTemporalMedianPeakRescueSignalSigmaXy"]) finalTemporalMedianPeakRescueSignalSigmaXy = node["finalTemporalMedianPeakRescueSignalSigmaXy"].as<float>();
+        if (node["finalTemporalMedianPeakRescueSignalSigmaZ"]) finalTemporalMedianPeakRescueSignalSigmaZ = node["finalTemporalMedianPeakRescueSignalSigmaZ"].as<float>();
+        if (node["finalTemporalMedianPeakRescueBackgroundSigmaXy"]) finalTemporalMedianPeakRescueBackgroundSigmaXy = node["finalTemporalMedianPeakRescueBackgroundSigmaXy"].as<float>();
+        if (node["finalTemporalMedianPeakRescueBackgroundSigmaZ"]) finalTemporalMedianPeakRescueBackgroundSigmaZ = node["finalTemporalMedianPeakRescueBackgroundSigmaZ"].as<float>();
+        if (node["finalTemporalMedianPeakRescueLocalMaxRadiusXy"]) finalTemporalMedianPeakRescueLocalMaxRadiusXy = node["finalTemporalMedianPeakRescueLocalMaxRadiusXy"].as<int>();
+        if (node["finalTemporalMedianPeakRescueLocalMaxRadiusZ"]) finalTemporalMedianPeakRescueLocalMaxRadiusZ = node["finalTemporalMedianPeakRescueLocalMaxRadiusZ"].as<int>();
+        if (node["finalTemporalMedianPeakRescueBoundaryMargin"]) finalTemporalMedianPeakRescueBoundaryMargin = node["finalTemporalMedianPeakRescueBoundaryMargin"].as<int>();
+        if (node["finalTemporalMedianPeakRescueMinExistingDistance"]) finalTemporalMedianPeakRescueMinExistingDistance = node["finalTemporalMedianPeakRescueMinExistingDistance"].as<float>();
+        if (node["finalTemporalMedianPeakRescueMaxAdded"]) finalTemporalMedianPeakRescueMaxAdded = node["finalTemporalMedianPeakRescueMaxAdded"].as<int>();
+        if (node["finalTemporalMedianPeakRescueCoarseSignalSigmaXy"]) finalTemporalMedianPeakRescueCoarseSignalSigmaXy = node["finalTemporalMedianPeakRescueCoarseSignalSigmaXy"].as<float>();
+        if (node["finalTemporalMedianPeakRescueCoarseSignalSigmaZ"]) finalTemporalMedianPeakRescueCoarseSignalSigmaZ = node["finalTemporalMedianPeakRescueCoarseSignalSigmaZ"].as<float>();
+        if (node["finalTemporalMedianPeakRescueCoarseBackgroundSigmaXy"]) finalTemporalMedianPeakRescueCoarseBackgroundSigmaXy = node["finalTemporalMedianPeakRescueCoarseBackgroundSigmaXy"].as<float>();
+        if (node["finalTemporalMedianPeakRescueCoarseBackgroundSigmaZ"]) finalTemporalMedianPeakRescueCoarseBackgroundSigmaZ = node["finalTemporalMedianPeakRescueCoarseBackgroundSigmaZ"].as<float>();
+        if (node["finalTemporalMedianPeakRescueCoarseMaxAdded"]) finalTemporalMedianPeakRescueCoarseMaxAdded = node["finalTemporalMedianPeakRescueCoarseMaxAdded"].as<int>();
+        if (node["finalTemporalMedianPeakRescueFallbackRadius"]) finalTemporalMedianPeakRescueFallbackRadius = node["finalTemporalMedianPeakRescueFallbackRadius"].as<float>();
+        if (node["finalTemporalMedianPeakRescueEvidenceFilterEnabled"]) finalTemporalMedianPeakRescueEvidenceFilterEnabled = node["finalTemporalMedianPeakRescueEvidenceFilterEnabled"].as<bool>();
+        if (node["finalTemporalMedianPeakRescueCrossScaleMaxDistance"]) finalTemporalMedianPeakRescueCrossScaleMaxDistance = node["finalTemporalMedianPeakRescueCrossScaleMaxDistance"].as<float>();
+        if (node["finalTemporalMedianPeakRescueTemporalRankFraction"]) finalTemporalMedianPeakRescueTemporalRankFraction = node["finalTemporalMedianPeakRescueTemporalRankFraction"].as<float>();
+        if (node["finalTemporalMedianPeakRescueMinPersistentFrameFraction"]) finalTemporalMedianPeakRescueMinPersistentFrameFraction = node["finalTemporalMedianPeakRescueMinPersistentFrameFraction"].as<float>();
+        if (node["finalTemporalMedianPeakRescueExistingOwnershipDistance"]) finalTemporalMedianPeakRescueExistingOwnershipDistance = node["finalTemporalMedianPeakRescueExistingOwnershipDistance"].as<float>();
+        if (node["finalTemporalMedianPeakRescueCandidateCompetitionDistance"]) finalTemporalMedianPeakRescueCandidateCompetitionDistance = node["finalTemporalMedianPeakRescueCandidateCompetitionDistance"].as<float>();
+        if (node["finalTemporalMedianPeakRescueSupportThresholdFraction"]) finalTemporalMedianPeakRescueSupportThresholdFraction = node["finalTemporalMedianPeakRescueSupportThresholdFraction"].as<float>();
+        if (node["finalTemporalMedianPeakRescueAdaptiveScoreMadMultiplier"]) finalTemporalMedianPeakRescueAdaptiveScoreMadMultiplier = node["finalTemporalMedianPeakRescueAdaptiveScoreMadMultiplier"].as<float>();
+        if (node["finalTemporalMedianPeakRescueAdaptiveScoreMinPool"]) finalTemporalMedianPeakRescueAdaptiveScoreMinPool = node["finalTemporalMedianPeakRescueAdaptiveScoreMinPool"].as<int>();
+        if (node["finalTemporalMedianPeakRescueAuditCandidateLedger"]) finalTemporalMedianPeakRescueAuditCandidateLedger = node["finalTemporalMedianPeakRescueAuditCandidateLedger"].as<bool>();
+        if (node["finalTemporalMedianPeakRescueAdaptiveOwnershipBySupportRadius"]) finalTemporalMedianPeakRescueAdaptiveOwnershipBySupportRadius = node["finalTemporalMedianPeakRescueAdaptiveOwnershipBySupportRadius"].as<bool>();
+        if (node["finalTemporalMedianPeakRescueAdaptiveOwnershipRadiusFraction"]) finalTemporalMedianPeakRescueAdaptiveOwnershipRadiusFraction = node["finalTemporalMedianPeakRescueAdaptiveOwnershipRadiusFraction"].as<float>();
+        if (node["finalTemporalMedianPeakRescueSupportMassRelocalization"]) finalTemporalMedianPeakRescueSupportMassRelocalization = node["finalTemporalMedianPeakRescueSupportMassRelocalization"].as<bool>();
+        if (node["finalTemporalMedianPeakRescueSupplementalDistanceMadMultiplier"]) finalTemporalMedianPeakRescueSupplementalDistanceMadMultiplier = node["finalTemporalMedianPeakRescueSupplementalDistanceMadMultiplier"].as<float>();
+        if (node["finalTemporalMedianPeakRescueSupplementalSupportDensityMadMultiplier"]) finalTemporalMedianPeakRescueSupplementalSupportDensityMadMultiplier = node["finalTemporalMedianPeakRescueSupplementalSupportDensityMadMultiplier"].as<float>();
+        if (node["finalTemporalMedianPeakRescueFineOnlySnrMadMultiplier"]) finalTemporalMedianPeakRescueFineOnlySnrMadMultiplier = node["finalTemporalMedianPeakRescueFineOnlySnrMadMultiplier"].as<float>();
+        if (node["finalTemporalMedianPeakRescueTargetTrackScoreMadMultiplier"]) finalTemporalMedianPeakRescueTargetTrackScoreMadMultiplier = node["finalTemporalMedianPeakRescueTargetTrackScoreMadMultiplier"].as<float>();
+        if (node["finalTemporalMedianPeakRescueMinSupportSpanQuantile"]) finalTemporalMedianPeakRescueMinSupportSpanQuantile = node["finalTemporalMedianPeakRescueMinSupportSpanQuantile"].as<float>();
+        if (node["finalTemporalMedianPeakRescueFineOnlyResponseGapEnabled"]) finalTemporalMedianPeakRescueFineOnlyResponseGapEnabled = node["finalTemporalMedianPeakRescueFineOnlyResponseGapEnabled"].as<bool>();
+        if (node["finalTemporalMedianPeakRescueOwnedZCorrectionEnabled"]) finalTemporalMedianPeakRescueOwnedZCorrectionEnabled = node["finalTemporalMedianPeakRescueOwnedZCorrectionEnabled"].as<bool>();
         if (node["finalDuplicateMergeDistance"]) finalDuplicateMergeDistance = node["finalDuplicateMergeDistance"].as<float>();
         if (node["finalMergeDistinctPeakGuardEnabled"]) finalMergeDistinctPeakGuardEnabled = node["finalMergeDistinctPeakGuardEnabled"].as<bool>();
         if (node["finalClusterCollapseDistinctPeakGuardEnabled"]) finalClusterCollapseDistinctPeakGuardEnabled = node["finalClusterCollapseDistinctPeakGuardEnabled"].as<bool>();
@@ -4829,6 +5215,7 @@ public:
         if (node["finalZPeakSplitMaxCells"]) finalZPeakSplitMaxCells = node["finalZPeakSplitMaxCells"].as<int>();
         if (node["finalZPeakSplitMaxAdded"]) finalZPeakSplitMaxAdded = node["finalZPeakSplitMaxAdded"].as<int>();
         if (node["finalZPeakSplitAddOnlyEnabled"]) finalZPeakSplitAddOnlyEnabled = node["finalZPeakSplitAddOnlyEnabled"].as<bool>();
+        if (node["finalZPeakSplitAddOnlyBestChildOnly"]) finalZPeakSplitAddOnlyBestChildOnly = node["finalZPeakSplitAddOnlyBestChildOnly"].as<bool>();
         if (node["finalZPeakSplitMinMajorRadius"]) finalZPeakSplitMinMajorRadius = node["finalZPeakSplitMinMajorRadius"].as<float>();
         if (node["finalZPeakSplitRadiusXY"]) finalZPeakSplitRadiusXY = node["finalZPeakSplitRadiusXY"].as<float>();
         if (node["finalZPeakSplitQuantile"]) finalZPeakSplitQuantile = node["finalZPeakSplitQuantile"].as<float>();
@@ -4878,6 +5265,8 @@ public:
         if (node["finalZProfileRescuePeakPairMinPeakBalance"]) finalZProfileRescuePeakPairMinPeakBalance = node["finalZProfileRescuePeakPairMinPeakBalance"].as<float>();
         if (node["finalZProfileRescuePeakPairMinValleyProminence"]) finalZProfileRescuePeakPairMinValleyProminence = node["finalZProfileRescuePeakPairMinValleyProminence"].as<float>();
         if (node["finalZProfileRescuePeakPairRefineXyEnabled"]) finalZProfileRescuePeakPairRefineXyEnabled = node["finalZProfileRescuePeakPairRefineXyEnabled"].as<bool>();
+        if (node["finalZProfileRescuePeakPairRefineXyRadius"]) finalZProfileRescuePeakPairRefineXyRadius = node["finalZProfileRescuePeakPairRefineXyRadius"].as<float>();
+        if (node["finalZProfileRescuePeakPairRefineXyUseSignalTailRadius"]) finalZProfileRescuePeakPairRefineXyUseSignalTailRadius = node["finalZProfileRescuePeakPairRefineXyUseSignalTailRadius"].as<bool>();
         if (node["finalZProfileRescuePeakPairReanchorParentEnabled"]) finalZProfileRescuePeakPairReanchorParentEnabled = node["finalZProfileRescuePeakPairReanchorParentEnabled"].as<bool>();
         if (node["finalZProfileRescuePeakPairAddParentCopyEnabled"]) finalZProfileRescuePeakPairAddParentCopyEnabled = node["finalZProfileRescuePeakPairAddParentCopyEnabled"].as<bool>();
         if (node["finalBrightPairMidpointRescueEnabled"]) finalBrightPairMidpointRescueEnabled = node["finalBrightPairMidpointRescueEnabled"].as<bool>();
@@ -4914,6 +5303,9 @@ public:
         if (node["finalAdaptiveClusterDistanceNearestNeighborScale"]) finalAdaptiveClusterDistanceNearestNeighborScale = node["finalAdaptiveClusterDistanceNearestNeighborScale"].as<float>();
         if (node["initialPriorClusterCollapseEnabled"]) initialPriorClusterCollapseEnabled = node["initialPriorClusterCollapseEnabled"].as<bool>();
         if (node["initialPriorCsvPath"]) initialPriorCsvPath = node["initialPriorCsvPath"].as<std::string>();
+        if (node["initialPriorClusterCollapseImageScaleEnabled"]) initialPriorClusterCollapseImageScaleEnabled = node["initialPriorClusterCollapseImageScaleEnabled"].as<bool>();
+        if (node["initialPriorClusterCollapseImageRadiusScale"]) initialPriorClusterCollapseImageRadiusScale = node["initialPriorClusterCollapseImageRadiusScale"].as<float>();
+        if (node["initialPriorClusterCollapseImageNearestNeighborScale"]) initialPriorClusterCollapseImageNearestNeighborScale = node["initialPriorClusterCollapseImageNearestNeighborScale"].as<float>();
         if (node["initialPriorClusterCollapseMinCells"]) initialPriorClusterCollapseMinCells = node["initialPriorClusterCollapseMinCells"].as<int>();
         if (node["initialPriorClusterCollapseMaxCells"]) initialPriorClusterCollapseMaxCells = node["initialPriorClusterCollapseMaxCells"].as<int>();
         if (node["initialPriorClusterCollapseMinClusterSize"]) initialPriorClusterCollapseMinClusterSize = node["initialPriorClusterCollapseMinClusterSize"].as<int>();
@@ -4974,6 +5366,7 @@ public:
         if (node["finalMutualEllipsoidDuplicateOutputVoxelZScale"]) finalMutualEllipsoidDuplicateOutputVoxelZScale = node["finalMutualEllipsoidDuplicateOutputVoxelZScale"].as<float>();
         if (node["finalMutualEllipsoidDuplicateCompleteLinkEnabled"]) finalMutualEllipsoidDuplicateCompleteLinkEnabled = node["finalMutualEllipsoidDuplicateCompleteLinkEnabled"].as<bool>();
         if (node["finalMutualEllipsoidDuplicateRequireImageFitted"]) finalMutualEllipsoidDuplicateRequireImageFitted = node["finalMutualEllipsoidDuplicateRequireImageFitted"].as<bool>();
+        if (node["finalMutualEllipsoidDuplicatePreferSupportMass"]) finalMutualEllipsoidDuplicatePreferSupportMass = node["finalMutualEllipsoidDuplicatePreferSupportMass"].as<bool>();
         if (node["finalMutualEllipsoidDuplicatePreserveReanchoredPairs"]) finalMutualEllipsoidDuplicatePreserveReanchoredPairs = node["finalMutualEllipsoidDuplicatePreserveReanchoredPairs"].as<bool>();
         if (node["finalMutualEllipsoidDuplicatePreserveConnectedBodyDistinctPeakPairs"]) finalMutualEllipsoidDuplicatePreserveConnectedBodyDistinctPeakPairs = node["finalMutualEllipsoidDuplicatePreserveConnectedBodyDistinctPeakPairs"].as<bool>();
         if (node["finalMutualEllipsoidDuplicatePreserveConnectedBodyOwnedValleyPairs"]) finalMutualEllipsoidDuplicatePreserveConnectedBodyOwnedValleyPairs = node["finalMutualEllipsoidDuplicatePreserveConnectedBodyOwnedValleyPairs"].as<bool>();
@@ -6214,6 +6607,7 @@ public:
     void printConfig() const {
         std::cout << "CellLumen Config\n";
         std::cout << "enabled: " << enabled << '\n';
+        std::cout << "legacyDatasetPathInferenceDisabled: " << legacyDatasetPathInferenceDisabled << '\n';
         std::cout << "minComponentVoxels: " << minComponentVoxels << '\n';
         std::cout << "minHighSeedVoxels: " << minHighSeedVoxels << '\n';
         std::cout << "seedMergeDistance: " << seedMergeDistance << '\n';
@@ -6225,6 +6619,9 @@ public:
         std::cout << "seededSplitMinScaledZSeparation: " << seededSplitMinScaledZSeparation << '\n';
         std::cout << "seededWatershedLowRescueMinBaseCells: " << seededWatershedLowRescueMinBaseCells << '\n';
         std::cout << "seededWatershedLowRescueMaxBaseCells: " << seededWatershedLowRescueMaxBaseCells << '\n';
+        std::cout << "seededWatershedLowRescueRefinePeakPairPreserveEnabled: " << seededWatershedLowRescueRefinePeakPairPreserveEnabled << '\n';
+        std::cout << "seededWatershedLowRescueRefinePeakPairPreserveApplyEnabled: " << seededWatershedLowRescueRefinePeakPairPreserveApplyEnabled << '\n';
+        std::cout << "seededWatershedLowRescueRefinePeakPairPreserveMaxAdded: " << seededWatershedLowRescueRefinePeakPairPreserveMaxAdded << '\n';
         std::cout << "seededWatershedLowRescueClosePeakOverflowEnabled: " << seededWatershedLowRescueClosePeakOverflowEnabled << '\n';
         std::cout << "seededWatershedLowRescueClosePeakOverflowMinRawDensityRatio: " << seededWatershedLowRescueClosePeakOverflowMinRawDensityRatio << '\n';
         std::cout << "seededWatershedLowRescueClosePeakOverflowMaxAdded: " << seededWatershedLowRescueClosePeakOverflowMaxAdded << '\n';
@@ -6265,6 +6662,54 @@ public:
         std::cout << "finalFinePeakRescueMinPhysicalSpan: " << finalFinePeakRescueMinPhysicalSpan << '\n';
         std::cout << "finalFinePeakRescueRejectBoundarySupport: " << finalFinePeakRescueRejectBoundarySupport << '\n';
         std::cout << "finalFinePeakRescueMaxAdded: " << finalFinePeakRescueMaxAdded << '\n';
+        std::cout << "finalMultiscaleCandidateRescueEnabled: " << finalMultiscaleCandidateRescueEnabled << '\n';
+        std::cout << "finalMultiscaleCandidateRescueRequireCropContext: " << finalMultiscaleCandidateRescueRequireCropContext << '\n';
+        std::cout << "finalMultiscaleCandidateRescueMaxAdded: " << finalMultiscaleCandidateRescueMaxAdded << '\n';
+        std::cout << "finalMultiscaleCandidateRescueMaxExistingDistance: " << finalMultiscaleCandidateRescueMaxExistingDistance << '\n';
+        std::cout << "finalMultiscaleCandidateRescueUseSeedCenter: " << finalMultiscaleCandidateRescueUseSeedCenter << '\n';
+        std::cout << "finalMultiscaleCandidateRescueRepresentedPeakPairWaiverEnabled: " << finalMultiscaleCandidateRescueRepresentedPeakPairWaiverEnabled << '\n';
+        std::cout << "finalMultiscaleCandidateRescueRepresentedPeakPairWaiverRequireQuantitativeReady: " << finalMultiscaleCandidateRescueRepresentedPeakPairWaiverRequireQuantitativeReady << '\n';
+        std::cout << "finalMultiscaleCandidateRescueMaxAddedPerOwner: " << finalMultiscaleCandidateRescueMaxAddedPerOwner << '\n';
+        std::cout << "finalTemporalMedianPeakRescueEnabled: " << finalTemporalMedianPeakRescueEnabled << '\n';
+        std::cout << "finalTemporalMedianPeakRescueHalfWindow: " << finalTemporalMedianPeakRescueHalfWindow << '\n';
+        std::cout << "finalTemporalMedianPeakRescueMinFrames: " << finalTemporalMedianPeakRescueMinFrames << '\n';
+        std::cout << "finalTemporalMedianPeakRescueNormalizeLowPercentile: " << finalTemporalMedianPeakRescueNormalizeLowPercentile << '\n';
+        std::cout << "finalTemporalMedianPeakRescueNormalizeHighPercentile: " << finalTemporalMedianPeakRescueNormalizeHighPercentile << '\n';
+        std::cout << "finalTemporalMedianPeakRescueSignalSigmaXy: " << finalTemporalMedianPeakRescueSignalSigmaXy << '\n';
+        std::cout << "finalTemporalMedianPeakRescueSignalSigmaZ: " << finalTemporalMedianPeakRescueSignalSigmaZ << '\n';
+        std::cout << "finalTemporalMedianPeakRescueBackgroundSigmaXy: " << finalTemporalMedianPeakRescueBackgroundSigmaXy << '\n';
+        std::cout << "finalTemporalMedianPeakRescueBackgroundSigmaZ: " << finalTemporalMedianPeakRescueBackgroundSigmaZ << '\n';
+        std::cout << "finalTemporalMedianPeakRescueLocalMaxRadiusXy: " << finalTemporalMedianPeakRescueLocalMaxRadiusXy << '\n';
+        std::cout << "finalTemporalMedianPeakRescueLocalMaxRadiusZ: " << finalTemporalMedianPeakRescueLocalMaxRadiusZ << '\n';
+        std::cout << "finalTemporalMedianPeakRescueBoundaryMargin: " << finalTemporalMedianPeakRescueBoundaryMargin << '\n';
+        std::cout << "finalTemporalMedianPeakRescueMinExistingDistance: " << finalTemporalMedianPeakRescueMinExistingDistance << '\n';
+        std::cout << "finalTemporalMedianPeakRescueMaxAdded: " << finalTemporalMedianPeakRescueMaxAdded << '\n';
+        std::cout << "finalTemporalMedianPeakRescueCoarseSignalSigmaXy: " << finalTemporalMedianPeakRescueCoarseSignalSigmaXy << '\n';
+        std::cout << "finalTemporalMedianPeakRescueCoarseSignalSigmaZ: " << finalTemporalMedianPeakRescueCoarseSignalSigmaZ << '\n';
+        std::cout << "finalTemporalMedianPeakRescueCoarseBackgroundSigmaXy: " << finalTemporalMedianPeakRescueCoarseBackgroundSigmaXy << '\n';
+        std::cout << "finalTemporalMedianPeakRescueCoarseBackgroundSigmaZ: " << finalTemporalMedianPeakRescueCoarseBackgroundSigmaZ << '\n';
+        std::cout << "finalTemporalMedianPeakRescueCoarseMaxAdded: " << finalTemporalMedianPeakRescueCoarseMaxAdded << '\n';
+        std::cout << "finalTemporalMedianPeakRescueFallbackRadius: " << finalTemporalMedianPeakRescueFallbackRadius << '\n';
+        std::cout << "finalTemporalMedianPeakRescueEvidenceFilterEnabled: " << finalTemporalMedianPeakRescueEvidenceFilterEnabled << '\n';
+        std::cout << "finalTemporalMedianPeakRescueCrossScaleMaxDistance: " << finalTemporalMedianPeakRescueCrossScaleMaxDistance << '\n';
+        std::cout << "finalTemporalMedianPeakRescueTemporalRankFraction: " << finalTemporalMedianPeakRescueTemporalRankFraction << '\n';
+        std::cout << "finalTemporalMedianPeakRescueMinPersistentFrameFraction: " << finalTemporalMedianPeakRescueMinPersistentFrameFraction << '\n';
+        std::cout << "finalTemporalMedianPeakRescueExistingOwnershipDistance: " << finalTemporalMedianPeakRescueExistingOwnershipDistance << '\n';
+        std::cout << "finalTemporalMedianPeakRescueCandidateCompetitionDistance: " << finalTemporalMedianPeakRescueCandidateCompetitionDistance << '\n';
+        std::cout << "finalTemporalMedianPeakRescueSupportThresholdFraction: " << finalTemporalMedianPeakRescueSupportThresholdFraction << '\n';
+        std::cout << "finalTemporalMedianPeakRescueAdaptiveScoreMadMultiplier: " << finalTemporalMedianPeakRescueAdaptiveScoreMadMultiplier << '\n';
+        std::cout << "finalTemporalMedianPeakRescueAdaptiveScoreMinPool: " << finalTemporalMedianPeakRescueAdaptiveScoreMinPool << '\n';
+        std::cout << "finalTemporalMedianPeakRescueAuditCandidateLedger: " << finalTemporalMedianPeakRescueAuditCandidateLedger << '\n';
+        std::cout << "finalTemporalMedianPeakRescueAdaptiveOwnershipBySupportRadius: " << finalTemporalMedianPeakRescueAdaptiveOwnershipBySupportRadius << '\n';
+        std::cout << "finalTemporalMedianPeakRescueAdaptiveOwnershipRadiusFraction: " << finalTemporalMedianPeakRescueAdaptiveOwnershipRadiusFraction << '\n';
+        std::cout << "finalTemporalMedianPeakRescueSupportMassRelocalization: " << finalTemporalMedianPeakRescueSupportMassRelocalization << '\n';
+        std::cout << "finalTemporalMedianPeakRescueSupplementalDistanceMadMultiplier: " << finalTemporalMedianPeakRescueSupplementalDistanceMadMultiplier << '\n';
+        std::cout << "finalTemporalMedianPeakRescueSupplementalSupportDensityMadMultiplier: " << finalTemporalMedianPeakRescueSupplementalSupportDensityMadMultiplier << '\n';
+        std::cout << "finalTemporalMedianPeakRescueFineOnlySnrMadMultiplier: " << finalTemporalMedianPeakRescueFineOnlySnrMadMultiplier << '\n';
+        std::cout << "finalTemporalMedianPeakRescueTargetTrackScoreMadMultiplier: " << finalTemporalMedianPeakRescueTargetTrackScoreMadMultiplier << '\n';
+        std::cout << "finalTemporalMedianPeakRescueMinSupportSpanQuantile: " << finalTemporalMedianPeakRescueMinSupportSpanQuantile << '\n';
+        std::cout << "finalTemporalMedianPeakRescueFineOnlyResponseGapEnabled: " << finalTemporalMedianPeakRescueFineOnlyResponseGapEnabled << '\n';
+        std::cout << "finalTemporalMedianPeakRescueOwnedZCorrectionEnabled: " << finalTemporalMedianPeakRescueOwnedZCorrectionEnabled << '\n';
         std::cout << "dedupDistance: " << dedupDistance << '\n';
         std::cout << "dedupRadiusScale: " << dedupRadiusScale << '\n';
         std::cout << "adaptiveDedupEnabled: " << adaptiveDedupEnabled << '\n';
@@ -6296,6 +6741,7 @@ public:
         std::cout << "finalZPeakSplitMaxCells: " << finalZPeakSplitMaxCells << '\n';
         std::cout << "finalZPeakSplitMaxAdded: " << finalZPeakSplitMaxAdded << '\n';
         std::cout << "finalZPeakSplitAddOnlyEnabled: " << finalZPeakSplitAddOnlyEnabled << '\n';
+        std::cout << "finalZPeakSplitAddOnlyBestChildOnly: " << finalZPeakSplitAddOnlyBestChildOnly << '\n';
         std::cout << "finalZPeakSplitMinMajorRadius: " << finalZPeakSplitMinMajorRadius << '\n';
         std::cout << "finalZPeakSplitRadiusXY: " << finalZPeakSplitRadiusXY << '\n';
         std::cout << "finalZPeakSplitQuantile: " << finalZPeakSplitQuantile << '\n';
@@ -6337,6 +6783,8 @@ public:
         std::cout << "finalZProfileRescuePeakPairMinPeakBalance: " << finalZProfileRescuePeakPairMinPeakBalance << '\n';
         std::cout << "finalZProfileRescuePeakPairMinValleyProminence: " << finalZProfileRescuePeakPairMinValleyProminence << '\n';
         std::cout << "finalZProfileRescuePeakPairRefineXyEnabled: " << finalZProfileRescuePeakPairRefineXyEnabled << '\n';
+        std::cout << "finalZProfileRescuePeakPairRefineXyRadius: " << finalZProfileRescuePeakPairRefineXyRadius << '\n';
+        std::cout << "finalZProfileRescuePeakPairRefineXyUseSignalTailRadius: " << finalZProfileRescuePeakPairRefineXyUseSignalTailRadius << '\n';
         std::cout << "finalZProfileRescuePeakPairReanchorParentEnabled: " << finalZProfileRescuePeakPairReanchorParentEnabled << '\n';
         std::cout << "finalZProfileRescuePeakPairAddParentCopyEnabled: " << finalZProfileRescuePeakPairAddParentCopyEnabled << '\n';
         std::cout << "finalBrightPairMidpointRescueEnabled: " << finalBrightPairMidpointRescueEnabled << '\n';
@@ -6396,6 +6844,9 @@ public:
         std::cout << "finalAdaptiveClusterDistanceNearestNeighborScale: " << finalAdaptiveClusterDistanceNearestNeighborScale << '\n';
         std::cout << "initialPriorClusterCollapseEnabled: " << initialPriorClusterCollapseEnabled << '\n';
         std::cout << "initialPriorCsvPath: " << initialPriorCsvPath << '\n';
+        std::cout << "initialPriorClusterCollapseImageScaleEnabled: " << initialPriorClusterCollapseImageScaleEnabled << '\n';
+        std::cout << "initialPriorClusterCollapseImageRadiusScale: " << initialPriorClusterCollapseImageRadiusScale << '\n';
+        std::cout << "initialPriorClusterCollapseImageNearestNeighborScale: " << initialPriorClusterCollapseImageNearestNeighborScale << '\n';
         std::cout << "initialPriorClusterCollapseMinCells: " << initialPriorClusterCollapseMinCells << '\n';
         std::cout << "initialPriorClusterCollapseMaxCells: " << initialPriorClusterCollapseMaxCells << '\n';
         std::cout << "initialPriorClusterCollapseMinClusterSize: " << initialPriorClusterCollapseMinClusterSize << '\n';
@@ -6457,6 +6908,7 @@ public:
         std::cout << "finalMutualEllipsoidDuplicateOutputVoxelZScale: " << finalMutualEllipsoidDuplicateOutputVoxelZScale << '\n';
         std::cout << "finalMutualEllipsoidDuplicateCompleteLinkEnabled: " << finalMutualEllipsoidDuplicateCompleteLinkEnabled << '\n';
         std::cout << "finalMutualEllipsoidDuplicateRequireImageFitted: " << finalMutualEllipsoidDuplicateRequireImageFitted << '\n';
+        std::cout << "finalMutualEllipsoidDuplicatePreferSupportMass: " << finalMutualEllipsoidDuplicatePreferSupportMass << '\n';
         std::cout << "finalMutualEllipsoidDuplicatePreserveReanchoredPairs: " << finalMutualEllipsoidDuplicatePreserveReanchoredPairs << '\n';
         std::cout << "finalMutualEllipsoidDuplicatePreserveConnectedBodyDistinctPeakPairs: " << finalMutualEllipsoidDuplicatePreserveConnectedBodyDistinctPeakPairs << '\n';
         std::cout << "finalMutualEllipsoidDuplicatePreserveConnectedBodyOwnedValleyPairs: " << finalMutualEllipsoidDuplicatePreserveConnectedBodyOwnedValleyPairs << '\n';
@@ -6697,6 +7149,42 @@ public:
         std::cout << "seededWatershedEnabled: " << seededWatershedEnabled << '\n';
         std::cout << "seededWatershedFallbackWhenPercentileEmptyEnabled: " << seededWatershedFallbackWhenPercentileEmptyEnabled << '\n';
         std::cout << "seededWatershedConnectedBasinMergeEnabled: " << seededWatershedConnectedBasinMergeEnabled << '\n';
+        std::cout << "seededWatershedContrastNormalizerQuantile: " << seededWatershedContrastNormalizerQuantile << '\n';
+        std::cout << "seededWatershedCropContextAdaptationEnabled: " << seededWatershedCropContextAdaptationEnabled << '\n';
+        std::cout << "seededWatershedCropContextNormalizerQuantile: " << seededWatershedCropContextNormalizerQuantile << '\n';
+        std::cout << "seededWatershedCropContextMaskPercentile: " << seededWatershedCropContextMaskPercentile << '\n';
+        std::cout << "seededWatershedCropContextMaskDensityRoutingEnabled: " << seededWatershedCropContextMaskDensityRoutingEnabled << '\n';
+        std::cout << "seededWatershedCropContextSparseMaskPercentile: " << seededWatershedCropContextSparseMaskPercentile << '\n';
+        std::cout << "seededWatershedCropContextMaskDensityRatioLow: " << seededWatershedCropContextMaskDensityRatioLow << '\n';
+        std::cout << "seededWatershedCropContextMaskDensityRatioHigh: " << seededWatershedCropContextMaskDensityRatioHigh << '\n';
+        std::cout << "seededWatershedCropContextMinEdgeContinuity: " << seededWatershedCropContextMinEdgeContinuity << '\n';
+        std::cout << "irregularBodyReconcileEnabled: " << irregularBodyReconcileEnabled << '\n';
+        std::cout << "irregularBodyReconcileDiagnosticOnly: " << irregularBodyReconcileDiagnosticOnly << '\n';
+        std::cout << "irregularBodyReconcileApply: " << irregularBodyReconcileApply << '\n';
+        std::cout << "irregularBodyReconcileMinPrimarySeeds: " << irregularBodyReconcileMinPrimarySeeds << '\n';
+        std::cout << "irregularBodyReconcileMaxPrimarySeeds: " << irregularBodyReconcileMaxPrimarySeeds << '\n';
+        std::cout << "irregularBodyReconcileMinSupportVoxels: " << irregularBodyReconcileMinSupportVoxels << '\n';
+        std::cout << "irregularBodyReconcileMaxSupportVoxelsForPath: " << irregularBodyReconcileMaxSupportVoxelsForPath << '\n';
+        std::cout << "irregularBodyReconcileRejectBoundaryTouch: " << irregularBodyReconcileRejectBoundaryTouch << '\n';
+        std::cout << "irregularBodyReconcileMinMergedElongation: " << irregularBodyReconcileMinMergedElongation << '\n';
+        std::cout << "irregularBodyReconcileMinSeedAxisAlignment: " << irregularBodyReconcileMinSeedAxisAlignment << '\n';
+        std::cout << "irregularBodyReconcileMinBridgeContinuity: " << irregularBodyReconcileMinBridgeContinuity << '\n';
+        std::cout << "irregularBodyReconcileMinBridgeValleyRatio: " << irregularBodyReconcileMinBridgeValleyRatio << '\n';
+        std::cout << "irregularBodyReconcileMaxBridgePathDetourRatio: " << irregularBodyReconcileMaxBridgePathDetourRatio << '\n';
+        std::cout << "irregularBodyReconcileSoftEvidenceV3Enabled: " << irregularBodyReconcileSoftEvidenceV3Enabled << '\n';
+        std::cout << "irregularBodyReconcileSoftEvidenceQuantile: " << irregularBodyReconcileSoftEvidenceQuantile << '\n';
+        std::cout << "irregularBodyReconcileSoftEvidenceMaxWeakBridgeFraction: " << irregularBodyReconcileSoftEvidenceMaxWeakBridgeFraction << '\n';
+        std::cout << "irregularBodyReconcileSoftEvidenceMaxWeakRunFraction: " << irregularBodyReconcileSoftEvidenceMaxWeakRunFraction << '\n';
+        std::cout << "irregularBodyReconcileSoftEvidenceMinSupportVoxelsPerTreeLength: " << irregularBodyReconcileSoftEvidenceMinSupportVoxelsPerTreeLength << '\n';
+        std::cout << "irregularBodyReconcileSoftEvidenceMinBoundingBoxOccupancy: " << irregularBodyReconcileSoftEvidenceMinBoundingBoxOccupancy << '\n';
+        std::cout << "irregularBodyReconcileSoftEvidenceMinGroupScore: " << irregularBodyReconcileSoftEvidenceMinGroupScore << '\n';
+        std::cout << "irregularBodyReconcileAdaptiveEvidenceV4Enabled: " << irregularBodyReconcileAdaptiveEvidenceV4Enabled << '\n';
+        std::cout << "irregularBodyReconcileAdaptiveEvidenceBoundaryPenalty: " << irregularBodyReconcileAdaptiveEvidenceBoundaryPenalty << '\n';
+        std::cout << "irregularBodyReconcileAdaptiveEvidenceShapeAmbiguityWeight: " << irregularBodyReconcileAdaptiveEvidenceShapeAmbiguityWeight << '\n';
+        std::cout << "irregularBodyReconcileAdaptiveEvidenceAxialCrowdingWeight: " << irregularBodyReconcileAdaptiveEvidenceAxialCrowdingWeight << '\n';
+        std::cout << "irregularBodyReconcileSupportMaskSidecarEnabled: " << irregularBodyReconcileSupportMaskSidecarEnabled << '\n';
+        std::cout << "irregularBodyReconcileMaxAppliedGroups: " << irregularBodyReconcileMaxAppliedGroups << '\n';
+        std::cout << "irregularBodyReconcileMaxCenterReductionFraction: " << irregularBodyReconcileMaxCenterReductionFraction << '\n';
         std::cout << "seededWatershedAutoBodyShapeEnabled: " << seededWatershedAutoBodyShapeEnabled << '\n';
         std::cout << "seededWatershedAutoBodyShapeMinVoxels: " << seededWatershedAutoBodyShapeMinVoxels << '\n';
         std::cout << "seededWatershedDistanceCoreCenterEnabled: " << seededWatershedDistanceCoreCenterEnabled << '\n';
@@ -7843,6 +8331,9 @@ public:
     std::string runtimeDensityDefaultProfile;
     std::string runtimeDensityActiveProfile;
     std::vector<RuntimeDensityProfile> runtimeDensityProfiles;
+    StandaloneProfileShadowRouterConfig standaloneProfileShadowRouter;
+    StandaloneCandidateLedgerConfig standaloneCandidateLedger;
+    StandaloneRuntimeProfileSelectorConfig standaloneRuntimeProfileSelector;
 
     BaseConfig() = default;
     ~BaseConfig() = default;
@@ -7858,7 +8349,10 @@ public:
           runtimeDensityProfileMetric(other.runtimeDensityProfileMetric),
           runtimeDensityDefaultProfile(other.runtimeDensityDefaultProfile),
           runtimeDensityActiveProfile(other.runtimeDensityActiveProfile),
-          runtimeDensityProfiles(other.runtimeDensityProfiles) {}
+          runtimeDensityProfiles(other.runtimeDensityProfiles),
+          standaloneProfileShadowRouter(other.standaloneProfileShadowRouter),
+          standaloneCandidateLedger(other.standaloneCandidateLedger),
+          standaloneRuntimeProfileSelector(other.standaloneRuntimeProfileSelector) {}
 
     BaseConfig& operator=(const BaseConfig& other) {
         if (this != &other) {
@@ -7872,6 +8366,9 @@ public:
             runtimeDensityDefaultProfile = other.runtimeDensityDefaultProfile;
             runtimeDensityActiveProfile = other.runtimeDensityActiveProfile;
             runtimeDensityProfiles = other.runtimeDensityProfiles;
+            standaloneProfileShadowRouter = other.standaloneProfileShadowRouter;
+            standaloneCandidateLedger = other.standaloneCandidateLedger;
+            standaloneRuntimeProfileSelector = other.standaloneRuntimeProfileSelector;
         }
         return *this;
     }
@@ -7940,6 +8437,163 @@ public:
                 }
             }
         }
+        standaloneProfileShadowRouter = {};
+        if (node["standalone_profile_shadow_router"]) {
+            const YAML::Node shadow = node["standalone_profile_shadow_router"];
+            if (shadow["enabled"]) {
+                standaloneProfileShadowRouter.enabled = shadow["enabled"].as<bool>();
+            }
+            if (shadow["use_pilot_metrics"]) {
+                standaloneProfileShadowRouter.usePilotMetrics =
+                    shadow["use_pilot_metrics"].as<bool>();
+            }
+            if (shadow["ambiguity_margin"]) {
+                standaloneProfileShadowRouter.ambiguityMargin =
+                    shadow["ambiguity_margin"].as<double>();
+            }
+            if (shadow["min_evidence_coverage"]) {
+                standaloneProfileShadowRouter.minEvidenceCoverage =
+                    shadow["min_evidence_coverage"].as<double>();
+            }
+            if (shadow["min_recommended_score"]) {
+                standaloneProfileShadowRouter.minRecommendedScore =
+                    shadow["min_recommended_score"].as<double>();
+            }
+            if (shadow["profiles"] && shadow["profiles"].IsSequence()) {
+                for (const auto &profileNode : shadow["profiles"]) {
+                    if (!profileNode["profile"] || !profileNode["features"] ||
+                        !profileNode["features"].IsSequence()) {
+                        continue;
+                    }
+                    StandaloneProfileShadowProfileRule profile;
+                    profile.profile = profileNode["profile"].as<std::string>();
+                    if (profileNode["min_evidence_coverage"]) {
+                        profile.minEvidenceCoverage =
+                            profileNode["min_evidence_coverage"].as<double>();
+                    }
+                    for (const auto &featureNode : profileNode["features"]) {
+                        if (!featureNode["feature"]) continue;
+                        StandaloneProfileShadowFeatureRule feature;
+                        feature.feature = featureNode["feature"].as<std::string>();
+                        if (featureNode["min"]) {
+                            feature.minValue = featureNode["min"].as<double>();
+                        }
+                        if (featureNode["max"]) {
+                            feature.maxValue = featureNode["max"].as<double>();
+                        }
+                        if (featureNode["soft_margin"]) {
+                            feature.softMargin = featureNode["soft_margin"].as<double>();
+                        }
+                        if (featureNode["weight"]) {
+                            feature.weight = featureNode["weight"].as<double>();
+                        }
+                        profile.features.push_back(std::move(feature));
+                    }
+                    standaloneProfileShadowRouter.profiles.push_back(std::move(profile));
+                }
+            }
+        }
+        standaloneCandidateLedger = {};
+        if (node["standalone_candidate_ledger"]) {
+            const YAML::Node ledger = node["standalone_candidate_ledger"];
+            if (ledger["enabled"]) {
+                standaloneCandidateLedger.enabled = ledger["enabled"].as<bool>();
+            }
+            if (ledger["write_csv"]) {
+                standaloneCandidateLedger.writeCsv = ledger["write_csv"].as<bool>();
+            }
+            if (ledger["sigma_xy"] && ledger["sigma_xy"].IsSequence()) {
+                standaloneCandidateLedger.sigmaXY.clear();
+                for (const auto &value : ledger["sigma_xy"]) {
+                    standaloneCandidateLedger.sigmaXY.push_back(value.as<double>());
+                }
+            }
+#define LOAD_LEDGER_DOUBLE(yaml_name, member_name) \
+            if (ledger[yaml_name]) standaloneCandidateLedger.member_name = ledger[yaml_name].as<double>()
+#define LOAD_LEDGER_INT(yaml_name, member_name) \
+            if (ledger[yaml_name]) standaloneCandidateLedger.member_name = ledger[yaml_name].as<int>()
+            LOAD_LEDGER_DOUBLE("background_sigma_ratio", backgroundSigmaRatio);
+            LOAD_LEDGER_DOUBLE("peak_percentile", peakPercentile);
+            LOAD_LEDGER_DOUBLE("min_dog_prominence", minDogProminence);
+            LOAD_LEDGER_DOUBLE("min_local_snr", minLocalSnr);
+            LOAD_LEDGER_DOUBLE("ready_dog_prominence", readyDogProminence);
+            LOAD_LEDGER_DOUBLE("ready_local_snr", readyLocalSnr);
+            LOAD_LEDGER_DOUBLE("support_noise_multiplier", supportNoiseMultiplier);
+            LOAD_LEDGER_DOUBLE("support_radius_factor", supportRadiusFactor);
+            LOAD_LEDGER_DOUBLE("support_min_radius", supportMinRadius);
+            LOAD_LEDGER_INT("min_support_voxels", minSupportVoxels);
+            LOAD_LEDGER_INT("max_support_voxels", maxSupportVoxels);
+            LOAD_LEDGER_DOUBLE("min_support_physical_span", minSupportPhysicalSpan);
+            LOAD_LEDGER_INT("min_persistent_scales", minPersistentScales);
+            LOAD_LEDGER_DOUBLE("existing_center_distance", existingCenterDistance);
+            LOAD_LEDGER_DOUBLE("cross_scale_distance_factor", crossScaleDistanceFactor);
+            LOAD_LEDGER_INT("max_local_maxima_per_scale", maxLocalMaximaPerScale);
+            LOAD_LEDGER_INT("max_ledger_candidates", maxLedgerCandidates);
+#undef LOAD_LEDGER_DOUBLE
+#undef LOAD_LEDGER_INT
+        }
+        standaloneRuntimeProfileSelector = {};
+        if (node["standalone_runtime_profile_selector"]) {
+            const YAML::Node selector =
+                node["standalone_runtime_profile_selector"];
+            if (selector["enabled"]) {
+                standaloneRuntimeProfileSelector.enabled =
+                    selector["enabled"].as<bool>();
+            }
+            if (selector["tracking_per_frame_reselection_enabled"]) {
+                standaloneRuntimeProfileSelector.trackingPerFrameReselectionEnabled =
+                    selector["tracking_per_frame_reselection_enabled"].as<bool>();
+            }
+            if (selector["min_raw_feature_rules"]) {
+                standaloneRuntimeProfileSelector.minRawFeatureRules =
+                    std::max(0, selector["min_raw_feature_rules"].as<int>());
+            }
+            if (selector["min_pilot_feature_rules"]) {
+                standaloneRuntimeProfileSelector.minPilotFeatureRules =
+                    std::max(0, selector["min_pilot_feature_rules"].as<int>());
+            }
+            if (selector["soft_fallback_enabled"]) {
+                standaloneRuntimeProfileSelector.softFallbackEnabled =
+                    selector["soft_fallback_enabled"].as<bool>();
+            }
+            if (selector["soft_fallback_min_score"]) {
+                standaloneRuntimeProfileSelector.softFallbackMinScore =
+                    std::clamp(
+                        selector["soft_fallback_min_score"].as<double>(),
+                        0.0,
+                        1.0);
+            }
+            if (selector["soft_fallback_min_margin"]) {
+                standaloneRuntimeProfileSelector.softFallbackMinMargin =
+                    std::max(
+                        0.0,
+                        selector["soft_fallback_min_margin"].as<double>());
+            }
+            if (selector["profiles"] && selector["profiles"].IsSequence()) {
+                for (const auto &profileNode : selector["profiles"]) {
+                    if (!profileNode["profile"] || !profileNode["features"] ||
+                        !profileNode["features"].IsSequence()) {
+                        continue;
+                    }
+                    StandaloneRuntimeProfileRule profile;
+                    profile.profile = profileNode["profile"].as<std::string>();
+                    for (const auto &featureNode : profileNode["features"]) {
+                        if (!featureNode["feature"]) continue;
+                        StandaloneRuntimeProfileFeatureRule feature;
+                        feature.feature = featureNode["feature"].as<std::string>();
+                        if (featureNode["min"]) {
+                            feature.minValue = featureNode["min"].as<double>();
+                        }
+                        if (featureNode["max"]) {
+                            feature.maxValue = featureNode["max"].as<double>();
+                        }
+                        profile.features.push_back(std::move(feature));
+                    }
+                    standaloneRuntimeProfileSelector.profiles.push_back(
+                        std::move(profile));
+                }
+            }
+        }
     }
 
     void printConfig() const {
@@ -7955,6 +8609,26 @@ public:
                       << runtimeDensityActiveProfile << '\n';
             std::cout << "runtimeDensityProfileCount: "
                       << runtimeDensityProfiles.size() << '\n';
+        }
+        if (standaloneProfileShadowRouter.enabled) {
+            std::cout << "standaloneProfileShadowEnabled: 1\n";
+            std::cout << "standaloneProfileShadowRuleCount: "
+                      << standaloneProfileShadowRouter.profiles.size() << '\n';
+        }
+        if (standaloneCandidateLedger.enabled) {
+            std::cout << "standaloneCandidateLedgerEnabled: 1\n";
+            std::cout << "standaloneCandidateLedgerDiagnosticOnly: 1\n";
+        }
+        if (standaloneRuntimeProfileSelector.enabled) {
+            std::cout << "standaloneRuntimeProfileSelectorEnabled: 1\n";
+            std::cout << "trackingRuntimeProfileReselectionEnabled: "
+                      << standaloneRuntimeProfileSelector
+                             .trackingPerFrameReselectionEnabled
+                      << '\n';
+            std::cout << "standaloneRuntimeProfileSelectorRuleCount: "
+                      << standaloneRuntimeProfileSelector.profiles.size() << '\n';
+            std::cout << "standaloneRuntimeProfileSelectorSoftFallbackEnabled: "
+                      << standaloneRuntimeProfileSelector.softFallbackEnabled << '\n';
         }
     }
 };

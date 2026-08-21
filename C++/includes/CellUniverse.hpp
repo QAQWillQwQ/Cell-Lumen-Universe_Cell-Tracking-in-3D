@@ -97,6 +97,10 @@ private:
    // M2 state: per-frame paths retained for lazy load and initial-cells map.
    PathVec imagePaths;
    std::map<std::string, std::vector<Ellipsoid>> initialCells;
+   // The required tracking initial.csv is a legal runtime prior. Keep its
+   // portable path across image-profile replacements; profile YAMLs must not
+   // restore a stale developer-machine path.
+   std::string runtimeInitialPriorCsvPath;
    float edgeBrightnessAlignmentTarget = 0.0f;
    bool edgeBrightnessAlignmentTargetInitialized = false;
    int continueFrom = -1;
@@ -169,6 +173,7 @@ private:
                                      const std::vector<cv::Mat> &realFrame,
                                      bool keepLoaded);
    float computeFrameMedianNearestNeighbor(int frameIndex) const;
+   void applyRawPixelRuntimeProfileForFrame(int frameIndex);
    void applyRuntimeDensityProfileForFrame(int frameIndex,
                                            const std::string &phase);
    void applyCellLumenRescue(int frameIndex,
