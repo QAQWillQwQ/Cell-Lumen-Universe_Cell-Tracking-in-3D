@@ -7402,7 +7402,7 @@ profiles:
         fineTopologyCandidateRawIntensityCompletionShellScale: 1.35
         fineTopologyCandidateRawIntensityCompletionCloseRadiusPixels: 1
         fineTopologyOwnershipAxialTailTrimEnabled: true
-        seededWatershedLowRescueRefineExclusiveOwnershipEnabled: true
+        seededWatershedLowRescueRefineExclusiveOwnershipEnabled: false
         initialPriorClusterCollapseImageScaleEnabled: true
         initialPriorClusterCollapseImageRadiusScale: 2.0
         initialPriorClusterCollapseImageNearestNeighborScale: 1.5
@@ -8544,7 +8544,7 @@ profiles:
         fineTopologyCandidateRawIntensityCompletionShellScale: 1.35
         fineTopologyCandidateRawIntensityCompletionCloseRadiusPixels: 1
         fineTopologyOwnershipAxialTailTrimEnabled: true
-        seededWatershedLowRescueRefineExclusiveOwnershipEnabled: true
+        seededWatershedLowRescueRefineExclusiveOwnershipEnabled: false
         legacyDatasetPathInferenceDisabled: true
   F121_170_deterministic_split_verified:
     source_baseline: CE density auto profile F121_170_deterministic_split_verified plus raw completion and axial-tail FineTopology
@@ -9329,7 +9329,7 @@ profiles:
         fineTopologyCandidateRawIntensityCompletionShellScale: 1.35
         fineTopologyCandidateRawIntensityCompletionCloseRadiusPixels: 1
         fineTopologyOwnershipAxialTailTrimEnabled: true
-        seededWatershedLowRescueRefineExclusiveOwnershipEnabled: true
+        seededWatershedLowRescueRefineExclusiveOwnershipEnabled: false
         legacyDatasetPathInferenceDisabled: true
   F170_174_late_baseline_verified:
     source_baseline: CE density auto profile F170_174_late_baseline_verified plus raw completion and axial-tail FineTopology
@@ -10508,7 +10508,7 @@ profiles:
         fineTopologyCandidateRawIntensityCompletionShellScale: 1.35
         fineTopologyCandidateRawIntensityCompletionCloseRadiusPixels: 1
         fineTopologyOwnershipAxialTailTrimEnabled: true
-        seededWatershedLowRescueRefineExclusiveOwnershipEnabled: true
+        seededWatershedLowRescueRefineExclusiveOwnershipEnabled: false
         seededWatershedLowRescueClosePeakOverflowEnabled: false
         finalZPeakSplitAddOnlyBestChildOnly: true
         finalFinePeakRescueEnabled: false

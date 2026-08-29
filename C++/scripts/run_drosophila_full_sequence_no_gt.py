@@ -29,6 +29,11 @@ DEFAULT_RUN_ROOT = Path(
     "Drosophila_ZeroMissFirst_20260821/full100_v017_binary_d26273dd_20260821"
 )
 BASE_CONFIG_RE = re.compile(r"^\s*base_config\s*:\s*(.+?)\s*(?:#.*)?$")
+GROUND_TRUTH_PART_RE = re.compile(r"(?:^|_)GT(?:$|_)", re.IGNORECASE)
+CELLUNIVERSE_ENV_PREFIX = "CELLUNIVERSE_"
+CONTROLLED_CELLUNIVERSE_ENV = {
+    "CELLUNIVERSE_CELL_LUMEN_SKIP_TIFF": "1",
+}
 
 
 def utc_now() -> str:
@@ -74,6 +79,37 @@ def runtime_input_identity(manifest: dict) -> dict:
         for key, value in manifest.items()
         if key not in {"prepared_at_utc", "workers"}
     }
+
+
+def identity_sha256(manifest: dict) -> str:
+    serialized = json.dumps(
+        runtime_input_identity(manifest),
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return hashlib.sha256(serialized).hexdigest()
+
+
+def path_mentions_ground_truth(path: Path) -> bool:
+    for part in path.parts:
+        normalized = part.casefold().replace(" ", "").replace("-", "_")
+        if (
+            normalized == "tra"
+            or "groundtruth" in normalized.replace("_", "")
+            or GROUND_TRUTH_PART_RE.search(part)
+        ):
+            return True
+    return False
+
+
+def controlled_environment(source: dict[str, str]) -> dict[str, str]:
+    environment = {
+        key: value
+        for key, value in source.items()
+        if not key.startswith(CELLUNIVERSE_ENV_PREFIX)
+    }
+    environment.update(CONTROLLED_CELLUNIVERSE_ENV)
+    return environment
 
 
 def parse_csv_ints(text: str) -> list[int]:
@@ -128,13 +164,15 @@ def config_closure(config: Path) -> list[Path]:
 def raw_jobs(dataset_root: Path, sequences: list[str], frames: list[int]) -> list[dict]:
     """Enumerate only raw sequence paths; never scan the dataset directory."""
     root = dataset_root.resolve()
+    if path_mentions_ground_truth(root):
+        raise RuntimeError(f"ground-truth dataset root rejected at runtime: {root}")
     jobs = []
     for sequence in sequences:
         for frame in frames:
             raw = (root / sequence / f"t{frame:03d}.tif").resolve()
             if raw.parent != root / sequence:
                 raise RuntimeError(f"raw input escaped sequence directory: {raw}")
-            if "_GT" in raw.parts or "TRA" in raw.parts:
+            if path_mentions_ground_truth(raw):
                 raise RuntimeError(f"ground-truth path rejected at runtime: {raw}")
             if not raw.is_file():
                 raise FileNotFoundError(raw)
@@ -145,6 +183,76 @@ def raw_jobs(dataset_root: Path, sequences: list[str], frames: list[int]) -> lis
 def csv_row_count(path: Path) -> int:
     with path.open(newline="") as handle:
         return sum(1 for _ in csv.DictReader(handle))
+
+
+def reusable_result(
+    previous: dict,
+    *,
+    job: dict,
+    csv_path: Path,
+    log_path: Path,
+    input_identity_sha256: str,
+) -> bool:
+    required = {
+        "prediction_csv_sha256",
+        "run_log_sha256",
+        "input_identity_sha256",
+        "detected_count",
+        "protocol_violations",
+    }
+    if not required.issubset(previous):
+        return False
+    if previous.get("exit_code") != 0 or previous.get("complete") is not True:
+        return False
+    if previous["protocol_violations"]:
+        return False
+    expected_paths = {
+        "raw_path": str(job["raw"]),
+        "csv_path": str(csv_path),
+        "log_path": str(log_path),
+    }
+    if any(previous.get(key) != value for key, value in expected_paths.items()):
+        return False
+    if previous["input_identity_sha256"] != input_identity_sha256:
+        return False
+    if not csv_path.is_file() or not log_path.is_file():
+        return False
+    if csv_row_count(csv_path) != previous["detected_count"]:
+        return False
+    if sha256(csv_path) != previous["prediction_csv_sha256"]:
+        return False
+    if sha256(log_path) != previous["run_log_sha256"]:
+        return False
+    return True
+
+
+def runtime_log_protocol_violations(
+    log_path: Path, *, frame_stem: str, detected_count: int
+) -> list[str]:
+    text = log_path.read_text(errors="replace")
+    violations = []
+    if "initialPriorClusterCollapseEnabled: 0" not in text:
+        violations.append("external_initial_prior_not_proven_disabled")
+    prior_match = re.search(
+        r"^initialPriorCsvPath:[ \t]*(.*?)[ \t]*$", text, re.MULTILINE
+    )
+    if prior_match is None or prior_match.group(1):
+        violations.append("external_initial_prior_path_not_empty")
+    if not re.search(
+        rf"^\[CellLumen Output\] skip_tiff=1 frame={re.escape(frame_stem)}\.tif\b",
+        text,
+        re.MULTILINE,
+    ):
+        violations.append("skip_tiff_not_confirmed")
+    timing = re.search(
+        rf"^\[CellLumen Timing Summary\] frame={re.escape(frame_stem)}\.tif "
+        r"detected_cells=(\d+)\b",
+        text,
+        re.MULTILINE,
+    )
+    if timing is None or int(timing.group(1)) != detected_count:
+        violations.append("timing_summary_count_mismatch")
+    return violations
 
 
 def run_one(job: dict, args: argparse.Namespace) -> dict:
@@ -161,7 +269,13 @@ def run_one(job: dict, args: argparse.Namespace) -> dict:
     if args.resume and result_path.is_file() and csv_path.is_file():
         with result_path.open() as handle:
             previous = json.load(handle)
-        if previous.get("exit_code") == 0 and previous.get("complete") is True:
+        if reusable_result(
+            previous,
+            job=job,
+            csv_path=csv_path,
+            log_path=log_path,
+            input_identity_sha256=args.input_identity_sha256,
+        ):
             previous["resumed"] = True
             return previous
 
@@ -173,8 +287,7 @@ def run_one(job: dict, args: argparse.Namespace) -> dict:
         str(args.config),
         str(csv_path),
     ]
-    env = os.environ.copy()
-    env["CELLUNIVERSE_CELL_LUMEN_SKIP_TIFF"] = "1"
+    env = controlled_environment(os.environ)
     started = utc_now()
     begin = time.monotonic()
     with log_path.open("w") as log:
@@ -191,6 +304,18 @@ def run_one(job: dict, args: argparse.Namespace) -> dict:
         )
     elapsed = time.monotonic() - begin
     row_count = csv_row_count(csv_path) if completed.returncode == 0 and csv_path.is_file() else None
+    protocol_violations = (
+        runtime_log_protocol_violations(
+            log_path, frame_stem=f"t{frame:03d}", detected_count=row_count
+        )
+        if completed.returncode == 0 and row_count is not None
+        else ["process_or_csv_incomplete"]
+    )
+    is_complete = (
+        completed.returncode == 0
+        and row_count is not None
+        and not protocol_violations
+    )
     result = {
         "sequence": sequence,
         "frame": frame,
@@ -203,7 +328,11 @@ def run_one(job: dict, args: argparse.Namespace) -> dict:
         "exit_code": completed.returncode,
         "detected_count": row_count,
         "skip_tiff": True,
-        "complete": completed.returncode == 0 and row_count is not None,
+        "complete": is_complete,
+        "input_identity_sha256": args.input_identity_sha256,
+        "prediction_csv_sha256": sha256(csv_path) if is_complete else None,
+        "run_log_sha256": sha256(log_path),
+        "protocol_violations": protocol_violations,
         "resumed": False,
     }
     atomic_json(result_path, result)
@@ -239,6 +368,7 @@ def main() -> None:
 
     # Freeze the complete raw input identity before any detector process starts.
     manifest = {
+        "schema_version": 2,
         "protocol": "raw-only CellLumen; no GT/TRA read before output freeze",
         "prepared_at_utc": utc_now(),
         "dataset_root": str(args.dataset_root),
@@ -247,6 +377,14 @@ def main() -> None:
         "job_count": len(jobs),
         "workers": args.workers,
         "skip_tiff": True,
+        "environment_policy": {
+            "cleared_prefix": CELLUNIVERSE_ENV_PREFIX,
+            "set": CONTROLLED_CELLUNIVERSE_ENV,
+            "note": (
+                "All inherited CELLUNIVERSE_* variables are removed before each "
+                "child process, then only the listed values are set."
+            ),
+        },
         "binary": metadata(args.binary),
         "config_entry": str(args.config),
         "config_closure": [metadata(path) for path in configs],
@@ -269,8 +407,13 @@ def main() -> None:
                 "or requested frame set changed"
             )
         manifest = frozen_manifest
+    elif manifest_path.exists():
+        raise FileExistsError(
+            f"run root already has a frozen manifest; use --resume or a new directory: {manifest_path}"
+        )
     else:
         atomic_json(manifest_path, manifest)
+    args.input_identity_sha256 = identity_sha256(manifest)
     event_path = args.run_root / "runtime_attempts.json"
     if event_path.is_file():
         with event_path.open() as handle:
@@ -283,6 +426,7 @@ def main() -> None:
             "workers": args.workers,
             "resume": args.resume,
             "prepare_only": args.prepare_only,
+            "input_identity_sha256": args.input_identity_sha256,
         }
     )
     atomic_json(event_path, attempts)
@@ -317,18 +461,26 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(results)
     failures = [row for row in results if not row["complete"]]
+    prediction_hashes = {}
+    for row in results:
+        if not row["complete"]:
+            continue
+        csv_path = Path(row["csv_path"])
+        actual_hash = sha256(csv_path)
+        if actual_hash != row["prediction_csv_sha256"]:
+            raise RuntimeError(f"prediction changed before freeze: {csv_path}")
+        prediction_hashes[f"seq{row['sequence']}_frame{row['frame']:03d}"] = actual_hash
     atomic_json(
         args.run_root / "runtime_freeze.json",
         {
+            "schema_version": 2,
             "frozen_at_utc": utc_now(),
+            "input_identity_sha256": args.input_identity_sha256,
+            "runtime_input_manifest_sha256": sha256(manifest_path),
             "job_count": len(results),
             "complete_count": len(results) - len(failures),
             "failure_count": len(failures),
-            "prediction_csv_sha256": {
-                f"seq{row['sequence']}_frame{row['frame']:03d}": sha256(Path(row["csv_path"]))
-                for row in results
-                if row["complete"]
-            },
+            "prediction_csv_sha256": prediction_hashes,
         },
     )
     if failures:

@@ -114,6 +114,17 @@ int main(int argc, char **argv)
         BaseConfig expanded;
         expanded.explodeConfig(runtimeProfile.expandedConfig);
         assert(expanded.cellLumen.legacyDatasetPathInferenceDisabled);
+        if (runtimeProfile.name.rfind("F001_084_", 0) == 0 ||
+            runtimeProfile.name.rfind("F085_120_", 0) == 0 ||
+            runtimeProfile.name.rfind("F121_170_", 0) == 0 ||
+            runtimeProfile.name.rfind("F170_174_", 0) == 0)
+        {
+            // This refinement was rejected after it created a new CE miss and
+            // changed the four-cell first frame to seven outputs on a current
+            // source build. A generated Stage must not silently re-enable it.
+            assert(!expanded.cellLumen
+                        .seededWatershedLowRescueRefineExclusiveOwnershipEnabled);
+        }
     }
     for (const auto &profileRule :
          unified.standaloneRuntimeProfileSelector.profiles)

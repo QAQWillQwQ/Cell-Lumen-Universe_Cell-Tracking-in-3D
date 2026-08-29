@@ -91,6 +91,34 @@ FINE_TOPOLOGY_ARGUMENTS: dict[str, tuple[str, type]] = {
         float,
     ),
     "fineTopologyZScale": ("z_scale", float),
+    "fineTopologyCandidateRawIntensityCompletionHalfMaxEnabled": (
+        "candidate_raw_intensity_completion_half_max_enabled",
+        bool,
+    ),
+    "fineTopologyCandidateRawIntensityCompletionHalfMaxFraction": (
+        "candidate_raw_intensity_completion_half_max_fraction",
+        float,
+    ),
+    "fineTopologyCandidateRawIntensityCompletionCorePercentile": (
+        "candidate_raw_intensity_completion_core_percentile",
+        float,
+    ),
+    "fineTopologyCandidateRawIntensityCompletionBackgroundPercentile": (
+        "candidate_raw_intensity_completion_background_percentile",
+        float,
+    ),
+    "fineTopologyCandidateAdaptiveEvidenceCoreQualityGateEnabled": (
+        "candidate_adaptive_evidence_core_quality_gate_enabled",
+        bool,
+    ),
+    "fineTopologyOwnershipAxialTaperEnabled": (
+        "ownership_axial_taper_enabled",
+        bool,
+    ),
+    "fineTopologyOwnershipAxialTaperAllSlices": (
+        "ownership_axial_taper_all_slices",
+        bool,
+    ),
     "fineTopologySignalSigma": ("signal_sigma", float),
     "fineTopologyBackgroundSigma": ("background_sigma", float),
     "fineTopologyHighPercentile": ("high_percentile", float),
@@ -405,6 +433,24 @@ def predict_labels_in_memory(
         instance_rows,
         bool(args.ownership_axial_tail_trim_enabled),
     )
+    # The taper runs after the trim so the existing trim output is untouched
+    # when the taper switch is off. It needs the same smoothed volume the
+    # boundary completion uses, so a flat cap is measured on the same data the
+    # accepted boundary came from.
+    if bool(getattr(args, "ownership_axial_taper_enabled", False)):
+        fine_shape.taper_ownership_axial_caps(
+            labels,
+            _body_labels,
+            instance_rows,
+            fine_shape.smooth_raw_intensity_for_completion(
+                raw,
+                float(args.candidate_raw_intensity_completion_xy_sigma),
+                float(args.candidate_raw_intensity_completion_z_sigma),
+            ),
+            True,
+            bool(getattr(args, "ownership_axial_taper_all_slices", False)),
+            str(getattr(args, "ownership_axial_taper_level_source", "completion_threshold")),
+        )
     if not apply_reconciliation and len(instance_rows) != len(candidates):
         raise RuntimeError(
             "Offline CE baseline must preserve one instance per detector candidate"

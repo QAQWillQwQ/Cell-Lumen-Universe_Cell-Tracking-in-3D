@@ -137,13 +137,14 @@ def main() -> int:
         expanded["cell_lumen"] = merge_maps(
             expanded.get("cell_lumen", {}), ce_geometry
         )
-        # A low-threshold candidate is one piece of image evidence, so it must
-        # not pull several nearby published centers onto the same centroid.
-        # Nearest-center ownership keeps the old refinement optional and makes
-        # its dense-embryo behavior one-to-one.
+        # Keep the exclusive-ownership refinement off in production. The
+        # full-sequence audit found that it can create a new miss on a frame
+        # that was previously complete (f180), and a current-source rebuild
+        # also changes the four-cell first frame from 4 outputs to 7. The
+        # feature remains available as a default-off diagnostic option.
         expanded["cell_lumen"][
             "seededWatershedLowRescueRefineExclusiveOwnershipEnabled"
-        ] = True
+        ] = False
         ce_profiles[name] = expanded
 
     # The early-body collapse must work when biologists have only an image.

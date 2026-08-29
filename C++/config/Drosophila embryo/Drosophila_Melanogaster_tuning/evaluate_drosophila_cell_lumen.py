@@ -200,10 +200,71 @@ def parse_frames(text):
     return sorted(set(frames))
 
 
+def validate_frozen_predictions(run_dir, sequences, frames, allow_unfrozen=False):
+    """Validate every prediction before any GT/TRA path is opened."""
+    freeze_path = os.path.join(run_dir, "runtime_freeze.json")
+    if not os.path.isfile(freeze_path):
+        if allow_unfrozen:
+            return {
+                "strict": False,
+                "warning": "runtime_freeze.json missing; diagnostic override used",
+            }
+        raise RuntimeError(
+            "GT evaluation refused: runtime_freeze.json is missing. Complete and "
+            "freeze the raw-only run first."
+        )
+    with open(freeze_path) as handle:
+        freeze = json.load(handle)
+    if freeze.get("schema_version") != 2 and not allow_unfrozen:
+        raise RuntimeError("GT evaluation refused: strict runtime freeze schema v2 required")
+    if freeze.get("failure_count") != 0 or freeze.get("complete_count") != freeze.get(
+        "job_count"
+    ):
+        raise RuntimeError("GT evaluation refused: raw-only run is incomplete or failed")
+    manifest_path = os.path.join(run_dir, "runtime_input_manifest.json")
+    if not os.path.isfile(manifest_path):
+        raise RuntimeError("GT evaluation refused: runtime input manifest is missing")
+    manifest_meta = file_metadata(manifest_path)
+    expected_manifest_hash = freeze.get("runtime_input_manifest_sha256")
+    if expected_manifest_hash is not None and manifest_meta["sha256"] != expected_manifest_hash:
+        raise RuntimeError("GT evaluation refused: runtime input manifest changed after freeze")
+    prediction_hashes = freeze.get("prediction_csv_sha256", {})
+    validated = {}
+    for sequence in sequences:
+        for frame in frames:
+            key = f"seq{sequence}_frame{frame:03d}"
+            csv_path = os.path.join(run_dir, f"seq{sequence}", f"frame{frame:03d}.csv")
+            if key not in prediction_hashes:
+                raise RuntimeError(f"GT evaluation refused: frozen prediction missing {key}")
+            if not os.path.isfile(csv_path):
+                raise RuntimeError(f"GT evaluation refused: prediction file missing {csv_path}")
+            prediction_meta = file_metadata(csv_path)
+            if prediction_meta["sha256"] != prediction_hashes[key]:
+                raise RuntimeError(
+                    f"GT evaluation refused: prediction changed after freeze: {csv_path}"
+                )
+            validated[key] = prediction_meta
+    return {
+        "strict": freeze.get("schema_version") == 2,
+        "freeze": file_metadata(freeze_path),
+        "runtime_input_manifest": manifest_meta,
+        "validated_predictions": validated,
+    }
+
+
 def evaluate(args):
     frames = parse_frames(args.frames)
     sequences = [seq.strip() for seq in args.sequences.split(",") if seq.strip()]
     thresholds = [float(value) for value in args.thresholds.split(",")]
+
+    # This gate intentionally runs before lineage_summary, gt_centroids, or any
+    # construction/opening of a *_GT/TRA path.
+    runtime_freeze_validation = validate_frozen_predictions(
+        args.run_dir,
+        sequences,
+        frames,
+        allow_unfrozen=args.allow_unfrozen_run,
+    )
 
     os.makedirs(args.report_dir, exist_ok=True)
 
@@ -283,6 +344,7 @@ def evaluate(args):
         "gt_sources": gt_sources,
         "gt_lineage_sources": gt_lineage_sources,
         "prediction_sources": prediction_sources,
+        "runtime_freeze_validation": runtime_freeze_validation,
     }
     manifest_json = os.path.join(args.report_dir, "evaluation_manifest.json")
     with open(manifest_json, "w") as handle:
@@ -306,6 +368,11 @@ def main():
     parser.add_argument("--frames", default="0,10,20,30,40,49")
     parser.add_argument("--z-scale", type=float, default=5.0)
     parser.add_argument("--thresholds", default="8,12,16")
+    parser.add_argument(
+        "--allow-unfrozen-run",
+        action="store_true",
+        help="Diagnostic only; final acceptance requires strict runtime freeze v2.",
+    )
     args = parser.parse_args()
     evaluate(args)
 

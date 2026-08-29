@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -413,6 +414,67 @@ def parse_args() -> argparse.Namespace:
         default=1,
     )
     parser.add_argument(
+        "--ownership-axial-taper-enabled",
+        action="store_true",
+        default=False,
+        help=(
+            "Shrink each final instance's Z tail slices to its own measured "
+            "edge isolevel instead of leaving a flat cap. Default off."
+        ),
+    )
+    parser.add_argument(
+        "--ownership-axial-taper-all-slices",
+        action="store_true",
+        default=False,
+        help=(
+            "Apply the taper isolevel to every slice instead of only the two "
+            "end slices. Measured to cost object recall on sparse CE slices."
+        ),
+    )
+    parser.add_argument(
+        "--ownership-axial-taper-level-source",
+        choices=("completion_threshold", "outline_median"),
+        default="completion_threshold",
+    )
+    parser.add_argument(
+        "--candidate-adaptive-evidence-core-quality-gate-enabled",
+        action="store_true",
+        default=False,
+        help=(
+            "Let only the frame's own bright-core class descend the evidence "
+            "relaxation ladder. Default off keeps existing output."
+        ),
+    )
+    parser.add_argument(
+        "--candidate-adaptive-evidence-core-percentile",
+        type=float,
+        default=75.0,
+    )
+    parser.add_argument(
+        "--candidate-raw-intensity-completion-half-max-enabled",
+        action="store_true",
+        default=False,
+        help=(
+            "Replace the shell triangle rule with the candidate's own "
+            "core-to-halo half maximum. Default off keeps existing output."
+        ),
+    )
+    parser.add_argument(
+        "--candidate-raw-intensity-completion-core-percentile",
+        type=float,
+        default=50.0,
+    )
+    parser.add_argument(
+        "--candidate-raw-intensity-completion-background-percentile",
+        type=float,
+        default=25.0,
+    )
+    parser.add_argument(
+        "--candidate-raw-intensity-completion-half-max-fraction",
+        type=float,
+        default=0.5,
+    )
+    parser.add_argument(
         "--ownership-axial-tail-trim-enabled",
         action="store_true",
         default=False,
@@ -642,6 +704,34 @@ def validate_candidate_raw_intensity_completion(
     if close_radius < 0:
         raise ValueError(
             "candidate_raw_intensity_completion_close_radius_pixels cannot be negative"
+        )
+    if not getattr(
+        args, "candidate_raw_intensity_completion_half_max_enabled", False
+    ):
+        return
+    core_percentile = float(getattr(args, "candidate_raw_intensity_completion_core_percentile", 50.0))
+    background_percentile = float(
+        args.candidate_raw_intensity_completion_background_percentile
+    )
+    half_max_fraction = float(
+        args.candidate_raw_intensity_completion_half_max_fraction
+    )
+    if not 0.0 <= core_percentile <= 100.0:
+        raise ValueError(
+            "candidate_raw_intensity_completion_core_percentile must be within 0..100"
+        )
+    if not 0.0 <= background_percentile <= 100.0:
+        raise ValueError(
+            "candidate_raw_intensity_completion_background_percentile must be within 0..100"
+        )
+    if background_percentile >= core_percentile:
+        raise ValueError(
+            "candidate_raw_intensity_completion_background_percentile must be below "
+            "the core percentile"
+        )
+    if not 0.0 < half_max_fraction < 1.0:
+        raise ValueError(
+            "candidate_raw_intensity_completion_half_max_fraction must be within 0..1"
         )
 
 
@@ -1003,6 +1093,42 @@ def triangle_intensity_threshold(
     )
 
 
+def core_halo_half_max_threshold(
+    local_intensity: np.ndarray,
+    body: np.ndarray,
+    halo: np.ndarray,
+    core_percentile: float,
+    background_percentile: float,
+    half_max_fraction: float,
+) -> float:
+    """Return one candidate-local half-maximum between its core and its halo.
+
+    The triangle rule separates a histogram tail from its mode, so in a crowded
+    embryo it lands well above the real membrane and each accepted body ends up
+    narrower than the object a human traces. A diffraction-blurred edge instead
+    sits near the half point between the object's own interior brightness and
+    the background immediately around it, which is what this rule measures.
+    Both operands come from the candidate's own smoothed voxels: no percentile
+    of the whole frame, configured intensity, frame number, data set name or
+    reference segmentation is involved. NaN means the candidate cannot support
+    the measurement and the caller keeps the existing triangle threshold.
+    """
+
+    body_values = local_intensity[body]
+    halo_values = local_intensity[halo]
+    if body_values.size == 0 or halo_values.size == 0:
+        return float("nan")
+    core = float(np.percentile(body_values, core_percentile))
+    background = float(np.percentile(halo_values, background_percentile))
+    if not np.isfinite(core) or not np.isfinite(background):
+        return float("nan")
+    if core <= background:
+        # A candidate that is not brighter than its own surroundings has no
+        # measurable edge; the caller must not widen it from noise.
+        return float("nan")
+    return background + half_max_fraction * (core - background)
+
+
 def close_and_fill_completion_slices(
     mask: np.ndarray,
     radius: int,
@@ -1039,6 +1165,7 @@ def merge_raw_intensity_completion(
     completion: np.ndarray,
     completion_score: np.ndarray,
     threshold: float,
+    method: str = "triangle_local_histogram",
 ) -> None:
     """Union one local completion into a proposal without deleting evidence."""
 
@@ -1073,7 +1200,7 @@ def merge_raw_intensity_completion(
     proposal.candidate_raw_intensity_completion_threshold = float(threshold)
     proposal.candidate_raw_intensity_completion_original_voxels = original_voxels
     proposal.candidate_raw_intensity_completion_added_voxels = added_voxels
-    proposal.candidate_raw_intensity_completion_method = "triangle_local_histogram"
+    proposal.candidate_raw_intensity_completion_method = method
 
 
 def complete_proposals_from_raw_intensity(
@@ -1124,11 +1251,47 @@ def complete_proposals_from_raw_intensity(
             local_intensity[outer_mask],
             raw,
         )
+        method = "triangle_local_histogram"
         # outer_score is normalized by shell_scale. Multiplication restores
         # distance in units of the candidate's unscaled PCA radii, which keeps
         # cross-candidate ownership scores comparable.
         base_distance = outer_score * np.float32(shell_scale)
         prior = base_distance <= np.float32(prior_scale)
+        if getattr(
+            args, "candidate_raw_intensity_completion_half_max_enabled", False
+        ):
+            body = np.zeros(outer_roi.shape, dtype=bool)
+            body_roi = intersect_roi(outer_roi, proposal.segmentation_roi)
+            if body_roi is not None:
+                body[relative_slices(outer_roi, body_roi)] = proposal.union[
+                    relative_slices(proposal.segmentation_roi, body_roi)
+                ]
+            halo = outer_mask & ~prior & ~body
+            half_max = core_halo_half_max_threshold(
+                local_intensity,
+                body,
+                halo,
+                float(getattr(
+                    args,
+                    "candidate_raw_intensity_completion_core_percentile",
+                    50.0,
+                )),
+                float(getattr(
+                    args,
+                    "candidate_raw_intensity_completion_background_percentile",
+                    25.0,
+                )),
+                float(getattr(
+                    args,
+                    "candidate_raw_intensity_completion_half_max_fraction",
+                    0.5,
+                )),
+            )
+            if np.isfinite(half_max):
+                # Only ever relax. A candidate whose own edge measurement lands
+                # above the triangle threshold keeps the wider accepted body.
+                threshold = min(threshold, half_max)
+                method = "core_halo_half_max"
         completion = prior & (local_intensity >= threshold)
         completion = close_and_fill_completion_slices(
             completion,
@@ -1141,7 +1304,7 @@ def complete_proposals_from_raw_intensity(
             )
             proposal.candidate_raw_intensity_completion_added_voxels = 0
             proposal.candidate_raw_intensity_completion_method = (
-                "triangle_local_histogram_empty"
+                f"{method}_empty"
             )
             continue
         completion_roi, compact_completion = crop_nonzero_inside_roi(
@@ -1157,6 +1320,7 @@ def complete_proposals_from_raw_intensity(
             compact_completion,
             compact_score,
             threshold,
+            method,
         )
 
 
@@ -2000,6 +2164,75 @@ def proposal_post_adaptation_neighbor_overlap(
     return int(np.count_nonzero(added & other_final)) / added_voxels
 
 
+def candidate_core_contrast(proposal: Proposal, contrast: np.ndarray, percentile: float) -> float:
+    """Return one candidate's own interior brightness from its accepted body."""
+
+    if not np.any(proposal.union):
+        return 0.0
+    local = contrast[proposal.segmentation_roi.slices]
+    return float(np.percentile(local[proposal.union], percentile))
+
+
+def frame_core_quality_gate(
+    proposals: list[Proposal],
+    contrast: np.ndarray,
+    percentile: float,
+) -> tuple[np.ndarray, float]:
+    """Split this frame's candidates into a bright-core and a dim-core class.
+
+    A false or duplicated center underfills its PCA prior for exactly the same
+    reason a real but dim cell does, so occupancy alone cannot tell them apart
+    and the relaxation ladder grows both into cell-sized bodies. Measuring each
+    candidate's own interior brightness and letting Otsu split that population
+    adds a second, independent piece of evidence. Otsu is used because it reads
+    the separation out of this frame's own histogram: no absolute intensity,
+    percentile of a reference data set, frame number or data set name enters
+    the decision, so the same rule transfers to another acquisition. A blocked
+    candidate only keeps its measured baseline body; it is never deleted.
+    """
+
+    cores = np.asarray(
+        [candidate_core_contrast(proposal, contrast, percentile) for proposal in proposals],
+        dtype=np.float64,
+    )
+    maximum = float(cores.max()) if cores.size else 0.0
+    if cores.size < 4 or maximum <= 0.0:
+        # Too few candidates to describe a population; keep legacy behavior.
+        return np.ones(cores.shape, dtype=bool), 0.0
+    scaled = np.rint(cores * (255.0 / maximum)).astype(np.uint8)
+    threshold_bin, _unused = cv2.threshold(
+        scaled.reshape(-1, 1),
+        0,
+        255,
+        cv2.THRESH_BINARY | cv2.THRESH_OTSU,
+    )
+    # OpenCV's own binarization keeps values strictly above the returned
+    # threshold, so the dim class must be compared the same way. Using >= here
+    # would leave the brightest dim-class candidate on the bright side.
+    allowed = scaled > int(threshold_bin)
+    return allowed, float(threshold_bin) * maximum / 255.0
+
+
+
+_PROGRESS_LAST = [0.0]
+
+
+def report_progress(stage: str, done: int, total: int, *, every: float = 0.8) -> None:
+    """Print how far a long per candidate stage has got.
+
+    Purely informational. The GUI streams this script's stdout into the busy
+    dialog, and without it a late frame with hundreds of candidates sat silent
+    for a long time with nothing to show the user it was still working.
+    """
+
+    now = time.monotonic()
+    finished = done >= total
+    if not finished and now - _PROGRESS_LAST[0] < every:
+        return
+    _PROGRESS_LAST[0] = now
+    print(f"{stage}: {done}/{total}", flush=True)
+
+
 def build_candidate_adaptive_evidence_proposals(
     raw: np.ndarray,
     contrast: np.ndarray,
@@ -2019,8 +2252,10 @@ def build_candidate_adaptive_evidence_proposals(
     """
 
     baseline_proposals: list[Proposal] = []
+    candidate_total = len(candidates)
     failures: list[dict[str, object]] = []
-    for candidate in candidates:
+    for candidate_index, candidate in enumerate(candidates, start=1):
+        report_progress("FineShape candidate bodies", candidate_index, candidate_total)
         try:
             baseline_proposals.append(build_candidate_proposal_with_safe_fallback(
                 raw,
@@ -2064,6 +2299,7 @@ def build_candidate_adaptive_evidence_proposals(
     audits: list[dict[str, object]] = []
     active: set[int] = set()
     for index, proposal in enumerate(proposals):
+        report_progress("FineShape evidence pass", index + 1, len(proposals))
         occupancy, support, leakage = proposal_adaptive_evidence_ratios(
             proposal,
             raw.shape,
@@ -2089,6 +2325,25 @@ def build_candidate_adaptive_evidence_proposals(
         })
         if occupancy < target:
             active.add(index)
+
+    if getattr(
+        args, "candidate_adaptive_evidence_core_quality_gate_enabled", False
+    ) and active:
+        # Underfilling the PCA prior is not by itself evidence that a candidate
+        # is a real dim cell. Candidates in this frame's dim-core class keep
+        # their baseline measured body instead of descending the ladder, which
+        # stops spurious centers from being inflated to cell size while real
+        # bright cells still relax exactly as before.
+        allowed, gate_threshold = frame_core_quality_gate(
+            proposals,
+            contrast,
+            float(getattr(args, "candidate_adaptive_evidence_core_percentile", 75.0)),
+        )
+        for index in tuple(sorted(active)):
+            if not allowed[index]:
+                active.discard(index)
+                audits[index]["stop_reason"] = "core_quality_gate_blocked"
+                audits[index]["core_quality_gate_threshold"] = gate_threshold
 
     positive = contrast[contrast > 0.0]
     if positive.size == 0:
@@ -3098,6 +3353,131 @@ def trim_ownership_axial_tails(
     return total_trimmed
 
 
+def instance_completion_level(row: dict[str, object]) -> float:
+    """Return the boundary level the completion stage already measured.
+
+    ``assign_ownership`` joins the per-source values with a pipe, so a grouped
+    instance can carry several thresholds. The smallest one is the outermost
+    accepted boundary of that group, which is the level its widest slice sits
+    on. NaN means no source measured a level and the caller falls back.
+    """
+
+    text = str(row.get("candidate_raw_intensity_completion_threshold", ""))
+    values = []
+    for part in text.split("|"):
+        try:
+            value = float(part)
+        except ValueError:
+            continue
+        if np.isfinite(value):
+            values.append(value)
+    return min(values) if values else float("nan")
+
+
+def taper_ownership_axial_caps(
+    labels: np.ndarray,
+    body_labels: np.ndarray,
+    instance_rows: list[dict[str, object]],
+    smoothed: np.ndarray | None,
+    enabled: bool,
+    all_slices: bool = False,
+    level_source: str = "completion_threshold",
+) -> int:
+    """Round each instance's top and bottom by its own measured edge isolevel.
+
+    Every stage before this one works on one XY slice at a time, so a body is a
+    stack of filled 2D contours and its last slice keeps almost the full width
+    of the widest slice. The axial tail trim then removes the low-area slices,
+    which cuts the cap even flatter. Neither behavior is what the acquisition
+    shows: the same object seen further from focus is dimmer and narrower.
+
+    This pass measures the intensity on the outline of the instance's own
+    widest slice, which is that cell's edge level, and then keeps only voxels
+    at or above that level on every other slice. It is an isosurface rule, so
+    it makes no sphere or ellipsoid assumption and works for an irregular body;
+    the level comes from the cell's own pixels, not from a configured
+    intensity, a percentile of a reference data set, a frame number or a data
+    set name. The widest slice is never modified, so no instance can be
+    emptied. With ``enabled=False`` nothing is touched.
+    """
+
+    if not enabled:
+        return 0
+    if smoothed is None:
+        raise ValueError("Ownership axial taper requires the smoothed raw volume")
+    if labels.shape != smoothed.shape:
+        raise ValueError("Ownership axial taper needs matching label and image shapes")
+
+    max_label_id = max((int(row["label_id"]) for row in instance_rows), default=0)
+    slice_areas = np.zeros((labels.shape[0], max_label_id + 1), dtype=np.int64)
+    for z_index, label_slice in enumerate(labels):
+        slice_areas[z_index] = np.bincount(
+            label_slice.reshape(-1),
+            minlength=max_label_id + 1,
+        )[: max_label_id + 1]
+
+    total_removed = 0
+    for row in instance_rows:
+        label_id = int(row["label_id"])
+        areas = slice_areas[:, label_id]
+        peak_z = int(np.argmax(areas))
+        peak_mask = labels[peak_z] == label_id
+        if not np.any(peak_mask):
+            continue
+        # The outline is the one pixel ring the cell loses under erosion, so
+        # its intensity is the level the accepted boundary already sits on.
+        eroded = cv2.erode(
+            peak_mask.astype(np.uint8),
+            cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)),
+            borderType=cv2.BORDER_CONSTANT,
+            borderValue=0,
+        ).astype(bool)
+        outline = peak_mask & ~eroded
+        if not np.any(outline):
+            outline = peak_mask
+        edge_level = float(np.median(smoothed[peak_z][outline]))
+        if level_source == "completion_threshold":
+            # The completion stage already measured this cell's own boundary
+            # level on its raw histogram. Reusing it makes the cap the same
+            # isosurface as the accepted lateral boundary, whereas the outline
+            # median sits one ring inside that boundary and over-shrinks.
+            measured = instance_completion_level(row)
+            if np.isfinite(measured):
+                edge_level = measured
+        present = np.flatnonzero(areas > 0)
+        # Only the two end slices carry the artificial flat cap. Touching the
+        # interior as well was measured to cost object recall, because a GT
+        # slice is usually not the cell's own widest slice.
+        targets = (
+            [int(z) for z in present]
+            if all_slices
+            else [int(present[0]), int(present[-1])]
+        )
+        removed = 0
+        for z_index in targets:
+            if z_index == peak_z or areas[z_index] <= 0:
+                continue
+            owned = labels[z_index] == label_id
+            drop = owned & (smoothed[z_index] < np.float32(edge_level))
+            count = int(np.count_nonzero(drop))
+            if count == 0:
+                continue
+            labels[z_index][drop] = 0
+            body_labels[z_index][drop & (body_labels[z_index] == label_id)] = 0
+            removed += count
+        total_removed += removed
+        row.update({
+            "ownership_axial_taper_used": int(removed > 0),
+            "ownership_axial_taper_edge_level": edge_level,
+            "ownership_axial_taper_level_source": level_source,
+            "ownership_axial_taper_removed_voxels": removed,
+            "owned_voxels": int(row["owned_voxels"]) - removed,
+        })
+        if int(row["owned_voxels"]) <= 0:
+            raise RuntimeError(f"Ownership axial taper emptied label {label_id}")
+    return total_removed
+
+
 def write_csv(path: Path, rows: list[dict[str, object]], fields: list[str] | None = None) -> None:
     if fields is None:
         fields = list(rows[0]) if rows else ["empty"]
@@ -3317,6 +3697,7 @@ def main() -> None:
     low_threshold = float(np.percentile(positive, args.low_percentile))
     high = contrast >= high_threshold
     low = contrast >= low_threshold
+    print("FineShape stage: preparing shared support field...", flush=True)
     prepared_support = prepare_center_only_support(contrast, low, high, args)
 
     if args.candidate_adaptive_evidence_controller_enabled:
@@ -3351,7 +3732,8 @@ def main() -> None:
         # controller cannot change an existing A549, Pavac or CE YAML.
         proposals = []
         failures = []
-        for candidate in candidates:
+        for candidate_index, candidate in enumerate(candidates, start=1):
+            report_progress("FineShape candidate bodies", candidate_index, len(candidates))
             support = irregular_supports.get(candidate.name)
             if support is not None:
                 proposals.append(build_irregular_support_proposal(
@@ -3382,6 +3764,7 @@ def main() -> None:
         # presenting an incomplete label volume as a successful segmentation.
         raise RuntimeError(f"{len(failures)} candidates failed: {failures}")
 
+    print(f"FineShape stage: reconciling {len(proposals)} proposals...", flush=True)
     groups, pair_rows = reconciliation_groups(proposals, args)
     # Evidence identity is intentionally measured before completion. Dim raw
     # boundary pixels may improve a body's surface, but cannot manufacture a
@@ -3389,15 +3772,35 @@ def main() -> None:
     complete_proposals_from_raw_intensity(raw, proposals, args)
     complete_irregular_support_halos_from_raw_intensity(raw, proposals, args)
     apply_reconciliation = bool(args.reconciliation_enabled and args.reconciliation_apply)
+    print("FineShape stage: assigning per voxel ownership...", flush=True)
     labels, body_labels, instance_rows = assign_ownership(
         proposals, groups, apply_reconciliation, raw.shape
     )
+    print("FineShape stage: trimming axial tails...", flush=True)
     axial_tail_trimmed_voxels = trim_ownership_axial_tails(
         labels,
         body_labels,
         instance_rows,
         bool(args.ownership_axial_tail_trim_enabled),
     )
+    # The cap taper runs after the trim so the trim's own output is unchanged
+    # whenever the taper switch is off. It reuses the completion smoothing so
+    # the cap is measured on the same volume the accepted boundary came from.
+    axial_taper_removed_voxels = 0
+    if getattr(args, "ownership_axial_taper_enabled", False):
+        axial_taper_removed_voxels = taper_ownership_axial_caps(
+            labels,
+            body_labels,
+            instance_rows,
+            smooth_raw_intensity_for_completion(
+                raw,
+                float(args.candidate_raw_intensity_completion_xy_sigma),
+                float(args.candidate_raw_intensity_completion_z_sigma),
+            ),
+            True,
+            bool(getattr(args, "ownership_axial_taper_all_slices", False)),
+            str(getattr(args, "ownership_axial_taper_level_source", "completion_threshold")),
+        )
     if any(int(row["owned_voxels"]) <= 0 for row in instance_rows):
         raise RuntimeError("Competitive ownership left at least one final instance empty")
 
@@ -3462,6 +3865,13 @@ def main() -> None:
                 "Ownership axial tail trim="
                 f"{sum(int(row['ownership_axial_tail_trim_used']) for row in instance_rows)}, "
                 f"trimmed_voxels={axial_tail_trimmed_voxels}",
+                flush=True,
+            )
+        if getattr(args, "ownership_axial_taper_enabled", False):
+            print(
+                "Ownership axial cap taper="
+                f"{sum(int(row.get('ownership_axial_taper_used', 0)) for row in instance_rows)}, "
+                f"removed_voxels={axial_taper_removed_voxels}",
                 flush=True,
             )
         return
@@ -3685,6 +4095,18 @@ def main() -> None:
                     for row in instance_rows
                 )),
                 ("ownership_axial_tail_trimmed_voxels", axial_tail_trimmed_voxels),
+            ))
+        if getattr(args, "ownership_axial_taper_enabled", False):
+            # This block writes through the same csv writer as every other
+            # summary section above. An earlier edit invented a summary_rows
+            # list that does not exist here, which raised NameError after all
+            # computation had finished and made Studio report exit code 1.
+            writer.writerows((
+                ("ownership_axial_taper_instances", sum(
+                    int(row.get("ownership_axial_taper_used", 0))
+                    for row in instance_rows
+                )),
+                ("ownership_axial_taper_removed_voxels", axial_taper_removed_voxels),
             ))
 
     ratio = args.voxel_size_z / max(0.5 * (args.voxel_size_x + args.voxel_size_y), 1.0e-12)
