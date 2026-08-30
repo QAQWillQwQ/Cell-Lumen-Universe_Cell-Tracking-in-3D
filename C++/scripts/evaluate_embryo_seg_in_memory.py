@@ -111,6 +111,10 @@ FINE_TOPOLOGY_ARGUMENTS: dict[str, tuple[str, type]] = {
         "candidate_adaptive_evidence_core_quality_gate_enabled",
         bool,
     ),
+    "fineTopologyCandidateReconciliationConnectedBodyEnabled": (
+        "reconciliation_connected_body_enabled",
+        bool,
+    ),
     "fineTopologyOwnershipAxialTaperEnabled": (
         "ownership_axial_taper_enabled",
         bool,
@@ -416,7 +420,7 @@ def predict_labels_in_memory(
     if not proposals:
         raise RuntimeError("Every FineShape candidate failed")
 
-    groups, _pair_rows = fine_shape.reconciliation_groups(proposals, args)
+    groups, _pair_rows = fine_shape.reconciliation_groups(proposals, args, raw.shape)
     fine_shape.complete_proposals_from_raw_intensity(raw, proposals, args)
     apply_reconciliation = bool(
         args.reconciliation_enabled and args.reconciliation_apply

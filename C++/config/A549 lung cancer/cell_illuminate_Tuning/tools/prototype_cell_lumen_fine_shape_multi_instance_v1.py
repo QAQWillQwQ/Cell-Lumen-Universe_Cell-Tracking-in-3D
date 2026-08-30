@@ -423,6 +423,15 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "--reconciliation-connected-body-enabled",
+        action="store_true",
+        default=False,
+        help=(
+            "Group every candidate whose accepted body lies in one connected "
+            "foreground component into a single instance. Default off."
+        ),
+    )
+    parser.add_argument(
         "--ownership-axial-taper-all-slices",
         action="store_true",
         default=False,
@@ -2894,11 +2903,88 @@ class UnionFind:
             self.parent[max(left_root, right_root)] = min(left_root, right_root)
 
 
+def label_connected_bodies(shape: tuple[int, int, int], mask: np.ndarray) -> np.ndarray:
+    """Label a 3D foreground with OpenCV per slice plus a union find across Z.
+
+    SciPy is deliberately not imported anywhere in this script, so the axial
+    joins are done here instead of with ndimage.label.
+    """
+
+    z_count = int(shape[0])
+    per_slice = np.zeros(shape, dtype=np.int32)
+    offset = 1
+    for z_index in range(z_count):
+        count, labeled = cv2.connectedComponents(
+            mask[z_index].astype(np.uint8), connectivity=8
+        )
+        labeled = labeled.astype(np.int32)
+        labeled[labeled > 0] += offset - 1
+        per_slice[z_index] = labeled
+        offset += count - 1
+    union = UnionFind(offset + 1)
+    for z_index in range(z_count - 1):
+        lower, upper = per_slice[z_index], per_slice[z_index + 1]
+        both = (lower > 0) & (upper > 0)
+        if not np.any(both):
+            continue
+        for left, right in set(zip(lower[both].tolist(), upper[both].tolist())):
+            union.union(int(left), int(right))
+    roots = np.zeros(offset + 1, dtype=np.int32)
+    for index in range(1, offset):
+        roots[index] = union.find(index)
+    return roots[per_slice]
+
+
+def connected_body_component_of_each(
+    proposals: list[Proposal], shape: tuple[int, int, int]
+) -> list[int]:
+    """Return which connected foreground body each candidate's own body sits in.
+
+    An irregular cell is one bright connected region. Every candidate whose
+    accepted body lives inside the same region is describing that same cell, no
+    matter how the seeded watershed happened to cut it, and no matter whether
+    the cell is a long tadpole, a branched star or a round blob. This is why the
+    grouping asks nothing about elongation, seed alignment or bridge shape, the
+    three gates that made the existing reconciler reject exactly the branched
+    and round over splits it was meant to fix.
+    """
+
+    foreground = np.zeros(shape, dtype=bool)
+    for proposal in proposals:
+        foreground[proposal.segmentation_roi.slices] |= proposal.union
+    labels = label_connected_bodies(shape, foreground)
+    components: list[int] = []
+    for proposal in proposals:
+        local = labels[proposal.segmentation_roi.slices][proposal.union]
+        local = local[local > 0]
+        if local.size == 0:
+            components.append(0)
+            continue
+        values, counts = np.unique(local, return_counts=True)
+        components.append(int(values[int(np.argmax(counts))]))
+    return components
+
+
 def reconciliation_groups(
-    proposals: list[Proposal], args: argparse.Namespace
+    proposals: list[Proposal],
+    args: argparse.Namespace,
+    shape: tuple[int, int, int] | None = None,
 ) -> tuple[list[list[int]], list[dict[str, object]]]:
     union_find = UnionFind(len(proposals))
     rows: list[dict[str, object]] = []
+    connected_body = None
+    if getattr(args, "reconciliation_connected_body_enabled", False) and shape is not None:
+        connected_body = connected_body_component_of_each(
+            proposals, tuple(int(v) for v in shape)
+        )
+        for index in range(1, len(proposals)):
+            for earlier in range(index):
+                if (
+                    connected_body[index] > 0
+                    and connected_body[index] == connected_body[earlier]
+                ):
+                    union_find.union(earlier, index)
+                    break
     for left_index in range(len(proposals)):
         for right_index in range(left_index + 1, len(proposals)):
             left, right = proposals[left_index], proposals[right_index]
@@ -3765,7 +3851,7 @@ def main() -> None:
         raise RuntimeError(f"{len(failures)} candidates failed: {failures}")
 
     print(f"FineShape stage: reconciling {len(proposals)} proposals...", flush=True)
-    groups, pair_rows = reconciliation_groups(proposals, args)
+    groups, pair_rows = reconciliation_groups(proposals, args, raw.shape)
     # Evidence identity is intentionally measured before completion. Dim raw
     # boundary pixels may improve a body's surface, but cannot manufacture a
     # duplicate-center merge that the original TIFF evidence did not support.
