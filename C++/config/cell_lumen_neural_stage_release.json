@@ -1,0 +1,8 @@
+{
+  "schema": "cell_lumen_neural_stage_release_v1",
+  "yaml": "🧬Cell_illuminate_Ultimate_20260930_113145.yaml",
+  "yaml_sha256": "08db946fb06af6f4ad7e3d739b56c2a1aff6bcb6b57598dca91f158aaf3b40d4",
+  "checkpoint_sha256": "00d1fb3f918f85ec286b9ee4454b3e6fdc82d79166ab91eb0f88da24327998b3",
+  "package_manifest_sha256": "c37a506e14c020e441acbf0ddd1201150bd9fc24e4d8d55d6dbf466697d680bf",
+  "production_eligible": false
+}

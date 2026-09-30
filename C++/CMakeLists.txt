@@ -103,6 +103,7 @@ add_executable(${PROJECT_NAME}
         ${cwd}/src/main.cpp
         ${cwd}/src/CellFactory.cpp
         ${cwd}/src/CellLumen.cpp
+        ${cwd}/src/NeuralCellController.cpp
         ${cwd}/src/IrregularBodyReconciler.cpp
         ${cwd}/src/StandaloneCandidateLedger.cpp
         ${cwd}/src/StandaloneProfileShadowRouter.cpp
@@ -130,6 +131,19 @@ if(OpenMP_CXX_FOUND)
     target_link_libraries(${PROJECT_NAME} OpenMP::OpenMP_CXX)
 endif()
 target_include_directories(${PROJECT_NAME} PRIVATE lib/yaml-cpp/include)
+
+# The optional neural bridge must reject invalid mapping/geometry and preserve
+# legacy defaults without importing a model or starting a detector.
+add_executable(neural_controller_contract_test
+        ${cwd}/tests/neural_controller_contract_test.cc
+)
+target_include_directories(neural_controller_contract_test PRIVATE
+        ${OpenCV_INCLUDE_DIRS}
+        ${cwd}/includes
+        ${cwd}/lib/yaml-cpp/include
+)
+target_link_libraries(neural_controller_contract_test ${OpenCV_LIBS} yaml-cpp)
+add_test(NAME neural_controller_contract_test COMMAND neural_controller_contract_test)
 
 # This focused test is dependency light and stays enabled even though the old
 # broad suite below still references removed simulation fields.

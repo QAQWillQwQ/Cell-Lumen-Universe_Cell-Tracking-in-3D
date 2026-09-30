@@ -107,7 +107,8 @@ public:
 
     std::vector<DetectedCell> detectCellsForFrame(const fs::path &imageFile,
                                                   bool printCellDetails = false,
-                                                  bool exportFineShape = true);
+                                                  bool exportFineShape = true,
+                                                  bool allowNeuralController = true);
 
     std::vector<DetectedCell> buildInitialCsvForFrame(const fs::path &imageFile,
                                                       const fs::path &csvOutputPath);
@@ -173,6 +174,11 @@ private:
     fs::path outputDir;
     EmbryoBrightTracker tracker;
     DatasetProfile activeProfile;
+    fs::path neuralControllerCsv;
+    bool applyNeuralController(const fs::path &imageFile,
+                               const std::vector<cv::Mat> &rawVolume,
+                               std::vector<DetectedCell> &cells);
+
 
     static float clampf(float value, float lo, float hi);
     static std::string toLowerCopy(std::string value);

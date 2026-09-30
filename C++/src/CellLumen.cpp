@@ -20031,6 +20031,7 @@ void CellLumen::exportFineShapeMasks(const fs::path &imageFile,
                                      const std::vector<cv::Mat> &volume,
                                      const std::vector<DetectedCell> &cells) const
 {
+    if (config.cellLumen.output.ellipsoidOnly) return;
     const bool exportLegacyFineShape =
         config.cellLumen.fineShapeModelEnabled &&
         config.cellLumen.fineShapeModelExportCsv;
@@ -20472,6 +20473,10 @@ void CellLumen::saveFrameOutputs(const fs::path &imageFile,
                                               const std::vector<cv::Mat> &realFrame,
                                               const std::vector<DetectedCell> &cells) const
 {
+    if (!config.cellLumen.output.previewImagesEnabled) {
+        std::cout << "[CellLumen Output] skip_tiff=1 reason=output.previewImagesEnabled\n";
+        return;
+    }
     if (shouldSkipCellLumenTiffOutput())
     {
         std::cout << "[CellLumen Output] skip_tiff=1 frame=" << imageFile.filename().string()
@@ -20658,10 +20663,12 @@ CellLumen::ShadowExportSummary CellLumen::exportUltrackShadowArtifactsForFrame(
 
     const fs::path artifactDir = outputDir / "cell_lumen_shadow" / frameStem;
     fs::create_directories(artifactDir);
-    writeCellLumenNativeTiffStack(artifactDir / "split_labels.tif", splitStack);
-    writeCellLumenNativeTiffStack(artifactDir / "merged_labels.tif", mergedStack);
-    writeCellLumenNativeTiffStack(artifactDir / "foreground.tif", foregroundStack);
-    writeCellLumenNativeTiffStack(artifactDir / "contours.tif", contourStack);
+    if (config.cellLumen.output.previewImagesEnabled) {
+        writeCellLumenNativeTiffStack(artifactDir / "split_labels.tif", splitStack);
+        writeCellLumenNativeTiffStack(artifactDir / "merged_labels.tif", mergedStack);
+        writeCellLumenNativeTiffStack(artifactDir / "foreground.tif", foregroundStack);
+        writeCellLumenNativeTiffStack(artifactDir / "contours.tif", contourStack);
+    }
 
     std::vector<std::vector<int>> childrenByMerged(artifacts.mergedCells.size() + 1);
     std::vector<std::vector<int>> primaryChildrenByMerged(artifacts.mergedCells.size() + 1);
@@ -21034,6 +21041,7 @@ std::vector<CellLumen::DetectedCell> CellLumen::buildInitialCsvForFrame(
     std::vector<DetectedCell> cells = detectCellsInVolume(
         realFrame, frameStem, imageFile);
     logElapsed("detect_cells");
+    const bool neuralApplied = applyNeuralController(imageFile, realFrame, cells);
 
     std::cout << "[CellLumen Result] frame=" << imageFile.filename().string()
               << " detected_cells=" << cells.size()
@@ -21053,11 +21061,26 @@ std::vector<CellLumen::DetectedCell> CellLumen::buildInitialCsvForFrame(
                   << std::endl;
     }
 
-    saveInitialCsv(csvOutputPath, imageFile.filename().string(), cells);
-    exportFineShapeMasks(imageFile, realFrame, cells);
+    if (neuralApplied) {
+        fs::create_directories(csvOutputPath.parent_path());
+        const fs::path pendingCsv = csvOutputPath.parent_path() /
+            (csvOutputPath.filename().string() + "." +
+             neuralControllerCsv.parent_path().filename().string() + ".tmp");
+        try {
+            fs::copy_file(neuralControllerCsv, pendingCsv);
+            fs::rename(pendingCsv, csvOutputPath); // Publish only a complete CSV.
+        } catch (...) {
+            std::error_code ignored;
+            fs::remove(pendingCsv, ignored);
+            throw;
+        }
+    } else {
+        saveInitialCsv(csvOutputPath, imageFile.filename().string(), cells);
+        exportFineShapeMasks(imageFile, realFrame, cells);
+    }
     try
     {
-        saveFrameOutputs(imageFile, realFrame, cells);
+        if (!neuralApplied) saveFrameOutputs(imageFile, realFrame, cells);
     }
     catch (const std::exception &error)
     {
@@ -21091,7 +21114,8 @@ std::vector<CellLumen::DetectedCell> CellLumen::buildInitialCsvForFrame(
 std::vector<CellLumen::DetectedCell> CellLumen::detectCellsForFrame(
     const fs::path &imageFile,
     bool printCellDetails,
-    bool exportFineShape)
+    bool exportFineShape,
+    bool allowNeuralController)
 {
     using Clock = std::chrono::steady_clock;
     const auto totalStart = Clock::now();
@@ -21127,6 +21151,9 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsForFrame(
     std::vector<DetectedCell> cells = detectCellsInVolume(
         realFrame, frameStem, imageFile);
 
+    const bool neuralApplied = allowNeuralController &&
+        applyNeuralController(imageFile, realFrame, cells);
+
     std::cout << "[CellLumen Fusion Result] frame=" << imageFile.filename().string()
               << " detected_cells=" << cells.size()
               << " total_sec=" << std::fixed << std::setprecision(6)
@@ -21154,7 +21181,7 @@ std::vector<CellLumen::DetectedCell> CellLumen::detectCellsForFrame(
     // pass. Existing callers keep the historical export behavior through the
     // default true argument, while the pilot cannot leave mask artifacts that
     // might be mistaken for the final selected profile.
-    if (exportFineShape)
+    if (exportFineShape && !neuralApplied)
     {
         exportFineShapeMasks(imageFile, realFrame, cells);
     }

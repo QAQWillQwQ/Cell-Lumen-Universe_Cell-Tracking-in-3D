@@ -2198,7 +2198,7 @@ static void exportSignalDebugStacks(const std::vector<cv::Mat> &realFrame,
                                     const fs::path &baseOutputDir,
                                     const fs::path &framePath)
 {
-    if (!config.simulation.export_signal_debug_images || realFrame.empty()) {
+    if (!config.cellLumen.output.previewImagesEnabled || !config.simulation.export_signal_debug_images || realFrame.empty()) {
         return;
     }
 
@@ -13398,7 +13398,7 @@ void CellUniverse::prepareFrame(int frameIndex)
         imagePaths[static_cast<size_t>(frameIndex)],
         std::cout);
 
-    if (config.simulation.export_preprocessed_images) {
+    if (config.cellLumen.output.previewImagesEnabled && config.simulation.export_preprocessed_images) {
         exportPreprocessedStack(real_frame, fs::path(outputPath),
                                 imagePaths[static_cast<size_t>(frameIndex)],
                                 config.simulation.export_frame_png,
@@ -14221,7 +14221,7 @@ void CellUniverse::preprocessAllFramesAlignedToMinimumBackground(bool loadIntoFr
                 imagePaths[static_cast<size_t>(frameIndex)],
                 std::cout);
 
-            if (config.simulation.export_preprocessed_images) {
+            if (config.cellLumen.output.previewImagesEnabled && config.simulation.export_preprocessed_images) {
                 exportPreprocessedStack(realFrame, fs::path(outputPath),
                                         imagePaths[static_cast<size_t>(frameIndex)],
                                         config.simulation.export_frame_png,
@@ -14306,7 +14306,7 @@ void CellUniverse::preprocessAllFramesAlignedToMinimumBackground(bool loadIntoFr
             imagePaths[static_cast<size_t>(frameIndex)],
             std::cout);
 
-        if (config.simulation.export_preprocessed_images) {
+        if (config.cellLumen.output.previewImagesEnabled && config.simulation.export_preprocessed_images) {
             exportPreprocessedStack(item.stack, fs::path(outputPath),
                                     imagePaths[static_cast<size_t>(frameIndex)],
                                     config.simulation.export_frame_png,
@@ -15885,11 +15885,11 @@ void CellUniverse::optimize(int frameIndex)
     int movementPerturbDebugPlacementCount = 0;
     int splitPerturbDebugPlacementCount = 0;
     const bool exportPerturbDebug =
-        config.simulation.export_perturb_debug_images &&
+        config.cellLumen.output.previewImagesEnabled && config.simulation.export_perturb_debug_images &&
         !frame.getRealFrame().empty() &&
         (config.simulation.export_frame_png || config.simulation.export_frame_tiff);
     const bool exportPerturbCenterDebug =
-        config.simulation.export_perturb_cell_center_debug_images &&
+        config.cellLumen.output.previewImagesEnabled && config.simulation.export_perturb_cell_center_debug_images &&
         !frame.getRealFrame().empty() &&
         (config.simulation.export_frame_png || config.simulation.export_frame_tiff);
     if (exportPerturbDebug) {
@@ -22392,6 +22392,7 @@ void CellUniverse::releaseFrameImages(int frameIndex)
 
 void CellUniverse::saveImages(int frameIndex, const std::string &stage)
 {
+    if (!config.cellLumen.output.previewImagesEnabled) return;
     if (!config.simulation.export_frame_png &&
         !config.simulation.export_frame_tiff)
     {

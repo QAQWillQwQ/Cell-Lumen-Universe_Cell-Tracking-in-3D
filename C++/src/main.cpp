@@ -515,7 +515,7 @@ int main(int argc, char *argv[])
                     CellLumen pilotLumen(config, fs::path(args.output));
                     const std::vector<CellLumen::DetectedCell> pilotDetections =
                         pilotLumen.detectCellsForFrame(
-                            fs::path(args.inputFile), false, false);
+                            fs::path(args.inputFile), false, false, false);
                     pilotCells.reserve(pilotDetections.size());
                     for (const auto &cell : pilotDetections)
                     {
@@ -682,7 +682,7 @@ int main(int argc, char *argv[])
                 CellLumen pilotLumen(config, fs::path(args.output));
                 const std::vector<CellLumen::DetectedCell> pilotDetections =
                     pilotLumen.detectCellsForFrame(
-                        imageFilePaths.front(), false, false);
+                        imageFilePaths.front(), false, false, false);
                 pilotCells.reserve(pilotDetections.size());
                 for (const auto &cell : pilotDetections)
                 {

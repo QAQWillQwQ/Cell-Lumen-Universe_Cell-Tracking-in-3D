@@ -216,9 +216,41 @@ inline YAML::Node mergeYamlNodes(const YAML::Node &base, const YAML::Node &overr
     return merged;
 }
 
+inline void resolveNeuralControllerPaths(YAML::Node node,
+                                        const std::filesystem::path &directory)
+{
+    if (node.IsMap()) {
+        for (auto entry : node) {
+            if (entry.first.IsScalar() &&
+                entry.first.as<std::string>() == "cell_lumen" && entry.second.IsMap()) {
+                const YAML::Node cellLumen = entry.second;
+                YAML::Node controller = cellLumen["neuralController"];
+                if (controller && controller.IsMap()) {
+                    for (const auto *key : {"pythonPath", "runtimePath", "packageManifestPath",
+                         "checkpointPath", "normalizerPath", "endpointMarkerPath", "ledgerPath",
+                         "shapeSettingsPath", "trainingDomainPath"}) {
+                        if (!controller[key] || !controller[key].IsScalar()) continue;
+                        const std::string value = controller[key].as<std::string>();
+                        if (!value.empty() && std::filesystem::path(value).is_relative()) {
+                            controller[key] = (directory / value).lexically_normal().string();
+                        }
+                    }
+                }
+            }
+            resolveNeuralControllerPaths(entry.second, directory);
+        }
+    } else if (node.IsSequence()) {
+        for (auto entry : node) resolveNeuralControllerPaths(entry, directory);
+    }
+}
+
 inline YAML::Node loadConfigYamlNode(const std::string &path)
 {
-    const YAML::Node node = YAML::LoadFile(path);
+    YAML::Node node = YAML::LoadFile(path);
+    // Resolve only the optional neural package's paths, before inheritance and
+    // profile expansion, so each relative path belongs to its declaring YAML.
+    // Lexical resolution never reads a model, interpreter, or runtime file.
+    resolveNeuralControllerPaths(node, std::filesystem::absolute(path).parent_path());
     YAML::Node loaded;
     if (!node["base_config"]) {
         loaded = node;
@@ -1682,6 +1714,37 @@ public:
 
 class CellLumenConfig {
 public:
+    struct OutputConfig {
+        // Primary segmentation CSV stays enabled. These only control exports.
+        bool previewImagesEnabled = true;
+        bool ellipsoidOnly = false;
+    } output;
+    struct NeuralControllerConfig {
+        bool enabled = false;
+        std::string eligibleProfile = "PAVAC_V3_DEFAULT";
+        std::string pythonPath;
+        std::string runtimePath;
+        std::string runtimeSha256;
+        std::string packageManifestPath;
+        std::string packageManifestSha256;
+        std::string checkpointPath;
+        std::string checkpointSha256;
+        std::string normalizerPath;
+        std::string normalizerSha256;
+        std::string endpointMarkerPath;
+        std::string endpointMarkerSha256;
+        std::string ledgerPath;
+        std::string ledgerSha256;
+        std::string shapeSettingsPath;
+        std::string shapeSettingsSha256;
+        // Mandatory for enabled neural execution; ignored by every bypass.
+        std::string trainingDomainPath;
+        std::string trainingDomainSha256;
+        int timeoutSeconds = 600;
+        // Frozen feature/model unit contract, not biological decision cutoffs.
+        float internalZScale = 7.0f;
+        float physicalZScale = 4.0f;
+    } neuralController;
     // Dataset-specific controls for CellLumen only. These values
     // are intentionally separated from the main optimizer so raw connected
     // component initialization can use biological priors without changing the
@@ -4669,6 +4732,35 @@ public:
     void explodeConfig(const YAML::Node& node) {
         if (!node) return;
         if (node["enabled"]) enabled = node["enabled"].as<bool>();
+        if (const YAML::Node n = node["output"]) {
+            if (n["previewImagesEnabled"]) output.previewImagesEnabled = n["previewImagesEnabled"].as<bool>();
+            if (n["ellipsoidOnly"]) output.ellipsoidOnly = n["ellipsoidOnly"].as<bool>();
+        }
+        if (const YAML::Node n = node["neuralController"]) {
+            if (n["enabled"]) neuralController.enabled = n["enabled"].as<bool>();
+            if (n["eligibleProfile"]) neuralController.eligibleProfile = n["eligibleProfile"].as<std::string>();
+            if (n["pythonPath"]) neuralController.pythonPath = n["pythonPath"].as<std::string>();
+            if (n["runtimePath"]) neuralController.runtimePath = n["runtimePath"].as<std::string>();
+            if (n["runtimeSha256"]) neuralController.runtimeSha256 = n["runtimeSha256"].as<std::string>();
+            if (n["packageManifestPath"]) neuralController.packageManifestPath = n["packageManifestPath"].as<std::string>();
+            if (n["packageManifestSha256"]) neuralController.packageManifestSha256 = n["packageManifestSha256"].as<std::string>();
+            if (n["checkpointPath"]) neuralController.checkpointPath = n["checkpointPath"].as<std::string>();
+            if (n["checkpointSha256"]) neuralController.checkpointSha256 = n["checkpointSha256"].as<std::string>();
+            if (n["normalizerPath"]) neuralController.normalizerPath = n["normalizerPath"].as<std::string>();
+            if (n["normalizerSha256"]) neuralController.normalizerSha256 = n["normalizerSha256"].as<std::string>();
+            if (n["endpointMarkerPath"]) neuralController.endpointMarkerPath = n["endpointMarkerPath"].as<std::string>();
+            if (n["endpointMarkerSha256"]) neuralController.endpointMarkerSha256 = n["endpointMarkerSha256"].as<std::string>();
+            if (n["ledgerPath"]) neuralController.ledgerPath = n["ledgerPath"].as<std::string>();
+            if (n["ledgerSha256"]) neuralController.ledgerSha256 = n["ledgerSha256"].as<std::string>();
+            if (n["shapeSettingsPath"]) neuralController.shapeSettingsPath = n["shapeSettingsPath"].as<std::string>();
+            if (n["shapeSettingsSha256"]) neuralController.shapeSettingsSha256 = n["shapeSettingsSha256"].as<std::string>();
+            if (n["trainingDomainPath"]) neuralController.trainingDomainPath = n["trainingDomainPath"].as<std::string>();
+            if (n["trainingDomainSha256"]) neuralController.trainingDomainSha256 = n["trainingDomainSha256"].as<std::string>();
+            if (n["timeoutSeconds"]) neuralController.timeoutSeconds = n["timeoutSeconds"].as<int>();
+            if (n["internalZScale"]) neuralController.internalZScale = n["internalZScale"].as<float>();
+            if (n["physicalZScale"]) neuralController.physicalZScale = n["physicalZScale"].as<float>();
+        }
+
         if (node["legacyDatasetPathInferenceDisabled"]) legacyDatasetPathInferenceDisabled = node["legacyDatasetPathInferenceDisabled"].as<bool>();
         if (node["percentiles"] && node["percentiles"].IsSequence()) {
             percentiles.clear();
