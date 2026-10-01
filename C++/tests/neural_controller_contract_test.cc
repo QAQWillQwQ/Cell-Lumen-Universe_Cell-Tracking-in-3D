@@ -1,4 +1,6 @@
 #include "NeuralControllerContract.hpp"
+#include "NeuralSelectionContract.hpp"
+#include "NeuralDomainProbe.hpp"
 #include "NeuralControllerProcess.hpp"
 #include <fstream>
 #include <iostream>
@@ -29,8 +31,86 @@ int main(int argc, char **argv) {
         return 0;
     }
     try {
+        if (argc==3 && std::string(argv[1])=="--selection-fixtures") {
+            const auto manifest=YAML::LoadFile(argv[2]);size_t views=0,total=0;
+            for(const auto &entry:manifest["reports"]) {
+                const auto fixture=YAML::LoadFile(entry["path"].as<std::string>());
+                std::vector<Cell> base;
+                for(const auto &point:fixture["test_baseline_centers"]) {
+                    Cell cell{};cell.centerScaled=cv::Point3f(point[0].as<float>(),point[1].as<float>(),point[2].as<float>()*7);cell.zForCsv=point[2].as<float>();base.push_back(cell);
+                }
+                const auto dims=fixture["test_dimensions_xyz"];
+                total+=NeuralSelectionContract::validate(fixture,base,dims[0].as<int>(),dims[1].as<int>(),dims[2].as<int>(),7,4).size();++views;
+            }
+            require(views==manifest["reports"].size() && views>0,"no selection fixtures tested");
+            std::cout << "Selection fixtures passed: " << views << " views, " << total << " outputs\n";return 0;
+        }
+        // Explicit rejection and changed group centers are legal only in schema 2.
+        std::vector<Cell> selectionBaseline(2);
+        selectionBaseline[0].centerScaled=cv::Point3f(10,20,21);selectionBaseline[0].zForCsv=3;
+        auto selection=YAML::Load(R"({"schema":2,"status":"completed","baseline_count":2,"internal_z_scale":7,"physical_z_scale":4,"rows":[{"output_row":1,"kind":"selected_group","name":"group","original_rows":[1],"candidate_ids":[10,11],"candidate_original_rows":[1,0],"candidate_centers":[[10,20,3],[12,20,5]],"x":11,"y":20,"z":4,"majorRadius":4,"bRadius":3,"minorRadius":2,"theta_x":0,"theta_y":0,"theta_z":0,"shape_fitted":true}],"rejected_originals":[{"original_row":2,"candidate_id":12,"selection_logit":-1,"reason":"selection_nonpositive"}]})");
+        const auto selected=NeuralSelectionContract::validate(selection,selectionBaseline,50,50,20,7,4);
+        require(selected.size()==1 && selected[0].centerScaled.z==28 && selected[0].zForCsv==4,"selection centroid/unit conversion");
+        int rejectedMutations=0;
+        for(int mutation=0;mutation<10;++mutation) {
+            auto bad=YAML::Clone(selection);
+            if(mutation==0) bad["rejected_originals"]=YAML::Node(YAML::NodeType::Sequence);
+            if(mutation==1) bad["rejected_originals"][0]["original_row"]=1;
+            if(mutation==2) bad["rows"][0]["candidate_ids"][1]=10;
+            if(mutation==3) bad["rows"][0]["x"]=12;
+            if(mutation==4) bad["rows"][0]["candidate_centers"][1][0]=500;
+            if(mutation==5) bad["rejected_originals"][0]["selection_logit"]=1;
+            if(mutation==6) bad["rows"][0]["candidate_original_rows"][0]=0;
+            if(mutation==7) bad["rows"][0]["majorRadius"]=-1;
+            if(mutation==8) bad["physical_z_scale"]=7;
+            if(mutation==9) bad["rows"][0]["candidate_centers"][0][0]=9;
+            try { NeuralSelectionContract::validate(bad,selectionBaseline,50,50,20,7,4); }
+            catch(const std::exception &) { ++rejectedMutations; }
+        }
+        require(rejectedMutations==10,"selection malformed response accepted");
+        int schemaFailures=0;
+        try { NeuralSelectionContract::validateConfigured(1,selection,selectionBaseline,50,50,20,7,4); }
+        catch(const std::exception &) { ++schemaFailures; }
+        try { NeuralSelectionContract::validateConfigured(3,selection,selectionBaseline,50,50,20,7,4); }
+        catch(const std::exception &) { ++schemaFailures; }
+        require(schemaFailures==2,"unapproved selection schema accepted");
+        require(NeuralSelectionContract::validateConfigured(2,selection,selectionBaseline,50,50,20,7,4).size()==1,"explicit schema2 rejected");
+        // A probe permits feature extraction only; exact ambiguity and ties
+        // must never be converted into authorization for the model.
+        StandaloneRuntimeProfileSelection probe;
+        probe.reason="soft_evidence_margin_ambiguous";
+        probe.softProfileScores={{"Pavac",0.9},{"Other",0.89}};
+        auto mayProbe=[&](const auto &value) {
+            return NeuralDomainProbe::eligible(true,2,true,true,false,value,"Pavac","Pavac");
+        };
+        require(mayProbe(probe),"valid domain probe rejected");
+        require(!NeuralDomainProbe::eligible(true,1,true,true,false,probe,"Pavac","Pavac"),"schema1 probe allowed");
+        require(!NeuralDomainProbe::eligible(true,2,false,true,false,probe,"Pavac","Pavac"),"probe without opt-in");
+        require(!NeuralDomainProbe::eligible(true,2,true,true,false,probe,"Other","Pavac"),"other active profile probe");
+        require(!NeuralDomainProbe::eligible(true,2,true,true,true,probe,"Pavac","Pavac"),"pilot-dependent probe");
+        for(int mutation=0;mutation<7;++mutation) {
+            auto bad=probe;
+            if(mutation==0) bad.softProfileScores["Other"]=0.9;
+            if(mutation==1) bad.softProfileScores["Other"]=0.91;
+            if(mutation==2) bad.reason="multiple_exact_evidence_matches";
+            if(mutation==3) bad.matchingProfiles.push_back("Other");
+            if(mutation==4) bad.selectedProfile="Other";
+            if(mutation==5) bad.softProfileScores["Other"]=std::nan("");
+            if(mutation==6) bad.ambiguous=false;
+            require(!mayProbe(bad),"invalid domain probe accepted");
+        }
         BaseConfig cfg;
         require(!cfg.cellLumen.neuralController.enabled, "default must be off");
+        require(!cfg.cellLumen.neuralController.allowAmbiguousDomainProbe,"probe default must be off");
+        require(cfg.cellLumen.neuralController.responseSchema==1,"legacy schema default changed");
+        BaseConfig selectionCfg;
+        selectionCfg.cellLumen.explodeConfig(YAML::Load("neuralController: {responseSchema: 2, allowAmbiguousDomainProbe: true}"));
+        require(selectionCfg.cellLumen.neuralController.responseSchema==2 && selectionCfg.cellLumen.neuralController.allowAmbiguousDomainProbe,"schema/probe opt-in not parsed");
+        bool invalidSchemaRejected=false;
+        try { selectionCfg.cellLumen.explodeConfig(YAML::Load("neuralController: {responseSchema: 3}")); }
+        catch(const std::exception &) { invalidSchemaRejected=true; }
+        require(invalidSchemaRejected && selectionCfg.cellLumen.neuralController.responseSchema==2,"invalid config mutated schema");
+
         require(cfg.cellLumen.output.previewImagesEnabled && !cfg.cellLumen.output.ellipsoidOnly,
                 "legacy export defaults changed");
         cfg.cellLumen.explodeConfig(YAML::Load(

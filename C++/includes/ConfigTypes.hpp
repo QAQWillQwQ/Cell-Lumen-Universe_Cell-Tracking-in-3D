@@ -1721,6 +1721,8 @@ public:
     } output;
     struct NeuralControllerConfig {
         bool enabled = false;
+        int responseSchema = 1; // Explicit opt-in for selection/group center changes.
+        bool allowAmbiguousDomainProbe = false; // Feature/domain check only; never bypass model validation.
         std::string eligibleProfile = "PAVAC_V3_DEFAULT";
         std::string pythonPath;
         std::string runtimePath;
@@ -4738,6 +4740,12 @@ public:
         }
         if (const YAML::Node n = node["neuralController"]) {
             if (n["enabled"]) neuralController.enabled = n["enabled"].as<bool>();
+            if (n["allowAmbiguousDomainProbe"]) neuralController.allowAmbiguousDomainProbe = n["allowAmbiguousDomainProbe"].as<bool>();
+            if (n["responseSchema"]) {
+                const int version = n["responseSchema"].as<int>();
+                if (version != 1 && version != 2) throw std::runtime_error("Unsupported neural responseSchema");
+                neuralController.responseSchema = version;
+            }
             if (n["eligibleProfile"]) neuralController.eligibleProfile = n["eligibleProfile"].as<std::string>();
             if (n["pythonPath"]) neuralController.pythonPath = n["pythonPath"].as<std::string>();
             if (n["runtimePath"]) neuralController.runtimePath = n["runtimePath"].as<std::string>();

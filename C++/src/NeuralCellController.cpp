@@ -1,5 +1,7 @@
 #include "../includes/CellLumen.hpp"
 #include "../includes/NeuralControllerContract.hpp"
+#include "../includes/NeuralSelectionContract.hpp"
+#include "../includes/NeuralDomainProbe.hpp"
 #include "../includes/NeuralControllerProcess.hpp"
 #include "../includes/StandaloneRuntimeProfileSelector.hpp"
 #include <algorithm>
@@ -90,8 +92,12 @@ bool CellLumen::applyNeuralController(const fs::path &imageFile,
         // or detector is launched, and an old selected profile is insufficient.
         const auto selection=StandaloneRuntimeProfileSelector::selectFromEvidence(selector,
             StandaloneRuntimeProfileSelector::computeRawEvidence(rawVolume), {});
-        if (!NeuralControllerContract::eligible(options.enabled,selector.enabled,false,selection.ambiguous,
-            selection.reason,selection.selectedProfile,config.runtimeDensityActiveProfile,options.eligibleProfile)) {
+        const bool selectedEligible=NeuralControllerContract::eligible(options.enabled,selector.enabled,false,selection.ambiguous,
+            selection.reason,selection.selectedProfile,config.runtimeDensityActiveProfile,options.eligibleProfile);
+        const bool domainProbe=NeuralDomainProbe::eligible(options.enabled,options.responseSchema,
+            options.allowAmbiguousDomainProbe,selector.enabled,false,selection,
+            config.runtimeDensityActiveProfile,options.eligibleProfile);
+        if (!selectedEligible && !domainProbe) {
             std::cout << "[CellLumen Neural] bypass=fresh_selection_not_eligible baseline_preserved=1\n"; return false;
         }
         if (cells.size()<2) { std::cout << "[CellLumen Neural] bypass=insufficient_baseline baseline_preserved=1\n"; return false; }
@@ -117,10 +123,12 @@ bool CellLumen::applyNeuralController(const fs::path &imageFile,
         saveInitialCsv(work/"baseline.csv",imageFile.filename().string(),cells);
         std::map<std::string,std::string> request={{"schema","cell_lumen_native_request_v1"},{"enabled","true"},
             {"raw",fs::absolute(imageFile).string()},{"baseline",(work/"baseline.csv").string()},
-            {"baseline_count",std::to_string(cells.size())},{"depth",std::to_string(rawVolume.size())},
+            {"baseline_count",std::to_string(cells.size())},{"response_schema",std::to_string(options.responseSchema)},{"depth",std::to_string(rawVolume.size())},
             {"height",std::to_string(rawVolume[0].rows)},{"width",std::to_string(rawVolume[0].cols)},
             {"selected_profile",selection.selectedProfile},{"active_profile",config.runtimeDensityActiveProfile},
-            {"eligible_profile",options.eligibleProfile},{"selection_reason",selection.reason},{"selection_fresh","true"},{"selection_ambiguous","false"},
+            {"eligible_profile",options.eligibleProfile},{"selection_reason",selection.reason},{"selection_fresh","true"},{"selection_ambiguous",selection.ambiguous ? "true" : "false"},
+            {"domain_probe",domainProbe ? "true" : "false"},
+            {"soft_winning_profile",domainProbe ? options.eligibleProfile : selection.selectedProfile},
             {"internal_z_scale",std::to_string(options.internalZScale)},{"physical_z_scale",std::to_string(options.physicalZScale)},
             {"runtime_sha256",options.runtimeSha256},{"package_manifest_path",options.packageManifestPath},{"package_manifest_sha256",options.packageManifestSha256},
             {"checkpoint_path",options.checkpointPath},{"checkpoint_sha256",options.checkpointSha256},
@@ -142,10 +150,10 @@ bool CellLumen::applyNeuralController(const fs::path &imageFile,
             std::cout << "[CellLumen Neural] abstained=" << reason << " baseline_preserved=1 model_forward_calls=0\n";
             return false;
         }
-        auto validated=NeuralControllerContract::validate(response,cells,rawVolume[0].cols,rawVolume[0].rows,int(rawVolume.size()),options.internalZScale,options.physicalZScale);
+        auto validated=NeuralSelectionContract::validateConfigured(options.responseSchema,response,cells,rawVolume[0].cols,rawVolume[0].rows,int(rawVolume.size()),options.internalZScale,options.physicalZScale);
         NeuralControllerContract::require(response["model_checkpoint_sha256"].as<std::string>()==options.checkpointSha256,"checkpoint identity mismatch");
         NeuralControllerContract::require(fs::path(response["output_csv"].as<std::string>())==work/"corrected.csv" && fs::is_regular_file(work/"corrected.csv"),"output path mismatch");
-        for(size_t i=0;i<validated.size();++i) if(response["rows"][i]["kind"].as<std::string>()=="rescue")
+        for(size_t i=0;i<validated.size();++i) if(options.responseSchema==2 || response["rows"][i]["kind"].as<std::string>()=="rescue")
             initializeRescueSignal(rawVolume,validated[i],options.physicalZScale,config.cellLumen);
         writeJson(work/"bridge_status.json",{{"status","applied"},{"model_qualified","false"},{"output_geometry","ellipsoid"},
             {"fine_shape_export","suppressed"},{"rescue_metadata","measured in raw physical ellipsoid"},{"baseline_count",std::to_string(cells.size())},{"final_count",std::to_string(validated.size())}});
