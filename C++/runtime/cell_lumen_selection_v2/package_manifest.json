@@ -3,24 +3,24 @@
   "production_eligible": false,
   "epoch": 300,
   "domain_bindings": {
-    "checkpoint_sha256": "437827e072da3429937b75d24cd3a0545658f258b29a8343b53fb359b8fc6551",
-    "normalizer_sha256": "430c069ae1af9acd78fa43bfedf7555639cc49d2567ce3f8d29b6679e05c3ba4",
+    "checkpoint_sha256": "0e767e28b14dfa5d75c4029745700ba610ef31f151d31e8afa0ff08035af19a2",
+    "normalizer_sha256": "6de3b79c3a83f3745abb67e64bf1e7a5eabbc5284d777c2de627b41acb1e490f",
     "model_sha256": "5a567f971b3ee346a1f7767f88447e9a4db0b609deaab176d7b2befd7eb8b3d4",
-    "training_inputs_sha256": "90bc5ee981077e635c3e5079fb1385b1a7ec570c98d09bf0776983a5d41c68a8"
+    "training_inputs_sha256": "1183f574379c76e620230907c69d0b0b0a3d7b356151390906d9a01297e53ae4"
   },
   "components": {
-    "checkpoint": "437827e072da3429937b75d24cd3a0545658f258b29a8343b53fb359b8fc6551",
-    "normalizer": "430c069ae1af9acd78fa43bfedf7555639cc49d2567ce3f8d29b6679e05c3ba4",
-    "endpoint_marker": "e9e410cb7624effb92c67e09e20e4a08702926294f8919c36c40124a800ef337",
+    "checkpoint": "0e767e28b14dfa5d75c4029745700ba610ef31f151d31e8afa0ff08035af19a2",
+    "normalizer": "6de3b79c3a83f3745abb67e64bf1e7a5eabbc5284d777c2de627b41acb1e490f",
+    "endpoint_marker": "c79281632fc11bf52e8372c21e015548d77de9df3e7d84caaa2ec8a06fc913e2",
     "ledger": "84be4bc05750c0241c9db6dc542bf46abbdb01e6c661544c467eec1c89fa964c",
     "shape_settings": "d1897da184cbcd57278faa6781bf62e03417393f03b902d6a780e4b8699aaad2",
-    "training_domain": "3994e29b702efbca7ea5ac68dd3e049551cdb7807ac1ee58adf269a0f956deee"
+    "training_domain": "e430a34239a1841c5976ff767d6e2e5abde05752d0fcdda20ce66434940affb3"
   },
   "files": {
     "cell_lumen_selection_v2/native_runtime.py": "3e85bcbf4f371c9d0df464b0694ea8c4f115aab8cda753db2b1756690790ef31",
     "cell_lumen_selection_v2/domain.py": "681f632846c67076b33b6506d3bddcdf6d7ddb81951ceaeccf7624a947b338a1",
     "cell_lumen_selection_v2/fresh_features.py": "b8fa9683403e2fe23d4a35948f6656f77693a08d366b62f2fbbf00d9b72e6243",
-    "cell_lumen_selection_v2/ellipsoids.py": "77b26f4bfa6d85c4176febee69e6cfb4a21c4071ba1005104aac1ff211f48455",
+    "cell_lumen_selection_v2/ellipsoids.py": "639b0d03c4041f7c41941663995ba0be545894afe339ff0a10053d50e6cc0944",
     "cell_lumen_selection_v2/route.py": "5b52c473c89dff33d480ec52ad916148c489f8226172c7a0e2d544a811e1ce55",
     "cell_lumen_selection_v2/model.py": "5a567f971b3ee346a1f7767f88447e9a4db0b609deaab176d7b2befd7eb8b3d4",
     "cell_lumen_selection_v2/inference.py": "390ee45db99b31263b1f196e9bfdc75183d4a067461ed36fae30080dbe8f3295",
@@ -42,7 +42,9 @@
     "cell_lumen_neural_stage/training_domain.py": "165b3fae3382fd619096aebbcc529879cff59cea045943d97ca2662167666f79",
     "cell_lumen_neural_stage/decode.py": "036fce744dab70b013ed34b5f32ba655c56f19c30aa5b681be87bad852b316c2",
     "cell_lumen_neural_stage/domain_preflight.py": "ca8e084a5de5dd424e93803edf9362951c70f61d401182ba1fe746f12e063f6d",
-    "cell_lumen_neural_stage/profile_features.py": "90a606d870af2be1dc9e62b2a7fdbeddf1de472492658a1516f3cb71c231da06"
+    "cell_lumen_neural_stage/profile_features.py": "90a606d870af2be1dc9e62b2a7fdbeddf1de472492658a1516f3cb71c231da06",
+    "cell_lumen_selection_v2/shape_fit.py": "bcae340d4a7086ea629297f5586914c8bd07e4f0468af24bfdc2a988687f6f18",
+    "cell_lumen_selection_v2/adaptive_shape_support.py": "0c905db8ce017e84680a50351ef1b38d3282b38d9d4de0e2e6a0608c594591d3"
   },
   "allow_ambiguous_domain_probe": true
 }

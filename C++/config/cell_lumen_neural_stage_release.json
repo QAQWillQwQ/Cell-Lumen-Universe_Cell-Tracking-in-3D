@@ -1,8 +1,8 @@
 {
   "schema": "cell_lumen_neural_stage_release_v1",
-  "yaml": "🧬Cell_illuminate_Ultimate_20260930_113145.yaml",
-  "yaml_sha256": "08db946fb06af6f4ad7e3d739b56c2a1aff6bcb6b57598dca91f158aaf3b40d4",
-  "checkpoint_sha256": "00d1fb3f918f85ec286b9ee4454b3e6fdc82d79166ab91eb0f88da24327998b3",
-  "package_manifest_sha256": "c37a506e14c020e441acbf0ddd1201150bd9fc24e4d8d55d6dbf466697d680bf",
+  "yaml": "🧬Cell_illuminate_StageReview_Clean300_20261001_001826.yaml",
+  "yaml_sha256": "dc426fafaeebeb0e9860c5ad7acb843b958847e8aa546e55f912ed028ec38c2b",
+  "checkpoint_sha256": "0e767e28b14dfa5d75c4029745700ba610ef31f151d31e8afa0ff08035af19a2",
+  "package_manifest_sha256": "c9bf2ee0f5b725dbdb53e510ba5453987c52ee144a5bfdf963654e4555dbe524",
   "production_eligible": false
 }

@@ -1,4 +1,6 @@
 {
   "epoch": 300,
-  "checkpoint_sha256": "437827e072da3429937b75d24cd3a0545658f258b29a8343b53fb359b8fc6551"
+  "checkpoint_sha256": "0e767e28b14dfa5d75c4029745700ba610ef31f151d31e8afa0ff08035af19a2",
+  "parent_checkpoint_sha256": "aed73ea4c81ffa420406f1d03c72d3467d407bfdd27318e00d2160d53e7b35ad",
+  "not_GT_selected": true
 }

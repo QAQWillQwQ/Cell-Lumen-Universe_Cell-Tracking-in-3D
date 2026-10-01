@@ -5,7 +5,7 @@ shape fitter is shared explicitly; this module reads no files or annotations.
 """
 import numpy as np
 from scipy.spatial import cKDTree
-from cell_lumen_neural_stage.shape_fit import geometry, fit_group, SHAPE_FIELDS
+from cell_lumen_selection_v2.shape_fit import geometry, fit_group, SHAPE_FIELDS
 
 
 def fit_selected(volume, baseline, selected, config):
