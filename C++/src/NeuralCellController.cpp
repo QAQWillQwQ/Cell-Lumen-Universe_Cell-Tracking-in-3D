@@ -12,8 +12,10 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <locale>
 #include <map>
 #include <numeric>
+#include <set>
 #include <sstream>
 #include <thread>
 #if defined(__APPLE__) || defined(__linux__)
@@ -38,6 +40,28 @@ void writeJson(const fs::path &path, const std::map<std::string, std::string> &f
     stream << "{\n"; bool first = true;
     for (const auto &entry : fields) { if (!first) stream << ",\n"; first = false; stream << quote(entry.first) << ": " << quote(entry.second); }
     stream << "\n}\n"; stream.close(); if (!stream) throw std::runtime_error("Cannot write " + path.string());
+}
+
+std::string namesJson(const std::vector<std::string> &names) {
+    std::ostringstream out; out << '[';
+    bool first = true;
+    for (const auto &name : names) {
+        if (!first) out << ',';
+        first = false; out << quote(name);
+    }
+    out << ']'; return out.str();
+}
+
+std::string scoresJson(const std::map<std::string, double> &scores) {
+    std::ostringstream out; out.imbue(std::locale::classic());
+    out << std::setprecision(17) << '{';
+    bool first = true;
+    for (const auto &entry : scores) {
+        NeuralControllerContract::require(std::isfinite(entry.second), "nonfinite soft profile score");
+        if (!first) out << ',';
+        first = false; out << quote(entry.first) << ':' << entry.second;
+    }
+    out << '}'; return out.str();
 }
 
 void initializeRescueSignal(const std::vector<cv::Mat> &volume, CellLumen::DetectedCell &cell,
@@ -92,11 +116,17 @@ bool CellLumen::applyNeuralController(const fs::path &imageFile,
         // or detector is launched, and an old selected profile is insufficient.
         const auto selection=StandaloneRuntimeProfileSelector::selectFromEvidence(selector,
             StandaloneRuntimeProfileSelector::computeRawEvidence(rawVolume), {});
+        // Several authored signatures may name one profile. The selector
+        // combines them by maximum score, so serialize each name only once.
+        std::set<std::string> configuredNames;
+        for (const auto &rule : selector.profiles) configuredNames.insert(rule.profile);
+        const std::vector<std::string> profileNames(configuredNames.begin(), configuredNames.end());
         const bool selectedEligible=NeuralControllerContract::eligible(options.enabled,selector.enabled,false,selection.ambiguous,
             selection.reason,selection.selectedProfile,config.runtimeDensityActiveProfile,options.eligibleProfile);
-        const bool domainProbe=NeuralDomainProbe::eligible(options.enabled,options.responseSchema,
-            options.allowAmbiguousDomainProbe,selector.enabled,false,selection,
-            config.runtimeDensityActiveProfile,options.eligibleProfile);
+        const bool domainProbe=NeuralDomainProbe::eligibleForPolicy(options.enabled,options.responseSchema,
+            options.allowAmbiguousDomainProbe,selector.enabled,false,true,selection,
+            config.runtimeDensityActiveProfile,options.eligibleProfile,options.ambiguousDomainProbePolicy,
+            config.runtimeDensityDefaultProfile,selector.softFallbackEnabled,profileNames);
         if (!selectedEligible && !domainProbe) {
             std::cout << "[CellLumen Neural] bypass=fresh_selection_not_eligible baseline_preserved=1\n"; return false;
         }
@@ -128,7 +158,15 @@ bool CellLumen::applyNeuralController(const fs::path &imageFile,
             {"selected_profile",selection.selectedProfile},{"active_profile",config.runtimeDensityActiveProfile},
             {"eligible_profile",options.eligibleProfile},{"selection_reason",selection.reason},{"selection_fresh","true"},{"selection_ambiguous",selection.ambiguous ? "true" : "false"},
             {"domain_probe",domainProbe ? "true" : "false"},
-            {"soft_winning_profile",domainProbe ? options.eligibleProfile : selection.selectedProfile},
+            {"domain_probe_policy",options.ambiguousDomainProbePolicy},
+            {"default_profile",config.runtimeDensityDefaultProfile},
+            {"soft_winning_profile",NeuralDomainProbe::uniqueSoftWinner(selection.softProfileScores)},
+            {"soft_profile_scores_json",scoresJson(selection.softProfileScores)},
+            {"configured_profile_names_json",namesJson(profileNames)},
+            {"matching_profiles_json",namesJson(selection.matchingProfiles)},
+            {"selector_enabled",selector.enabled ? "true" : "false"},
+            {"selector_requires_pilot","false"},
+            {"selector_soft_fallback_enabled",selector.softFallbackEnabled ? "true" : "false"},
             {"internal_z_scale",std::to_string(options.internalZScale)},{"physical_z_scale",std::to_string(options.physicalZScale)},
             {"runtime_sha256",options.runtimeSha256},{"package_manifest_path",options.packageManifestPath},{"package_manifest_sha256",options.packageManifestSha256},
             {"checkpoint_path",options.checkpointPath},{"checkpoint_sha256",options.checkpointSha256},

@@ -98,10 +98,86 @@ int main(int argc, char **argv) {
             if(mutation==5) bad.softProfileScores["Other"]=std::nan("");
             if(mutation==6) bad.ambiguous=false;
             require(!mayProbe(bad),"invalid domain probe accepted");
+            require(!NeuralDomainProbe::eligibleForPolicy(true,2,true,true,false,true,bad,
+                "Pavac","Pavac","eligible_soft_winner_v1","Other",false,{}),
+                "default policy changed legacy rejection");
         }
+        require(NeuralDomainProbe::eligibleForPolicy(true,2,true,true,false,true,probe,
+            "Pavac","Pavac","eligible_soft_winner_v1","Other",false,{}),
+            "default policy added a new legacy restriction");
+
+        StandaloneRuntimeProfileSelection rangeProbe;
+        rangeProbe.reason="soft_evidence_margin_ambiguous";
+        rangeProbe.softProfileScores={{"PAVAC_V3_DEFAULT",0.8},{"Other",0.81},{"Third",0.7}};
+        const std::vector<std::string> rangeNames={"PAVAC_V3_DEFAULT","Other","Third"};
+        auto mayRange=[&](const auto &value,const auto &names) {
+            return NeuralDomainProbe::eligibleForPolicy(true,2,true,true,false,true,value,
+                "PAVAC_V3_DEFAULT","PAVAC_V3_DEFAULT","ambiguous_default_range_v1",
+                "PAVAC_V3_DEFAULT",true,names);
+        };
+        require(mayRange(rangeProbe,rangeNames),"explicit default range probe rejected actual foreign soft winner");
+        require(NeuralDomainProbe::uniqueSoftWinner(rangeProbe.softProfileScores)=="Other",
+                "soft winner replaced with model profile");
+        require(!NeuralDomainProbe::eligibleForPolicy(true,2,true,true,false,true,rangeProbe,
+            "PAVAC_V3_DEFAULT","PAVAC_V3_DEFAULT","eligible_soft_winner_v1",
+            "PAVAC_V3_DEFAULT",true,rangeNames),"legacy policy accepted foreign soft winner");
+        // Every Boolean guard is necessary. Exhaust the 64 combinations;
+        // only the one with all required evidence may permit a range check.
+        for (unsigned bits=0;bits<64;++bits) {
+            const bool allowed=NeuralDomainProbe::eligibleForPolicy(
+                bool(bits&1),2,bool(bits&2),bool(bits&4),!(bits&8),bool(bits&16),rangeProbe,
+                "PAVAC_V3_DEFAULT","PAVAC_V3_DEFAULT","ambiguous_default_range_v1",
+                "PAVAC_V3_DEFAULT",bool(bits&32),rangeNames);
+            require(allowed==(bits==63),"range probe skipped a required Boolean guard");
+        }
+        for (int mutation=0;mutation<18;++mutation) {
+            auto bad=rangeProbe;
+            auto names=rangeNames;
+            if(mutation==0) bad.softProfileScores["PAVAC_V3_DEFAULT"]=0.81;
+            if(mutation==1) bad.softProfileScores.erase("Third");
+            if(mutation==2) bad.softProfileScores["Unconfigured"]=0.1;
+            if(mutation==3) bad.softProfileScores["Third"]=std::nan("");
+            if(mutation==4) bad.softProfileScores["Third"]=std::numeric_limits<double>::infinity();
+            if(mutation==5) bad.softProfileScores["Third"]=-0.1;
+            if(mutation==6) bad.softProfileScores["Third"]=1.1;
+            if(mutation==7) bad.selectedProfile="Other";
+            if(mutation==8) bad.ambiguous=false;
+            if(mutation==9) bad.matchingProfiles={"Other"};
+            if(mutation==10) bad.reason="multiple_exact_evidence_matches";
+            if(mutation==11) bad.reason="soft_evidence_score_too_low";
+            if(mutation==12) names.push_back("Other");
+            if(mutation==13) names.push_back("");
+            if(mutation==14) names={"Other"};
+            if(mutation==15) names={"PAVAC_V3_DEFAULT","Other","Missing"};
+            if(mutation==16) {names={"Other","Third"};bad.softProfileScores.erase("PAVAC_V3_DEFAULT");}
+            if(mutation==17) {names={"PAVAC_V3_DEFAULT"};bad.softProfileScores={{"PAVAC_V3_DEFAULT",0.8}};}
+            require(!mayRange(bad,names),"malformed range probe accepted");
+        }
+        for (int mutation=0;mutation<5;++mutation) {
+            const bool allowed=NeuralDomainProbe::eligibleForPolicy(true,mutation==0?1:2,true,true,false,true,rangeProbe,
+                mutation==1?"Other":"PAVAC_V3_DEFAULT",mutation==2?"Other":"PAVAC_V3_DEFAULT",
+                mutation==3?"unknown_policy":"ambiguous_default_range_v1",
+                mutation==4?"Other":"PAVAC_V3_DEFAULT",true,rangeNames);
+            require(!allowed,"range probe allowed schema, policy, or profile mismatch");
+        }
+        auto lowerTie=rangeProbe;
+        lowerTie.softProfileScores["Third"]=0.8;
+        require(mayRange(lowerTie,rangeNames),"lower-score tie incorrectly removed unique maximum");
+        for (const auto &winner:rangeNames) {
+            auto anyWinner=rangeProbe;
+            for(auto &entry:anyWinner.softProfileScores) entry.second=entry.first==winner?0.9:0.8;
+            require(mayRange(anyWinner,rangeNames) &&
+                    NeuralDomainProbe::uniqueSoftWinner(anyWinner.softProfileScores)==winner,
+                    "range policy depends on winning profile name");
+        }
+        require(NeuralDomainProbe::uniqueSoftWinner({}).empty() &&
+                NeuralDomainProbe::uniqueSoftWinner({{"",0.9},{"Other",0.8}}).empty(),
+                "empty score evidence produced a winner");
         BaseConfig cfg;
         require(!cfg.cellLumen.neuralController.enabled, "default must be off");
         require(!cfg.cellLumen.neuralController.allowAmbiguousDomainProbe,"probe default must be off");
+        require(cfg.cellLumen.neuralController.ambiguousDomainProbePolicy=="eligible_soft_winner_v1",
+                "domain probe policy default changed");
         require(cfg.cellLumen.neuralController.responseSchema==1,"legacy schema default changed");
         BaseConfig selectionCfg;
         selectionCfg.cellLumen.explodeConfig(YAML::Load("neuralController: {responseSchema: 2, allowAmbiguousDomainProbe: true}"));
@@ -110,6 +186,17 @@ int main(int argc, char **argv) {
         try { selectionCfg.cellLumen.explodeConfig(YAML::Load("neuralController: {responseSchema: 3}")); }
         catch(const std::exception &) { invalidSchemaRejected=true; }
         require(invalidSchemaRejected && selectionCfg.cellLumen.neuralController.responseSchema==2,"invalid config mutated schema");
+        selectionCfg.cellLumen.explodeConfig(YAML::Load(
+            "neuralController: {ambiguousDomainProbePolicy: ambiguous_default_range_v1}"));
+        require(selectionCfg.cellLumen.neuralController.ambiguousDomainProbePolicy=="ambiguous_default_range_v1",
+                "new domain probe policy not parsed");
+        bool invalidPolicyRejected=false;
+        try { selectionCfg.cellLumen.explodeConfig(YAML::Load(
+            "neuralController: {enabled: true, ambiguousDomainProbePolicy: unknown_policy}")); }
+        catch(const std::exception &) { invalidPolicyRejected=true; }
+        require(invalidPolicyRejected && !selectionCfg.cellLumen.neuralController.enabled &&
+                selectionCfg.cellLumen.neuralController.ambiguousDomainProbePolicy=="ambiguous_default_range_v1",
+                "invalid policy mutated controller configuration");
 
         require(cfg.cellLumen.output.previewImagesEnabled && !cfg.cellLumen.output.ellipsoidOnly,
                 "legacy export defaults changed");

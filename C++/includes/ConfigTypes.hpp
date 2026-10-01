@@ -1723,6 +1723,7 @@ public:
         bool enabled = false;
         int responseSchema = 1; // Explicit opt-in for selection/group center changes.
         bool allowAmbiguousDomainProbe = false; // Feature/domain check only; never bypass model validation.
+        std::string ambiguousDomainProbePolicy = "eligible_soft_winner_v1";
         std::string eligibleProfile = "PAVAC_V3_DEFAULT";
         std::string pythonPath;
         std::string runtimePath;
@@ -4739,6 +4740,13 @@ public:
             if (n["ellipsoidOnly"]) output.ellipsoidOnly = n["ellipsoidOnly"].as<bool>();
         }
         if (const YAML::Node n = node["neuralController"]) {
+            // Validate the policy before applying this controller block.
+            if (n["ambiguousDomainProbePolicy"]) {
+                const std::string policy = n["ambiguousDomainProbePolicy"].as<std::string>();
+                if (policy != "eligible_soft_winner_v1" && policy != "ambiguous_default_range_v1")
+                    throw std::runtime_error("Unsupported neural ambiguousDomainProbePolicy");
+                neuralController.ambiguousDomainProbePolicy = policy;
+            }
             if (n["enabled"]) neuralController.enabled = n["enabled"].as<bool>();
             if (n["allowAmbiguousDomainProbe"]) neuralController.allowAmbiguousDomainProbe = n["allowAmbiguousDomainProbe"].as<bool>();
             if (n["responseSchema"]) {

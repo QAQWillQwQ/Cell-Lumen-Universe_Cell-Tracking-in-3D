@@ -4,5 +4,7 @@
   "yaml_sha256": "dc426fafaeebeb0e9860c5ad7acb843b958847e8aa546e55f912ed028ec38c2b",
   "checkpoint_sha256": "0e767e28b14dfa5d75c4029745700ba610ef31f151d31e8afa0ff08035af19a2",
   "package_manifest_sha256": "c9bf2ee0f5b725dbdb53e510ba5453987c52ee144a5bfdf963654e4555dbe524",
+  "binary_relative_path": "../build/celluniverse",
+  "binary_sha256": "92b231866e187231a76fa5a18160ad190865c95bd82a39732ad1b2773b68231a",
   "production_eligible": false
 }
