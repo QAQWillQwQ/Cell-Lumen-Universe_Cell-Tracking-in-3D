@@ -1,3 +1,7 @@
+studio_runtime:
+  schema: cell_lumen_portable_runtime_v1
+  binaryPath: celluniverse://runtime/cell_lumen_legacy_stage_native/celluniverse
+  binarySha256: 92b231866e187231a76fa5a18160ad190865c95bd82a39732ad1b2773b68231a
 # Experimental stage for visual review; not a completed Ultimate goal.
 cell_lumen:
   fineTopologyPrototypeEnabled: false
@@ -69,25 +73,25 @@ cell_lumen:
   neuralController:
     enabled: true
     eligibleProfile: PAVAC_V3_DEFAULT
-    pythonPath: /Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12
+    pythonPath: celluniverse://python/ml
     timeoutSeconds: 600
     internalZScale: 7.0
     physicalZScale: 4.0
-    runtimePath: ../runtime/cell_lumen_neural_stage/native_runtime.py
+    runtimePath: celluniverse://runtime/cell_lumen_neural_stage/native_runtime.py
     runtimeSha256: 4381e4c255be87dd9e64c201b603f1a84a54d9b26aa33835eeede9603c0ee2cd
-    packageManifestPath: ../runtime/cell_lumen_neural_stage/package_manifest.json
+    packageManifestPath: celluniverse://runtime/cell_lumen_neural_stage/package_manifest.json
     packageManifestSha256: c37a506e14c020e441acbf0ddd1201150bd9fc24e4d8d55d6dbf466697d680bf
-    checkpointPath: ../runtime/cell_lumen_neural_stage/epoch_060.pt
+    checkpointPath: celluniverse://runtime/cell_lumen_neural_stage/epoch_060.pt
     checkpointSha256: 00d1fb3f918f85ec286b9ee4454b3e6fdc82d79166ab91eb0f88da24327998b3
-    normalizerPath: ../runtime/cell_lumen_neural_stage/normalizer.json
+    normalizerPath: celluniverse://runtime/cell_lumen_neural_stage/normalizer.json
     normalizerSha256: 430c069ae1af9acd78fa43bfedf7555639cc49d2567ce3f8d29b6679e05c3ba4
-    endpointMarkerPath: ../runtime/cell_lumen_neural_stage/endpoint_060.json
+    endpointMarkerPath: celluniverse://runtime/cell_lumen_neural_stage/endpoint_060.json
     endpointMarkerSha256: d06122d599c25ac995c47c5ad8a057824982ec2c0c68121f867b832423e40bd7
-    ledgerPath: ../build/standalone_candidate_ledger_audit
+    ledgerPath: celluniverse://runtime/cell_lumen_legacy_stage_native/standalone_candidate_ledger_audit
     ledgerSha256: 84be4bc05750c0241c9db6dc542bf46abbdb01e6c661544c467eec1c89fa964c
-    shapeSettingsPath: ../runtime/cell_lumen_neural_stage/shape_settings.json
+    shapeSettingsPath: celluniverse://runtime/cell_lumen_neural_stage/shape_settings.json
     shapeSettingsSha256: d1897da184cbcd57278faa6781bf62e03417393f03b902d6a780e4b8699aaad2
-    trainingDomainPath: ../runtime/cell_lumen_neural_stage/training_domain.json
+    trainingDomainPath: celluniverse://runtime/cell_lumen_neural_stage/training_domain.json
     trainingDomainSha256: 9f5e3d11277baf9ad0646865be39b9335c3af1f541a909bb4e25b7f69763dec2
   output:
     previewImagesEnabled: false
@@ -1935,25 +1939,25 @@ profiles:
         neuralController:
           enabled: true
           eligibleProfile: PAVAC_V3_DEFAULT
-          pythonPath: /Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12
+          pythonPath: celluniverse://python/ml
           timeoutSeconds: 600
           internalZScale: 7.0
           physicalZScale: 4.0
-          runtimePath: ../runtime/cell_lumen_neural_stage/native_runtime.py
+          runtimePath: celluniverse://runtime/cell_lumen_neural_stage/native_runtime.py
           runtimeSha256: 4381e4c255be87dd9e64c201b603f1a84a54d9b26aa33835eeede9603c0ee2cd
-          packageManifestPath: ../runtime/cell_lumen_neural_stage/package_manifest.json
+          packageManifestPath: celluniverse://runtime/cell_lumen_neural_stage/package_manifest.json
           packageManifestSha256: c37a506e14c020e441acbf0ddd1201150bd9fc24e4d8d55d6dbf466697d680bf
-          checkpointPath: ../runtime/cell_lumen_neural_stage/epoch_060.pt
+          checkpointPath: celluniverse://runtime/cell_lumen_neural_stage/epoch_060.pt
           checkpointSha256: 00d1fb3f918f85ec286b9ee4454b3e6fdc82d79166ab91eb0f88da24327998b3
-          normalizerPath: ../runtime/cell_lumen_neural_stage/normalizer.json
+          normalizerPath: celluniverse://runtime/cell_lumen_neural_stage/normalizer.json
           normalizerSha256: 430c069ae1af9acd78fa43bfedf7555639cc49d2567ce3f8d29b6679e05c3ba4
-          endpointMarkerPath: ../runtime/cell_lumen_neural_stage/endpoint_060.json
+          endpointMarkerPath: celluniverse://runtime/cell_lumen_neural_stage/endpoint_060.json
           endpointMarkerSha256: d06122d599c25ac995c47c5ad8a057824982ec2c0c68121f867b832423e40bd7
-          ledgerPath: ../build/standalone_candidate_ledger_audit
+          ledgerPath: celluniverse://runtime/cell_lumen_legacy_stage_native/standalone_candidate_ledger_audit
           ledgerSha256: 84be4bc05750c0241c9db6dc542bf46abbdb01e6c661544c467eec1c89fa964c
-          shapeSettingsPath: ../runtime/cell_lumen_neural_stage/shape_settings.json
+          shapeSettingsPath: celluniverse://runtime/cell_lumen_neural_stage/shape_settings.json
           shapeSettingsSha256: d1897da184cbcd57278faa6781bf62e03417393f03b902d6a780e4b8699aaad2
-          trainingDomainPath: ../runtime/cell_lumen_neural_stage/training_domain.json
+          trainingDomainPath: celluniverse://runtime/cell_lumen_neural_stage/training_domain.json
           trainingDomainSha256: 9f5e3d11277baf9ad0646865be39b9335c3af1f541a909bb4e25b7f69763dec2
         output:
           previewImagesEnabled: false

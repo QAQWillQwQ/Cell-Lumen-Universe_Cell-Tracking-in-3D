@@ -1,3 +1,7 @@
+studio_runtime:
+  schema: cell_lumen_portable_runtime_v1
+  binaryPath: celluniverse://runtime/cell_lumen_legacy_stage_native/celluniverse
+  binarySha256: 92b231866e187231a76fa5a18160ad190865c95bd82a39732ad1b2773b68231a
 # Current best unified Cell Lumen dispatch, stage v2.
 # New behavior is enabled only by this YAML; original best files stay unchanged.
 # Runtime rules use image measurements only. Unknown or ambiguous input keeps Pavac.

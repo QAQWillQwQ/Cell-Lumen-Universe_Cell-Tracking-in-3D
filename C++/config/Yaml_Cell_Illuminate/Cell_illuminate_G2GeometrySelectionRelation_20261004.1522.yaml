@@ -1,12 +1,9 @@
-# Current best unified Cell Lumen dispatch, stage v3.
-# Only the CE FineTopology source changed from stage v2: it now expands
-# the V5 half maximum boundary and end slice cap taper wrapper.
-# New behavior is enabled only by this YAML; original best files stay unchanged.
-# Runtime rules use image measurements only. Unknown or ambiguous input keeps Pavac.
-# This file is standalone and contains no base_config or GT-derived runtime lookup.
-
+studio_runtime:
+  schema: cell_lumen_portable_runtime_v1
+  binaryPath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/native/celluniverse
+  binarySha256: 82d8c28684b0331fdfc4e12bb092e4b92d957348b1093f3cc23341b7b27f241c
 cell_lumen:
-  fineTopologyPrototypeEnabled: true
+  fineTopologyPrototypeEnabled: false
   fineTopologyPrototypeName: cell_lumen_multi_instance_fine_shape_v1
   fineTopologyV2Enabled: true
   fineTopologyCenterOnlyEnabled: false
@@ -72,10 +69,39 @@ cell_lumen:
   fineTopologyMultiInstanceSurfaceContinuousBoundV3Enabled: true
   fineTopologyCandidateSafeGeometryFallbackEnabled: true
   fineTopologyCandidateSafeGeometryFallbackScale: 0.6
+  neuralController:
+    enabled: true
+    eligibleProfile: PAVAC_V3_DEFAULT
+    pythonPath: celluniverse://python/ml
+    timeoutSeconds: 600
+    internalZScale: 7.0
+    physicalZScale: 4.0
+    responseSchema: 2
+    allowAmbiguousDomainProbe: true
+    runtimePath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/cell_lumen_selection_v2/native_runtime.py
+    runtimeSha256: dfc82f9d0c09defc5552d1e5bbf302ffeb758c9a38970a81200ade08e5bc410a
+    packageManifestPath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/cell_lumen_selection_v2/package_manifest.json
+    packageManifestSha256: 662210e2a5bd7846e89f2bb03f8ff8c51d28e27a70037b84d869a18b14dd6245
+    ledgerPath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/native/standalone_candidate_ledger_audit
+    ledgerSha256: 84be4bc05750c0241c9db6dc542bf46abbdb01e6c661544c467eec1c89fa964c
+    checkpointPath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/cell_lumen_selection_v2/selection300_relation300.pt
+    checkpointSha256: 3258c35b6b89acd3447f65e3817d512bf06e491857dc4fbbb317f5a49b6aacd0
+    normalizerPath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/cell_lumen_selection_v2/normalizer.json
+    normalizerSha256: 6de3b79c3a83f3745abb67e64bf1e7a5eabbc5284d777c2de627b41acb1e490f
+    endpointMarkerPath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/cell_lumen_selection_v2/endpoint_selection300_relation300.json
+    endpointMarkerSha256: 39d9768dbb546311a9db2742e7e836c97da6719aff531acbf9e42fb092a11145
+    shapeSettingsPath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/cell_lumen_selection_v2/shape_settings.json
+    shapeSettingsSha256: d1897da184cbcd57278faa6781bf62e03417393f03b902d6a780e4b8699aaad2
+    trainingDomainPath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/cell_lumen_selection_v2/training_domain.json
+    trainingDomainSha256: 6a468855cc629b05efb709626d280fab7ad35948e8b6d9f6d942608aeb9e7cce
+    ambiguousDomainProbePolicy: ambiguous_default_range_v1
+  output:
+    previewImagesEnabled: false
+    ellipsoidOnly: true
 unified_density_profile_yaml:
-  name: Cell Lumen current best unified pixel dispatch stage v3
-  generated_on: '2026-08-25'
-  status: HUMAN_REVIEW_STAGE_NOT_FULLY_VALIDATED
+  name: Cell Lumen G2 geometry selection and relation
+  generated_on: '20261004.1522'
+  status: NATIVE_VALIDATED_STAGE_FOR_MANUAL_REVIEW
   default_profile: PAVAC_V3_DEFAULT
   runtime_density_profile_selection_enabled: false
   density_profile_selection_metric: disabled_for_standalone_stage
@@ -234,26 +260,51 @@ unified_density_profile_yaml:
     - feature: raw_normalized_tail_fraction_10
       min: 0.215
       max: 1.0
-  ambiguity_fallback: Exact pixel intervals win. With no exact match, a normalized nearby signature needs score >=0.72 and
-    winner margin >=0.06; otherwise PAVAC_V3_DEFAULT stays unchanged.
-  runtime_evidence: Raw TIFF pixels only for current rules. A pilot runs only if a future rule explicitly uses pilot features.
-    No path, dataset name, frame number or GT is read.
-  fine_shape_dispatch: Studio follows the exact profile selected by C++ raw-pixel evidence. Missing profile topology keeps
-    generic V3.
-  validation_limit: Routing intervals separate the current audit. The CE V5 shape audit on the five official SEG slices is
-    union Dice 0.774931, IoU 0.632561, 92 of 102 objects and mean matched IoU 0.719078, against V4 union Dice 0.773602, IoU
-    0.630791, 91 of 102 and 0.713221. End slice area over widest slice area on frame 78 fell from 0.418 to 0.247 and caps
-    above half width fell from 33 to 13.8 percent. This is not 90 percent. Roughly a fifth of predicted pixels on these slices
-    belong to instances that match no GT cell, and those come from detector centers FineShape must preserve, so union Dice
-    cannot pass about 0.907 even with a perfect boundary.
-  pavac_center_validation: 'Latest-mtime manual CSV audit after frozen prediction: 36 frames, 1190/1190 centers matched, 0
-    miss. The 127 unmatched detections are only unmatched against available sparse annotations and are not asserted biological
-    extras.'
+  ambiguity_fallback: Exact pixel intervals win. With no exact match, a normalized
+    nearby signature needs score >=0.72 and winner margin >=0.06; otherwise PAVAC_V3_DEFAULT
+    stays unchanged.
+  runtime_evidence: Raw TIFF pixels only for current rules. A pilot runs only if a
+    future rule explicitly uses pilot features. No path, dataset name, frame number
+    or GT is read.
+  fine_shape_dispatch: Studio follows the exact profile selected by C++ raw-pixel
+    evidence. Missing profile topology keeps generic V3.
+  validation_limit: Routing intervals separate the current audit. The CE V5 shape
+    audit on the five official SEG slices is union Dice 0.774931, IoU 0.632561, 92
+    of 102 objects and mean matched IoU 0.719078, against V4 union Dice 0.773602,
+    IoU 0.630791, 91 of 102 and 0.713221. End slice area over widest slice area on
+    frame 78 fell from 0.418 to 0.247 and caps above half width fell from 33 to 13.8
+    percent. This is not 90 percent. Roughly a fifth of predicted pixels on these
+    slices belong to instances that match no GT cell, and those come from detector
+    centers FineShape must preserve, so union Dice cannot pass about 0.907 even with
+    a perfect boundary.
+  validation_status: 'Actual native inference verified on 108 training frames: 1699
+    confirmed nuclei matched under GT ellipsoid criterion, 0 miss and 0 extra; 24
+    Unknown ignored. Fixed distance18: 2 miss/2 extra. Neighbor distance gate: 9 miss/9
+    extra. Unseen-data accuracy not established.'
+  generalization: All108 are in-sample; unknown position accuracy is not established.
+  expanded_training:
+    independent_frames: 108
+    views: 108
+    confirmed_nuclei: 1699
+    known_unknown_excluded: 24
+    training_schedule:
+    - stage: selection_head
+      additional_epochs: 300
+    - stage: relation_heads
+      additional_epochs: 300
+    initialization: Clean300 parent retained; corrected expanded108 targets used for
+      additional stages.
+    checkpoint_sha256: 3258c35b6b89acd3447f65e3817d512bf06e491857dc4fbbb317f5a49b6aacd0
+    training_inputs_sha256: d238381ebb345b784fc68eb9f32a5057ec68f04adb808c3cbed05998f0864904
+    model_metadata_sha256: c45e763f9517023064326534aff562c42aa96b56add522a756ef599108cebf58
+    heldout_frames: 0
 profiles:
   PAVAC_V3_DEFAULT:
-    source_baseline: Pavac ContinuousBoundV3 v1 plus image-evidenced crop context v3
-    stage_note: Full acquisitions keep the baseline. A continuous acquisition-edge crop cue enables density-routed watershed
-      support and one ledger-backed close-peak rescue.
+    source_baseline: Pavac ContinuousBoundV3 v1 plus image-evidenced crop context
+      v3
+    stage_note: Full acquisitions keep the baseline. A continuous acquisition-edge
+      crop cue enables density-routed watershed support and one ledger-backed close-peak
+      rescue.
     expanded_config:
       cellType: ellipsoid
       cell:
@@ -1822,7 +1873,7 @@ profiles:
         seededWatershedLowRescueClosePeakOverflowDenseMaxDistance: 14.0
         seededWatershedLowRescueClosePeakOverflowDenseMaxValleyRatio: 0.2
         seededWatershedLowRescueClosePeakOverflowDenseMinValleyDrop: 0.5
-        fineTopologyPrototypeEnabled: true
+        fineTopologyPrototypeEnabled: false
         fineTopologyPrototypeName: cell_lumen_multi_instance_fine_shape_v1
         fineTopologyV2Enabled: true
         fineTopologyCenterOnlyEnabled: false
@@ -1900,9 +1951,40 @@ profiles:
         finalMultiscaleCandidateRescueMaxAdded: 1
         finalMultiscaleCandidateRescueMaxExistingDistance: 14.0
         legacyDatasetPathInferenceDisabled: true
+        neuralController:
+          enabled: true
+          eligibleProfile: PAVAC_V3_DEFAULT
+          pythonPath: celluniverse://python/ml
+          timeoutSeconds: 600
+          internalZScale: 7.0
+          physicalZScale: 4.0
+          responseSchema: 2
+          allowAmbiguousDomainProbe: true
+          runtimePath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/cell_lumen_selection_v2/native_runtime.py
+          runtimeSha256: dfc82f9d0c09defc5552d1e5bbf302ffeb758c9a38970a81200ade08e5bc410a
+          packageManifestPath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/cell_lumen_selection_v2/package_manifest.json
+          packageManifestSha256: 662210e2a5bd7846e89f2bb03f8ff8c51d28e27a70037b84d869a18b14dd6245
+          ledgerPath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/native/standalone_candidate_ledger_audit
+          ledgerSha256: 84be4bc05750c0241c9db6dc542bf46abbdb01e6c661544c467eec1c89fa964c
+          checkpointPath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/cell_lumen_selection_v2/selection300_relation300.pt
+          checkpointSha256: 3258c35b6b89acd3447f65e3817d512bf06e491857dc4fbbb317f5a49b6aacd0
+          normalizerPath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/cell_lumen_selection_v2/normalizer.json
+          normalizerSha256: 6de3b79c3a83f3745abb67e64bf1e7a5eabbc5284d777c2de627b41acb1e490f
+          endpointMarkerPath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/cell_lumen_selection_v2/endpoint_selection300_relation300.json
+          endpointMarkerSha256: 39d9768dbb546311a9db2742e7e836c97da6719aff531acbf9e42fb092a11145
+          shapeSettingsPath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/cell_lumen_selection_v2/shape_settings.json
+          shapeSettingsSha256: d1897da184cbcd57278faa6781bf62e03417393f03b902d6a780e4b8699aaad2
+          trainingDomainPath: celluniverse://runtime/cell_lumen_g2_expanded108_s300r300/cell_lumen_selection_v2/training_domain.json
+          trainingDomainSha256: 6a468855cc629b05efb709626d280fab7ad35948e8b6d9f6d942608aeb9e7cce
+          ambiguousDomainProbePolicy: ambiguous_default_range_v1
+        output:
+          previewImagesEnabled: false
+          ellipsoidOnly: true
   ORIGINAL_TAIL_ROUTE_V3:
-    source_baseline: Original TailRoute ContinuousBoundV3 late-peak XY refine experimental v2
-    stage_note: Image-derived boundary repair and raw-tail late Z-peak XY refine stay opt-in inside this profile.
+    source_baseline: Original TailRoute ContinuousBoundV3 late-peak XY refine experimental
+      v2
+    stage_note: Image-derived boundary repair and raw-tail late Z-peak XY refine stay
+      opt-in inside this profile.
     expanded_config:
       cellType: ellipsoid
       cell:
@@ -3599,9 +3681,15 @@ profiles:
         fineTopologyCandidateSafeGeometryFallbackScale: 0.6
         finalZProfileRescuePeakPairRefineXyUseSignalTailRadius: true
         legacyDatasetPathInferenceDisabled: true
+        neuralController:
+          enabled: false
+        output:
+          previewImagesEnabled: false
+          ellipsoidOnly: false
   A549_V5:
     source_baseline: A549 shrinkable ellipsoid V5
-    stage_note: C++ profile keeps V5 settings; Studio stage surface is still fixed generic V3.
+    stage_note: C++ profile keeps V5 settings; Studio stage surface is still fixed
+      generic V3.
     expanded_config:
       cellType: ellipsoid
       cell:
@@ -3986,6 +4074,11 @@ profiles:
         finalClusterCentroidCollapseEnabled: false
         finalLowDensityArtifactFilterEnabled: false
         legacyDatasetPathInferenceDisabled: true
+        neuralController:
+          enabled: false
+        output:
+          previewImagesEnabled: false
+          ellipsoidOnly: false
   DROS_BEST:
     source_baseline: Drosophila standalone best v006 effective config
     stage_note: Uses authored z scaling 5 after live profile replacement.
@@ -4341,10 +4434,16 @@ profiles:
         seededWatershedLowRescueMinTop10MinusShell: 10.0
         seededWatershedLowRescueMaxAdded: 120
         legacyDatasetPathInferenceDisabled: true
+        neuralController:
+          enabled: false
+        output:
+          previewImagesEnabled: false
+          ellipsoidOnly: false
   MDA_PAVAC_V3_STAGE:
     source_baseline: MDA231 safe full24 adaptive connected-body V4 with raw halo surface
-    stage_note: Pixel-selected profile applies the zero-new-miss V4 connected-body audit, grows accepted irregular support
-      through local raw halo evidence, and renders a continuous physical-Z surface while preserving the default ellipsoid
+    stage_note: Pixel-selected profile applies the zero-new-miss V4 connected-body
+      audit, grows accepted irregular support through local raw halo evidence, and
+      renders a continuous physical-Z surface while preserving the default ellipsoid
       path elsewhere.
     expanded_config:
       cellType: ellipsoid
@@ -6019,11 +6118,16 @@ profiles:
         fineTopologyCandidateRawIntensityCompletionCloseRadiusPixels: 1
         fineTopologyMultiInstanceSurfaceEvidenceOnlyEnabled: true
         legacyDatasetPathInferenceDisabled: true
+        neuralController:
+          enabled: false
+        output:
+          previewImagesEnabled: false
+          ellipsoidOnly: false
   F001_084_cell_lumen_v107_density_guarded_no_miss:
-    source_baseline: CE density auto profile F001_084_cell_lumen_v107_density_guarded_no_miss plus raw completion and axial-tail
-      FineTopology v4
-    stage_note: Center stage is selected by raw pixels; Studio follows the same profile for GT-blind raw-boundary completion
-      and per-instance axial-tail cleanup.
+    source_baseline: CE density auto profile F001_084_cell_lumen_v107_density_guarded_no_miss
+      plus raw completion and axial-tail FineTopology v4
+    stage_note: Center stage is selected by raw pixels; Studio follows the same profile
+      for GT-blind raw-boundary completion and per-instance axial-tail cleanup.
     expanded_config:
       cellType: ellipsoid
       cell:
@@ -7428,11 +7532,16 @@ profiles:
         finalMutualEllipsoidDuplicatePreferSupportMass: true
         finalMutualEllipsoidDuplicateDistinctPeakGuardEnabled: false
         legacyDatasetPathInferenceDisabled: true
+        neuralController:
+          enabled: false
+        output:
+          previewImagesEnabled: false
+          ellipsoidOnly: false
   F085_120_temporal_repair_verified:
-    source_baseline: CE density auto profile F085_120_temporal_repair_verified plus raw completion and axial-tail FineTopology
-      v4
-    stage_note: Center stage is selected by raw pixels; Studio follows the same profile for GT-blind raw-boundary completion
-      and per-instance axial-tail cleanup.
+    source_baseline: CE density auto profile F085_120_temporal_repair_verified plus
+      raw completion and axial-tail FineTopology v4
+    stage_note: Center stage is selected by raw pixels; Studio follows the same profile
+      for GT-blind raw-boundary completion and per-instance axial-tail cleanup.
     expanded_config:
       cellType: ellipsoid
       cell:
@@ -8566,11 +8675,16 @@ profiles:
         fineTopologyCandidateAdaptiveEvidenceCoreQualityGateEnabled: false
         seededWatershedLowRescueRefineExclusiveOwnershipEnabled: false
         legacyDatasetPathInferenceDisabled: true
+        neuralController:
+          enabled: false
+        output:
+          previewImagesEnabled: false
+          ellipsoidOnly: false
   F121_170_deterministic_split_verified:
-    source_baseline: CE density auto profile F121_170_deterministic_split_verified plus raw completion and axial-tail FineTopology
-      v4
-    stage_note: Center stage is selected by raw pixels; Studio follows the same profile for GT-blind raw-boundary completion
-      and per-instance axial-tail cleanup.
+    source_baseline: CE density auto profile F121_170_deterministic_split_verified
+      plus raw completion and axial-tail FineTopology v4
+    stage_note: Center stage is selected by raw pixels; Studio follows the same profile
+      for GT-blind raw-boundary completion and per-instance axial-tail cleanup.
     expanded_config:
       cellType: ellipsoid
       cell:
@@ -9358,11 +9472,16 @@ profiles:
         fineTopologyCandidateAdaptiveEvidenceCoreQualityGateEnabled: false
         seededWatershedLowRescueRefineExclusiveOwnershipEnabled: false
         legacyDatasetPathInferenceDisabled: true
+        neuralController:
+          enabled: false
+        output:
+          previewImagesEnabled: false
+          ellipsoidOnly: false
   F170_174_late_baseline_verified:
-    source_baseline: CE density auto profile F170_174_late_baseline_verified plus raw completion and axial-tail FineTopology
-      v4
-    stage_note: Center stage is selected by raw pixels; Studio follows the same profile for GT-blind raw-boundary completion
-      and per-instance axial-tail cleanup.
+    source_baseline: CE density auto profile F170_174_late_baseline_verified plus
+      raw completion and axial-tail FineTopology v4
+    stage_note: Center stage is selected by raw pixels; Studio follows the same profile
+      for GT-blind raw-boundary completion and per-instance axial-tail cleanup.
     expanded_config:
       cellType: ellipsoid
       cell:
@@ -10547,3 +10666,8 @@ profiles:
         finalZPeakSplitAddOnlyBestChildOnly: true
         finalFinePeakRescueEnabled: false
         legacyDatasetPathInferenceDisabled: true
+        neuralController:
+          enabled: false
+        output:
+          previewImagesEnabled: false
+          ellipsoidOnly: false

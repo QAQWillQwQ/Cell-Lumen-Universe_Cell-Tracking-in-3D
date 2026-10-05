@@ -1,3 +1,10 @@
+studio_runtime:
+  schema: cell_lumen_portable_runtime_v1
+  binaryPath: celluniverse://runtime/cell_lumen_legacy_stage_native/celluniverse
+  binarySha256: 92b231866e187231a76fa5a18160ad190865c95bd82a39732ad1b2773b68231a
+  resourceSha256:
+    ? celluniverse://config/C.elegans developing embryo/initial.csv_C.elegan/initial_files/00_core_start_points/initial_embryo_0.csv
+    : 48f4b868f8a2ed48a84b7a0967f27f9a156f23c158a849726d46bbf282050783
 # Current best unified Cell Lumen dispatch, stage v1.
 # New behavior is enabled only by this YAML; original best files stay unchanged.
 # Runtime rules use image measurements only. Unknown or ambiguous input keeps Pavac.
@@ -7203,7 +7210,7 @@ profiles:
         finalClusterCentroidCollapseRadiusScale: 1.0
         finalClusterCentroidCollapseUseSignalWeights: false
         initialPriorClusterCollapseEnabled: true
-        initialPriorCsvPath: /Users/wangyiding/CellUniverse/C++/config/C.elegans developing embryo/C.elegans_initial/initial_files/00_core_start_points/initial_embryo_0.csv
+        initialPriorCsvPath: celluniverse://config/C.elegans developing embryo/initial.csv_C.elegan/initial_files/00_core_start_points/initial_embryo_0.csv
         initialPriorClusterCollapseMinCells: 1
         initialPriorClusterCollapseMaxCells: 63
         initialPriorClusterCollapseMinClusterSize: 2
