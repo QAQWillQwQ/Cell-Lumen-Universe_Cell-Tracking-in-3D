@@ -15,6 +15,50 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def verified_frame_scope(receipt, requested_keys=None):
+    """Require an exact, explicit frame scope before aggregating accuracy."""
+    manifest_path = Path(receipt['manifest'])
+    if sha(manifest_path) != receipt['manifest_sha256']:
+        raise ValueError('Raw input manifest changed after prediction')
+    manifest = json.loads(manifest_path.read_text())
+
+    def keys(frames, source):
+        values = [f['key'] for f in frames]
+        if not values or len(set(values)) != len(values):
+            raise ValueError('Empty or duplicate frame keys in ' + source)
+        return values
+
+    available = keys(manifest['frames'], 'raw input manifest')
+    evaluated = keys(receipt['frames'], 'prediction index')
+    expected = available if requested_keys is None else list(requested_keys)
+    if not expected or len(set(expected)) != len(expected):
+        raise ValueError('Requested frame keys must be nonempty and unique')
+    if not set(expected) <= set(available):
+        raise ValueError('Requested keys are absent from raw input manifest: ' +
+                         ', '.join(sorted(set(expected) - set(available))))
+    if set(evaluated) != set(expected):
+        raise ValueError('Prediction frame scope mismatch; missing=' +
+                         repr(sorted(set(expected) - set(evaluated))) +
+                         '; unexpected=' + repr(sorted(set(evaluated) - set(expected))))
+    return dict(mode='all_input_frames' if requested_keys is None else 'explicit_subset',
+                input_frame_count=len(available), expected_frame_count=len(expected),
+                evaluated_frame_count=len(evaluated), expected_frame_keys=sorted(expected),
+                evaluated_frame_keys=sorted(evaluated), input_manifest_sha256=receipt['manifest_sha256'])
+
+
+def verified_prediction_document(run, seen_keys):
+    if sha(run['prediction']) != run['sha256']:
+        raise ValueError('Prediction document changed after inference')
+    prediction = json.loads(Path(run['prediction']).read_text())
+    key = prediction['key']
+    if key in seen_keys:
+        raise ValueError('Duplicate frame key in prediction documents: ' + key)
+    if key != run['key']:
+        raise ValueError('Prediction document key differs from index: ' + run['key'])
+    seen_keys.add(key)
+    return prediction
+
+
 def center_metrics(predictions, annotations, mode):
     known = [a for a in annotations if not a['is_trash'] and not a['explicit_unknown']]
     unknown = [a for a in annotations if not a['is_trash'] and a['explicit_unknown']]
@@ -68,9 +112,12 @@ def main():
     parser.add_argument('--annotation-policy', choices=('effective', 'explicit'), default='effective',
                         help='effective also excludes verified Unknown identities in the same unchanged lineage CSV')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--keys', nargs='+',
+                        help='Explicit subset for a deliberate probe; default requires every input frame.')
     args = parser.parse_args()
     receipt = json.loads(args.predictions.read_text())
     assert receipt['gt_reads'] == 0 and not receipt['denied_reads']
+    frame_scope = verified_frame_scope(receipt, args.keys)
     inventory = json.loads(args.inventory.read_text())
     frames = {f['key']: f for f in inventory['frames']}
     binding_document = json.loads(args.bindings.read_text())
@@ -89,12 +136,11 @@ def main():
     assert len(bindings) == len(binding_document['frames'])
     new_keys = set(binding_document['original_new20_frame_keys'])
     reports = []
+    document_keys = set()
     for run in receipt['frames']:
-        assert sha(run['prediction']) == run['sha256']
-        pred = json.loads(Path(run['prediction']).read_text())
+        pred = verified_prediction_document(run, document_keys)
         gt = frames[run['key']]
         binding = bindings[run['key']]
-        assert pred['key'] == run['key']
         for name in ('raw_sha256', 'node_sha256', 'edge_sha256'):
             assert pred[name] == binding[name], (run['key'], name, 'input binding mismatch')
         assert gt['source_sha256'] == binding['GT_sha256']
@@ -112,6 +158,8 @@ def main():
         scopes['pos'+str(pos)] = [f for f in reports if f['pos'] == pos]
     totals = {name: {mode: {k: sum(f['modes'][mode][k] for f in ff) for k in ['gt_count', 'pred_count', 'matched', 'missing', 'extra', 'excluded_unknown']} for mode in ['gt_ellipsoid', 'fixed18', 'neighbor']} for name, ff in scopes.items()}
     result = dict(frames=reports, totals=totals, prediction_index_sha256=sha(args.predictions), inventory_sha256=sha(args.inventory),
+                  frame_scope=frame_scope,
+                  evaluator_source_sha256=sha(__file__),
                   binding_manifest_sha256=sha(args.bindings), raw_GT_binding_verified=True,
                   annotation_policy=args.annotation_policy,
                   annotation_policy_receipt_sha256=sha(args.annotation_policy_receipt),

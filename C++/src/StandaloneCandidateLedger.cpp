@@ -565,7 +565,8 @@ StandaloneCandidateLedgerResult analyzeVolume(
             if (a.prominence != b.prominence) return a.prominence > b.prominence;
             return a.rawSnr > b.rawSnr;
         });
-        if (static_cast<int>(candidates.size()) > config.maxLocalMaximaPerScale)
+        if (!config.uncappedPerScale &&
+            static_cast<int>(candidates.size()) > config.maxLocalMaximaPerScale)
         {
             candidates.resize(static_cast<std::size_t>(config.maxLocalMaximaPerScale));
         }
@@ -666,10 +667,20 @@ StandaloneCandidateLedgerResult analyzeVolume(
     // texture peaks on MDA volumes.  Reserve a fair share for every requested
     // scale before filling remaining slots by score, so weak large or
     // elongated bodies are not erased from the diagnostic ledger by fine
-    // texture.  This changes only observer coverage, never detector output.
+    // texture. The base detector is unchanged, but downstream G2 models
+    // consume this ledger, so truncation can remove their candidate support.
     std::vector<const PeakCluster *> selectedClusters;
     const int candidateLimit = std::max(0, config.maxLedgerCandidates);
-    if (candidateLimit > 0)
+    if (config.uncappedFinal)
+    {
+        // Preserve every image-qualified cluster, with no count quota.
+        selectedClusters.reserve(clusters.size());
+        for (const PeakCluster &cluster : clusters)
+        {
+            selectedClusters.push_back(&cluster);
+        }
+    }
+    else if (candidateLimit > 0)
     {
         const int scaleCount = std::max(1, static_cast<int>(config.sigmaXY.size()));
         const int perScaleQuota = std::max(1, candidateLimit / scaleCount);

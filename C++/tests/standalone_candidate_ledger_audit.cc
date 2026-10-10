@@ -6,6 +6,7 @@
 #include <opencv2/imgcodecs.hpp>
 #include <opencv2/core/utils/logger.hpp>
 #include <sstream>
+#include <stdexcept>
 #include <string>
 
 namespace
@@ -68,9 +69,43 @@ std::vector<StandaloneCandidateLedgerExistingCell> loadCells(
 int main(int argc, char **argv)
 {
     cv::utils::logging::setLogLevel(cv::utils::logging::LOG_LEVEL_ERROR);
-    if (argc != 6 && argc != 7)
+    if (argc < 6 || argc > 8)
     {
-        std::cerr << "usage: ledger_audit input.tif existing.csv z_scale output.csv tag [max_candidates]\n";
+        std::cerr << "usage: ledger_audit input.tif existing.csv z_scale output.csv tag "
+                     "[max_candidates | per_scale_limit final_limit]\n"
+                     "Each limit accepts a positive integer or 'all'. "
+                     "One limit applies to both stages.\n";
+        return 2;
+    }
+    StandaloneCandidateLedgerConfig config;
+    config.enabled = true;
+    config.writeCsv = true;
+    auto setLimit = [](const std::string &value, int &limit, bool &uncapped) {
+        if (value == "all")
+        {
+            uncapped = true;
+            return;
+        }
+        std::size_t consumed = 0;
+        const int parsed = std::stoi(value, &consumed);
+        if (consumed != value.size() || parsed <= 0)
+        {
+            throw std::invalid_argument("limit must be a positive integer or 'all'");
+        }
+        limit = parsed;
+    };
+    try
+    {
+        if (argc >= 7)
+        {
+            setLimit(argv[6], config.maxLocalMaximaPerScale, config.uncappedPerScale);
+            setLimit(argv[argc == 8 ? 7 : 6], config.maxLedgerCandidates,
+                     config.uncappedFinal);
+        }
+    }
+    catch (const std::exception &error)
+    {
+        std::cerr << "invalid candidate limit: " << error.what() << '\n';
         return 2;
     }
     std::vector<cv::Mat> slices;
@@ -78,14 +113,6 @@ int main(int argc, char **argv)
     {
         std::cerr << "could not read TIFF\n";
         return 2;
-    }
-    StandaloneCandidateLedgerConfig config;
-    config.enabled = true;
-    config.writeCsv = true;
-    if (argc == 7)
-    {
-        config.maxLedgerCandidates = std::max(1, std::stoi(argv[6]));
-        config.maxLocalMaximaPerScale = config.maxLedgerCandidates;
     }
     const auto cells = loadCells(argv[2]);
     const auto result = StandaloneCandidateLedger::analyzeVolume(

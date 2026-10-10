@@ -39,6 +39,11 @@ struct StandaloneCandidateLedgerConfig
     int minPersistentScales = 2;
     double existingCenterDistance = 5.0;
     double crossScaleDistanceFactor = 0.8;
+    // Opt in explicitly: zero numeric limits keep their legacy meaning and
+    // are not used as a sentinel. These flags bypass only count truncation;
+    // image evidence gates, spatial suppression, and clustering still apply.
+    bool uncappedPerScale = false;
+    bool uncappedFinal = false;
     int maxLocalMaximaPerScale = 2048;
     int maxLedgerCandidates = 2048;
 };
