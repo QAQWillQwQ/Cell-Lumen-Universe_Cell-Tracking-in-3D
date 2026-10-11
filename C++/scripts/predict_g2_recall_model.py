@@ -104,7 +104,20 @@ def main():
         assert checkpoint['feature_names'] == manifest['feature_names']
     dimensions = (len(frames[0]['node_feature_names']), len(frames[0]['frame_features']), len(frames[0]['edge_feature_names']))
     assert dimensions == (27, 19, 156)
-    model = SelectionModel(*dimensions)
+    variant = checkpoint.get('model_variant', 'g2')
+    if variant == 'proposal_context_ablation_v1':
+        variant_path = Path(__file__).with_name('g2_proposal_context_ablation.py')
+        variant_sha = sha(variant_path)
+        if variant_sha != checkpoint.get('variant_source_sha256'):
+            raise ValueError('Research model variant source differs from trained checkpoint')
+        from g2_proposal_context_ablation import ProposalContextAblation, validate_variant_metadata
+        validate_variant_metadata(checkpoint.get('variant_metadata'))
+        model = ProposalContextAblation(*dimensions)
+        source_hashes[variant_path.name] = variant_sha
+    elif variant == 'g2':
+        model = SelectionModel(*dimensions)
+    else:
+        raise ValueError('Unsupported research model variant')
     model.load_state_dict(checkpoint['state_dict'])
     model.eval()
     args.output.mkdir(parents=True, exist_ok=False)
@@ -151,6 +164,8 @@ def main():
                    source_hashes=source_hashes, gt_reads=0, denied_reads=denied,
                    declared_data_reads=sorted(reads), seconds=time.time()-start,
                    scope='Frozen raw feature graph replay. Domain gate and shape fit are not exercised.')
+    if variant != 'g2':
+        receipt['model_variant'] = variant
     (args.output/'prediction_index.json').write_text(json.dumps(receipt, indent=2)+'\n')
     assert not denied
 

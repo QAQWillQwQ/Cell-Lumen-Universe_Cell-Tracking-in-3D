@@ -1,7 +1,9 @@
 """Isolated G2 training with instance balanced supervision and optional set coverage.
 
-The frozen SelectionModel and signed-union decoder are unchanged. No production
-files are written. Transfer mode starts from random weights; published G2 already
+The default uses frozen SelectionModel and signed-union decoder. A separate
+proposal-context ablation removes graph-wide proposal context from scoring;
+the decoder stays fixed. No production files are written. Transfer starts from
+random weights; published G2 already
 saw Pos2 and Pos8, so loading it would invalidate those held-out positions.
 
 Inputs: original raw-only image manifest and separate supervision manifest. Only
@@ -349,6 +351,18 @@ def run(args):
                     runtime / "cell_lumen_selection_v2/decode.py"] + [
                         runtime / "cell_lumen_neural_stage" / name for name in
                         ("candidate_features.py", "build_inputs.py", "profile_features.py")]
+    variant = getattr(args, "model_variant", "g2")
+    model_class = SelectionModel
+    variant_source = None
+    variant_details = None
+    if variant == "proposal_context_ablation_v1":
+        from g2_proposal_context_ablation import ProposalContextAblation, variant_metadata
+        model_class = ProposalContextAblation
+        variant_details = variant_metadata()
+        variant_source = Path(__file__).with_name("g2_proposal_context_ablation.py")
+        source_paths.append(variant_source)
+    elif variant != "g2":
+        raise ValueError("Unknown research model variant")
     sources = {str(path): sha(path) for path in source_paths}
     protocol = dict(schema="g2_recall_training_v1", scope=args.scope,
         training_scope=args.training_scope, objective=args.objective,
@@ -374,6 +388,14 @@ def run(args):
             "Global image context is retained; this experiment does not remove crop dependence.",
             "New20 frames are previously reviewed targeted diagnostics, not a blind holdout.",
             "old_only uses old frame keys with current resolved annotations and corrected raw binding; not exact original-label replay."])
+    if variant_source is not None:
+        protocol.update(model_variant=variant, variant_metadata=variant_details,
+            variant_source_sha256=sha(variant_source),
+            context_ablation="Independent node/pair scores; normalized proposal-context fields masked; no message passing or global node pooling.")
+        protocol["limitations"] = [v for v in protocol["limitations"]
+                                  if not v.startswith("Global image context is retained;")]
+        protocol["limitations"].append("Shared-feature score invariance only; rebuilt features, baseline detector context and graph grouping can still depend on the proposal pool.")
+        protocol["frozen_unused_heads"] += ["messages", "updates"]
     args.out.mkdir(parents=True, exist_ok=True)
     lock_path = args.out / "training.lock"
     import fcntl
@@ -412,9 +434,12 @@ def run(args):
     snapshot.mkdir(exist_ok=True)
     for path in source_paths:
         shutil.copyfile(path, snapshot / path.name)
-    model = SelectionModel(**ARCHITECTURE)
+    model = model_class(**ARCHITECTURE)
     for name, parameter in model.named_parameters():
-        parameter.requires_grad_(not name.startswith(("foreground.", "residual.", "quality.")))
+        unused = ("foreground.", "residual.", "quality.")
+        if variant_source is not None:
+            unused += ("messages.", "updates.")
+        parameter.requires_grad_(not name.startswith(unused))
     optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=.001,
                                   weight_decay=.0001)
     completed, history, compute_seconds = 0, [], 0.
@@ -455,6 +480,9 @@ def run(args):
             protocol_sha256=sha(args.out / "protocol.json"), production_eligible=False,
             epoch=epoch, optimizer_state_dict=optimizer.state_dict(), torch_rng_state=torch.get_rng_state(),
             history=history, compute_seconds=compute_seconds)
+        if variant_source is not None:
+            checkpoint.update(model_variant=variant, variant_metadata=variant_details,
+                              variant_source_sha256=protocol["variant_source_sha256"])
         temporary = args.out / "latest.pt.tmp"
         torch.save(checkpoint, temporary)
         temporary.replace(args.out / "latest.pt")
@@ -490,6 +518,8 @@ def main():
     parser.add_argument("--training-scope", choices=("old_only", "current"), default="current",
                         help="old_only excludes all newly added frame keys from loss and normalizer")
     parser.add_argument("--objective", choices=("bce", "coverage"), default="coverage")
+    parser.add_argument("--model-variant", choices=("g2", "proposal_context_ablation_v1"),
+                        default="g2", help="Isolated architecture control; stable runtime is never edited")
     parser.add_argument("--epochs", type=int, default=100)
     parser.add_argument("--seed", type=int, default=20261007)
     parser.add_argument("--run-kind", choices=("primary", "benchmark"), default="primary")
