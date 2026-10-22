@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "selected_runtime": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_region_runtime.py",
+  "command_validated": {
+    "valid": true,
+    "schema": "celluniverse_hayes_demo_v1",
+    "resources": {
+      "runtime": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_region_runtime.py",
+      "binary": "/Users/wangyiding/CellUniverse/C++/runtime/cell_lumen_g2_expanded108_s300r300/native/celluniverse",
+      "source_config": "/Users/wangyiding/CellUniverse/C++/config/Yaml_Cell_Illuminate/Cell_illuminate_G2GeometrySelectionRelation_20261004.1522.yaml",
+      "helper:__init__.py": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/__init__.py",
+      "helper:regions.py": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/regions.py",
+      "helper:proposals.py": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/proposals.py",
+      "helper:assignment.py": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/assignment.py"
+    }
+  },
+  "scope": "Studio source command resolver with renamed external YAML, not installed app or GUI inference"
+}

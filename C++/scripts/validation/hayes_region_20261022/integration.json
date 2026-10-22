@@ -1,0 +1,242 @@
+{
+  "status": "passed",
+  "run_path": "/Volumes/T9/🦠Cell Universe/🟣Output/hayes_source_integration_20261022/pos1_f1_15_fresh",
+  "run_seal": {
+    "schema": "celluniverse_hayes_demo_v1",
+    "gt_reads": 0,
+    "manifest_sha256": "09647ef012be97fac961c2ac541b328f73c5cffde06abe4964250eae57a958be",
+    "events_sha256": "818f6fefeb4f04dbd450e9fe0bd8c98c99105f96b5f82851db871cdd52b16c55",
+    "lineage_sha256": "2faee914eb34c46c7b815d3722518266074133db07e4ec528c7bcea47ec7959a",
+    "created_unix": 1792701895.827822
+  },
+  "fresh_native_frames": 15,
+  "native_cache_used": false,
+  "runtime_sha256": "ec9b3a5057a036a0310c373f0c90ab47e1511bd25ccc45274e18d2644ea040d1",
+  "runtime_resources": {
+    "runtime": {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_region_runtime.py",
+      "sha256": "ec9b3a5057a036a0310c373f0c90ab47e1511bd25ccc45274e18d2644ea040d1"
+    },
+    "binary": {
+      "path": "/Users/wangyiding/CellUniverse/C++/runtime/cell_lumen_g2_expanded108_s300r300/native/celluniverse",
+      "sha256": "82d8c28684b0331fdfc4e12bb092e4b92d957348b1093f3cc23341b7b27f241c"
+    },
+    "source_config": {
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Yaml_Cell_Illuminate/Cell_illuminate_G2GeometrySelectionRelation_20261004.1522.yaml",
+      "sha256": "7f99b2b9ed19bb5c9f013bfef84a8849e67af3d75fa5cf988183fea86be1e1e7"
+    },
+    "helper:__init__.py": {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/__init__.py",
+      "sha256": "54d9ff0b310890721f0548eee4bdb74851a348868f5df05066fa69ce552505d3"
+    },
+    "helper:regions.py": {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/regions.py",
+      "sha256": "27702000af3ac72c20005eb66ba89312ac82e27f63ecd31e7aa191812e1184e1"
+    },
+    "helper:proposals.py": {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/proposals.py",
+      "sha256": "1120b77971aa3f36f5454357d487debafbc0a1884fa3b60c4fc95d00b5592c50"
+    },
+    "helper:assignment.py": {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/assignment.py",
+      "sha256": "5c1c84ba852e94bf4dd16eafedd8ecf328280ad356c70f36aac2529d3c5b1aa5"
+    }
+  },
+  "ml_enabled": false,
+  "gt_reads_during_inference": 0,
+  "trace_scope": "decisions",
+  "executed_event_counts": {
+    "initialization": 9,
+    "nearest_parent_supplement": 162,
+    "candidate_search": 162,
+    "volume_pair_proposals": 162,
+    "volume_single_region_proposals": 162,
+    "hypothesis": 38201,
+    "perturb": 671220,
+    "decision": 13086
+  },
+  "elapsed_seconds": 455.1988322734833,
+  "regression": {
+    "schema": "hayes_regression_comparison_v1",
+    "passed": true,
+    "status": "equivalent",
+    "absolute_tolerance": 1e-09,
+    "relative_tolerance": 0.0,
+    "comparison_scope": "Committed identities, parents, events, source candidate IDs, cell hypothesis IDs, centers, full shape matrices, graph edges and chosen hypotheses; same sealed image hashes and native detection captures required.",
+    "ignored": "Object ordering, solver diagnostics including timings, trace contents between runs, runtime and config provenance differences. Each run's trace and manifest must independently match its seal.",
+    "integrity_scope": "Manifest, lineage, trace and native detection captures checked. External raw TIFFs, native CSV/log files and installed code are not rehashed. Seals are integrity records, not authenticated signatures or proof of GT isolation.",
+    "biological_accuracy_claim": false,
+    "gt_read": false,
+    "reference_path": "/Users/wangyiding/CellUniverse/C++/tmp/goal_revalidation_20261022/hayes_spatial_nearest_sphere_v1",
+    "new_path": "/Volumes/T9/🦠Cell Universe/🟣Output/hayes_source_integration_20261022/pos1_f1_15_fresh",
+    "reference": {
+      "path": "/Users/wangyiding/CellUniverse/C++/tmp/goal_revalidation_20261022/hayes_spatial_nearest_sphere_v1",
+      "seal_sha256": "ce498b02e9537e241cafc095d56e5bb736c23ba2d72f21dc21ee49988f06d0c5",
+      "manifest_sha256": "134638b9e7e8d51aa771d3556e652d7244b9db0da2f462f996ea2ff93e7ec722",
+      "lineage_sha256": "52ed8f34165a63793da8f446377161ac8e5e7ec8c0e00a5aa64bbd77ad53553f",
+      "events_sha256": "bf9a8a94fda1f4b53a92f3694212f1721c99135031432d885741a9c8f18c0622",
+      "event_count": 51944,
+      "detection_captures_verified": 15,
+      "schema": "celluniverse_hayes_demo_v1",
+      "frames": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cells": 177,
+      "edges": 168,
+      "decision_frames": 14
+    },
+    "new": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/hayes_source_integration_20261022/pos1_f1_15_fresh",
+      "seal_sha256": "354b39e3a92396fbea1bfea27bdb27c504a51b9831fdda07c2b11e898b3af553",
+      "manifest_sha256": "09647ef012be97fac961c2ac541b328f73c5cffde06abe4964250eae57a958be",
+      "lineage_sha256": "2faee914eb34c46c7b815d3722518266074133db07e4ec528c7bcea47ec7959a",
+      "events_sha256": "818f6fefeb4f04dbd450e9fe0bd8c98c99105f96b5f82851db871cdd52b16c55",
+      "event_count": 51944,
+      "detection_captures_verified": 15,
+      "schema": "celluniverse_hayes_demo_v1",
+      "frames": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cells": 177,
+      "edges": 168,
+      "decision_frames": 14
+    },
+    "compared_cells": 177,
+    "maximum_absolute_difference": {
+      "center_xyz": 0.0,
+      "shape_matrix": 0.0
+    },
+    "difference_count": 0,
+    "differences": [],
+    "comparison_code_sha256": "2bfed4029d67643c26ee20462332db3ec7ab47f2a78adf5d2db2d4614a87b511"
+  },
+  "tests": {
+    "runtime_helpers_and_entry": 24,
+    "evaluation_and_comparison": 26,
+    "passed": true
+  },
+  "preset": {
+    "path": "config/Yaml_Cell_Illuminate/Cell_illuminate_RegionSpatialLineage_20261022.1319.yaml",
+    "tested_sha256": "6be6a56fae5169a146ffce9058f52913b96cf744f808cfda067d618f4f609859",
+    "published_sha256": "236ea1076a9e66fea5b7aa6d1af8d66d4b211027ceb7921074fa076bcf3fa32e",
+    "only_status_metadata_changed": true
+  },
+  "results": {
+    "gt_ellipsoid": {
+      "centers": {
+        "known_gt": 172,
+        "unknown_gt_excluded": 5,
+        "predictions": 177,
+        "matched": 172,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 0.8770989680129548
+      },
+      "edges": {
+        "tp": 143,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "divisions": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      "unscorable_edges": 18,
+      "unknown_edges": 7
+    },
+    "fixed18": {
+      "centers": {
+        "known_gt": 172,
+        "unknown_gt_excluded": 5,
+        "predictions": 177,
+        "matched": 172,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 0.8770989680129548
+      },
+      "edges": {
+        "tp": 143,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "divisions": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      "unscorable_edges": 18,
+      "unknown_edges": 7
+    },
+    "neighbor": {
+      "centers": {
+        "known_gt": 172,
+        "unknown_gt_excluded": 5,
+        "predictions": 177,
+        "matched": 172,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 0.8770989680129548
+      },
+      "edges": {
+        "tp": 143,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "divisions": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      "unscorable_edges": 18,
+      "unknown_edges": 7
+    }
+  },
+  "limitations": [
+    "Development sequence, not held-out generalization.",
+    "Center and lineage matching are not complete 3D shape validation.",
+    "Installed Studio app unchanged; source command resolver tested.",
+    "Historical extension has two extra detections at frame19; not fixed in this integration.",
+    "Compact decisions trace executes every trial but does not save every perturbation."
+  ]
+}
