@@ -1,0 +1,959 @@
+{
+  "schema": "celluniverse.valley_interface.audit.v1",
+  "status": "diagnostic_not_release",
+  "scope": "GT center containment labels geometry only: two distinct known GT bodies versus both centers inside one known GT body. No claim of correct mother or division time. Ambiguous and unmatched proposals excluded from rank statistics, retained in full rows. Same Pos1 development sample, not independent validation. No threshold selected.",
+  "summary": {
+    "0.125": {
+      "label_counts": {
+        "one_gt_body": 17,
+        "two_gt_bodies": 24,
+        "ambiguous_or_unmatched": 16
+      },
+      "features": {
+        "normalized_widest_path_drop": {
+          "one_count": 17,
+          "two_count": 24,
+          "auc_two_higher": 0.9546568627450981,
+          "one_quantiles": [
+            0.0,
+            0.011953737566083453,
+            0.11610342332031859
+          ],
+          "two_quantiles": [
+            0.0,
+            0.8376585897450378,
+            0.9444209717563458
+          ],
+          "true_pairs_same_basin": 1
+        },
+        "normalized_mean_drop": {
+          "one_count": 17,
+          "two_count": 24,
+          "auc_two_higher": 0.9056372549019608,
+          "one_quantiles": [
+            0.0,
+            0.7566841483206339,
+            0.9308136675080606
+          ],
+          "two_quantiles": [
+            0.0,
+            0.9608868740235675,
+            0.9892704113729012
+          ],
+          "true_pairs_same_basin": 1
+        }
+      }
+    },
+    "0.25": {
+      "label_counts": {
+        "one_gt_body": 17,
+        "two_gt_bodies": 24,
+        "ambiguous_or_unmatched": 16
+      },
+      "features": {
+        "normalized_widest_path_drop": {
+          "one_count": 17,
+          "two_count": 24,
+          "auc_two_higher": 0.9693627450980392,
+          "one_quantiles": [
+            0.0,
+            0.0,
+            0.044623022500417255
+          ],
+          "two_quantiles": [
+            0.0,
+            0.749854473158929,
+            0.9329375629728975
+          ],
+          "true_pairs_same_basin": 1
+        },
+        "normalized_mean_drop": {
+          "one_count": 17,
+          "two_count": 24,
+          "auc_two_higher": 0.9718137254901961,
+          "one_quantiles": [
+            0.0,
+            0.0,
+            0.800482586571296
+          ],
+          "two_quantiles": [
+            0.0,
+            0.9323748245076244,
+            0.9733551597979472
+          ],
+          "true_pairs_same_basin": 1
+        }
+      }
+    },
+    "0.5": {
+      "label_counts": {
+        "one_gt_body": 17,
+        "two_gt_bodies": 24,
+        "ambiguous_or_unmatched": 16
+      },
+      "features": {
+        "normalized_widest_path_drop": {
+          "one_count": 17,
+          "two_count": 24,
+          "auc_two_higher": 0.9166666666666666,
+          "one_quantiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "two_quantiles": [
+            0.0,
+            0.37830356448299224,
+            0.8250808828488534
+          ],
+          "true_pairs_same_basin": 4
+        },
+        "normalized_mean_drop": {
+          "one_count": 17,
+          "two_count": 24,
+          "auc_two_higher": 0.9166666666666666,
+          "one_quantiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "two_quantiles": [
+            0.0,
+            0.8554253526063282,
+            0.9430113633407158
+          ],
+          "true_pairs_same_basin": 4
+        }
+      }
+    }
+  },
+  "phantom": {
+    "status": "passed",
+    "scope": "Curved high-intensity connection outside center line and affine-intensity invariance. Does not test biological division accuracy.",
+    "center_line_gap": [
+      0.020000665836146986,
+      0.020000665836146986
+    ],
+    "reports": {
+      "separate": {
+        "relative_sigma": 0.125,
+        "sigma_physical": 1.8028119628842607,
+        "region_count": 2,
+        "seed_regions": [
+          1,
+          2
+        ],
+        "roi_voxels": 139425,
+        "same_basin": false,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.9999431896139209,
+        "cut": {
+          "integrated_capacity": 0.002753768116236961,
+          "physical_area": 2145.0,
+          "interface_mean_intensity": 0.020001283360944762,
+          "interface_quantiles": [
+            0.019999999552965164,
+            0.019999999552965164,
+            0.020002229139208794
+          ],
+          "normalized_mean_drop": 0.9999979614773622,
+          "adjacent_band_voxels": 4290,
+          "adjacent_band_physical_volume": 4290.0,
+          "band_intensity_quantiles": [
+            0.019999999552965164,
+            0.019999999552965164,
+            0.02000296674668789
+          ],
+          "touches_roi_boundary": true
+        }
+      },
+      "curved_bridge": {
+        "relative_sigma": 0.125,
+        "sigma_physical": 1.8028119628842607,
+        "region_count": 4,
+        "seed_regions": [
+          3,
+          4
+        ],
+        "roi_voxels": 139425,
+        "same_basin": false,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.022410504439299685,
+        "cut": {
+          "integrated_capacity": 50.897252695634954,
+          "physical_area": 2178.0,
+          "interface_mean_intensity": 0.043368802443523,
+          "interface_quantiles": [
+            0.019999999552965164,
+            0.0200013667345047,
+            0.06120050325989723
+          ],
+          "normalized_mean_drop": 0.9654516366353687,
+          "adjacent_band_voxels": 4290,
+          "adjacent_band_physical_volume": 4290.0,
+          "band_intensity_quantiles": [
+            0.019999999552965164,
+            0.020001702941954136,
+            0.06120225787162781
+          ],
+          "touches_roi_boundary": true
+        }
+      },
+      "affine_intensity": {
+        "relative_sigma": 0.125,
+        "sigma_physical": 1.8028119628842607,
+        "region_count": 4,
+        "seed_regions": [
+          3,
+          4
+        ],
+        "roi_voxels": 139425,
+        "same_basin": false,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.02241070693044858,
+        "cut": {
+          "integrated_capacity": 356.28026580810484,
+          "physical_area": 2178.0,
+          "interface_mean_intensity": 13.303581732582673,
+          "interface_quantiles": [
+            13.140000343322754,
+            13.140009880065918,
+            13.428403854370117
+          ],
+          "normalized_mean_drop": 0.9654516837588724,
+          "adjacent_band_voxels": 4290,
+          "adjacent_band_physical_volume": 4290.0,
+          "band_intensity_quantiles": [
+            13.140000343322754,
+            13.14001178741455,
+            13.42841625213623
+          ],
+          "touches_roi_boundary": true
+        }
+      }
+    },
+    "source_sha256": "018897ae7805bee0e525fc672d8effd7e8f4188ac780da8f8888f6ea819b6ded",
+    "test_sha256": "e0127f121eccf824170c717c8fa486a7a54016e5660febc461101a6a2be8f4f4"
+  },
+  "caveats": [
+    "57 overlapping proposals are not independent events. No independent dataset validation.",
+    "Minimum cut is over watershed regions, not unrestricted voxel cuts.",
+    "Voxel band width is sampling resolution, not biological thickness.",
+    "GT labels verify geometry only, not parenthood or division time.",
+    "f33 true pair has one basin at all three scales. No hard valley prerequisite.",
+    "No neural training, stable YAML or Studio change."
+  ],
+  "exceptions": [
+    {
+      "key": "anchor_f0027_0",
+      "frame": 27,
+      "kind": "anchored_trial",
+      "label": "ambiguous_or_unmatched",
+      "gt_containment": [
+        [],
+        [
+          "SPIMA_t001_cell_002_10"
+        ]
+      ],
+      "relative_sigma": 0.25,
+      "evidence": {
+        "relative_sigma": 0.25,
+        "sigma_physical": 3.2712450452677535,
+        "region_count": 8,
+        "seed_regions": [
+          5,
+          5
+        ],
+        "roi_voxels": 55296,
+        "same_basin": true,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.0,
+        "cut": null
+      }
+    },
+    {
+      "key": "anchor_f0027_1",
+      "frame": 27,
+      "kind": "anchored_trial",
+      "label": "ambiguous_or_unmatched",
+      "gt_containment": [
+        [],
+        [
+          "SPIMA_t001_cell_004_11"
+        ]
+      ],
+      "relative_sigma": 0.25,
+      "evidence": {
+        "relative_sigma": 0.25,
+        "sigma_physical": 3.1477965582892953,
+        "region_count": 12,
+        "seed_regions": [
+          8,
+          8
+        ],
+        "roi_voxels": 69680,
+        "same_basin": true,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.0,
+        "cut": null
+      }
+    },
+    {
+      "key": "anchor_f0027_2",
+      "frame": 27,
+      "kind": "anchored_trial",
+      "label": "ambiguous_or_unmatched",
+      "gt_containment": [
+        [],
+        [
+          "SPIMA_t011_cell_007_10"
+        ]
+      ],
+      "relative_sigma": 0.25,
+      "evidence": {
+        "relative_sigma": 0.25,
+        "sigma_physical": 3.071011574950896,
+        "region_count": 10,
+        "seed_regions": [
+          9,
+          9
+        ],
+        "roi_voxels": 46848,
+        "same_basin": true,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.0,
+        "cut": null
+      }
+    },
+    {
+      "key": "anchor_f0027_3",
+      "frame": 27,
+      "kind": "anchored_trial",
+      "label": "ambiguous_or_unmatched",
+      "gt_containment": [
+        [],
+        [
+          "SPIMA_t011_cell_007_11"
+        ]
+      ],
+      "relative_sigma": 0.25,
+      "evidence": {
+        "relative_sigma": 0.25,
+        "sigma_physical": 3.1384497560847193,
+        "region_count": 19,
+        "seed_regions": [
+          16,
+          16
+        ],
+        "roi_voxels": 44486,
+        "same_basin": true,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.0,
+        "cut": null
+      }
+    },
+    {
+      "key": "anchor_f0027_4",
+      "frame": 27,
+      "kind": "anchored_trial",
+      "label": "two_gt_bodies",
+      "gt_containment": [
+        [
+          "SPIMA_t011_cell_006_100"
+        ],
+        [
+          "SPIMA_t011_cell_006_101"
+        ]
+      ],
+      "relative_sigma": 0.25,
+      "evidence": {
+        "relative_sigma": 0.25,
+        "sigma_physical": 3.380858421433031,
+        "region_count": 8,
+        "seed_regions": [
+          4,
+          5
+        ],
+        "roi_voxels": 46905,
+        "same_basin": false,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.026286459448427318,
+        "cut": {
+          "integrated_capacity": 170130.94165029522,
+          "physical_area": 6301.0,
+          "interface_mean_intensity": 49.76521830240179,
+          "interface_quantiles": [
+            20.907402515411377,
+            38.02267074584961,
+            105.14088077545169
+          ],
+          "normalized_mean_drop": 0.8387498036804711,
+          "adjacent_band_voxels": 2075,
+          "adjacent_band_physical_volume": 8300.0,
+          "band_intensity_quantiles": [
+            22.246741104125977,
+            39.63637161254883,
+            107.49087219238298
+          ],
+          "touches_roi_boundary": true
+        }
+      }
+    },
+    {
+      "key": "anchor_f0027_5",
+      "frame": 27,
+      "kind": "anchored_trial",
+      "label": "ambiguous_or_unmatched",
+      "gt_containment": [
+        [],
+        [
+          "SPIMA_t001_cell_007_10"
+        ]
+      ],
+      "relative_sigma": 0.25,
+      "evidence": {
+        "relative_sigma": 0.25,
+        "sigma_physical": 3.12541568037478,
+        "region_count": 23,
+        "seed_regions": [
+          11,
+          11
+        ],
+        "roi_voxels": 56232,
+        "same_basin": true,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.0,
+        "cut": null
+      }
+    },
+    {
+      "key": "anchor_f0030_0",
+      "frame": 30,
+      "kind": "anchored_trial",
+      "label": "ambiguous_or_unmatched",
+      "gt_containment": [
+        [],
+        [
+          "auto_f30_cell4_1"
+        ]
+      ],
+      "relative_sigma": 0.25,
+      "evidence": {
+        "relative_sigma": 0.25,
+        "sigma_physical": 2.501300822588794,
+        "region_count": 15,
+        "seed_regions": [
+          6,
+          6
+        ],
+        "roi_voxels": 42480,
+        "same_basin": true,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.0,
+        "cut": null
+      }
+    },
+    {
+      "key": "anchor_f0031_0",
+      "frame": 31,
+      "kind": "anchored_trial",
+      "label": "one_gt_body",
+      "gt_containment": [
+        [
+          "auto_f30_cell4_1"
+        ],
+        [
+          "auto_f30_cell4_1"
+        ]
+      ],
+      "relative_sigma": 0.25,
+      "evidence": {
+        "relative_sigma": 0.25,
+        "sigma_physical": 1.9139273103393417,
+        "region_count": 55,
+        "seed_regions": [
+          28,
+          28
+        ],
+        "roi_voxels": 34425,
+        "same_basin": true,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.0,
+        "cut": null
+      }
+    },
+    {
+      "key": "anchor_f0032_0",
+      "frame": 32,
+      "kind": "anchored_trial",
+      "label": "one_gt_body",
+      "gt_containment": [
+        [
+          "auto_f30_cell4_1"
+        ],
+        [
+          "auto_f30_cell4_1"
+        ]
+      ],
+      "relative_sigma": 0.25,
+      "evidence": {
+        "relative_sigma": 0.25,
+        "sigma_physical": 3.2724229332280568,
+        "region_count": 11,
+        "seed_regions": [
+          4,
+          4
+        ],
+        "roi_voxels": 42432,
+        "same_basin": true,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.0,
+        "cut": null
+      }
+    },
+    {
+      "key": "anchor_f0033_0",
+      "frame": 33,
+      "kind": "anchored_trial",
+      "label": "two_gt_bodies",
+      "gt_containment": [
+        [
+          "M001"
+        ],
+        [
+          "selected_candidate_1342"
+        ]
+      ],
+      "relative_sigma": 0.125,
+      "evidence": {
+        "relative_sigma": 0.125,
+        "sigma_physical": 1.5955660526070694,
+        "region_count": 133,
+        "seed_regions": [
+          66,
+          66
+        ],
+        "roi_voxels": 41895,
+        "same_basin": true,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.0,
+        "cut": null
+      }
+    },
+    {
+      "key": "anchor_f0033_0",
+      "frame": 33,
+      "kind": "anchored_trial",
+      "label": "two_gt_bodies",
+      "gt_containment": [
+        [
+          "M001"
+        ],
+        [
+          "selected_candidate_1342"
+        ]
+      ],
+      "relative_sigma": 0.25,
+      "evidence": {
+        "relative_sigma": 0.25,
+        "sigma_physical": 3.191132105214139,
+        "region_count": 11,
+        "seed_regions": [
+          4,
+          4
+        ],
+        "roi_voxels": 41895,
+        "same_basin": true,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.0,
+        "cut": null
+      }
+    },
+    {
+      "key": "anchor_f0033_0",
+      "frame": 33,
+      "kind": "anchored_trial",
+      "label": "two_gt_bodies",
+      "gt_containment": [
+        [
+          "M001"
+        ],
+        [
+          "selected_candidate_1342"
+        ]
+      ],
+      "relative_sigma": 0.5,
+      "evidence": {
+        "relative_sigma": 0.5,
+        "sigma_physical": 6.382264210428278,
+        "region_count": 5,
+        "seed_regions": [
+          3,
+          3
+        ],
+        "roi_voxels": 41895,
+        "same_basin": true,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.0,
+        "cut": null
+      }
+    },
+    {
+      "key": "anchor_f0034_0",
+      "frame": 34,
+      "kind": "anchored_trial",
+      "label": "two_gt_bodies",
+      "gt_containment": [
+        [
+          "selected_candidate_1390"
+        ],
+        [
+          "selected_candidate_1391"
+        ]
+      ],
+      "relative_sigma": 0.25,
+      "evidence": {
+        "relative_sigma": 0.25,
+        "sigma_physical": 3.686708465948082,
+        "region_count": 8,
+        "seed_regions": [
+          3,
+          4
+        ],
+        "roi_voxels": 60750,
+        "same_basin": false,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.010748047176058054,
+        "cut": {
+          "integrated_capacity": 208112.6526069641,
+          "physical_area": 5778.0,
+          "interface_mean_intensity": 54.88499553247322,
+          "interface_quantiles": [
+            29.497307968139648,
+            45.96673583984375,
+            93.56354484558105
+          ],
+          "normalized_mean_drop": 0.6684559091381932,
+          "adjacent_band_voxels": 1911,
+          "adjacent_band_physical_volume": 7644.0,
+          "band_intensity_quantiles": [
+            30.388103485107422,
+            46.85712814331055,
+            97.84850311279297
+          ],
+          "touches_roi_boundary": true
+        }
+      }
+    },
+    {
+      "key": "baseline_f0027_cell_00014",
+      "frame": 27,
+      "kind": "first_pass_division",
+      "label": "two_gt_bodies",
+      "gt_containment": [
+        [
+          "SPIMA_t001_cell_004_101"
+        ],
+        [
+          "SPIMA_t001_cell_004_100"
+        ]
+      ],
+      "relative_sigma": 0.25,
+      "evidence": {
+        "relative_sigma": 0.25,
+        "sigma_physical": 3.400280137477115,
+        "region_count": 6,
+        "seed_regions": [
+          2,
+          5
+        ],
+        "roi_voxels": 64584,
+        "same_basin": false,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.5610904765301497,
+        "cut": {
+          "integrated_capacity": 147289.4576654434,
+          "physical_area": 9442.0,
+          "interface_mean_intensity": 34.74864949060936,
+          "interface_quantiles": [
+            15.001499223709107,
+            35.49629402160645,
+            52.3286247253418
+          ],
+          "normalized_mean_drop": 0.8666233729555025,
+          "adjacent_band_voxels": 3830,
+          "adjacent_band_physical_volume": 15320.0,
+          "band_intensity_quantiles": [
+            17.465605926513675,
+            39.17749786376953,
+            53.433719635009766
+          ],
+          "touches_roi_boundary": true
+        }
+      }
+    },
+    {
+      "key": "baseline_f0027_cell_00018",
+      "frame": 27,
+      "kind": "first_pass_division",
+      "label": "two_gt_bodies",
+      "gt_containment": [
+        [
+          "SPIMA_t011_cell_006_110"
+        ],
+        [
+          "SPIMA_t011_cell_006_111"
+        ]
+      ],
+      "relative_sigma": 0.25,
+      "evidence": {
+        "relative_sigma": 0.25,
+        "sigma_physical": 3.3350321789527433,
+        "region_count": 15,
+        "seed_regions": [
+          6,
+          1
+        ],
+        "roi_voxels": 72562,
+        "same_basin": false,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.8157265194617729,
+        "cut": {
+          "integrated_capacity": 47757.2975873947,
+          "physical_area": 6673.0,
+          "interface_mean_intensity": 34.422160329122725,
+          "interface_quantiles": [
+            26.907299041748047,
+            34.507099628448486,
+            42.953422451019286
+          ],
+          "normalized_mean_drop": 0.9439904124988819,
+          "adjacent_band_voxels": 2845,
+          "adjacent_band_physical_volume": 11380.0,
+          "band_intensity_quantiles": [
+            27.725529479980473,
+            33.84113311767578,
+            42.89337387084961
+          ],
+          "touches_roi_boundary": true
+        }
+      }
+    },
+    {
+      "key": "baseline_f0027_cell_00019",
+      "frame": 27,
+      "kind": "first_pass_division",
+      "label": "two_gt_bodies",
+      "gt_containment": [
+        [
+          "SPIMA_t011_cell_006_100"
+        ],
+        [
+          "SPIMA_t011_cell_006_101"
+        ]
+      ],
+      "relative_sigma": 0.25,
+      "evidence": {
+        "relative_sigma": 0.25,
+        "sigma_physical": 3.473875467382143,
+        "region_count": 5,
+        "seed_regions": [
+          3,
+          4
+        ],
+        "roi_voxels": 53040,
+        "same_basin": false,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.020349754465912848,
+        "cut": {
+          "integrated_capacity": 187341.36424560545,
+          "physical_area": 7218.0,
+          "interface_mean_intensity": 47.12602181274761,
+          "interface_quantiles": [
+            16.455538177490237,
+            37.356682777404785,
+            98.27630310058596
+          ],
+          "normalized_mean_drop": 0.8449526180502979,
+          "adjacent_band_voxels": 2363,
+          "adjacent_band_physical_volume": 9452.0,
+          "band_intensity_quantiles": [
+            19.140367126464845,
+            39.742916107177734,
+            100.25992889404304
+          ],
+          "touches_roi_boundary": true
+        }
+      }
+    },
+    {
+      "key": "baseline_f0027_cell_00020",
+      "frame": 27,
+      "kind": "first_pass_division",
+      "label": "two_gt_bodies",
+      "gt_containment": [
+        [
+          "SPIMA_t001_cell_007_111"
+        ],
+        [
+          "SPIMA_t001_cell_007_110"
+        ]
+      ],
+      "relative_sigma": 0.25,
+      "evidence": {
+        "relative_sigma": 0.25,
+        "sigma_physical": 3.1399463776411536,
+        "region_count": 27,
+        "seed_regions": [
+          2,
+          4
+        ],
+        "roi_voxels": 59475,
+        "same_basin": false,
+        "seed_regions_touch_roi_boundary": [
+          true,
+          true
+        ],
+        "normalized_widest_path_drop": 0.8106176579713107,
+        "cut": {
+          "integrated_capacity": 78304.26066265107,
+          "physical_area": 5773.0,
+          "interface_mean_intensity": 35.648405514328395,
+          "interface_quantiles": [
+            22.23962607383728,
+            35.63480854034424,
+            48.257306861877446
+          ],
+          "normalized_mean_drop": 0.9323694973277061,
+          "adjacent_band_voxels": 2247,
+          "adjacent_band_physical_volume": 8988.0,
+          "band_intensity_quantiles": [
+            22.83716735839844,
+            35.80718994140625,
+            49.75313415527345
+          ],
+          "touches_roi_boundary": true
+        }
+      }
+    }
+  ],
+  "storage": {
+    "saved_bytes": 106567512,
+    "receipt": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/completed_stage_archive_receipt.json",
+    "archives": [
+      {
+        "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/unified_native_survival_retime/completed_stage_snapshots.tar.gz",
+        "sha256": "e0d78fde144551793fb91d9e375756991008069bf6f174a80e59e07ed0d457b2",
+        "index": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/unified_native_survival_retime/stage_archive.json"
+      },
+      {
+        "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/unified_native_survival_anchored/completed_stage_snapshots.tar.gz",
+        "sha256": "960c80389d7cf6ce57048de4577229ea9a9dc5f43bfce2dd4e94b225566a1c6b",
+        "index": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/unified_native_survival_anchored/stage_archive.json"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/valley_interface_audit/seal.json",
+      "sha256": "87619928007e4baa98f7d137e1baefccd440fa62115dfc2d864a5931d9deaf67"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/valley_interface_audit/cases.json",
+      "sha256": "d3be6d72b0724dfb9435e0b2b4ec965dd55902ad4399d4deec3b87ed66a36dc9"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/valley_interface_audit/evaluation.json",
+      "sha256": "14e4963946000ab9431a735e7671210a7c74855d55af3c52fdee768c79fe7f9f"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/valley_interface_audit/phantom_checks.json",
+      "sha256": "28abe94c3202b8b0f33d55e371f5c4e75f5d2634d7be6fc61887c3f694fc5efd"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/valley_interface_audit/whole_volume_phantom.png",
+      "sha256": "7941ec963f19676fa38fd98f3b72ae7633938c042f2d1d2b918890607c3c9066"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/valley_interface_audit.py",
+      "sha256": "018897ae7805bee0e525fc672d8effd7e8f4188ac780da8f8888f6ea819b6ded"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/evaluate_valley_interface.py",
+      "sha256": "11a5249e1157f87aca5e52d84f8d53a49be58358084d91ceba8590d4132586d5"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/test_valley_interface_phantom.py",
+      "sha256": "e0127f121eccf824170c717c8fa486a7a54016e5660febc461101a6a2be8f4f4"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/plot_valley_phantom.py",
+      "sha256": "9a9dfbce3d8ef4f0fd5afdbfb3fe54e5f947fd6330f91d65da053e7853557864"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/archive_completed_stages.py",
+      "sha256": "59fe536703d6834dfea25aa2c27280f9b54b3e4b82ce1c293742662cf2710f83"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/completed_stage_archive_receipt.json",
+      "sha256": "1bb79f0c76695eb05ac9843b051212e6b231bcc3dae07317a66e7610e0a0346e"
+    }
+  ]
+}

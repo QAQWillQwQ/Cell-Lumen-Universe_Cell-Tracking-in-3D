@@ -1,0 +1,1525 @@
+{
+  "schema": "celluniverse.common_image.audit.v1",
+  "status": "rejected_no_accuracy_gain",
+  "scope": "Uniform conditional comparison of same raw 3D ROI for eligible exact support one-body and two-body alternatives. Reuses sealed proposal libraries on Pos1 development sequence. No GT during inference, no neural training, no stable preset change.",
+  "numerical_checks": {
+    "passed": 4,
+    "checks": [
+      "Coordinate unit invariance",
+      "Shared intensity scale and offset invariance",
+      "Repeated identical template receives no extra-body preference",
+      "Distributed second signal can be selected"
+    ]
+  },
+  "case_counts": {
+    "proposed": 29,
+    "scored": 17,
+    "unsupported": 12,
+    "applied": 0
+  },
+  "decisions": [
+    {
+      "frame": 2,
+      "parent": "cell_00002",
+      "source_frame": 3,
+      "applied": false,
+      "conflicts": [],
+      "case_sha256": "8473d337a4cd986ba04c9bfd2fda7c7afd7592c1eb8bdd5f2cfcd6ff24a77fe3",
+      "single_model": "mother_affine",
+      "pair_improvement": -0.41004354495275386,
+      "paired_block_standard_error": 0.024421441777331812,
+      "spatial_blocks": 1089,
+      "effective_blocks": 929.4416738602413,
+      "plain_prefers_pair": false,
+      "one_se_prefers_pair": false,
+      "block_complexity_penalty": 0.003676714874851018,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": false,
+      "robust_pair_improvement": -0.45036712875505025,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 1089,
+          "minimum_advantage": -0.4158384778284473
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 180,
+          "minimum_advantage": -0.41892409798158353
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 27,
+          "minimum_advantage": -0.4244571446992657
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 8,
+          "minimum_advantage": -0.45036712875505025
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 3,
+      "parent": "cell_00002",
+      "source_frame": 4,
+      "applied": false,
+      "conflicts": [],
+      "case_sha256": "e5833d91a26be79110d98b0f7f4411f2ec764dc929f50d21c48ee196231904d1",
+      "single_model": "mother_affine",
+      "pair_improvement": -0.3375950280837692,
+      "paired_block_standard_error": 0.04487433670002917,
+      "spatial_blocks": 720,
+      "effective_blocks": 522.5072506533521,
+      "plain_prefers_pair": false,
+      "one_se_prefers_pair": false,
+      "block_complexity_penalty": 0.005989044987189454,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": false,
+      "robust_pair_improvement": -0.3515283350041253,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 720,
+          "minimum_advantage": -0.3478367567058411
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 100,
+          "minimum_advantage": -0.3452596376096315
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 18,
+          "minimum_advantage": -0.3515283350041253
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 4,
+          "minimum_advantage": -0.34761881403234623
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 5,
+      "parent": "cell_00010",
+      "applied": false,
+      "reason": "No common adjacent source frame for both identities"
+    },
+    {
+      "frame": 8,
+      "parent": "cell_00010",
+      "applied": false,
+      "reason": "No common adjacent source frame for both identities"
+    },
+    {
+      "frame": 8,
+      "parent": "cell_00006",
+      "applied": false,
+      "reason": "No common adjacent source frame for both identities"
+    },
+    {
+      "frame": 10,
+      "parent": "cell_00003",
+      "applied": false,
+      "reason": "No common adjacent source frame for both identities"
+    },
+    {
+      "frame": 10,
+      "parent": "cell_00005",
+      "applied": false,
+      "reason": "No common adjacent source frame for both identities"
+    },
+    {
+      "frame": 10,
+      "parent": "cell_00007",
+      "applied": false,
+      "reason": "No common adjacent source frame for both identities"
+    },
+    {
+      "frame": 11,
+      "parent": "cell_00006",
+      "applied": false,
+      "reason": "No common adjacent source frame for both identities"
+    },
+    {
+      "frame": 12,
+      "parent": "cell_00010",
+      "source_frame": 13,
+      "applied": false,
+      "conflicts": [],
+      "case_sha256": "b7ce68f7ef20a97b2442cf6d3b75d2ddc20e8eef17b699f048a3d7d5138faeb2",
+      "single_model": "mother_translation",
+      "pair_improvement": -0.29113889595257125,
+      "paired_block_standard_error": 0.022959713733895534,
+      "spatial_blocks": 990,
+      "effective_blocks": 907.6834635446694,
+      "plain_prefers_pair": false,
+      "one_se_prefers_pair": false,
+      "block_complexity_penalty": 0.0037518011415535097,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": false,
+      "robust_pair_improvement": -0.31203083896190215,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 990,
+          "minimum_advantage": -0.29451240628529657
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 150,
+          "minimum_advantage": -0.2962740879483849
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 27,
+          "minimum_advantage": -0.30308020791935725
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 8,
+          "minimum_advantage": -0.31203083896190215
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 13,
+      "parent": "cell_00010",
+      "source_frame": 14,
+      "applied": false,
+      "conflicts": [],
+      "case_sha256": "005ca02f48ba8159e37a0c63beab87fee5ce0b47933bbc8a39806c705c1c33ee",
+      "single_model": "mother_translation",
+      "pair_improvement": -0.2027206490795452,
+      "paired_block_standard_error": 0.019345156129879366,
+      "spatial_blocks": 1000,
+      "effective_blocks": 898.7414157686887,
+      "plain_prefers_pair": false,
+      "one_se_prefers_pair": false,
+      "block_complexity_penalty": 0.0037836218729679337,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": false,
+      "robust_pair_improvement": -0.21678128333030444,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 1000,
+          "minimum_advantage": -0.20576823264338992
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 125,
+          "minimum_advantage": -0.21358513635786594
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 27,
+          "minimum_advantage": -0.2109167082894554
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 8,
+          "minimum_advantage": -0.21678128333030444
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 14,
+      "parent": "cell_00010",
+      "source_frame": 13,
+      "applied": false,
+      "conflicts": [],
+      "case_sha256": "9b86fecf6a9fd24fcd34269f601e6cfc70c690c7a8f8becb5f27d77a9452218c",
+      "single_model": "mother_translation",
+      "pair_improvement": -0.4012767352872938,
+      "paired_block_standard_error": 0.0259681313608391,
+      "spatial_blocks": 1452,
+      "effective_blocks": 1265.8462635314263,
+      "plain_prefers_pair": false,
+      "one_se_prefers_pair": false,
+      "block_complexity_penalty": 0.0028216286473020315,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": false,
+      "robust_pair_improvement": -0.42917739763045676,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 1452,
+          "minimum_advantage": -0.4052564982675831
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 216,
+          "minimum_advantage": -0.4159334260234703
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 27,
+          "minimum_advantage": -0.42917739763045676
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 8,
+          "minimum_advantage": -0.42100650516626453
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 15,
+      "parent": "cell_00012",
+      "applied": false,
+      "reason": "No common adjacent source frame for both identities"
+    },
+    {
+      "frame": 15,
+      "parent": "cell_00003",
+      "applied": false,
+      "reason": "No common adjacent source frame for both identities"
+    },
+    {
+      "frame": 16,
+      "parent": "cell_00003",
+      "applied": false,
+      "reason": "No common adjacent source frame for both identities"
+    },
+    {
+      "frame": 18,
+      "parent": "cell_00012",
+      "source_frame": 19,
+      "applied": false,
+      "conflicts": [],
+      "case_sha256": "0a82533510763f518f283749a5c1fc4b3ec7a1fe6d8d623e434aad4ddf76e9fb",
+      "single_model": "mother_translation",
+      "pair_improvement": -0.24999993406828847,
+      "paired_block_standard_error": 0.016883740865172178,
+      "spatial_blocks": 880,
+      "effective_blocks": 826.2796027501894,
+      "plain_prefers_pair": false,
+      "one_se_prefers_pair": false,
+      "block_complexity_penalty": 0.0040645643411771825,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": false,
+      "robust_pair_improvement": -0.2697844495801911,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 880,
+          "minimum_advantage": -0.25154638253821804
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 120,
+          "minimum_advantage": -0.2520485937810195
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 18,
+          "minimum_advantage": -0.2586137543687429
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 4,
+          "minimum_advantage": -0.2697844495801911
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 19,
+      "parent": "cell_00012",
+      "source_frame": 18,
+      "applied": false,
+      "conflicts": [],
+      "case_sha256": "950879ec8e15315f9bc85cf0e5eb109d59248b7789b5b7d78a2b0b2b41db4a51",
+      "single_model": "mother_affine",
+      "pair_improvement": -0.15824992056536688,
+      "paired_block_standard_error": 0.015977183934894782,
+      "spatial_blocks": 1200,
+      "effective_blocks": 1053.6079373062612,
+      "plain_prefers_pair": false,
+      "one_se_prefers_pair": false,
+      "block_complexity_penalty": 0.0033029248534826184,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": false,
+      "robust_pair_improvement": -0.1791237043701875,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 1200,
+          "minimum_advantage": -0.1607618825942826
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 150,
+          "minimum_advantage": -0.16247557695300713
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 27,
+          "minimum_advantage": -0.1660946702087745
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 8,
+          "minimum_advantage": -0.1791237043701875
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 25,
+      "parent": "cell_00023",
+      "applied": false,
+      "reason": "No common adjacent source frame for both identities"
+    },
+    {
+      "frame": 26,
+      "parent": "cell_00020",
+      "applied": false,
+      "reason": "No common adjacent source frame for both identities"
+    },
+    {
+      "frame": 29,
+      "parent": "cell_00022",
+      "source_frame": 30,
+      "applied": false,
+      "conflicts": [],
+      "case_sha256": "e96b53d2bce240a4dbf976e5372192207bbd42a8cd274c1461a60a2f56bf4f03",
+      "single_model": "mother_affine",
+      "pair_improvement": -0.08125904417887822,
+      "paired_block_standard_error": 0.016414904494875652,
+      "spatial_blocks": 810,
+      "effective_blocks": 681.2997569005917,
+      "plain_prefers_pair": false,
+      "one_se_prefers_pair": false,
+      "block_complexity_penalty": 0.004787908930601964,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": false,
+      "robust_pair_improvement": -0.09619720040437243,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 810,
+          "minimum_advantage": -0.08566826094830118
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 125,
+          "minimum_advantage": -0.09198811581961543
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 27,
+          "minimum_advantage": -0.09294465965138943
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 8,
+          "minimum_advantage": -0.09619720040437243
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 30,
+      "parent": "cell_00022",
+      "source_frame": 29,
+      "applied": false,
+      "conflicts": [],
+      "case_sha256": "a2391ef1f6bfa400a16c2ef4df735aa59a9fbe4bd700360be2695ddfdb0da409",
+      "single_model": "mother_translation",
+      "pair_improvement": -0.10219990919002839,
+      "paired_block_standard_error": 0.010581293730862988,
+      "spatial_blocks": 810,
+      "effective_blocks": 769.4010307355512,
+      "plain_prefers_pair": false,
+      "one_se_prefers_pair": false,
+      "block_complexity_penalty": 0.004318692115362485,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": false,
+      "robust_pair_improvement": -0.11270344417788536,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 810,
+          "minimum_advantage": -0.10472565170242536
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 125,
+          "minimum_advantage": -0.1067632304093338
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 27,
+          "minimum_advantage": -0.1097099019075665
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 8,
+          "minimum_advantage": -0.11270344417788536
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 33,
+      "parent": "cell_00003",
+      "source_frame": 34,
+      "applied": false,
+      "conflicts": [],
+      "case_sha256": "d7e761cd434bb0bd9bddc011eb4e0d503455f0b239a25647181ac1cfd7ab713c",
+      "single_model": "mother_translation",
+      "pair_improvement": 0.0905548304185628,
+      "paired_block_standard_error": 0.017354059473529596,
+      "spatial_blocks": 490,
+      "effective_blocks": 388.40664835958955,
+      "plain_prefers_pair": true,
+      "one_se_prefers_pair": true,
+      "block_complexity_penalty": 0.007675013904565885,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": true,
+      "robust_pair_improvement": -0.010406494873208822,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 490,
+          "minimum_advantage": 0.08174157340795224
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 80,
+          "minimum_advantage": 0.07255229303102073
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 12,
+          "minimum_advantage": 0.0666799611912797
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 2,
+          "minimum_advantage": -0.010406494873208822
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 34,
+      "parent": "cell_00003",
+      "source_frame": 35,
+      "applied": false,
+      "conflicts": [],
+      "case_sha256": "925f7fad3e98d85d1e8068c8ac549723393aeed6ef3891787a06eaf9daebb139",
+      "single_model": "mother_affine",
+      "pair_improvement": 0.11345151239766442,
+      "paired_block_standard_error": 0.043553035435907064,
+      "spatial_blocks": 693,
+      "effective_blocks": 625.9641584415348,
+      "plain_prefers_pair": true,
+      "one_se_prefers_pair": true,
+      "block_complexity_penalty": 0.005143499853575626,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": true,
+      "robust_pair_improvement": -0.011143113881084687,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 693,
+          "minimum_advantage": 0.08283026817199857
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 120,
+          "minimum_advantage": 0.06699300166946273
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 18,
+          "minimum_advantage": 0.06686836718389322
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 4,
+          "minimum_advantage": -0.011143113881084687
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 35,
+      "parent": "cell_00003",
+      "source_frame": 36,
+      "applied": false,
+      "conflicts": [],
+      "case_sha256": "0d6e721e610a64b147a6ec2e6d6310ff920b1e7a974f43c47631b29a63b40eeb",
+      "single_model": "mother_affine",
+      "pair_improvement": -0.0957645867512035,
+      "paired_block_standard_error": 0.06532453206855246,
+      "spatial_blocks": 864,
+      "effective_blocks": 786.1665986272759,
+      "plain_prefers_pair": false,
+      "one_se_prefers_pair": false,
+      "block_complexity_penalty": 0.0042403027164674605,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": false,
+      "robust_pair_improvement": -0.16648701823518985,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 864,
+          "minimum_advantage": -0.15080438413776961
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 120,
+          "minimum_advantage": -0.16648701823518985
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 18,
+          "minimum_advantage": -0.16358472666175256
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 4,
+          "minimum_advantage": -0.10907895017844446
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 36,
+      "parent": "cell_00003",
+      "source_frame": 37,
+      "applied": false,
+      "conflicts": [],
+      "case_sha256": "05ea584ea32d51f0b8ad44c50ab6990764959f784cd10cf27af71d77f5e115d8",
+      "single_model": "mother_affine",
+      "pair_improvement": -0.09395205032503676,
+      "paired_block_standard_error": 0.028752182564550543,
+      "spatial_blocks": 1260,
+      "effective_blocks": 1066.7967693865442,
+      "plain_prefers_pair": false,
+      "one_se_prefers_pair": false,
+      "block_complexity_penalty": 0.0032679212967579334,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": false,
+      "robust_pair_improvement": -0.12775527873664042,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 1260,
+          "minimum_advantage": -0.11376843848316813
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 175,
+          "minimum_advantage": -0.10890344540482738
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 36,
+          "minimum_advantage": -0.10916955712567174
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 8,
+          "minimum_advantage": -0.12775527873664042
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 37,
+      "parent": "cell_00003",
+      "source_frame": 38,
+      "applied": false,
+      "conflicts": [],
+      "case_sha256": "753f2e29532e2dd93bb1b4d0942c8fc554c66b434dd3d19d30ceddc3d3951b9f",
+      "single_model": "mother_affine",
+      "pair_improvement": -0.022109595211498138,
+      "paired_block_standard_error": 0.029580778341784006,
+      "spatial_blocks": 1100,
+      "effective_blocks": 909.6692712399458,
+      "plain_prefers_pair": false,
+      "one_se_prefers_pair": false,
+      "block_complexity_penalty": 0.0037448121590205182,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": false,
+      "robust_pair_improvement": -0.05597899685601794,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 1100,
+          "minimum_advantage": -0.04727195132079423
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 150,
+          "minimum_advantage": -0.05597899685601794
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 27,
+          "minimum_advantage": -0.03371933689763146
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 8,
+          "minimum_advantage": -0.024676022082428452
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 38,
+      "parent": "cell_00038",
+      "source_frame": 39,
+      "applied": false,
+      "conflicts": [
+        {
+          "left_option": 0,
+          "right_option": 1,
+          "left_body": 1,
+          "right_body": 10,
+          "squared_distances": [
+            3.0246149660442603,
+            0.44967447684073025
+          ],
+          "internal": false
+        }
+      ],
+      "case_sha256": "65c4a4f73480f959580d7ed6c79f3ffc2f21c6103a913b94bb89368cbbdaf0ea",
+      "single_model": "single_future_1",
+      "pair_improvement": 0.26636308598005703,
+      "paired_block_standard_error": 0.04281311283146874,
+      "spatial_blocks": 864,
+      "effective_blocks": 782.3052290511968,
+      "plain_prefers_pair": true,
+      "one_se_prefers_pair": true,
+      "block_complexity_penalty": 0.004258085422074214,
+      "block_mdl_prefers_pair": true,
+      "mean_block_mdl_prefers_pair": true,
+      "robust_pair_improvement": 0.1926373197487182,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 864,
+          "minimum_advantage": 0.25154235046017787
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 120,
+          "minimum_advantage": 0.2049773238482753
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 18,
+          "minimum_advantage": 0.1926373197487182
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 4,
+          "minimum_advantage": 0.2184361387760601
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 39,
+      "parent": "cell_00003",
+      "source_frame": 40,
+      "applied": false,
+      "conflicts": [
+        {
+          "left_option": 0,
+          "right_option": 1,
+          "left_body": 1,
+          "right_body": 11,
+          "squared_distances": [
+            3.5839088800496812,
+            0.49599538065686755
+          ],
+          "internal": false
+        }
+      ],
+      "case_sha256": "377dfcc99ff156aa8729660a52f3e1b3b660b373f32230bff081d6acd424aa00",
+      "single_model": "mother_translation",
+      "pair_improvement": 0.13803544194814432,
+      "paired_block_standard_error": 0.02137735982627472,
+      "spatial_blocks": 990,
+      "effective_blocks": 936.6393526417888,
+      "plain_prefers_pair": true,
+      "one_se_prefers_pair": true,
+      "block_complexity_penalty": 0.0036525789211478026,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": true,
+      "robust_pair_improvement": -0.008805180328175979,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 990,
+          "minimum_advantage": 0.12526364365337916
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 150,
+          "minimum_advantage": 0.11755915875155865
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 27,
+          "minimum_advantage": 0.07445735064650018
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 8,
+          "minimum_advantage": -0.008805180328175979
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    },
+    {
+      "frame": 40,
+      "parent": "cell_00038",
+      "source_frame": 39,
+      "applied": false,
+      "conflicts": [
+        {
+          "left_option": 0,
+          "right_option": 1,
+          "left_body": 1,
+          "right_body": 10,
+          "squared_distances": [
+            4.792529014061415,
+            0.5177118088663367
+          ],
+          "internal": false
+        }
+      ],
+      "case_sha256": "458414670028aae3437c8d3e7850647cac0437ca158e5511a85239a78172dd13",
+      "single_model": "mother_translation",
+      "pair_improvement": 0.11724936666911298,
+      "paired_block_standard_error": 0.028144922856063646,
+      "spatial_blocks": 1008,
+      "effective_blocks": 934.1823281907422,
+      "plain_prefers_pair": true,
+      "one_se_prefers_pair": true,
+      "block_complexity_penalty": 0.0036607798204766223,
+      "block_mdl_prefers_pair": true,
+      "mean_block_mdl_prefers_pair": true,
+      "robust_pair_improvement": 0.035974994632935325,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 1008,
+          "minimum_advantage": 0.09926871956738399
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 140,
+          "minimum_advantage": 0.08366390842738518
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 24,
+          "minimum_advantage": 0.05790036647084679
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 4,
+          "minimum_advantage": 0.035974994632935325
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability."
+    }
+  ],
+  "scores": [
+    {
+      "frame": 2,
+      "parent": "cell_00002",
+      "source_frame": 3,
+      "cv_nll": {
+        "pair": 1.2815390214241325,
+        "single_future_0": 1.322708453169295,
+        "single_future_1": 1.3738703526644094,
+        "mother_translation": 0.9822437795179995,
+        "mother_affine": 0.8714954764713783
+      }
+    },
+    {
+      "frame": 3,
+      "parent": "cell_00002",
+      "source_frame": 4,
+      "cv_nll": {
+        "pair": 1.2400744402896566,
+        "single_future_0": 1.259266384886638,
+        "single_future_1": 1.4073551056789206,
+        "mother_translation": 1.1094432145655333,
+        "mother_affine": 0.9024794122058873
+      }
+    },
+    {
+      "frame": 12,
+      "parent": "cell_00010",
+      "source_frame": 13,
+      "cv_nll": {
+        "pair": 1.040841923975166,
+        "single_future_0": 1.3395542290345097,
+        "single_future_1": 1.1542192992417029,
+        "mother_translation": 0.7497030280225949,
+        "mother_affine": 0.7764981721591275
+      }
+    },
+    {
+      "frame": 13,
+      "parent": "cell_00010",
+      "source_frame": 14,
+      "cv_nll": {
+        "pair": 0.8606387134054321,
+        "single_future_0": 1.2361668281983593,
+        "single_future_1": 0.9160901505265043,
+        "mother_translation": 0.6579180643258868,
+        "mother_affine": 0.6692640930972027
+      }
+    },
+    {
+      "frame": 14,
+      "parent": "cell_00010",
+      "source_frame": 13,
+      "cv_nll": {
+        "pair": 1.1086244530954374,
+        "single_future_0": 1.4046267685539864,
+        "single_future_1": 1.1255480123131596,
+        "mother_translation": 0.7073477178081438,
+        "mother_affine": 0.7349890823654232
+      }
+    },
+    {
+      "frame": 18,
+      "parent": "cell_00012",
+      "source_frame": 19,
+      "cv_nll": {
+        "pair": 1.0017273179042212,
+        "single_future_0": 1.2066704375925,
+        "single_future_1": 1.2381829248629397,
+        "mother_translation": 0.7517273838359326,
+        "mother_affine": 0.8274802441136888
+      }
+    },
+    {
+      "frame": 19,
+      "parent": "cell_00012",
+      "source_frame": 18,
+      "cv_nll": {
+        "pair": 1.07802214677442,
+        "single_future_0": 1.2070120342480721,
+        "single_future_1": 1.269569056201738,
+        "mother_translation": 0.9444242066460053,
+        "mother_affine": 0.9197722262090531
+      }
+    },
+    {
+      "frame": 29,
+      "parent": "cell_00022",
+      "source_frame": 30,
+      "cv_nll": {
+        "pair": 0.918716819462583,
+        "single_future_0": 1.1810901300482808,
+        "single_future_1": 1.1597850085529,
+        "mother_translation": 0.8734511379042428,
+        "mother_affine": 0.8374577752837047
+      }
+    },
+    {
+      "frame": 30,
+      "parent": "cell_00022",
+      "source_frame": 29,
+      "cv_nll": {
+        "pair": 0.8962163596127444,
+        "single_future_0": 1.1825594970375124,
+        "single_future_1": 1.0695070105763622,
+        "mother_translation": 0.794016450422716,
+        "mother_affine": 0.8087827001662902
+      }
+    },
+    {
+      "frame": 33,
+      "parent": "cell_00003",
+      "source_frame": 34,
+      "cv_nll": {
+        "pair": 0.9924691366639304,
+        "single_future_0": 1.262875993492893,
+        "single_future_1": 1.1794206199056565,
+        "mother_translation": 1.0830239670824933,
+        "mother_affine": 1.089294017997018
+      }
+    },
+    {
+      "frame": 34,
+      "parent": "cell_00003",
+      "source_frame": 35,
+      "cv_nll": {
+        "pair": 0.9704518469042296,
+        "single_future_0": 1.2177222640385108,
+        "single_future_1": 1.1253099424662742,
+        "mother_translation": 1.303479052774425,
+        "mother_affine": 1.0839033593018939
+      }
+    },
+    {
+      "frame": 35,
+      "parent": "cell_00003",
+      "source_frame": 36,
+      "cv_nll": {
+        "pair": 1.01529914209426,
+        "single_future_0": 1.2165185038907183,
+        "single_future_1": 1.1423575659590184,
+        "mother_translation": 1.0940856128014542,
+        "mother_affine": 0.9195345553430567
+      }
+    },
+    {
+      "frame": 36,
+      "parent": "cell_00003",
+      "source_frame": 37,
+      "cv_nll": {
+        "pair": 1.0146344852914204,
+        "single_future_0": 1.25632216369846,
+        "single_future_1": 1.1326332383511246,
+        "mother_translation": 0.9384197782465007,
+        "mother_affine": 0.9206824349663838
+      }
+    },
+    {
+      "frame": 37,
+      "parent": "cell_00003",
+      "source_frame": 38,
+      "cv_nll": {
+        "pair": 0.9414955687797557,
+        "single_future_0": 1.1960399844659388,
+        "single_future_1": 1.061880313517912,
+        "mother_translation": 0.9242735530366153,
+        "mother_affine": 0.9193859735682576
+      }
+    },
+    {
+      "frame": 38,
+      "parent": "cell_00038",
+      "source_frame": 39,
+      "cv_nll": {
+        "pair": 0.6576831541848152,
+        "single_future_0": 1.0993711834954152,
+        "single_future_1": 0.9240462401648721,
+        "mother_translation": 1.1777783319485238,
+        "mother_affine": 1.0752553071746096
+      }
+    },
+    {
+      "frame": 39,
+      "parent": "cell_00003",
+      "source_frame": 40,
+      "cv_nll": {
+        "pair": 0.7381751927381633,
+        "single_future_0": 1.0468431194947279,
+        "single_future_1": 0.9397680645642698,
+        "mother_translation": 0.8762106346863079,
+        "mother_affine": 0.8982310454414626
+      }
+    },
+    {
+      "frame": 40,
+      "parent": "cell_00038",
+      "source_frame": 39,
+      "cv_nll": {
+        "pair": 0.8285907795045424,
+        "single_future_0": 1.0262576830670822,
+        "single_future_1": 1.0661793502565828,
+        "mother_translation": 0.9458401461736552,
+        "mother_affine": 0.9644328703306134
+      }
+    }
+  ],
+  "prefix": {
+    "gt_ellipsoid": {
+      "centers": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 520,
+        "matched": 515,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 0.8986430300392532
+      },
+      "edges": {
+        "tp": 492,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.9959514170040485,
+        "recall": 0.9979716024340771,
+        "f1": 0.9969604863221885
+      },
+      "divisions": {
+        "tp": 17,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9444444444444444,
+        "recall": 1.0,
+        "f1": 0.9714285714285714,
+        "gt_complete_binary_events": 17,
+        "predicted_complete_binary_events": 18,
+        "predicted_incomplete_division_parents": 0,
+        "false_events": [
+          {
+            "parent": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "daughters": [
+              {
+                "frame": 17,
+                "cell_id": "cell_00022"
+              },
+              {
+                "frame": 17,
+                "cell_id": "cell_00023"
+              }
+            ]
+          }
+        ],
+        "unscorable_events": [],
+        "missed_events": []
+      }
+    },
+    "fixed18": {
+      "centers": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 520,
+        "matched": 515,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 0.8986430300392532
+      },
+      "edges": {
+        "tp": 492,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.9959514170040485,
+        "recall": 0.9979716024340771,
+        "f1": 0.9969604863221885
+      },
+      "divisions": {
+        "tp": 17,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9444444444444444,
+        "recall": 1.0,
+        "f1": 0.9714285714285714,
+        "gt_complete_binary_events": 17,
+        "predicted_complete_binary_events": 18,
+        "predicted_incomplete_division_parents": 0,
+        "false_events": [
+          {
+            "parent": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "daughters": [
+              {
+                "frame": 17,
+                "cell_id": "cell_00022"
+              },
+              {
+                "frame": 17,
+                "cell_id": "cell_00023"
+              }
+            ]
+          }
+        ],
+        "unscorable_events": [],
+        "missed_events": []
+      }
+    },
+    "neighbor": {
+      "centers": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 520,
+        "matched": 515,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 0.8986430300392532
+      },
+      "edges": {
+        "tp": 492,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.9959514170040485,
+        "recall": 0.9979716024340771,
+        "f1": 0.9969604863221885
+      },
+      "divisions": {
+        "tp": 17,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9444444444444444,
+        "recall": 1.0,
+        "f1": 0.9714285714285714,
+        "gt_complete_binary_events": 17,
+        "predicted_complete_binary_events": 18,
+        "predicted_incomplete_division_parents": 0,
+        "false_events": [
+          {
+            "parent": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "daughters": [
+              {
+                "frame": 17,
+                "cell_id": "cell_00022"
+              },
+              {
+                "frame": 17,
+                "cell_id": "cell_00023"
+              }
+            ]
+          }
+        ],
+        "unscorable_events": [],
+        "missed_events": []
+      }
+    }
+  },
+  "extension": {
+    "gt_ellipsoid": {
+      "totals": {
+        "known_gt": 225,
+        "predictions": 217,
+        "matched": 215,
+        "missing": 10,
+        "extra": 2,
+        "unknown_gt_excluded": 0,
+        "ignored_prediction_count": 0
+      },
+      "frames": [
+        {
+          "frame": 33,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 34,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 35,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 36,
+          "matched": 26,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 37,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 38,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 39,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 40,
+          "matched": 27,
+          "missing": 2,
+          "extra": 1
+        }
+      ]
+    },
+    "fixed18": {
+      "totals": {
+        "known_gt": 225,
+        "predictions": 217,
+        "matched": 217,
+        "missing": 8,
+        "extra": 0,
+        "unknown_gt_excluded": 0,
+        "ignored_prediction_count": 0
+      },
+      "frames": [
+        {
+          "frame": 33,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 34,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 35,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 36,
+          "matched": 27,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 37,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 38,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 39,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 40,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        }
+      ]
+    },
+    "neighbor": {
+      "totals": {
+        "known_gt": 225,
+        "predictions": 217,
+        "matched": 211,
+        "missing": 14,
+        "extra": 6,
+        "unknown_gt_excluded": 0,
+        "ignored_prediction_count": 0
+      },
+      "frames": [
+        {
+          "frame": 33,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 34,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 35,
+          "matched": 25,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 36,
+          "matched": 26,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 37,
+          "matched": 27,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 38,
+          "matched": 27,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 39,
+          "matched": 27,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 40,
+          "matched": 27,
+          "missing": 2,
+          "extra": 1
+        }
+      ]
+    }
+  },
+  "shape_summary": {
+    "matched": 215,
+    "median_iou": 0.6743973980972066,
+    "median_volume_ratio": 0.8813457380135487
+  },
+  "findings": [
+    "At f33 and f34 mean image evidence favors two bodies, but worst spatial omission rejects them. Removing a region can remove actual daughter signal, not only noise; this sensitivity test is not a biological validity test.",
+    "At f35 and f36 the preceding single-body template wins while its source geometry already spans both signals. A template called one cell need not contain evidence for one cell. Source segmentation mistakes can be propagated through appearance models.",
+    "At f38 and f40 the local pair is image-supported but one proposed center lies inside existing cell_00003; the exclusion is correct for the proposed local combination. Neighbor geometry must compete jointly rather than bypass containment.",
+    "Twelve alternatives lack a common adjacent source frame for both predicted identities. They are explicitly unsupported, not scored as valid single cells."
+  ],
+  "inference_limits": "Conditional validation only: registration and candidate geometry already use target image. Nonnegative template amplitudes, local background, effective spatial block complexity and dyadic omission are explicit assumptions, not calibrated division probabilities. Fixed body count linker is called only after image choices.",
+  "gt_scope": {
+    "prefix_gt_sha256": "8702a935314807f35ca3279fe646ce084a0e367f91625c8696801765a0b56aee",
+    "prefix_unknown_excluded": 5,
+    "extension_unknown_excluded": 0,
+    "later_lineage_verified": false
+  },
+  "files": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition.py",
+      "sha256": "d9c0bcd7b4ad55eb8eec4f83ce53c8907270fa55786c0c8bd82b3058ab824d33",
+      "bytes": 5946
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/test_common_image_cost.py",
+      "sha256": "a8077385b9d84bd581d8070229782fff2c9044ba7d133d7f3449758462735bf4",
+      "bytes": 1791
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/spatial_robust_evidence.py",
+      "sha256": "ac68613650b06c9ce4d25fb1a8f52877ac49b38b45244e8fae9fbae3f567f114",
+      "bytes": 1540
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_tests.log",
+      "sha256": "e1723b2cddeb7fce74e2ed381b62d943ea667a7a0b4291b9bcbc25b5a7b5ce56",
+      "bytes": 102
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/protocol.json",
+      "sha256": "822709d319f14da0e5470e51370a2284b0152a99640d1ae76a22777c21bc9a8f",
+      "bytes": 929
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/lineage.json",
+      "sha256": "9849c196b023cf12c20e6d9c1b18d68defb95375bcbc1dfe5a3f10ab4264b3a6",
+      "bytes": 1583214
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/prediction_seal.json",
+      "sha256": "ae36cb7d1fbe7613aed3fa720fb103eef628deb43be47c9df556c22c4a1ee1d9",
+      "bytes": 314
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/image_decisions.json",
+      "sha256": "07476ddb78f701290146e763d45f28470028c20362d566db35c6ace7376c0b9d",
+      "bytes": 32284
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition_evaluation/evaluation.json",
+      "sha256": "7d1d4d30078c86a59e5436ba7e03a82de1c770a76969fef228d020ad2c6b2aa6",
+      "bytes": 1239541
+    }
+  ],
+  "compressed_case_files": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0002_cell_00002.json.gz",
+      "sha256": "8473d337a4cd986ba04c9bfd2fda7c7afd7592c1eb8bdd5f2cfcd6ff24a77fe3"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0003_cell_00002.json.gz",
+      "sha256": "e5833d91a26be79110d98b0f7f4411f2ec764dc929f50d21c48ee196231904d1"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0012_cell_00010.json.gz",
+      "sha256": "b7ce68f7ef20a97b2442cf6d3b75d2ddc20e8eef17b699f048a3d7d5138faeb2"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0013_cell_00010.json.gz",
+      "sha256": "005ca02f48ba8159e37a0c63beab87fee5ce0b47933bbc8a39806c705c1c33ee"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0014_cell_00010.json.gz",
+      "sha256": "9b86fecf6a9fd24fcd34269f601e6cfc70c690c7a8f8becb5f27d77a9452218c"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0018_cell_00012.json.gz",
+      "sha256": "0a82533510763f518f283749a5c1fc4b3ec7a1fe6d8d623e434aad4ddf76e9fb"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0019_cell_00012.json.gz",
+      "sha256": "950879ec8e15315f9bc85cf0e5eb109d59248b7789b5b7d78a2b0b2b41db4a51"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0029_cell_00022.json.gz",
+      "sha256": "e96b53d2bce240a4dbf976e5372192207bbd42a8cd274c1461a60a2f56bf4f03"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0030_cell_00022.json.gz",
+      "sha256": "a2391ef1f6bfa400a16c2ef4df735aa59a9fbe4bd700360be2695ddfdb0da409"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0033_cell_00003.json.gz",
+      "sha256": "d7e761cd434bb0bd9bddc011eb4e0d503455f0b239a25647181ac1cfd7ab713c"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0034_cell_00003.json.gz",
+      "sha256": "925f7fad3e98d85d1e8068c8ac549723393aeed6ef3891787a06eaf9daebb139"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0035_cell_00003.json.gz",
+      "sha256": "0d6e721e610a64b147a6ec2e6d6310ff920b1e7a974f43c47631b29a63b40eeb"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0036_cell_00003.json.gz",
+      "sha256": "05ea584ea32d51f0b8ad44c50ab6990764959f784cd10cf27af71d77f5e115d8"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0037_cell_00003.json.gz",
+      "sha256": "753f2e29532e2dd93bb1b4d0942c8fc554c66b434dd3d19d30ceddc3d3951b9f"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0038_cell_00038.json.gz",
+      "sha256": "65c4a4f73480f959580d7ed6c79f3ffc2f21c6103a913b94bb89368cbbdaf0ea"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0039_cell_00003.json.gz",
+      "sha256": "377dfcc99ff156aa8729660a52f3e1b3b660b373f32230bff081d6acd424aa00"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/common_image_competition/f0040_cell_00038.json.gz",
+      "sha256": "458414670028aae3437c8d3e7850647cac0437ca158e5511a85239a78172dd13"
+    }
+  ]
+}

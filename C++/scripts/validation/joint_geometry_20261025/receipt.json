@@ -1,0 +1,1277 @@
+{
+  "schema": "celluniverse.joint_geometry.audit.v1",
+  "status": "rejected_variable_count_density_mismatch",
+  "scope": "Same Pos1 development sequence; offline proposals from two sealed GT-free experiments. Same support ownership and score on every frame, no f32/f33 algorithm switch. No neural training. No GT inference. Not a stable release.",
+  "method": {
+    "proposals": "All body centers from both libraries are shared support tokens; each library partitions tokens by nearest squared ellipsoid distance. One option may claim multiple tokens. Tokens are not physical cells or voxel regions.",
+    "ownership": "Exact cover of tokens and each parent once; all disjoint daughter pairs eligible, existing center containment exclusions.",
+    "score": "Existing predictive motion, event frequencies and real 3D texture affinity. Appearance labels use earlier selected geometries only; unselected alternatives are not labeled negative.",
+    "limitation": "No background rejection; nearest token ownership is not verified signal assignment. Motion density compares different coordinate dimensions when output count varies, so this control is mathematically unsuitable as a model selection score."
+  },
+  "prefix": {
+    "gt_ellipsoid": {
+      "centers": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 520,
+        "matched": 515,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 0.8986430300392532
+      },
+      "edges": {
+        "tp": 492,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.9959514170040485,
+        "recall": 0.9979716024340771,
+        "f1": 0.9969604863221885
+      },
+      "divisions": {
+        "tp": 17,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9444444444444444,
+        "recall": 1.0,
+        "f1": 0.9714285714285714,
+        "gt_complete_binary_events": 17,
+        "predicted_complete_binary_events": 18,
+        "predicted_incomplete_division_parents": 0,
+        "false_events": [
+          {
+            "parent": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "daughters": [
+              {
+                "frame": 17,
+                "cell_id": "cell_00022"
+              },
+              {
+                "frame": 17,
+                "cell_id": "cell_00023"
+              }
+            ]
+          }
+        ],
+        "unscorable_events": [],
+        "missed_events": []
+      }
+    },
+    "fixed18": {
+      "centers": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 520,
+        "matched": 515,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 0.8986430300392532
+      },
+      "edges": {
+        "tp": 492,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.9959514170040485,
+        "recall": 0.9979716024340771,
+        "f1": 0.9969604863221885
+      },
+      "divisions": {
+        "tp": 17,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9444444444444444,
+        "recall": 1.0,
+        "f1": 0.9714285714285714,
+        "gt_complete_binary_events": 17,
+        "predicted_complete_binary_events": 18,
+        "predicted_incomplete_division_parents": 0,
+        "false_events": [
+          {
+            "parent": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "daughters": [
+              {
+                "frame": 17,
+                "cell_id": "cell_00022"
+              },
+              {
+                "frame": 17,
+                "cell_id": "cell_00023"
+              }
+            ]
+          }
+        ],
+        "unscorable_events": [],
+        "missed_events": []
+      }
+    },
+    "neighbor": {
+      "centers": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 520,
+        "matched": 515,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 0.8986430300392532
+      },
+      "edges": {
+        "tp": 492,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.9959514170040485,
+        "recall": 0.9979716024340771,
+        "f1": 0.9969604863221885
+      },
+      "divisions": {
+        "tp": 17,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9444444444444444,
+        "recall": 1.0,
+        "f1": 0.9714285714285714,
+        "gt_complete_binary_events": 17,
+        "predicted_complete_binary_events": 18,
+        "predicted_incomplete_division_parents": 0,
+        "false_events": [
+          {
+            "parent": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "daughters": [
+              {
+                "frame": 17,
+                "cell_id": "cell_00022"
+              },
+              {
+                "frame": 17,
+                "cell_id": "cell_00023"
+              }
+            ]
+          }
+        ],
+        "unscorable_events": [],
+        "missed_events": []
+      }
+    }
+  },
+  "extension": {
+    "gt_ellipsoid": {
+      "centers": {
+        "known_gt": 225,
+        "predictions": 217,
+        "matched": 215,
+        "missing": 10,
+        "extra": 2,
+        "unknown_gt_excluded": 0,
+        "ignored_prediction_count": 0
+      },
+      "frames": [
+        {
+          "frame": 33,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 34,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 35,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 36,
+          "matched": 26,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 37,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 38,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 39,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 40,
+          "matched": 27,
+          "missing": 2,
+          "extra": 1
+        }
+      ]
+    },
+    "fixed18": {
+      "centers": {
+        "known_gt": 225,
+        "predictions": 217,
+        "matched": 217,
+        "missing": 8,
+        "extra": 0,
+        "unknown_gt_excluded": 0,
+        "ignored_prediction_count": 0
+      },
+      "frames": [
+        {
+          "frame": 33,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 34,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 35,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 36,
+          "matched": 27,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 37,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 38,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 39,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 40,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        }
+      ]
+    },
+    "neighbor": {
+      "centers": {
+        "known_gt": 225,
+        "predictions": 217,
+        "matched": 211,
+        "missing": 14,
+        "extra": 6,
+        "unknown_gt_excluded": 0,
+        "ignored_prediction_count": 0
+      },
+      "frames": [
+        {
+          "frame": 33,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 34,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 35,
+          "matched": 25,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 36,
+          "matched": 26,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 37,
+          "matched": 27,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 38,
+          "matched": 27,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 39,
+          "matched": 27,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 40,
+          "matched": 27,
+          "missing": 2,
+          "extra": 1
+        }
+      ]
+    }
+  },
+  "shape": {
+    "matched": 215,
+    "median_iou": 0.6743973980972066,
+    "median_volume_ratio": 0.8813457380135487
+  },
+  "gt_scope": {
+    "prefix_gt_sha256": "8702a935314807f35ca3279fe646ce084a0e367f91625c8696801765a0b56aee",
+    "unknown_excluded": 5,
+    "later_lineage": "No verified lineage at f33-40; single frame GT only",
+    "training_overlap": "Development sequence reused for method selection; not held out"
+  },
+  "numerical_tests": {
+    "passed": 3,
+    "checks": [
+      "Each library partitions identical support tokens",
+      "Exact cover can choose one or two bodies without changing tokens",
+      "Ownership invariant under invertible affine coordinate change on fixture"
+    ]
+  },
+  "unit_audit": {
+    "gt_access": false,
+    "driver_sha256": "edb30b3d50c4f98a01b149665a173e993d4d06dd126bdd03c4c327df20fe9baa",
+    "tested": 29,
+    "max_tolerance": 1e-09,
+    "rule": "For this score, pair-minus-single shifts by 3*log(coordinate_factor). Relative event probabilities, image texture, token ownership and physical scene are unchanged. Fixed output count comparisons cancel this factor; variable output count comparisons do not.",
+    "scope": "This invalidates direct reuse of the fixed-cardinality tracking density for variable-cardinality alternatives. It does not prove the original fixed-count linker or pixel residual has this same units defect.",
+    "rows": [
+      {
+        "frame": 2,
+        "parent": "cell_00002",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -8.73957878486497,
+            "expected": -8.739578784864971,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 11.98368705208144,
+            "expected": 11.98368705208144,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 32.70695288902785,
+            "expected": 32.706952889027846,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "parent": "cell_00002",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -3.909625196442171,
+            "expected": -3.909625196442157,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 16.813640640504254,
+            "expected": 16.813640640504254,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 37.536906477450685,
+            "expected": 37.536906477450664,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "parent": "cell_00010",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -6.066432850545194,
+            "expected": -6.0664328505452065,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 14.656832986401204,
+            "expected": 14.656832986401204,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 35.380098823347616,
+            "expected": 35.380098823347616,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 8,
+        "parent": "cell_00010",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -5.8265350874591135,
+            "expected": -5.826535087459115,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 14.896730749487299,
+            "expected": 14.896730749487295,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 35.6199965864337,
+            "expected": 35.61999658643371,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 8,
+        "parent": "cell_00006",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -7.325466187313005,
+            "expected": -7.325466187313005,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 13.397799649633406,
+            "expected": 13.397799649633406,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 34.121065486579816,
+            "expected": 34.121065486579816,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 10,
+        "parent": "cell_00003",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": 1.3889359036068036,
+            "expected": 1.3889359036068,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 22.112201740553214,
+            "expected": 22.11220174055321,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 42.83546757749963,
+            "expected": 42.83546757749962,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 10,
+        "parent": "cell_00005",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -6.185524706827426,
+            "expected": -6.185524706827428,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 14.53774113011898,
+            "expected": 14.537741130118983,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 35.261006967065384,
+            "expected": 35.26100696706539,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 10,
+        "parent": "cell_00007",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -0.8879618453302598,
+            "expected": -0.8879618453302562,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 19.835303991616154,
+            "expected": 19.835303991616154,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 40.55856982856257,
+            "expected": 40.55856982856257,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 11,
+        "parent": "cell_00006",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -1.9658095944349068,
+            "expected": -1.9658095944348943,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 18.757456242511516,
+            "expected": 18.757456242511516,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 39.480722079457934,
+            "expected": 39.48072207945793,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 12,
+        "parent": "cell_00010",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -4.0595846326720455,
+            "expected": -4.059584632672053,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 16.663681204274358,
+            "expected": 16.663681204274358,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 37.386947041220786,
+            "expected": 37.386947041220765,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 13,
+        "parent": "cell_00010",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -6.652386502281654,
+            "expected": -6.65238650228164,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 14.07087933466477,
+            "expected": 14.07087933466477,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 34.79414517161118,
+            "expected": 34.79414517161118,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 14,
+        "parent": "cell_00010",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -1.4808298048893374,
+            "expected": -1.4808298048893427,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 19.24243603205707,
+            "expected": 19.242436032057068,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 39.96570186900347,
+            "expected": 39.96570186900348,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 15,
+        "parent": "cell_00012",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -0.7634166918864853,
+            "expected": -0.7634166918864764,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 19.959849145059927,
+            "expected": 19.959849145059934,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 40.68311498200635,
+            "expected": 40.683114982006344,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 15,
+        "parent": "cell_00003",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -3.733843882416462,
+            "expected": -3.7338438824164584,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 16.989421954529952,
+            "expected": 16.989421954529952,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 37.71268779147636,
+            "expected": 37.71268779147636,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 16,
+        "parent": "cell_00003",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -2.4725161430089067,
+            "expected": -2.47251614300891,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 18.2507496939375,
+            "expected": 18.2507496939375,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 38.974015530883904,
+            "expected": 38.97401553088391,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 18,
+        "parent": "cell_00012",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -3.6195971852961453,
+            "expected": -3.6195971852961506,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 17.10366865165026,
+            "expected": 17.10366865165026,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 37.82693448859666,
+            "expected": 37.82693448859667,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 19,
+        "parent": "cell_00012",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -1.6820858470320257,
+            "expected": -1.682085847032031,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 19.041179989914376,
+            "expected": 19.04117998991438,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 39.7644458268608,
+            "expected": 39.76444582686079,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 25,
+        "parent": "cell_00023",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -6.821107991521764,
+            "expected": -6.821107991521762,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 13.902157845424648,
+            "expected": 13.902157845424648,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 34.625423682371064,
+            "expected": 34.62542368237106,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 26,
+        "parent": "cell_00020",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -2.886607308786383,
+            "expected": -2.8866073087863775,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 17.836658528160033,
+            "expected": 17.836658528160033,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 38.55992436510644,
+            "expected": 38.55992436510644,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 29,
+        "parent": "cell_00022",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -4.269619960369589,
+            "expected": -4.269619960369589,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 16.45364587657682,
+            "expected": 16.45364587657682,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 37.176911713523246,
+            "expected": 37.17691171352323,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 30,
+        "parent": "cell_00022",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -3.7317331381357306,
+            "expected": -3.7317331381357306,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 16.99153269881068,
+            "expected": 16.99153269881068,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 37.71479853575711,
+            "expected": 37.71479853575709,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 33,
+        "parent": "cell_00003",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -2.0627928374619557,
+            "expected": -2.062792837461963,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 18.660472999484448,
+            "expected": 18.660472999484448,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 39.383738836430865,
+            "expected": 39.38373883643086,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 34,
+        "parent": "cell_00003",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -3.6052058170526315,
+            "expected": -3.605205817052628,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 17.118060019893782,
+            "expected": 17.118060019893782,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 37.841325856840186,
+            "expected": 37.84132585684019,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 35,
+        "parent": "cell_00003",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": 0.6662267574663279,
+            "expected": 0.6662267574663225,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 21.389492594412733,
+            "expected": 21.389492594412733,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 42.112758431359154,
+            "expected": 42.11275843135914,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 36,
+        "parent": "cell_00003",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -1.4006647633951896,
+            "expected": -1.400664763395195,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 19.322601073551215,
+            "expected": 19.322601073551215,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 40.04586691049764,
+            "expected": 40.04586691049762,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 37,
+        "parent": "cell_00003",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": 1.1381936355732751,
+            "expected": 1.1381936355732805,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 21.861459472519687,
+            "expected": 21.86145947251969,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 42.58472530946609,
+            "expected": 42.5847253094661,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 38,
+        "parent": "cell_00038",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": 4.032198757670125,
+            "expected": 4.03219875767013,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 24.75546459461654,
+            "expected": 24.75546459461654,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 45.47873043156294,
+            "expected": 45.47873043156295,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 39,
+        "parent": "cell_00003",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": 2.0980833248243886,
+            "expected": 2.098083324824394,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 22.821349161770804,
+            "expected": 22.821349161770804,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 43.54461499871721,
+            "expected": 43.544614998717215,
+            "preferred": "single"
+          }
+        ]
+      },
+      {
+        "frame": 40,
+        "parent": "cell_00038",
+        "values": [
+          {
+            "coordinate_factor": 0.001,
+            "pair_minus_single": -1.4275379157881858,
+            "expected": -1.4275379157881858,
+            "preferred": "pair"
+          },
+          {
+            "coordinate_factor": 1.0,
+            "pair_minus_single": 19.295727921158225,
+            "expected": 19.295727921158225,
+            "preferred": "single"
+          },
+          {
+            "coordinate_factor": 1000.0,
+            "pair_minus_single": 40.018993758104635,
+            "expected": 40.018993758104635,
+            "preferred": "single"
+          }
+        ]
+      }
+    ]
+  },
+  "f33_cost_comparison": {
+    "frame": 33,
+    "parent": "cell_00003",
+    "selected": {
+      "parent_index": 8,
+      "source_indices": [
+        8,
+        51,
+        52
+      ],
+      "cells": [
+        {
+          "center_xyz": [
+            263.0,
+            107.0,
+            25.523793488461124
+          ],
+          "shape_matrix": [
+            [
+              58.33072723009363,
+              -0.4215708221005144,
+              11.223057081979132
+            ],
+            [
+              -0.4215708221005137,
+              53.298902919102986,
+              0.5985413011762868
+            ],
+            [
+              11.223057081979132,
+              0.5985413011762868,
+              14.954595491034551
+            ]
+          ],
+          "geometry_source_id": "f33_L0_8",
+          "library": 0,
+          "library_index": 8,
+          "support_tokens": [
+            8,
+            51,
+            52
+          ]
+        }
+      ],
+      "kind": "continuation",
+      "hypothesis_id": "8_continuation_8",
+      "terms": {
+        "total": 8.618476329878982,
+        "kinematic_event": 8.486663060808972,
+        "appearance": 0.13181326907001042
+      }
+    },
+    "best_pair": {
+      "variants": [
+        51,
+        52
+      ],
+      "cells": [
+        {
+          "center_xyz": [
+            259.5033744441641,
+            100.40162659039859,
+            23.509442528387233
+          ],
+          "shape_matrix": [
+            [
+              193.59779425025627,
+              -48.51389891092491,
+              0.011501335275417433
+            ],
+            [
+              -48.51389891092491,
+              165.0564004918228,
+              0.5952805550570132
+            ],
+            [
+              0.01150133527541725,
+              0.5952805550570136,
+              2.5074816122085055
+            ]
+          ],
+          "geometry_source_id": "L1_25",
+          "library": 1,
+          "library_index": 25,
+          "support_tokens": [
+            51
+          ]
+        },
+        {
+          "center_xyz": [
+            263.1293749615634,
+            106.80060697285164,
+            26.553539158339046
+          ],
+          "shape_matrix": [
+            [
+              115.71677011040128,
+              14.71237089359693,
+              -6.285799553870185
+            ],
+            [
+              14.712370893596926,
+              117.1945394994685,
+              -6.187004051446499
+            ],
+            [
+              -6.285799553870184,
+              -6.187004051446501,
+              4.699891589479326
+            ]
+          ],
+          "geometry_source_id": "L1_26",
+          "library": 1,
+          "library_index": 26,
+          "support_tokens": [
+            8,
+            52
+          ]
+        }
+      ],
+      "terms": {
+        "event": 3.264151046930188,
+        "midpoint": 10.055452145132534,
+        "separation": 10.622459897507154,
+        "appearance": 3.3368862397935564
+      },
+      "total": 27.27894932936343,
+      "minus_selected": 18.660472999484448
+    },
+    "pair_alternatives": 1,
+    "event_probabilities": [
+      0.004024144869215292,
+      0.9577464788732394,
+      0.03822937625754527
+    ]
+  },
+  "files": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/joint_geometry_competition.py",
+      "sha256": "c04cf6be6d34fc4e11b7a03ee7c14fbbc02d7ce5a8dda813f19964c23cd2b2dc",
+      "bytes": 8344
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/test_joint_geometry_competition.py",
+      "sha256": "29890d2ade368a5538a8533741e36bacd707f0aeb0fe97ce98e5e7a2f0ba32d3",
+      "bytes": 1655
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/audit_joint_geometry_costs.py",
+      "sha256": "86b0bf3785274f24d3494837dfa813aa2d818704a5a5a8f795eece80d73c5447",
+      "bytes": 3065
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/audit_geometry_units.py",
+      "sha256": "edb30b3d50c4f98a01b149665a173e993d4d06dd126bdd03c4c327df20fe9baa",
+      "bytes": 2367
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/joint_geometry_tests.log",
+      "sha256": "7d59a8fbca92ef540f42b6883247c3844892d23f501b6cf2621d0e535813fb81",
+      "bytes": 101
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/joint_geometry_units.log",
+      "sha256": "cc1b0a3be28f3f4a821b549682b377c08e82cb446d4070743a32d05ebf7b86bc",
+      "bytes": 475
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/joint_geometry_competition/protocol.json",
+      "sha256": "0c29790ae293241983bd9a65d06415c0e44b8e668aba27d57b8c068cb9e00248",
+      "bytes": 769
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/joint_geometry_competition/lineage.json",
+      "sha256": "211d0f0af333b0dadc4f751fdcf124a23723a5e7b83d9061e7fe808e005f7eff",
+      "bytes": 1840479
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/joint_geometry_competition/prediction_seal.json",
+      "sha256": "0de03a954c554a4f8850c3d9c8a187bfe3b66ea560c95061e9a6eaeb7c915466",
+      "bytes": 225
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/joint_geometry_competition/alternative_cost_audit.json",
+      "sha256": "ff73308189496a957a3b6d2fa7eebda043b883854afd6dd643193994d3bbf46f",
+      "bytes": 99350
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/joint_geometry_competition/unit_audit.json",
+      "sha256": "ff52eb7e5515a134ba87215c9c4e7694e0daa12c51f493d52ad081ef9e94836c",
+      "bytes": 19063
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/joint_geometry_competition_evaluation/evaluation.json",
+      "sha256": "b5b8a1713c7eb019c7b241b4919d8998c8f915322002103c7d8d785699f015ce",
+      "bytes": 1239541
+    }
+  ],
+  "next_requirement": "Compare competing counts using a likelihood of the same observed image volume and a defined cardinality model. Unit invariance alone is necessary but insufficient. Do not fix by tuning a division threshold or arbitrarily deleting a density normalization term.",
+  "stable_yaml_changed": false,
+  "studio_changed": false
+}

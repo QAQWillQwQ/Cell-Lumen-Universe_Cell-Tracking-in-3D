@@ -1,0 +1,5359 @@
+{
+  "schema": "celluniverse.spatial_robust_timing.audit.v1",
+  "status": "partial_improvement_not_release",
+  "scope": "Uniform f1-40 development control. Worst mean cost advantage after spatial group omission replaces mean advantage in existing complexity comparison. All dyadic ROI anchored block widths with at least two groups. Not calibrated probability or independent refitting. No GT inference or neural training.",
+  "prefix": {
+    "gt_ellipsoid": {
+      "totals": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 540,
+        "matched": 513,
+        "missing": 2,
+        "extra": 23,
+        "ignored_prediction_count": 4,
+        "median_matched_ellipsoid_volume_ratio": 0.7064835247010018
+      },
+      "lineage": {
+        "all_edges": {
+          "tp": 464,
+          "fp": 47,
+          "fn": 29,
+          "precision": 0.9080234833659491,
+          "recall": 0.9411764705882353,
+          "f1": 0.9243027888446215
+        },
+        "by_kind": {
+          "continuation": {
+            "tp": 436,
+            "fp": 19,
+            "fn": 23,
+            "precision": 0.9582417582417583,
+            "recall": 0.9498910675381264,
+            "f1": 0.9540481400437637
+          },
+          "division": {
+            "tp": 28,
+            "fp": 28,
+            "fn": 6,
+            "precision": 0.5,
+            "recall": 0.8235294117647058,
+            "f1": 0.6222222222222222
+          }
+        },
+        "gt_annotated_edges": 493,
+        "gt_edges_excluded_unknown": 7,
+        "predicted_edges": 527,
+        "ignored_edges": [
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 5,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 6,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 5,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 6,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 6,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 7,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 6,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 7,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation"
+          }
+        ],
+        "unscorable_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_008_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_009_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00017"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00024"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_006_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00018"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00018"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_007_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 13,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "mapped_to": {
+              "frame": 14,
+              "cell_id": "SPIMA_t014_cell_020_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00020"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00036"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "mapped_to": {
+              "frame": 19,
+              "cell_id": "auto_f19_cell1_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00036"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00036"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "mapped_to": {
+              "frame": 30,
+              "cell_id": "auto_f30_cell4_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          }
+        ],
+        "false_edges": [
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "d0001_0000"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "d0001_0000"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 1,
+              "cell_id": "SPIMA_t001_cell_001_1"
+            },
+            "mapped_to": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_001_11"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "d0001_0001"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00009"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 1,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "mapped_to": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "d0001_0001"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00010"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 2,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 3,
+              "cell_id": "cell_00010"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 3,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 4,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 3,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 4,
+              "cell_id": "cell_00010"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "cell_00010"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "cell_00011"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "cell_00013"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 5,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "cell_00011"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "cell_00014"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "cell_00013"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "cell_00015"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 7,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "cell_00013"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "cell_00016"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "d0001_0005"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "d0001_0005"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00016"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00016"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "cell_00012"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "cell_00020"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 9,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "cell_00012"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "cell_00021"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "d0001_0004"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "cell_00018"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 9,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "d0001_0004"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "cell_00019"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00017"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00023"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00022"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00022"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00016"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00029"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00016"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00030"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00022"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00022"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 12,
+              "cell_id": "cell_00029"
+            },
+            "to": {
+              "frame": 13,
+              "cell_id": "cell_00029"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00029"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00029"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00034"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00035"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00020"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00037"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 15,
+              "cell_id": "cell_00025"
+            },
+            "to": {
+              "frame": 16,
+              "cell_id": "cell_00038"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 15,
+              "cell_id": "SPIMA_t001_cell_004_10"
+            },
+            "mapped_to": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_004_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 15,
+              "cell_id": "cell_00025"
+            },
+            "to": {
+              "frame": 16,
+              "cell_id": "cell_00039"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00030"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00040"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00030"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00041"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 17,
+              "cell_id": "cell_00035"
+            },
+            "to": {
+              "frame": 18,
+              "cell_id": "cell_00044"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 17,
+              "cell_id": "cell_00035"
+            },
+            "to": {
+              "frame": 18,
+              "cell_id": "cell_00045"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "mapped_to": {
+              "frame": 18,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00044"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00044"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00045"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00045"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 19,
+              "cell_id": "cell_00045"
+            },
+            "to": {
+              "frame": 20,
+              "cell_id": "cell_00045"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 24,
+              "cell_id": "cell_00041"
+            },
+            "to": {
+              "frame": 25,
+              "cell_id": "cell_00048"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 24,
+              "cell_id": "cell_00041"
+            },
+            "to": {
+              "frame": 25,
+              "cell_id": "cell_00049"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 24,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "mapped_to": {
+              "frame": 25,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 25,
+              "cell_id": "cell_00022"
+            },
+            "to": {
+              "frame": 26,
+              "cell_id": "cell_00050"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 25,
+              "cell_id": "cell_00022"
+            },
+            "to": {
+              "frame": 26,
+              "cell_id": "cell_00051"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 25,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "mapped_to": {
+              "frame": 26,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 26,
+              "cell_id": "cell_00050"
+            },
+            "to": {
+              "frame": 27,
+              "cell_id": "cell_00050"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 28,
+              "cell_id": "cell_00040"
+            },
+            "to": {
+              "frame": 29,
+              "cell_id": "cell_00070"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 28,
+              "cell_id": "cell_00040"
+            },
+            "to": {
+              "frame": 29,
+              "cell_id": "cell_00071"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 28,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 29,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00070"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00070"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00071"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00071"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 30,
+              "cell_id": "cell_00071"
+            },
+            "to": {
+              "frame": 31,
+              "cell_id": "cell_00071"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          }
+        ],
+        "missing_edges": [
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "SPIMA_t001_cell_001_1"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "SPIMA_t001_cell_001_1"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_001_11"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 3,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "to": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_002_10"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 3,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "to": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_002_10"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "SPIMA_t001_cell_002_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_007_11"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 15,
+              "cell_id": "SPIMA_t001_cell_004_10"
+            },
+            "to": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_004_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "to": {
+              "frame": 18,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 19,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "to": {
+              "frame": 20,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 24,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "to": {
+              "frame": 25,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 25,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "to": {
+              "frame": 26,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 26,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "to": {
+              "frame": 27,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 28,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 29,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 30,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 31,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          }
+        ],
+        "divisions": {
+          "tp": 14,
+          "fp": 15,
+          "fn": 3,
+          "precision": 0.4827586206896552,
+          "recall": 0.8235294117647058,
+          "f1": 0.6086956521739131,
+          "gt_complete_binary_events": 17,
+          "predicted_complete_binary_events": 29,
+          "predicted_incomplete_division_parents": 0,
+          "false_events": [
+            {
+              "parent": {
+                "frame": 1,
+                "cell_id": "d0001_0001"
+              },
+              "daughters": [
+                {
+                  "frame": 2,
+                  "cell_id": "cell_00009"
+                },
+                {
+                  "frame": 2,
+                  "cell_id": "cell_00010"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 4,
+                "cell_id": "cell_00011"
+              },
+              "daughters": [
+                {
+                  "frame": 5,
+                  "cell_id": "cell_00013"
+                },
+                {
+                  "frame": 5,
+                  "cell_id": "cell_00014"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 7,
+                "cell_id": "cell_00013"
+              },
+              "daughters": [
+                {
+                  "frame": 8,
+                  "cell_id": "cell_00015"
+                },
+                {
+                  "frame": 8,
+                  "cell_id": "cell_00016"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 9,
+                "cell_id": "cell_00012"
+              },
+              "daughters": [
+                {
+                  "frame": 10,
+                  "cell_id": "cell_00020"
+                },
+                {
+                  "frame": 10,
+                  "cell_id": "cell_00021"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 9,
+                "cell_id": "d0001_0004"
+              },
+              "daughters": [
+                {
+                  "frame": 10,
+                  "cell_id": "cell_00018"
+                },
+                {
+                  "frame": 10,
+                  "cell_id": "cell_00019"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 10,
+                "cell_id": "cell_00017"
+              },
+              "daughters": [
+                {
+                  "frame": 11,
+                  "cell_id": "cell_00023"
+                },
+                {
+                  "frame": 11,
+                  "cell_id": "cell_00024"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 11,
+                "cell_id": "cell_00016"
+              },
+              "daughters": [
+                {
+                  "frame": 12,
+                  "cell_id": "cell_00029"
+                },
+                {
+                  "frame": 12,
+                  "cell_id": "cell_00030"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 14,
+                "cell_id": "cell_00009"
+              },
+              "daughters": [
+                {
+                  "frame": 15,
+                  "cell_id": "cell_00034"
+                },
+                {
+                  "frame": 15,
+                  "cell_id": "cell_00035"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 14,
+                "cell_id": "cell_00020"
+              },
+              "daughters": [
+                {
+                  "frame": 15,
+                  "cell_id": "cell_00036"
+                },
+                {
+                  "frame": 15,
+                  "cell_id": "cell_00037"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 15,
+                "cell_id": "cell_00025"
+              },
+              "daughters": [
+                {
+                  "frame": 16,
+                  "cell_id": "cell_00038"
+                },
+                {
+                  "frame": 16,
+                  "cell_id": "cell_00039"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 16,
+                "cell_id": "cell_00030"
+              },
+              "daughters": [
+                {
+                  "frame": 17,
+                  "cell_id": "cell_00040"
+                },
+                {
+                  "frame": 17,
+                  "cell_id": "cell_00041"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 17,
+                "cell_id": "cell_00035"
+              },
+              "daughters": [
+                {
+                  "frame": 18,
+                  "cell_id": "cell_00044"
+                },
+                {
+                  "frame": 18,
+                  "cell_id": "cell_00045"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 24,
+                "cell_id": "cell_00041"
+              },
+              "daughters": [
+                {
+                  "frame": 25,
+                  "cell_id": "cell_00048"
+                },
+                {
+                  "frame": 25,
+                  "cell_id": "cell_00049"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 25,
+                "cell_id": "cell_00022"
+              },
+              "daughters": [
+                {
+                  "frame": 26,
+                  "cell_id": "cell_00050"
+                },
+                {
+                  "frame": 26,
+                  "cell_id": "cell_00051"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 28,
+                "cell_id": "cell_00040"
+              },
+              "daughters": [
+                {
+                  "frame": 29,
+                  "cell_id": "cell_00070"
+                },
+                {
+                  "frame": 29,
+                  "cell_id": "cell_00071"
+                }
+              ]
+            }
+          ],
+          "unscorable_events": [],
+          "missed_events": [
+            {
+              "parent": {
+                "frame": 1,
+                "cell_id": "SPIMA_t001_cell_001_1"
+              },
+              "daughters": [
+                {
+                  "frame": 2,
+                  "cell_id": "SPIMA_t001_cell_001_10"
+                },
+                {
+                  "frame": 2,
+                  "cell_id": "SPIMA_t001_cell_001_11"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 3,
+                "cell_id": "SPIMA_t001_cell_002_1"
+              },
+              "daughters": [
+                {
+                  "frame": 4,
+                  "cell_id": "SPIMA_t001_cell_002_10"
+                },
+                {
+                  "frame": 4,
+                  "cell_id": "SPIMA_t001_cell_002_11"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 11,
+                "cell_id": "SPIMA_t001_cell_007_1"
+              },
+              "daughters": [
+                {
+                  "frame": 12,
+                  "cell_id": "SPIMA_t001_cell_007_10"
+                },
+                {
+                  "frame": 12,
+                  "cell_id": "SPIMA_t001_cell_007_11"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "fixed18": {
+      "totals": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 540,
+        "matched": 515,
+        "missing": 0,
+        "extra": 21,
+        "ignored_prediction_count": 4,
+        "median_matched_ellipsoid_volume_ratio": 0.7065827340371135
+      },
+      "lineage": {
+        "all_edges": {
+          "tp": 466,
+          "fp": 45,
+          "fn": 27,
+          "precision": 0.9119373776908023,
+          "recall": 0.9452332657200812,
+          "f1": 0.9282868525896414
+        },
+        "by_kind": {
+          "continuation": {
+            "tp": 438,
+            "fp": 17,
+            "fn": 21,
+            "precision": 0.9626373626373627,
+            "recall": 0.954248366013072,
+            "f1": 0.9584245076586433
+          },
+          "division": {
+            "tp": 28,
+            "fp": 28,
+            "fn": 6,
+            "precision": 0.5,
+            "recall": 0.8235294117647058,
+            "f1": 0.6222222222222222
+          }
+        },
+        "gt_annotated_edges": 493,
+        "gt_edges_excluded_unknown": 7,
+        "predicted_edges": 527,
+        "ignored_edges": [
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 5,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 6,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 5,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 6,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 6,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 7,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 6,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 7,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation"
+          }
+        ],
+        "unscorable_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_008_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_009_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00017"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00024"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_006_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00018"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00018"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_007_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 13,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "mapped_to": {
+              "frame": 14,
+              "cell_id": "SPIMA_t014_cell_020_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00020"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00036"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "mapped_to": {
+              "frame": 19,
+              "cell_id": "auto_f19_cell1_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00036"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00036"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "mapped_to": {
+              "frame": 30,
+              "cell_id": "auto_f30_cell4_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          }
+        ],
+        "false_edges": [
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "d0001_0000"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "d0001_0000"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 1,
+              "cell_id": "SPIMA_t001_cell_001_1"
+            },
+            "mapped_to": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_001_11"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "d0001_0001"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00009"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 1,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "mapped_to": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "d0001_0001"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00010"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 2,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 3,
+              "cell_id": "cell_00010"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 3,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 4,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 3,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "mapped_to": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 3,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 4,
+              "cell_id": "cell_00010"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "cell_00011"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "cell_00013"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 5,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "cell_00011"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "cell_00014"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "cell_00013"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "cell_00015"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 7,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "cell_00013"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "cell_00016"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "d0001_0005"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "d0001_0005"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00016"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00016"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "cell_00012"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "cell_00020"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 9,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "cell_00012"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "cell_00021"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "d0001_0004"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "cell_00018"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 9,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "d0001_0004"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "cell_00019"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00017"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00023"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00022"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00022"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00016"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00029"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00016"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00030"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00022"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00022"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 12,
+              "cell_id": "cell_00029"
+            },
+            "to": {
+              "frame": 13,
+              "cell_id": "cell_00029"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00029"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00029"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00034"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00035"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00020"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00037"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 15,
+              "cell_id": "cell_00025"
+            },
+            "to": {
+              "frame": 16,
+              "cell_id": "cell_00038"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 15,
+              "cell_id": "SPIMA_t001_cell_004_10"
+            },
+            "mapped_to": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_004_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 15,
+              "cell_id": "cell_00025"
+            },
+            "to": {
+              "frame": 16,
+              "cell_id": "cell_00039"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00030"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00040"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00030"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00041"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 17,
+              "cell_id": "cell_00035"
+            },
+            "to": {
+              "frame": 18,
+              "cell_id": "cell_00044"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 17,
+              "cell_id": "cell_00035"
+            },
+            "to": {
+              "frame": 18,
+              "cell_id": "cell_00045"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "mapped_to": {
+              "frame": 18,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00044"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00044"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00045"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00045"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 19,
+              "cell_id": "cell_00045"
+            },
+            "to": {
+              "frame": 20,
+              "cell_id": "cell_00045"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 24,
+              "cell_id": "cell_00041"
+            },
+            "to": {
+              "frame": 25,
+              "cell_id": "cell_00048"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 24,
+              "cell_id": "cell_00041"
+            },
+            "to": {
+              "frame": 25,
+              "cell_id": "cell_00049"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 24,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "mapped_to": {
+              "frame": 25,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 25,
+              "cell_id": "cell_00022"
+            },
+            "to": {
+              "frame": 26,
+              "cell_id": "cell_00050"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 25,
+              "cell_id": "cell_00022"
+            },
+            "to": {
+              "frame": 26,
+              "cell_id": "cell_00051"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 25,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "mapped_to": {
+              "frame": 26,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 26,
+              "cell_id": "cell_00050"
+            },
+            "to": {
+              "frame": 27,
+              "cell_id": "cell_00050"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 28,
+              "cell_id": "cell_00040"
+            },
+            "to": {
+              "frame": 29,
+              "cell_id": "cell_00070"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 28,
+              "cell_id": "cell_00040"
+            },
+            "to": {
+              "frame": 29,
+              "cell_id": "cell_00071"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 28,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 29,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00070"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00070"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00071"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00071"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 30,
+              "cell_id": "cell_00071"
+            },
+            "to": {
+              "frame": 31,
+              "cell_id": "cell_00071"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          }
+        ],
+        "missing_edges": [
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "SPIMA_t001_cell_001_1"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "SPIMA_t001_cell_001_1"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_001_11"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 3,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "to": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_002_10"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 3,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "to": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_007_11"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 15,
+              "cell_id": "SPIMA_t001_cell_004_10"
+            },
+            "to": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_004_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "to": {
+              "frame": 18,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 19,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "to": {
+              "frame": 20,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 24,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "to": {
+              "frame": 25,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 25,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "to": {
+              "frame": 26,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 26,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "to": {
+              "frame": 27,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 28,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 29,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 30,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 31,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          }
+        ],
+        "divisions": {
+          "tp": 14,
+          "fp": 15,
+          "fn": 3,
+          "precision": 0.4827586206896552,
+          "recall": 0.8235294117647058,
+          "f1": 0.6086956521739131,
+          "gt_complete_binary_events": 17,
+          "predicted_complete_binary_events": 29,
+          "predicted_incomplete_division_parents": 0,
+          "false_events": [
+            {
+              "parent": {
+                "frame": 1,
+                "cell_id": "d0001_0001"
+              },
+              "daughters": [
+                {
+                  "frame": 2,
+                  "cell_id": "cell_00009"
+                },
+                {
+                  "frame": 2,
+                  "cell_id": "cell_00010"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 4,
+                "cell_id": "cell_00011"
+              },
+              "daughters": [
+                {
+                  "frame": 5,
+                  "cell_id": "cell_00013"
+                },
+                {
+                  "frame": 5,
+                  "cell_id": "cell_00014"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 7,
+                "cell_id": "cell_00013"
+              },
+              "daughters": [
+                {
+                  "frame": 8,
+                  "cell_id": "cell_00015"
+                },
+                {
+                  "frame": 8,
+                  "cell_id": "cell_00016"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 9,
+                "cell_id": "cell_00012"
+              },
+              "daughters": [
+                {
+                  "frame": 10,
+                  "cell_id": "cell_00020"
+                },
+                {
+                  "frame": 10,
+                  "cell_id": "cell_00021"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 9,
+                "cell_id": "d0001_0004"
+              },
+              "daughters": [
+                {
+                  "frame": 10,
+                  "cell_id": "cell_00018"
+                },
+                {
+                  "frame": 10,
+                  "cell_id": "cell_00019"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 10,
+                "cell_id": "cell_00017"
+              },
+              "daughters": [
+                {
+                  "frame": 11,
+                  "cell_id": "cell_00023"
+                },
+                {
+                  "frame": 11,
+                  "cell_id": "cell_00024"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 11,
+                "cell_id": "cell_00016"
+              },
+              "daughters": [
+                {
+                  "frame": 12,
+                  "cell_id": "cell_00029"
+                },
+                {
+                  "frame": 12,
+                  "cell_id": "cell_00030"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 14,
+                "cell_id": "cell_00009"
+              },
+              "daughters": [
+                {
+                  "frame": 15,
+                  "cell_id": "cell_00034"
+                },
+                {
+                  "frame": 15,
+                  "cell_id": "cell_00035"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 14,
+                "cell_id": "cell_00020"
+              },
+              "daughters": [
+                {
+                  "frame": 15,
+                  "cell_id": "cell_00036"
+                },
+                {
+                  "frame": 15,
+                  "cell_id": "cell_00037"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 15,
+                "cell_id": "cell_00025"
+              },
+              "daughters": [
+                {
+                  "frame": 16,
+                  "cell_id": "cell_00038"
+                },
+                {
+                  "frame": 16,
+                  "cell_id": "cell_00039"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 16,
+                "cell_id": "cell_00030"
+              },
+              "daughters": [
+                {
+                  "frame": 17,
+                  "cell_id": "cell_00040"
+                },
+                {
+                  "frame": 17,
+                  "cell_id": "cell_00041"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 17,
+                "cell_id": "cell_00035"
+              },
+              "daughters": [
+                {
+                  "frame": 18,
+                  "cell_id": "cell_00044"
+                },
+                {
+                  "frame": 18,
+                  "cell_id": "cell_00045"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 24,
+                "cell_id": "cell_00041"
+              },
+              "daughters": [
+                {
+                  "frame": 25,
+                  "cell_id": "cell_00048"
+                },
+                {
+                  "frame": 25,
+                  "cell_id": "cell_00049"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 25,
+                "cell_id": "cell_00022"
+              },
+              "daughters": [
+                {
+                  "frame": 26,
+                  "cell_id": "cell_00050"
+                },
+                {
+                  "frame": 26,
+                  "cell_id": "cell_00051"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 28,
+                "cell_id": "cell_00040"
+              },
+              "daughters": [
+                {
+                  "frame": 29,
+                  "cell_id": "cell_00070"
+                },
+                {
+                  "frame": 29,
+                  "cell_id": "cell_00071"
+                }
+              ]
+            }
+          ],
+          "unscorable_events": [],
+          "missed_events": [
+            {
+              "parent": {
+                "frame": 1,
+                "cell_id": "SPIMA_t001_cell_001_1"
+              },
+              "daughters": [
+                {
+                  "frame": 2,
+                  "cell_id": "SPIMA_t001_cell_001_10"
+                },
+                {
+                  "frame": 2,
+                  "cell_id": "SPIMA_t001_cell_001_11"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 3,
+                "cell_id": "SPIMA_t001_cell_002_1"
+              },
+              "daughters": [
+                {
+                  "frame": 4,
+                  "cell_id": "SPIMA_t001_cell_002_10"
+                },
+                {
+                  "frame": 4,
+                  "cell_id": "SPIMA_t001_cell_002_11"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 11,
+                "cell_id": "SPIMA_t001_cell_007_1"
+              },
+              "daughters": [
+                {
+                  "frame": 12,
+                  "cell_id": "SPIMA_t001_cell_007_10"
+                },
+                {
+                  "frame": 12,
+                  "cell_id": "SPIMA_t001_cell_007_11"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "neighbor": {
+      "totals": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 540,
+        "matched": 514,
+        "missing": 1,
+        "extra": 22,
+        "ignored_prediction_count": 4,
+        "median_matched_ellipsoid_volume_ratio": 0.7065331293690577
+      },
+      "lineage": {
+        "all_edges": {
+          "tp": 465,
+          "fp": 46,
+          "fn": 28,
+          "precision": 0.9099804305283757,
+          "recall": 0.9432048681541582,
+          "f1": 0.9262948207171314
+        },
+        "by_kind": {
+          "continuation": {
+            "tp": 437,
+            "fp": 18,
+            "fn": 22,
+            "precision": 0.9604395604395605,
+            "recall": 0.9520697167755992,
+            "f1": 0.9562363238512035
+          },
+          "division": {
+            "tp": 28,
+            "fp": 28,
+            "fn": 6,
+            "precision": 0.5,
+            "recall": 0.8235294117647058,
+            "f1": 0.6222222222222222
+          }
+        },
+        "gt_annotated_edges": 493,
+        "gt_edges_excluded_unknown": 7,
+        "predicted_edges": 527,
+        "ignored_edges": [
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 5,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 6,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 5,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 6,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 6,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 7,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 6,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 7,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation"
+          }
+        ],
+        "unscorable_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_008_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_009_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00017"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00024"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_006_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00018"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00018"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_007_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "d0001_0008"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "d0001_0008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 13,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "mapped_to": {
+              "frame": 14,
+              "cell_id": "SPIMA_t014_cell_020_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00020"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00036"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "d0001_0007"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "d0001_0007"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "mapped_to": {
+              "frame": 19,
+              "cell_id": "auto_f19_cell1_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00036"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00036"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "mapped_to": {
+              "frame": 30,
+              "cell_id": "auto_f30_cell4_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          }
+        ],
+        "false_edges": [
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "d0001_0000"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "d0001_0000"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 1,
+              "cell_id": "SPIMA_t001_cell_001_1"
+            },
+            "mapped_to": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_001_11"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "d0001_0001"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00009"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 1,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "mapped_to": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "d0001_0001"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00010"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 2,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 3,
+              "cell_id": "cell_00010"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 3,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 4,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 3,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 4,
+              "cell_id": "cell_00010"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "cell_00011"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "cell_00013"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 5,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "cell_00011"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "cell_00014"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "cell_00013"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "cell_00015"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 7,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "cell_00013"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "cell_00016"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "d0001_0005"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "d0001_0005"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00016"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00016"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "cell_00012"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "cell_00020"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 9,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "cell_00012"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "cell_00021"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "d0001_0004"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "cell_00018"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 9,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "d0001_0004"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "cell_00019"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00017"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00023"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00022"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00022"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00016"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00029"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00016"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00030"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00022"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00022"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 12,
+              "cell_id": "cell_00029"
+            },
+            "to": {
+              "frame": 13,
+              "cell_id": "cell_00029"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00029"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00029"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00034"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00035"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00020"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00037"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 15,
+              "cell_id": "cell_00025"
+            },
+            "to": {
+              "frame": 16,
+              "cell_id": "cell_00038"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 15,
+              "cell_id": "SPIMA_t001_cell_004_10"
+            },
+            "mapped_to": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_004_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 15,
+              "cell_id": "cell_00025"
+            },
+            "to": {
+              "frame": 16,
+              "cell_id": "cell_00039"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00030"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00040"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00030"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00041"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 17,
+              "cell_id": "cell_00035"
+            },
+            "to": {
+              "frame": 18,
+              "cell_id": "cell_00044"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 17,
+              "cell_id": "cell_00035"
+            },
+            "to": {
+              "frame": 18,
+              "cell_id": "cell_00045"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "mapped_to": {
+              "frame": 18,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00044"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00044"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00045"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00045"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 19,
+              "cell_id": "cell_00045"
+            },
+            "to": {
+              "frame": 20,
+              "cell_id": "cell_00045"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 24,
+              "cell_id": "cell_00041"
+            },
+            "to": {
+              "frame": 25,
+              "cell_id": "cell_00048"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 24,
+              "cell_id": "cell_00041"
+            },
+            "to": {
+              "frame": 25,
+              "cell_id": "cell_00049"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 24,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "mapped_to": {
+              "frame": 25,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 25,
+              "cell_id": "cell_00022"
+            },
+            "to": {
+              "frame": 26,
+              "cell_id": "cell_00050"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 25,
+              "cell_id": "cell_00022"
+            },
+            "to": {
+              "frame": 26,
+              "cell_id": "cell_00051"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 25,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "mapped_to": {
+              "frame": 26,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 26,
+              "cell_id": "cell_00050"
+            },
+            "to": {
+              "frame": 27,
+              "cell_id": "cell_00050"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 28,
+              "cell_id": "cell_00040"
+            },
+            "to": {
+              "frame": 29,
+              "cell_id": "cell_00070"
+            },
+            "kind": "division",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 28,
+              "cell_id": "cell_00040"
+            },
+            "to": {
+              "frame": 29,
+              "cell_id": "cell_00071"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 28,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 29,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00070"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00070"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00071"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00071"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 30,
+              "cell_id": "cell_00071"
+            },
+            "to": {
+              "frame": 31,
+              "cell_id": "cell_00071"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          }
+        ],
+        "missing_edges": [
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "SPIMA_t001_cell_001_1"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "SPIMA_t001_cell_001_1"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_001_11"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 3,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "to": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_002_10"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 3,
+              "cell_id": "SPIMA_t001_cell_002_1"
+            },
+            "to": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_007_11"
+            },
+            "kind": "division"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 15,
+              "cell_id": "SPIMA_t001_cell_004_10"
+            },
+            "to": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_004_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "to": {
+              "frame": 18,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 19,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "to": {
+              "frame": 20,
+              "cell_id": "SPIMA_t001_cell_002_11"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 24,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "to": {
+              "frame": 25,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 25,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "to": {
+              "frame": 26,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 26,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "to": {
+              "frame": 27,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 28,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 29,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 30,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 31,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          }
+        ],
+        "divisions": {
+          "tp": 14,
+          "fp": 15,
+          "fn": 3,
+          "precision": 0.4827586206896552,
+          "recall": 0.8235294117647058,
+          "f1": 0.6086956521739131,
+          "gt_complete_binary_events": 17,
+          "predicted_complete_binary_events": 29,
+          "predicted_incomplete_division_parents": 0,
+          "false_events": [
+            {
+              "parent": {
+                "frame": 1,
+                "cell_id": "d0001_0001"
+              },
+              "daughters": [
+                {
+                  "frame": 2,
+                  "cell_id": "cell_00009"
+                },
+                {
+                  "frame": 2,
+                  "cell_id": "cell_00010"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 4,
+                "cell_id": "cell_00011"
+              },
+              "daughters": [
+                {
+                  "frame": 5,
+                  "cell_id": "cell_00013"
+                },
+                {
+                  "frame": 5,
+                  "cell_id": "cell_00014"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 7,
+                "cell_id": "cell_00013"
+              },
+              "daughters": [
+                {
+                  "frame": 8,
+                  "cell_id": "cell_00015"
+                },
+                {
+                  "frame": 8,
+                  "cell_id": "cell_00016"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 9,
+                "cell_id": "cell_00012"
+              },
+              "daughters": [
+                {
+                  "frame": 10,
+                  "cell_id": "cell_00020"
+                },
+                {
+                  "frame": 10,
+                  "cell_id": "cell_00021"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 9,
+                "cell_id": "d0001_0004"
+              },
+              "daughters": [
+                {
+                  "frame": 10,
+                  "cell_id": "cell_00018"
+                },
+                {
+                  "frame": 10,
+                  "cell_id": "cell_00019"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 10,
+                "cell_id": "cell_00017"
+              },
+              "daughters": [
+                {
+                  "frame": 11,
+                  "cell_id": "cell_00023"
+                },
+                {
+                  "frame": 11,
+                  "cell_id": "cell_00024"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 11,
+                "cell_id": "cell_00016"
+              },
+              "daughters": [
+                {
+                  "frame": 12,
+                  "cell_id": "cell_00029"
+                },
+                {
+                  "frame": 12,
+                  "cell_id": "cell_00030"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 14,
+                "cell_id": "cell_00009"
+              },
+              "daughters": [
+                {
+                  "frame": 15,
+                  "cell_id": "cell_00034"
+                },
+                {
+                  "frame": 15,
+                  "cell_id": "cell_00035"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 14,
+                "cell_id": "cell_00020"
+              },
+              "daughters": [
+                {
+                  "frame": 15,
+                  "cell_id": "cell_00036"
+                },
+                {
+                  "frame": 15,
+                  "cell_id": "cell_00037"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 15,
+                "cell_id": "cell_00025"
+              },
+              "daughters": [
+                {
+                  "frame": 16,
+                  "cell_id": "cell_00038"
+                },
+                {
+                  "frame": 16,
+                  "cell_id": "cell_00039"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 16,
+                "cell_id": "cell_00030"
+              },
+              "daughters": [
+                {
+                  "frame": 17,
+                  "cell_id": "cell_00040"
+                },
+                {
+                  "frame": 17,
+                  "cell_id": "cell_00041"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 17,
+                "cell_id": "cell_00035"
+              },
+              "daughters": [
+                {
+                  "frame": 18,
+                  "cell_id": "cell_00044"
+                },
+                {
+                  "frame": 18,
+                  "cell_id": "cell_00045"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 24,
+                "cell_id": "cell_00041"
+              },
+              "daughters": [
+                {
+                  "frame": 25,
+                  "cell_id": "cell_00048"
+                },
+                {
+                  "frame": 25,
+                  "cell_id": "cell_00049"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 25,
+                "cell_id": "cell_00022"
+              },
+              "daughters": [
+                {
+                  "frame": 26,
+                  "cell_id": "cell_00050"
+                },
+                {
+                  "frame": 26,
+                  "cell_id": "cell_00051"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 28,
+                "cell_id": "cell_00040"
+              },
+              "daughters": [
+                {
+                  "frame": 29,
+                  "cell_id": "cell_00070"
+                },
+                {
+                  "frame": 29,
+                  "cell_id": "cell_00071"
+                }
+              ]
+            }
+          ],
+          "unscorable_events": [],
+          "missed_events": [
+            {
+              "parent": {
+                "frame": 1,
+                "cell_id": "SPIMA_t001_cell_001_1"
+              },
+              "daughters": [
+                {
+                  "frame": 2,
+                  "cell_id": "SPIMA_t001_cell_001_10"
+                },
+                {
+                  "frame": 2,
+                  "cell_id": "SPIMA_t001_cell_001_11"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 3,
+                "cell_id": "SPIMA_t001_cell_002_1"
+              },
+              "daughters": [
+                {
+                  "frame": 4,
+                  "cell_id": "SPIMA_t001_cell_002_10"
+                },
+                {
+                  "frame": 4,
+                  "cell_id": "SPIMA_t001_cell_002_11"
+                }
+              ]
+            },
+            {
+              "parent": {
+                "frame": 11,
+                "cell_id": "SPIMA_t001_cell_007_1"
+              },
+              "daughters": [
+                {
+                  "frame": 12,
+                  "cell_id": "SPIMA_t001_cell_007_10"
+                },
+                {
+                  "frame": 12,
+                  "cell_id": "SPIMA_t001_cell_007_11"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "extension": {
+    "gt_ellipsoid": {
+      "known_gt": 225,
+      "predictions": 225,
+      "matched": 225,
+      "missing": 0,
+      "extra": 0,
+      "unknown_gt_excluded": 0,
+      "ignored_prediction_count": 0
+    },
+    "fixed18": {
+      "known_gt": 225,
+      "predictions": 225,
+      "matched": 225,
+      "missing": 0,
+      "extra": 0,
+      "unknown_gt_excluded": 0,
+      "ignored_prediction_count": 0
+    },
+    "neighbor": {
+      "known_gt": 225,
+      "predictions": 225,
+      "matched": 224,
+      "missing": 1,
+      "extra": 1,
+      "unknown_gt_excluded": 0,
+      "ignored_prediction_count": 0
+    }
+  },
+  "extension_shape": {
+    "matched": 225,
+    "median_iou": 0.5700345598698923,
+    "median_volume_ratio": 0.7156441694302808
+  },
+  "focused_decisions": [
+    {
+      "frame": 32,
+      "parent": "cell_00036",
+      "children": [
+        "cell_00072",
+        "cell_00073"
+      ],
+      "cells": [
+        {
+          "center_xyz": [
+            263.50685461798236,
+            103.40645846254863,
+            24.33668264173712
+          ],
+          "shape_matrix": [
+            [
+              193.59779425025627,
+              -48.51389891092491,
+              0.011501335275417433
+            ],
+            [
+              -48.51389891092491,
+              165.0564004918228,
+              0.5952805550570132
+            ],
+            [
+              0.01150133527541725,
+              0.5952805550570136,
+              2.5074816122085055
+            ]
+          ]
+        },
+        {
+          "center_xyz": [
+            267.1272593527322,
+            107.2412411221901,
+            27.19555505712874
+          ],
+          "shape_matrix": [
+            [
+              115.71677011040128,
+              14.71237089359693,
+              -6.285799553870185
+            ],
+            [
+              14.712370893596926,
+              117.1945394994685,
+              -6.187004051446499
+            ],
+            [
+              -6.285799553870184,
+              -6.187004051446501,
+              4.699891589479326
+            ]
+          ]
+        }
+      ],
+      "single_model": "mother_affine",
+      "pair_improvement": 0.05184528232339695,
+      "paired_block_standard_error": 0.026909096696529973,
+      "spatial_blocks": 441,
+      "effective_blocks": 393.8045984251969,
+      "plain_prefers_pair": true,
+      "one_se_prefers_pair": true,
+      "block_complexity_penalty": 0.007587335022357977,
+      "block_mdl_prefers_pair": false,
+      "mean_block_mdl_prefers_pair": true,
+      "robust_pair_improvement": -0.008710061582079038,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 441,
+          "minimum_advantage": 0.044069651519302526
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 80,
+          "minimum_advantage": 0.02000698136723272
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 12,
+          "minimum_advantage": -0.008710061582079038
+        },
+        {
+          "width_in_original_blocks": 8,
+          "groups": 2,
+          "minimum_advantage": 0.04425670889295689
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability.",
+      "applied": false,
+      "reason": "Single body evidence with complexity penalty preferred"
+    },
+    {
+      "frame": 33,
+      "parent": "cell_00036",
+      "children": [
+        "cell_00072",
+        "cell_00073"
+      ],
+      "cells": [
+        {
+          "center_xyz": [
+            259.5033744441641,
+            100.40162659039859,
+            23.509442528387233
+          ],
+          "shape_matrix": [
+            [
+              193.59779425025627,
+              -48.51389891092491,
+              0.011501335275417433
+            ],
+            [
+              -48.51389891092491,
+              165.0564004918228,
+              0.5952805550570132
+            ],
+            [
+              0.01150133527541725,
+              0.5952805550570136,
+              2.5074816122085055
+            ]
+          ]
+        },
+        {
+          "center_xyz": [
+            263.1293749615634,
+            106.80060697285164,
+            26.553539158339046
+          ],
+          "shape_matrix": [
+            [
+              115.71677011040128,
+              14.71237089359693,
+              -6.285799553870185
+            ],
+            [
+              14.712370893596926,
+              117.1945394994685,
+              -6.187004051446499
+            ],
+            [
+              -6.285799553870184,
+              -6.187004051446501,
+              4.699891589479326
+            ]
+          ]
+        }
+      ],
+      "single_model": "mother_translation",
+      "pair_improvement": 0.05686174620360982,
+      "paired_block_standard_error": 0.018124474340638325,
+      "spatial_blocks": 448,
+      "effective_blocks": 373.3985938311522,
+      "plain_prefers_pair": true,
+      "one_se_prefers_pair": true,
+      "block_complexity_penalty": 0.007930729471262388,
+      "block_mdl_prefers_pair": true,
+      "mean_block_mdl_prefers_pair": true,
+      "robust_pair_improvement": 0.03120824705718624,
+      "robust_spatial_groups": [
+        {
+          "width_in_original_blocks": 1,
+          "groups": 448,
+          "minimum_advantage": 0.0498205453421997
+        },
+        {
+          "width_in_original_blocks": 2,
+          "groups": 64,
+          "minimum_advantage": 0.036567271771515746
+        },
+        {
+          "width_in_original_blocks": 4,
+          "groups": 8,
+          "minimum_advantage": 0.03120824705718624
+        }
+      ],
+      "robustness_note": "Omission sensitivity of already fitted scores; all dyadic widths with at least two groups. ROI anchored grid. Not independent validation or probability.",
+      "applied": true,
+      "reason": "Pair evidence exceeds block complexity penalty"
+    }
+  ],
+  "fixed_count_bound": {
+    "scope": "Posthoc counting argument, not inference. For frames with no Unknown annotations, fixed retained count above GT count cannot reach zero extras by relinking alone. Does not prove each existing extra is background.",
+    "rows": [
+      {
+        "frame": 2,
+        "predictions": 11,
+        "known_gt": 10,
+        "minimum_extra_at_fixed_count": 1
+      },
+      {
+        "frame": 3,
+        "predictions": 11,
+        "known_gt": 10,
+        "minimum_extra_at_fixed_count": 1
+      },
+      {
+        "frame": 4,
+        "predictions": 11,
+        "known_gt": 11,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 5,
+        "predictions": 12,
+        "known_gt": 11,
+        "minimum_extra_at_fixed_count": 1
+      },
+      {
+        "frame": 7,
+        "predictions": 11,
+        "known_gt": 11,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 8,
+        "predictions": 13,
+        "known_gt": 11,
+        "minimum_extra_at_fixed_count": 2
+      },
+      {
+        "frame": 9,
+        "predictions": 11,
+        "known_gt": 11,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 10,
+        "predictions": 14,
+        "known_gt": 11,
+        "minimum_extra_at_fixed_count": 3
+      },
+      {
+        "frame": 11,
+        "predictions": 12,
+        "known_gt": 11,
+        "minimum_extra_at_fixed_count": 1
+      },
+      {
+        "frame": 12,
+        "predictions": 16,
+        "known_gt": 15,
+        "minimum_extra_at_fixed_count": 1
+      },
+      {
+        "frame": 13,
+        "predictions": 16,
+        "known_gt": 15,
+        "minimum_extra_at_fixed_count": 1
+      },
+      {
+        "frame": 14,
+        "predictions": 16,
+        "known_gt": 15,
+        "minimum_extra_at_fixed_count": 1
+      },
+      {
+        "frame": 15,
+        "predictions": 17,
+        "known_gt": 15,
+        "minimum_extra_at_fixed_count": 2
+      },
+      {
+        "frame": 16,
+        "predictions": 16,
+        "known_gt": 15,
+        "minimum_extra_at_fixed_count": 1
+      },
+      {
+        "frame": 17,
+        "predictions": 16,
+        "known_gt": 16,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 18,
+        "predictions": 16,
+        "known_gt": 16,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 19,
+        "predictions": 18,
+        "known_gt": 17,
+        "minimum_extra_at_fixed_count": 1
+      },
+      {
+        "frame": 20,
+        "predictions": 17,
+        "known_gt": 17,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 21,
+        "predictions": 18,
+        "known_gt": 18,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 22,
+        "predictions": 18,
+        "known_gt": 18,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 23,
+        "predictions": 18,
+        "known_gt": 18,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 24,
+        "predictions": 18,
+        "known_gt": 18,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 25,
+        "predictions": 19,
+        "known_gt": 18,
+        "minimum_extra_at_fixed_count": 1
+      },
+      {
+        "frame": 26,
+        "predictions": 19,
+        "known_gt": 18,
+        "minimum_extra_at_fixed_count": 1
+      },
+      {
+        "frame": 27,
+        "predictions": 21,
+        "known_gt": 22,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 28,
+        "predictions": 27,
+        "known_gt": 27,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 29,
+        "predictions": 27,
+        "known_gt": 27,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 30,
+        "predictions": 27,
+        "known_gt": 26,
+        "minimum_extra_at_fixed_count": 1
+      },
+      {
+        "frame": 31,
+        "predictions": 26,
+        "known_gt": 26,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 32,
+        "predictions": 26,
+        "known_gt": 26,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 33,
+        "predictions": 26,
+        "known_gt": 27,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 34,
+        "predictions": 26,
+        "known_gt": 27,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 35,
+        "predictions": 27,
+        "known_gt": 27,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 36,
+        "predictions": 28,
+        "known_gt": 28,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 37,
+        "predictions": 29,
+        "known_gt": 29,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 38,
+        "predictions": 29,
+        "known_gt": 29,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 39,
+        "predictions": 29,
+        "known_gt": 29,
+        "minimum_extra_at_fixed_count": 0
+      },
+      {
+        "frame": 40,
+        "predictions": 29,
+        "known_gt": 29,
+        "minimum_extra_at_fixed_count": 0
+      }
+    ],
+    "total_lower_bound": 19
+  },
+  "tests": "Four numerical tests passed. Separate from prior 20 promoted temporal tests.",
+  "artifacts": [
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/unified_native_survival_robust/prediction_seal.json",
+      "sha256": "33b319e53e4a2540db24e6221bc82dc3a0c54aabe21e5cc62cc7f9ea5ecb9a28"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/unified_native_survival_robust/lineage.json",
+      "sha256": "3984b17f6c9abc206631863cc4e3bcd06124cfd004fb4acffa9834da010a2e31"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/unified_native_survival_robust/stage_archive.json",
+      "sha256": "71b5b3481d42718cbd2a4b2555a91ea4b31b0a20973e9842ce4b941994bfd7da"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/unified_native_survival_robust_evaluation/evaluation.json",
+      "sha256": "354e6854a666466bb7ed737093442b9ff254f8526f56fb12a7d5d23d10324e87"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/spatial_loss_uncertainty/features.json",
+      "sha256": "cc32cd117532a1f96f56b1d1f39b1d26eff4c9443c41f511bef728708556bca6"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/spatial_loss_uncertainty/seal.json",
+      "sha256": "cef86bc05f3f6c1fa04b30159f3c0673b3e2d94beb00cf6dc3226d146ab3a1b7"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/spatial_loss_uncertainty/fixed_count_bound.json",
+      "sha256": "07c4ba1f43147938a03a23b60d6d985e645f1c08af0577ece99949c083b86da7"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/spatial_loss_uncertainty.py",
+      "sha256": "6ccf77fb3c696ddada4d595af3e917eed1806ec003e5946ac6427fbe7d5d3f0f"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/spatial_robust_evidence.py",
+      "sha256": "ac68613650b06c9ce4d25fb1a8f52877ac49b38b45244e8fae9fbae3f567f114"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/unified_native_survival_robust.py",
+      "sha256": "22263f733b691761e2612c925ba7ed40d6b522b78b8e13451ae36fd649a0dd2f"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/test_spatial_robust_evidence.py",
+      "sha256": "f05013578fe232e3c556ae5f84f56fd7b885ecc151312e2b0331ef76d805a5df"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/spatial_robust_tests.log",
+      "sha256": "ac4430f3ebc1c82ac5a64e4e40203dd5d84cdda15b9c76cabebc844747331927"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/archive_spatial_robust_stages.py",
+      "sha256": "5650afd2305b6eb94d2746c29694d5fba9bb60896b17777884bf6dadc16d1dc8"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/spatial_robust_stage_archive_receipt.json",
+      "sha256": "6069db91309f6050eda685b901d13fdb5b1b052746af9a25fd6de0b6dc444f84"
+    }
+  ],
+  "archive": {
+    "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/unified_native_survival_robust/completed_stage_snapshots.tar.gz",
+    "sha256": "010f6e635d661fa62e238cf9399189af5d38c8d73a22d093f599380fad0720c6"
+  },
+  "next": "Stop timing-only changes on mandatory fixed candidate geometry. Restore merged and replacement body competitors with image evidence and temporal ownership. Preserve stable YAML and best existing outputs."
+}

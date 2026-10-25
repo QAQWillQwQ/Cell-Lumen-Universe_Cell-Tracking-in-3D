@@ -1,0 +1,645 @@
+{
+  "status": "promising_local_diagnostic_not_stable_release",
+  "scope": "No neural training. All scoring artifacts written before separate GT evaluation. Diagnosed frame and parent selectors are experimental case selectors, not a deployable algorithm rule. Existing native ownership and earlier history frozen in these local tests.",
+  "method": {
+    "radial": "Positive constant or radial polynomial brightness with native neighbor context and blocked predictive likelihood. Did not improve 3 diagnosed cases.",
+    "gaussian": "Continuous 3D Gaussian signal fit, positive component amplitudes, shared background and fixed native neighbor shapes. 2 folds of 3D blocks; block edge 2 times largest voxel spacing. Covariance initialized from ellipsoid tensor divided by 5 and reported as moment ellipsoid. Limits 100 evaluations per nonlinear solve, not a biological acceptance gate.",
+    "geometry": "Unchanged domain containment and center containment exclusions. Several unconstrained fits are huge background components; they are not valid cell outputs.",
+    "linkage": "Gaussian motion and division spread estimated from earlier stored predictions, unit pseudocount event and birth priors, voxel quantization covariance. All current child choices considered, no distance gate. Probabilistic model, not calibrated posterior correctness."
+  },
+  "local_results": [
+    {
+      "frame": 5,
+      "centers": {
+        "gt_ellipsoid": {
+          "matched": 11,
+          "missing": 0,
+          "extra": 0
+        },
+        "fixed18": {
+          "matched": 11,
+          "missing": 0,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 11,
+          "missing": 0,
+          "extra": 0
+        }
+      },
+      "edges": {
+        "gt_ellipsoid": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "fixed18": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "neighbor": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "divisions": {
+        "gt_ellipsoid": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "fixed18": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "neighbor": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "frame": 12,
+      "centers": {
+        "gt_ellipsoid": {
+          "matched": 15,
+          "missing": 0,
+          "extra": 0
+        },
+        "fixed18": {
+          "matched": 15,
+          "missing": 0,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 15,
+          "missing": 0,
+          "extra": 0
+        }
+      },
+      "edges": {
+        "gt_ellipsoid": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "fixed18": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "neighbor": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "divisions": {
+        "gt_ellipsoid": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0
+        },
+        "fixed18": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0
+        },
+        "neighbor": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    {
+      "frame": 27,
+      "centers": {
+        "gt_ellipsoid": {
+          "matched": 22,
+          "missing": 0,
+          "extra": 0
+        },
+        "fixed18": {
+          "matched": 22,
+          "missing": 0,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 21,
+          "missing": 1,
+          "extra": 1
+        }
+      },
+      "edges": {
+        "gt_ellipsoid": {
+          "tp": 22,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "fixed18": {
+          "tp": 22,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "neighbor": {
+          "tp": 21,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9545454545454546,
+          "recall": 0.9545454545454546,
+          "f1": 0.9545454545454546
+        }
+      },
+      "divisions": {
+        "gt_ellipsoid": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0
+        },
+        "fixed18": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0
+        },
+        "neighbor": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 1
+        }
+      }
+    }
+  ],
+  "broad_linkage_only_control": {
+    "scope": "31 independent transitions with frozen earlier prediction history and original frozen geometries. Not recursive tracking or repaired detection.",
+    "results": {
+      "gt_ellipsoid": {
+        "edges": {
+          "tp": 484,
+          "fp": 8,
+          "fn": 9
+        },
+        "divisions": {
+          "tp": 15,
+          "fp": 3,
+          "fn": 2
+        },
+        "error_frames": [
+          [
+            3,
+            {
+              "tp": 8,
+              "fp": 2,
+              "fn": 2
+            },
+            {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            }
+          ],
+          [
+            12,
+            {
+              "tp": 11,
+              "fp": 1,
+              "fn": 2
+            },
+            {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            }
+          ],
+          [
+            17,
+            {
+              "tp": 14,
+              "fp": 2,
+              "fn": 1
+            },
+            {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            }
+          ],
+          [
+            27,
+            {
+              "tp": 20,
+              "fp": 1,
+              "fn": 2
+            },
+            {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            }
+          ],
+          [
+            28,
+            {
+              "tp": 25,
+              "fp": 2,
+              "fn": 2
+            },
+            {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0
+            }
+          ]
+        ]
+      },
+      "fixed18": {
+        "edges": {
+          "tp": 484,
+          "fp": 8,
+          "fn": 9
+        },
+        "divisions": {
+          "tp": 15,
+          "fp": 3,
+          "fn": 2
+        },
+        "error_frames": [
+          [
+            3,
+            {
+              "tp": 8,
+              "fp": 2,
+              "fn": 2
+            },
+            {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            }
+          ],
+          [
+            12,
+            {
+              "tp": 11,
+              "fp": 1,
+              "fn": 2
+            },
+            {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            }
+          ],
+          [
+            17,
+            {
+              "tp": 14,
+              "fp": 2,
+              "fn": 1
+            },
+            {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            }
+          ],
+          [
+            27,
+            {
+              "tp": 20,
+              "fp": 1,
+              "fn": 2
+            },
+            {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            }
+          ],
+          [
+            28,
+            {
+              "tp": 25,
+              "fp": 2,
+              "fn": 2
+            },
+            {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0
+            }
+          ]
+        ]
+      },
+      "neighbor": {
+        "edges": {
+          "tp": 484,
+          "fp": 8,
+          "fn": 9
+        },
+        "divisions": {
+          "tp": 15,
+          "fp": 3,
+          "fn": 2
+        },
+        "error_frames": [
+          [
+            3,
+            {
+              "tp": 8,
+              "fp": 2,
+              "fn": 2
+            },
+            {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            }
+          ],
+          [
+            12,
+            {
+              "tp": 11,
+              "fp": 1,
+              "fn": 2
+            },
+            {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            }
+          ],
+          [
+            17,
+            {
+              "tp": 14,
+              "fp": 2,
+              "fn": 1
+            },
+            {
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            }
+          ],
+          [
+            27,
+            {
+              "tp": 20,
+              "fp": 1,
+              "fn": 2
+            },
+            {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            }
+          ],
+          [
+            28,
+            {
+              "tp": 25,
+              "fp": 2,
+              "fn": 2
+            },
+            {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Full combined sequential f1-32 inference has not run.",
+    "f27 remains 1 missing and 1 extra under strict neighbor-distance matching.",
+    "Linkage-only control on unchanged old shapes introduces f3 and f12 errors; do not replace stable tracker.",
+    "Earlier model predictions provide fitting history. No GT in scoring, but these are development cases selected using known failures.",
+    "Original ownership fixed for local Gaussian choices; no proof of generality across datasets or low signal candidates.",
+    "No new stable YAML, C++ backend, or installed Studio update."
+  ],
+  "artifacts": {
+    "probe.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/probe.py",
+      "sha256": "107137b4978afc5d7e603344cfe511e5fd5c12fdecf4916637af39f902f9ecc2"
+    },
+    "probe.log": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/probe.log",
+      "sha256": "87a697e67499f90db4a90bcff97a21e69395a09e7e966d12935afe8ce704a6d5"
+    },
+    "gaussian_probe.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/gaussian_probe.py",
+      "sha256": "93cd2de1b763c8182c06e598af275e10e7c51406c1fd04bcdf78cc677f29fad2"
+    },
+    "scores_without_gt.partial.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/scores_without_gt.partial.json",
+      "sha256": "28734f7a4b29b403db94398a4af2f6396decd36820ef0d3294e8964c10e8419a"
+    },
+    "scores_without_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/scores_without_gt.json",
+      "sha256": "cec8b9febcee3a3c2945a97b9030a81f97a19d8a2a5c6a24a466967290341921"
+    },
+    "gaussian_probe.log": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/gaussian_probe.log",
+      "sha256": "db9f199a41af85ce54be601f14d1c89a2459df58f019ac4724680ad1f8486e42"
+    },
+    "evaluate_probe.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/evaluate_probe.py",
+      "sha256": "98f19b59d368afe3f835c5122d65268edb808a7dc252f0d28aa35bc28df274e5"
+    },
+    "gaussian_scores.partial.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/gaussian_scores.partial.json",
+      "sha256": "9e2c886fc95d1459429dd4596f142b017034d9df8a227c8ad5f878a8ffb1b2ff"
+    },
+    "gaussian_scores_without_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/gaussian_scores_without_gt.json",
+      "sha256": "2a8a5680fa8a1d33d5c06e94462af739e8c402648f1758d76e15b690b90e7afa"
+    },
+    "scores_posthoc_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/scores_posthoc_gt.json",
+      "sha256": "a85199eea398248f82d4d9408edc49878cfac9daaaa587bb7dd94cdf2934583b"
+    },
+    "evaluate_gaussian.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/evaluate_gaussian.py",
+      "sha256": "73840a93761d16ba8baa0bab0f6fc88168df0619a6ba16077d6f0ecf14a3b81e"
+    },
+    "gaussian_scores_posthoc_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/gaussian_scores_posthoc_gt.json",
+      "sha256": "98d7524a161ffa154e17b1a3fdba8bee431d80b68dc47047de6ecb814a8112b7"
+    },
+    "fit_case.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/fit_case.py",
+      "sha256": "1f78b9508a2fe33a3c83edcd0a8315e4cf464155f9a75d883e03a84fc079b372"
+    },
+    "run_controls.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/run_controls.py",
+      "sha256": "abee2932a456748f91df5bb6b54a5f5bbb611eee2eb5ae3621d77ec748bca608"
+    },
+    "control_f005_cell_00007.log": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/control_f005_cell_00007.log",
+      "sha256": "263a0a72631b8a4e70658b323af1e2ed377aa650fe6bef92a81c930d76eb26fb"
+    },
+    "controls_index.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/controls_index.json",
+      "sha256": "e13f13857e13c38f91e1f94abda018954f463d088f65b94b618eebd43fabdc62"
+    },
+    "control_f012_cell_00004.log": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/control_f012_cell_00004.log",
+      "sha256": "ae626d278c3129bf78412c3d5ea1aab5037c995936dc9b9ff4032334ac21bea0"
+    },
+    "control_f012_cell_00005.log": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/control_f012_cell_00005.log",
+      "sha256": "2403694b8acd8c897071c6edfd91dc922162f780faa8a088480d86926a26073d"
+    },
+    "control_f012_cell_00006.log": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/control_f012_cell_00006.log",
+      "sha256": "e47302f5cfae704076dd9d5b729c133a9ebebb2d1af5eb78bf046582a6393a09"
+    },
+    "control_f012_cell_00007.log": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/control_f012_cell_00007.log",
+      "sha256": "d38bdf6f99a6cda090b33f8b4d5274d17ed06f0d7babc4887bf9ed25d595dcdf"
+    },
+    "check_gaussian_geometry.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/check_gaussian_geometry.py",
+      "sha256": "454fdcf63acedb33070c0a5f1c832b28c0c0b469b974bc13db7441c9c71eed01"
+    },
+    "assign_frozen_families.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/assign_frozen_families.py",
+      "sha256": "9545d2cc904d4135795ead4ee9afcd4835e1d2b7e893a665c5f0a719f9081a56"
+    },
+    "gaussian_feasibility_without_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/gaussian_feasibility_without_gt.json",
+      "sha256": "5bb490502eb7c56ec3b6abc3dbc8a1b7fbb34e8fcb4b238b251e8937dd433eb3"
+    },
+    "evaluate_families.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/evaluate_families.py",
+      "sha256": "033e8920cf003c2752f24f70981e21cbc3a9c9e31e1ab8527488a52d70e1565f"
+    },
+    "frozen_families_without_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/frozen_families_without_gt.json",
+      "sha256": "35aec37b339ad501b26a43749a77bad3eecfd81fc542815a638cd86dddc580d6"
+    },
+    "frozen_families_posthoc_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/frozen_families_posthoc_gt.json",
+      "sha256": "1596abd6435a151af751f58ba836c2382d5850eff30bfd153a9ee688470b186a"
+    },
+    "motion_linkage.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/motion_linkage.py",
+      "sha256": "9c04a4c09713f70ba8b1af67a6bb6eb906b79b15fb79382c326cc95b03381f18"
+    },
+    "evaluate_motion.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/evaluate_motion.py",
+      "sha256": "0a2fb940c5f48762b925755ce3497ee66bb3201f26d09795e8d5985df662c45a"
+    },
+    "motion_linkage_without_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/motion_linkage_without_gt.json",
+      "sha256": "d59319037be770c119202cde7a19a3dfd2da164dfb9640721b2bf31bda463092"
+    },
+    "motion_linkage_posthoc_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/motion_linkage_posthoc_gt.json",
+      "sha256": "3abdef671be05b6405c964704be2ce19940b9666db0609c3f0523b8078ea6feb"
+    },
+    "motion_all_frames.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/motion_all_frames.py",
+      "sha256": "cafbe3e7fb0416e7998b0f55415ef66846f598c0cd1da672d367176a310e258b"
+    },
+    "evaluate_motion_all_frames.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/evaluate_motion_all_frames.py",
+      "sha256": "5e9248245ebf94dd8cb5b2f38afe7c8db8cefbb34b72603099e47df24a00dc7d"
+    },
+    "motion_all_frames.log": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/motion_all_frames.log",
+      "sha256": "c58043ea9622c6e2f7259231478114551c779e6a049cef50628f4b77fcbac575"
+    },
+    "evaluate_motion_all_frames.log": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/evaluate_motion_all_frames.log",
+      "sha256": "638fe679e9f0796f53a58d4c94c89685db95ea5dbca019e206d4d11f16ef0392"
+    },
+    "motion_all_frames_without_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/motion_all_frames_without_gt.json",
+      "sha256": "3b23ac74694078bc9aa7c512d1624c33e743033c3fe81aebff89b16e26a5c598"
+    },
+    "motion_all_frames_posthoc_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/motion_all_frames_posthoc_gt.json",
+      "sha256": "60584a454b0f6e010dcd8ef9e431b449c2b23377c8a003d3899732b702ebdd4d"
+    },
+    "._motion_all_frames_posthoc_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/._motion_all_frames_posthoc_gt.json",
+      "sha256": "8f358460b74a1bb4048d9214325e23564f9dd4e88204fcef6ff2cb55a746d79c"
+    },
+    "motion_all_frames_summary.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/motion_all_frames_summary.json",
+      "sha256": "2117d9e074ea07371b6cc4092a93587af8d37d5e2e253848a9d2df50aef2b838"
+    },
+    "control_f005_cell_00007/gaussian_scores.partial.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/control_f005_cell_00007/gaussian_scores.partial.json",
+      "sha256": "fbd8888e595b9f9cf70319265132ac2ce413189889b874bcedf2dd7ec8ca2cd5"
+    },
+    "control_f005_cell_00007/gaussian_scores_without_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/control_f005_cell_00007/gaussian_scores_without_gt.json",
+      "sha256": "ee47e8e423e7cf42daa60258aece44322a9774d957707f8faa7db28f887ff7db"
+    },
+    "control_f012_cell_00004/gaussian_scores.partial.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/control_f012_cell_00004/gaussian_scores.partial.json",
+      "sha256": "ea2e8cbc6093109df5bf9496e44aef081861310e348d554c76aac2b8748117b3"
+    },
+    "control_f012_cell_00004/gaussian_scores_without_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/control_f012_cell_00004/gaussian_scores_without_gt.json",
+      "sha256": "0a45a654272bb12797895d0de71030b23d51455a53825504e14d69c70e660a66"
+    },
+    "control_f012_cell_00005/gaussian_scores.partial.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/control_f012_cell_00005/gaussian_scores.partial.json",
+      "sha256": "ef8ab380b8eeaba1aebf16fbded584867ae2918de1692b0cec584d91f45357d3"
+    },
+    "control_f012_cell_00005/gaussian_scores_without_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/control_f012_cell_00005/gaussian_scores_without_gt.json",
+      "sha256": "3d5485b5b7ce91ebd42c6218a408ef16431255fbf1b6b06ce58c1ac9a230f63f"
+    },
+    "control_f012_cell_00006/gaussian_scores.partial.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/control_f012_cell_00006/gaussian_scores.partial.json",
+      "sha256": "cafc8551e9ea0ccf4418b8ccd844d2f4c10351d32d16c74f0f5cc91316f5abde"
+    },
+    "control_f012_cell_00006/gaussian_scores_without_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/control_f012_cell_00006/gaussian_scores_without_gt.json",
+      "sha256": "7dc68594c539108a6958e7667acf304704d54ef3957f0690db7dcb2684d25aab"
+    },
+    "control_f012_cell_00007/gaussian_scores.partial.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/control_f012_cell_00007/gaussian_scores.partial.json",
+      "sha256": "460fbe9ec62a430bdfe27586beecff165b103669615d8c808d41f4b20ca1ef3f"
+    },
+    "control_f012_cell_00007/gaussian_scores_without_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/appearance_likelihood_20261025/control_f012_cell_00007/gaussian_scores_without_gt.json",
+      "sha256": "5b973e339f135d68cc11cff54e9cad8d52d1ff5b45d713b3d3f372136930370c"
+    }
+  }
+}

@@ -1,0 +1,1268 @@
+{
+  "schema": "celluniverse.fluorescence_continuity.audit.v1",
+  "status": "measurement_verified_count_discriminator_rejected",
+  "scope": "Post-seal diagnosis on Pos1 development data, not learned decision threshold or independent generalization. No inference changed. f33-40 lineage unverified. Formal f16 to f17 GT disagreement remains included.",
+  "gt_sha256": "8702a935314807f35ca3279fe646ce084a0e367f91625c8696801765a0b56aee",
+  "measurements": {
+    "rows": 1502,
+    "unsupported": 0,
+    "clipped": 0,
+    "frames": [
+      1,
+      40
+    ],
+    "libraries": [
+      "retained temporal",
+      "uniform native survival robust"
+    ],
+    "radii": [
+      1,
+      1.25,
+      1.5
+    ]
+  },
+  "measurement_method": {
+    "gt_access": false,
+    "source_sha256": [
+      "d87b49820df8aeab2fb56cb0b1f04d327abc8a2499ceee9f36c6249dd154ad53",
+      "3984b17f6c9abc206631863cc4e3bcd06124cfd004fb4acffa9834da010a2e31"
+    ],
+    "driver_sha256": "f45fe3ae78d870c4ceb91ccb4e3d9ff357ab19d4eeacd2f0ef65e6917e8ff971",
+    "radii": [
+      1.0,
+      1.25,
+      1.5
+    ],
+    "method": "Full 3D ellipsoid voxels, local unoccupied shell median background, Gaussian neighbor ownership, signed intensity integral; not physical mass or independent photon counts.",
+    "limits": "Shape and predicted neighbor dependent. Radius and background shell are measurement choices, not biological thresholds. Noise SD assumes independent voxels and is diagnostic only. No count selection or tracking change."
+  },
+  "probe_method": "One common scalar per parent: log(sum child signed fluorescence / parent fluorescence), adjusted by same frame median retained continuation gain. Student t posterior from earlier retained predicted continuation and division events. No GT, NN, future-label calibration, image-weight tuning, or count cutoff.",
+  "probe_limits": "Conditional self-calibration from imperfect predictions; current gain includes retained continuation outcomes. Candidate flux depends on geometry. This probe ranks paired options only and does not produce globally feasible segmentation or lineage. Single feature is insufficient for count identifiability.",
+  "candidate_cases": 50,
+  "source_metrics": [
+    {
+      "library": 0,
+      "totals": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 520,
+        "matched": 515,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+      },
+      "divisions": {
+        "tp": 17,
+        "fp": 1,
+        "fn": 0
+      }
+    },
+    {
+      "library": 1,
+      "totals": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 540,
+        "matched": 513,
+        "missing": 2,
+        "extra": 23,
+        "ignored_prediction_count": 4,
+        "median_matched_ellipsoid_volume_ratio": 0.7064835247010018
+      },
+      "divisions": {
+        "tp": 14,
+        "fp": 15,
+        "fn": 3
+      }
+    }
+  ],
+  "diagnostic_separation": [
+    {
+      "library": 0,
+      "radius": 1.0,
+      "classes": {
+        "matched_division": {
+          "n": 17,
+          "median": 0.2673658586651542,
+          "range": [
+            0.0777976447751472,
+            0.8325059215995334
+          ]
+        },
+        "false_division": {
+          "n": 1,
+          "median": 0.35562868614589377,
+          "range": [
+            0.35562868614589377,
+            0.35562868614589377
+          ]
+        }
+      },
+      "auc_lower_magnitude_predicts_true": 0.6470588235294118
+    },
+    {
+      "library": 0,
+      "radius": 1.25,
+      "classes": {
+        "matched_division": {
+          "n": 17,
+          "median": 0.23178687635728978,
+          "range": [
+            0.020380819815846864,
+            0.7983741821320933
+          ]
+        },
+        "false_division": {
+          "n": 1,
+          "median": 0.3406777181635636,
+          "range": [
+            0.3406777181635636,
+            0.3406777181635636
+          ]
+        }
+      },
+      "auc_lower_magnitude_predicts_true": 0.7058823529411765
+    },
+    {
+      "library": 0,
+      "radius": 1.5,
+      "classes": {
+        "matched_division": {
+          "n": 17,
+          "median": 0.21290581238108094,
+          "range": [
+            0.002512220740805816,
+            0.6842089473719415
+          ]
+        },
+        "false_division": {
+          "n": 1,
+          "median": 0.259587136448443,
+          "range": [
+            0.259587136448443,
+            0.259587136448443
+          ]
+        }
+      },
+      "auc_lower_magnitude_predicts_true": 0.5882352941176471
+    },
+    {
+      "library": 1,
+      "radius": 1.0,
+      "classes": {
+        "matched_division": {
+          "n": 14,
+          "median": 0.12199520214861942,
+          "range": [
+            0.012371247088006701,
+            0.8395751195691977
+          ]
+        },
+        "false_division": {
+          "n": 15,
+          "median": 0.6176235609200268,
+          "range": [
+            0.19908172772291582,
+            2.0274233653191307
+          ]
+        }
+      },
+      "auc_lower_magnitude_predicts_true": 0.8809523809523809
+    },
+    {
+      "library": 1,
+      "radius": 1.25,
+      "classes": {
+        "matched_division": {
+          "n": 14,
+          "median": 0.1810917818995526,
+          "range": [
+            0.027254404941748835,
+            0.8579043621485232
+          ]
+        },
+        "false_division": {
+          "n": 15,
+          "median": 0.5892012262137301,
+          "range": [
+            0.18441346185065857,
+            2.0159768856115905
+          ]
+        }
+      },
+      "auc_lower_magnitude_predicts_true": 0.8666666666666667
+    },
+    {
+      "library": 1,
+      "radius": 1.5,
+      "classes": {
+        "matched_division": {
+          "n": 14,
+          "median": 0.16910729487246304,
+          "range": [
+            0.0034691613206057474,
+            0.833077693658647
+          ]
+        },
+        "false_division": {
+          "n": 15,
+          "median": 0.4837698286590815,
+          "range": [
+            0.09779914392233983,
+            1.742491906208482
+          ]
+        }
+      },
+      "auc_lower_magnitude_predicts_true": 0.8571428571428571
+    }
+  ],
+  "paired_cases": [
+    {
+      "frame": 16,
+      "group": 2,
+      "previous_state": 0,
+      "parent": "cell_00014",
+      "counts": [
+        1,
+        2
+      ],
+      "children": [
+        [
+          "cell_00014"
+        ],
+        [
+          "cell_00038",
+          "cell_00039"
+        ]
+      ],
+      "scores": [
+        {
+          "radius": 1.0,
+          "model": {
+            "n": 162,
+            "location": -0.05998767058979608,
+            "df": 166.0,
+            "scale2": 0.10775444928971895
+          },
+          "values": [
+            {
+              "corrected_log_ratio": 0.8195951935983163,
+              "cost": 3.342146767531307
+            },
+            {
+              "corrected_log_ratio": -0.40094298686643914,
+              "cost": 0.3474114544103437
+            }
+          ],
+          "preferred_state": 1,
+          "preferred_count": 2
+        },
+        {
+          "radius": 1.25,
+          "model": {
+            "n": 162,
+            "location": -0.06441074648162423,
+            "df": 166.0,
+            "scale2": 0.09999955318785554
+          },
+          "values": [
+            {
+              "corrected_log_ratio": 0.6886746608809894,
+              "cost": 2.574282641591712
+            },
+            {
+              "corrected_log_ratio": -0.3929907829569963,
+              "cost": 0.31046989557919036
+            }
+          ],
+          "preferred_state": 1,
+          "preferred_count": 2
+        },
+        {
+          "radius": 1.5,
+          "model": {
+            "n": 162,
+            "location": -0.05670753872542232,
+            "df": 166.0,
+            "scale2": 0.09432301076513117
+          },
+          "values": [
+            {
+              "corrected_log_ratio": 0.6176820198961352,
+              "cost": 2.1307669060553636
+            },
+            {
+              "corrected_log_ratio": -0.28679976659804307,
+              "cost": 0.02178818924951209
+            }
+          ],
+          "preferred_state": 1,
+          "preferred_count": 2
+        }
+      ]
+    },
+    {
+      "frame": 16,
+      "group": 2,
+      "previous_state": 1,
+      "parent": "cell_00025",
+      "counts": [
+        1,
+        2
+      ],
+      "children": [
+        [
+          "cell_00014"
+        ],
+        [
+          "cell_00038",
+          "cell_00039"
+        ]
+      ],
+      "scores": [
+        {
+          "radius": 1.0,
+          "model": {
+            "n": 162,
+            "location": -0.05998767058979608,
+            "df": 166.0,
+            "scale2": 0.10775444928971895
+          },
+          "values": [
+            {
+              "corrected_log_ratio": 1.6252437233622445,
+              "cost": 12.11117237368161
+            },
+            {
+              "corrected_log_ratio": 0.40470554289748895,
+              "cost": 0.8084938263388541
+            }
+          ],
+          "preferred_state": 1,
+          "preferred_count": 2
+        },
+        {
+          "radius": 1.25,
+          "model": {
+            "n": 162,
+            "location": -0.06441074648162423,
+            "df": 166.0,
+            "scale2": 0.09999955318785554
+          },
+          "values": [
+            {
+              "corrected_log_ratio": 1.3559045640268594,
+              "cost": 9.345665186003297
+            },
+            {
+              "corrected_log_ratio": 0.27423912018887375,
+              "cost": 0.3440417391656664
+            }
+          ],
+          "preferred_state": 1,
+          "preferred_count": 2
+        },
+        {
+          "radius": 1.5,
+          "model": {
+            "n": 162,
+            "location": -0.05670753872542232,
+            "df": 166.0,
+            "scale2": 0.09432301076513117
+          },
+          "values": [
+            {
+              "corrected_log_ratio": 1.2343795628227991,
+              "cost": 8.187247219103439
+            },
+            {
+              "corrected_log_ratio": 0.32989777632862083,
+              "cost": 0.5332190562337208
+            }
+          ],
+          "preferred_state": 1,
+          "preferred_count": 2
+        }
+      ]
+    },
+    {
+      "frame": 33,
+      "group": 2,
+      "previous_state": 0,
+      "parent": "cell_00003",
+      "counts": [
+        1,
+        2
+      ],
+      "children": [
+        [
+          "cell_00003"
+        ],
+        [
+          "cell_00072",
+          "cell_00073"
+        ]
+      ],
+      "scores": [
+        {
+          "radius": 1.0,
+          "model": {
+            "n": 493,
+            "location": -0.03386001058906585,
+            "df": 497.0,
+            "scale2": 0.07107833244459003
+          },
+          "values": [
+            {
+              "corrected_log_ratio": 0.44720649113051036,
+              "cost": 1.2233680497742252
+            },
+            {
+              "corrected_log_ratio": 0.902555751586159,
+              "cost": 5.70276875540063
+            }
+          ],
+          "preferred_state": 0,
+          "preferred_count": 1
+        },
+        {
+          "radius": 1.25,
+          "model": {
+            "n": 493,
+            "location": -0.03255773345387251,
+            "df": 497.0,
+            "scale2": 0.06576524031928532
+          },
+          "values": [
+            {
+              "corrected_log_ratio": 0.3657759034890498,
+              "cost": 0.7644463442461327
+            },
+            {
+              "corrected_log_ratio": 0.900530979820831,
+              "cost": 6.104539627031828
+            }
+          ],
+          "preferred_state": 0,
+          "preferred_count": 1
+        },
+        {
+          "radius": 1.5,
+          "model": {
+            "n": 493,
+            "location": -0.02866898943962129,
+            "df": 497.0,
+            "scale2": 0.061906916317656935
+          },
+          "values": [
+            {
+              "corrected_log_ratio": 0.29169645810292816,
+              "cost": 0.35760370319492574
+            },
+            {
+              "corrected_log_ratio": 0.8665498793269952,
+              "cost": 5.931130433653827
+            }
+          ],
+          "preferred_state": 0,
+          "preferred_count": 1
+        }
+      ]
+    },
+    {
+      "frame": 33,
+      "group": 2,
+      "previous_state": 1,
+      "parent": "cell_00036",
+      "counts": [
+        1,
+        2
+      ],
+      "children": [
+        [
+          "cell_00003"
+        ],
+        [
+          "cell_00072",
+          "cell_00073"
+        ]
+      ],
+      "scores": [
+        {
+          "radius": 1.0,
+          "model": {
+            "n": 493,
+            "location": -0.03386001058906585,
+            "df": 497.0,
+            "scale2": 0.07107833244459003
+          },
+          "values": [
+            {
+              "corrected_log_ratio": -0.4803571418095074,
+              "cost": 0.9987208736588629
+            },
+            {
+              "corrected_log_ratio": -0.02500788135385868,
+              "cost": -0.4019924844652663
+            }
+          ],
+          "preferred_state": 1,
+          "preferred_count": 2
+        },
+        {
+          "radius": 1.25,
+          "model": {
+            "n": 493,
+            "location": -0.03255773345387251,
+            "df": 497.0,
+            "scale2": 0.06576524031928532
+          },
+          "values": [
+            {
+              "corrected_log_ratio": -0.5354643491846716,
+              "cost": 1.4779251618704587
+            },
+            {
+              "corrected_log_ratio": -0.0007092728528905606,
+              "cost": -0.43366326748996964
+            }
+          ],
+          "preferred_state": 1,
+          "preferred_count": 2
+        },
+        {
+          "radius": 1.5,
+          "model": {
+            "n": 493,
+            "location": -0.02866898943962129,
+            "df": 497.0,
+            "scale2": 0.061906916317656935
+          },
+          "values": [
+            {
+              "corrected_log_ratio": -0.5954153093051477,
+              "cost": 2.114353445882177
+            },
+            {
+              "corrected_log_ratio": -0.020561888081080684,
+              "cost": -0.47108822937154604
+            }
+          ],
+          "preferred_state": 1,
+          "preferred_count": 2
+        }
+      ]
+    }
+  ],
+  "parent_measurement_audit": [
+    {
+      "frame": 16,
+      "parent_measurements": [
+        {
+          "library": 0,
+          "parent": "cell_00014",
+          "gt_match": [
+            15,
+            "SPIMA_t001_cell_004_10"
+          ],
+          "center_xyz": [
+            232.1639029257351,
+            95.1639029257351,
+            25.709024268566225
+          ],
+          "raw_voxel_ellipsoid_volume": 3759.320291852224,
+          "background": 37.0,
+          "flux_by_radius": [
+            643797.4179054828,
+            956981.6504711189,
+            1164960.676559369
+          ]
+        },
+        {
+          "library": 1,
+          "parent": "cell_00025",
+          "gt_match": [
+            15,
+            "SPIMA_t001_cell_004_10"
+          ],
+          "center_xyz": [
+            231.0,
+            94.0,
+            26.0
+          ],
+          "raw_voxel_ellipsoid_volume": 1758.107888876382,
+          "background": 43.0,
+          "flux_by_radius": [
+            287647.44426248665,
+            491054.10446255957,
+            628757.1345064745
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "frame": 16,
+          "group": 2,
+          "previous_state": 0,
+          "parent": "cell_00014",
+          "counts": [
+            1,
+            2
+          ],
+          "children": [
+            [
+              "cell_00014"
+            ],
+            [
+              "cell_00038",
+              "cell_00039"
+            ]
+          ],
+          "scores": [
+            {
+              "radius": 1.0,
+              "model": {
+                "n": 162,
+                "location": -0.05998767058979608,
+                "df": 166.0,
+                "scale2": 0.10775444928971895
+              },
+              "values": [
+                {
+                  "corrected_log_ratio": 0.8195951935983163,
+                  "cost": 3.342146767531307
+                },
+                {
+                  "corrected_log_ratio": -0.40094298686643914,
+                  "cost": 0.3474114544103437
+                }
+              ],
+              "preferred_state": 1,
+              "preferred_count": 2
+            },
+            {
+              "radius": 1.25,
+              "model": {
+                "n": 162,
+                "location": -0.06441074648162423,
+                "df": 166.0,
+                "scale2": 0.09999955318785554
+              },
+              "values": [
+                {
+                  "corrected_log_ratio": 0.6886746608809894,
+                  "cost": 2.574282641591712
+                },
+                {
+                  "corrected_log_ratio": -0.3929907829569963,
+                  "cost": 0.31046989557919036
+                }
+              ],
+              "preferred_state": 1,
+              "preferred_count": 2
+            },
+            {
+              "radius": 1.5,
+              "model": {
+                "n": 162,
+                "location": -0.05670753872542232,
+                "df": 166.0,
+                "scale2": 0.09432301076513117
+              },
+              "values": [
+                {
+                  "corrected_log_ratio": 0.6176820198961352,
+                  "cost": 2.1307669060553636
+                },
+                {
+                  "corrected_log_ratio": -0.28679976659804307,
+                  "cost": 0.02178818924951209
+                }
+              ],
+              "preferred_state": 1,
+              "preferred_count": 2
+            }
+          ]
+        },
+        {
+          "frame": 16,
+          "group": 2,
+          "previous_state": 1,
+          "parent": "cell_00025",
+          "counts": [
+            1,
+            2
+          ],
+          "children": [
+            [
+              "cell_00014"
+            ],
+            [
+              "cell_00038",
+              "cell_00039"
+            ]
+          ],
+          "scores": [
+            {
+              "radius": 1.0,
+              "model": {
+                "n": 162,
+                "location": -0.05998767058979608,
+                "df": 166.0,
+                "scale2": 0.10775444928971895
+              },
+              "values": [
+                {
+                  "corrected_log_ratio": 1.6252437233622445,
+                  "cost": 12.11117237368161
+                },
+                {
+                  "corrected_log_ratio": 0.40470554289748895,
+                  "cost": 0.8084938263388541
+                }
+              ],
+              "preferred_state": 1,
+              "preferred_count": 2
+            },
+            {
+              "radius": 1.25,
+              "model": {
+                "n": 162,
+                "location": -0.06441074648162423,
+                "df": 166.0,
+                "scale2": 0.09999955318785554
+              },
+              "values": [
+                {
+                  "corrected_log_ratio": 1.3559045640268594,
+                  "cost": 9.345665186003297
+                },
+                {
+                  "corrected_log_ratio": 0.27423912018887375,
+                  "cost": 0.3440417391656664
+                }
+              ],
+              "preferred_state": 1,
+              "preferred_count": 2
+            },
+            {
+              "radius": 1.5,
+              "model": {
+                "n": 162,
+                "location": -0.05670753872542232,
+                "df": 166.0,
+                "scale2": 0.09432301076513117
+              },
+              "values": [
+                {
+                  "corrected_log_ratio": 1.2343795628227991,
+                  "cost": 8.187247219103439
+                },
+                {
+                  "corrected_log_ratio": 0.32989777632862083,
+                  "cost": 0.5332190562337208
+                }
+              ],
+              "preferred_state": 1,
+              "preferred_count": 2
+            }
+          ]
+        }
+      ],
+      "interpretation": "Different shapes at the same raw frame and matching the same GT parent produce different fluorescence measurements. This is not a measured temporal change."
+    },
+    {
+      "frame": 33,
+      "parent_measurements": [
+        {
+          "library": 0,
+          "parent": "cell_00003",
+          "gt_match": [
+            32,
+            "auto_f30_cell4_1"
+          ],
+          "center_xyz": [
+            268.0,
+            107.5,
+            26.442520432150392
+          ],
+          "raw_voxel_ellipsoid_volume": 904.7000068915206,
+          "background": 43.0,
+          "flux_by_radius": [
+            255335.9046853865,
+            362030.80231795984,
+            451768.22648381325
+          ]
+        },
+        {
+          "library": 1,
+          "parent": "cell_00036",
+          "gt_match": [
+            32,
+            "auto_f30_cell4_1"
+          ],
+          "center_xyz": [
+            268.0,
+            108.0,
+            27.0
+          ],
+          "raw_voxel_ellipsoid_volume": 2348.6422792592975,
+          "background": 44.0,
+          "flux_by_radius": [
+            645576.4150975207,
+            891557.1584403174,
+            1096941.4022231454
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "frame": 33,
+          "group": 2,
+          "previous_state": 0,
+          "parent": "cell_00003",
+          "counts": [
+            1,
+            2
+          ],
+          "children": [
+            [
+              "cell_00003"
+            ],
+            [
+              "cell_00072",
+              "cell_00073"
+            ]
+          ],
+          "scores": [
+            {
+              "radius": 1.0,
+              "model": {
+                "n": 493,
+                "location": -0.03386001058906585,
+                "df": 497.0,
+                "scale2": 0.07107833244459003
+              },
+              "values": [
+                {
+                  "corrected_log_ratio": 0.44720649113051036,
+                  "cost": 1.2233680497742252
+                },
+                {
+                  "corrected_log_ratio": 0.902555751586159,
+                  "cost": 5.70276875540063
+                }
+              ],
+              "preferred_state": 0,
+              "preferred_count": 1
+            },
+            {
+              "radius": 1.25,
+              "model": {
+                "n": 493,
+                "location": -0.03255773345387251,
+                "df": 497.0,
+                "scale2": 0.06576524031928532
+              },
+              "values": [
+                {
+                  "corrected_log_ratio": 0.3657759034890498,
+                  "cost": 0.7644463442461327
+                },
+                {
+                  "corrected_log_ratio": 0.900530979820831,
+                  "cost": 6.104539627031828
+                }
+              ],
+              "preferred_state": 0,
+              "preferred_count": 1
+            },
+            {
+              "radius": 1.5,
+              "model": {
+                "n": 493,
+                "location": -0.02866898943962129,
+                "df": 497.0,
+                "scale2": 0.061906916317656935
+              },
+              "values": [
+                {
+                  "corrected_log_ratio": 0.29169645810292816,
+                  "cost": 0.35760370319492574
+                },
+                {
+                  "corrected_log_ratio": 0.8665498793269952,
+                  "cost": 5.931130433653827
+                }
+              ],
+              "preferred_state": 0,
+              "preferred_count": 1
+            }
+          ]
+        },
+        {
+          "frame": 33,
+          "group": 2,
+          "previous_state": 1,
+          "parent": "cell_00036",
+          "counts": [
+            1,
+            2
+          ],
+          "children": [
+            [
+              "cell_00003"
+            ],
+            [
+              "cell_00072",
+              "cell_00073"
+            ]
+          ],
+          "scores": [
+            {
+              "radius": 1.0,
+              "model": {
+                "n": 493,
+                "location": -0.03386001058906585,
+                "df": 497.0,
+                "scale2": 0.07107833244459003
+              },
+              "values": [
+                {
+                  "corrected_log_ratio": -0.4803571418095074,
+                  "cost": 0.9987208736588629
+                },
+                {
+                  "corrected_log_ratio": -0.02500788135385868,
+                  "cost": -0.4019924844652663
+                }
+              ],
+              "preferred_state": 1,
+              "preferred_count": 2
+            },
+            {
+              "radius": 1.25,
+              "model": {
+                "n": 493,
+                "location": -0.03255773345387251,
+                "df": 497.0,
+                "scale2": 0.06576524031928532
+              },
+              "values": [
+                {
+                  "corrected_log_ratio": -0.5354643491846716,
+                  "cost": 1.4779251618704587
+                },
+                {
+                  "corrected_log_ratio": -0.0007092728528905606,
+                  "cost": -0.43366326748996964
+                }
+              ],
+              "preferred_state": 1,
+              "preferred_count": 2
+            },
+            {
+              "radius": 1.5,
+              "model": {
+                "n": 493,
+                "location": -0.02866898943962129,
+                "df": 497.0,
+                "scale2": 0.061906916317656935
+              },
+              "values": [
+                {
+                  "corrected_log_ratio": -0.5954153093051477,
+                  "cost": 2.114353445882177
+                },
+                {
+                  "corrected_log_ratio": -0.020561888081080684,
+                  "cost": -0.47108822937154604
+                }
+              ],
+              "preferred_state": 1,
+              "preferred_count": 2
+            }
+          ]
+        }
+      ],
+      "interpretation": "Different shapes at the same raw frame and matching the same GT parent produce different fluorescence measurements. This is not a measured temporal change."
+    }
+  ],
+  "common_region_scope": "Full 3D union support from parent and both candidate configurations, held fixed across two adjacent frames. Same measurement for either current count. Local median shell subtraction; no exposure correction here. Neighbor fluorescence may contaminate this composite region. Not a physical mass estimate, not candidate selection or new lineage.",
+  "common_region_cases": 50,
+  "common_region_key_cases": [
+    {
+      "frame": 16,
+      "group": 2,
+      "previous_state": 0,
+      "parent": "cell_00014",
+      "roi": {
+        "lo": [
+          188,
+          40,
+          18
+        ],
+        "hi": [
+          275,
+          150,
+          35
+        ],
+        "voxels": 162690
+      },
+      "common_support_counts": [
+        7168,
+        13839,
+        23437
+      ],
+      "values": [
+        {
+          "frame": 15,
+          "background": 31.0,
+          "flux": [
+            1371108.0,
+            1945544.0,
+            2250120.0
+          ]
+        },
+        {
+          "frame": 16,
+          "background": 31.0,
+          "flux": [
+            2187700.0,
+            2872320.0,
+            3204112.0
+          ]
+        }
+      ],
+      "raw_temporal_flux_ratio": [
+        1.5955708813601845,
+        1.4763582833387474,
+        1.4239738325067108
+      ]
+    },
+    {
+      "frame": 16,
+      "group": 2,
+      "previous_state": 1,
+      "parent": "cell_00025",
+      "roi": {
+        "lo": [
+          188,
+          40,
+          18
+        ],
+        "hi": [
+          275,
+          150,
+          35
+        ],
+        "voxels": 162690
+      },
+      "common_support_counts": [
+        7168,
+        13839,
+        23437
+      ],
+      "values": [
+        {
+          "frame": 15,
+          "background": 31.0,
+          "flux": [
+            1371108.0,
+            1945544.0,
+            2250120.0
+          ]
+        },
+        {
+          "frame": 16,
+          "background": 31.0,
+          "flux": [
+            2187700.0,
+            2872320.0,
+            3204112.0
+          ]
+        }
+      ],
+      "raw_temporal_flux_ratio": [
+        1.5955708813601845,
+        1.4763582833387474,
+        1.4239738325067108
+      ]
+    },
+    {
+      "frame": 33,
+      "group": 2,
+      "previous_state": 0,
+      "parent": "cell_00003",
+      "roi": {
+        "lo": [
+          230,
+          73,
+          16
+        ],
+        "hi": [
+          290,
+          131,
+          37
+        ],
+        "voxels": 73080
+      },
+      "common_support_counts": [
+        2497,
+        4655,
+        7542
+      ],
+      "values": [
+        {
+          "frame": 32,
+          "background": 49.0,
+          "flux": [
+            797048.0,
+            1108364.0,
+            1321148.0
+          ]
+        },
+        {
+          "frame": 33,
+          "background": 51.0,
+          "flux": [
+            975436.0,
+            1295180.0,
+            1504816.0
+          ]
+        }
+      ],
+      "raw_temporal_flux_ratio": [
+        1.2238108620810793,
+        1.1685511258034365,
+        1.1390215176498015
+      ]
+    },
+    {
+      "frame": 33,
+      "group": 2,
+      "previous_state": 1,
+      "parent": "cell_00036",
+      "roi": {
+        "lo": [
+          230,
+          73,
+          16
+        ],
+        "hi": [
+          298,
+          139,
+          36
+        ],
+        "voxels": 89760
+      },
+      "common_support_counts": [
+        3482,
+        6540,
+        10637
+      ],
+      "values": [
+        {
+          "frame": 32,
+          "background": 43.0,
+          "flux": [
+            987740.0,
+            1332696.0,
+            1547496.0
+          ]
+        },
+        {
+          "frame": 33,
+          "background": 44.0,
+          "flux": [
+            1107996.0,
+            1451588.0,
+            1674356.0
+          ]
+        }
+      ],
+      "raw_temporal_flux_ratio": [
+        1.121748638305627,
+        1.089211643165433,
+        1.0819775947724581
+      ]
+    }
+  ],
+  "verification": {
+    "numerical_tests_passed": 4,
+    "checks": [
+      "Positive affine intensity changes scale signed flux as expected",
+      "Physical voxel-volume rescaling scales flux cubically",
+      "Partitioning a fixed observation region into two preserves summed flux",
+      "Constant image yields zero background-subtracted flux"
+    ],
+    "student_t_reference_checks_passed": 20,
+    "parent_pairs_same_gt_identity": true,
+    "gt_only_after_measurement_and_probe_seals": true
+  },
+  "conclusion": [
+    "The same observed f32 parent maps to the same GT identity in both libraries, but radius1.25 estimated flux is 362030.80 vs 891557.16 (2.46 times) because shape/background/ownership differ. This is not a temporal material change.",
+    "Conditional Student t flux scoring still prefers the false f16 split at all three radii. At f33 it prefers one body with library0 parent and two bodies with library1 parent, at all radii. Changing radius does not fix this evidence loop.",
+    "For a fixed spatial support, summed fluorescence cannot distinguish one body from a partition into two. Across time, even common support does not guarantee constant signal: f15 to f16 raw local flux ratios are 1.596,1.476,1.424. Exposure, biological fluorescence, motion and neighboring signal remain possible contributors.",
+    "No new detections or links are adopted. Previous retained baseline remains. A geometric volume or brightness-conservation gate is not justified. Common-support image evidence and shape uncertainty must precede use of a fluorescence prior."
+  ],
+  "artifacts": [
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/fluorescence_continuity_audit.py",
+      "sha256": "f45fe3ae78d870c4ceb91ccb4e3d9ff357ab19d4eeacd2f0ef65e6917e8ff971"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/evaluate_fluorescence_continuity.py",
+      "sha256": "22b751dadb9aa3718b668055c3d3e80db143d99fd7e4d8a54be96753f69f08b3"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/fluorescence_candidate_probe.py",
+      "sha256": "9cda5b5343132fe25bbc1a925288cfc6b31bfffa1c342b1652789c2896d33b77"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/verify_fluorescence_probe.py",
+      "sha256": "4a130f8308c6b31d13252a330151cbd9be0459903f005c0e7f5c0f35fc55e037"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/fluorescence_common_region.py",
+      "sha256": "76937ac08d8d4989c0878f04f572b6b92d15d40a9cad744c784e7c4c2763e06a"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/fluorescence_continuity_tests.log",
+      "sha256": "a04dbfa264cd012aa86d0fd3c7c977f5c24cad4d33fdfb40bb4012d95a583491"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/fluorescence_continuity_audit/protocol.json",
+      "sha256": "d3a360d4a3f0dc3f721644656297b9b9656469089b7de9d39dadb4bd1741fedb"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/fluorescence_continuity_audit/measurement_seal.json",
+      "sha256": "0c8cdfa764f1dea8b5e92559d42dd05a7cb70456903baa2909583bbe51bf5843"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/fluorescence_continuity_audit/measurements.json.gz",
+      "sha256": "ce67e91ad9f63c0a50ca609c4372a3657d66162596aa3676dc46bb0a96e34e98"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/fluorescence_continuity_audit/evaluation.json",
+      "sha256": "e442ac0100a4222e53c07601be9fba0ceb7605ec9f7843f2cfd558b8355d7892"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/fluorescence_continuity_audit/candidate_probe.json",
+      "sha256": "b8d807bc3a679a6842d5ffc513608a0ae6e2945ada9d64c465b95748e6c762a0"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/fluorescence_continuity_audit/candidate_probe_seal.json",
+      "sha256": "00ad13dd752d6f7b198c49dfe5b63869c06d74175208ba640342a1f238a12488"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/fluorescence_continuity_audit/independent_verification.json",
+      "sha256": "df251c8bd64f8a593411e4eb4433c61b359f5ad0d577b5876ee4b2076fd2e54d"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/fluorescence_continuity_audit/common_region.json",
+      "sha256": "1a48cb63508f65ccc76744056de4d7657b5624882844c51f832c152de38cdd84"
+    }
+  ]
+}

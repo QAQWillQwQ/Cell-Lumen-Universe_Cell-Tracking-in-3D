@@ -1,0 +1,2119 @@
+{
+  "schema": "celluniverse.path_survival_extension.audit.v1",
+  "status": "center_complete_extension_control_not_unified_release",
+  "scope": "Same Pos1 development sequence. Earlier predicted f1-32 geometry frozen; native survival replaces geometry only for experimental extension f33-40. This boundary is experiment scope, not an acceptable dataset specific production branch. Full uniform pipeline on1-40 and other positions pending. No G2 or neural training. No GT used in inference.",
+  "experiment_root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025",
+  "controls_f33_39": {
+    "joint_mixed_texture": {
+      "gt_ellipsoid": {
+        "known_gt": 196,
+        "predictions": 226,
+        "matched": 195,
+        "missing": 1,
+        "extra": 31
+      },
+      "fixed18": {
+        "known_gt": 196,
+        "predictions": 226,
+        "matched": 196,
+        "missing": 0,
+        "extra": 30
+      },
+      "neighbor": {
+        "known_gt": 196,
+        "predictions": 226,
+        "matched": 195,
+        "missing": 1,
+        "extra": 31
+      }
+    },
+    "joint_tracklet_texture": {
+      "gt_ellipsoid": {
+        "known_gt": 196,
+        "predictions": 216,
+        "matched": 195,
+        "missing": 1,
+        "extra": 21
+      },
+      "fixed18": {
+        "known_gt": 196,
+        "predictions": 216,
+        "matched": 196,
+        "missing": 0,
+        "extra": 20
+      },
+      "neighbor": {
+        "known_gt": 196,
+        "predictions": 216,
+        "matched": 195,
+        "missing": 1,
+        "extra": 21
+      }
+    },
+    "joint_tracklet_survival": {
+      "gt_ellipsoid": {
+        "known_gt": 196,
+        "predictions": 203,
+        "matched": 195,
+        "missing": 1,
+        "extra": 8
+      },
+      "fixed18": {
+        "known_gt": 196,
+        "predictions": 203,
+        "matched": 196,
+        "missing": 0,
+        "extra": 7
+      },
+      "neighbor": {
+        "known_gt": 196,
+        "predictions": 203,
+        "matched": 195,
+        "missing": 1,
+        "extra": 8
+      }
+    }
+  },
+  "native_survival_before_retiming": {
+    "gt_ellipsoid": {
+      "known_gt": 225,
+      "predictions": 223,
+      "matched": 223,
+      "missing": 2,
+      "extra": 0,
+      "unknown_gt_excluded": 0,
+      "ignored_prediction_count": 0
+    },
+    "fixed18": {
+      "known_gt": 225,
+      "predictions": 223,
+      "matched": 223,
+      "missing": 2,
+      "extra": 0,
+      "unknown_gt_excluded": 0,
+      "ignored_prediction_count": 0
+    },
+    "neighbor": {
+      "known_gt": 225,
+      "predictions": 223,
+      "matched": 223,
+      "missing": 2,
+      "extra": 0,
+      "unknown_gt_excluded": 0,
+      "ignored_prediction_count": 0
+    }
+  },
+  "native_survival_after_retiming": {
+    "gt_ellipsoid": {
+      "known_gt": 225,
+      "predictions": 225,
+      "matched": 225,
+      "missing": 0,
+      "extra": 0,
+      "unknown_gt_excluded": 0,
+      "ignored_prediction_count": 0
+    },
+    "fixed18": {
+      "known_gt": 225,
+      "predictions": 225,
+      "matched": 225,
+      "missing": 0,
+      "extra": 0,
+      "unknown_gt_excluded": 0,
+      "ignored_prediction_count": 0
+    },
+    "neighbor": {
+      "known_gt": 225,
+      "predictions": 225,
+      "matched": 225,
+      "missing": 0,
+      "extra": 0,
+      "unknown_gt_excluded": 0,
+      "ignored_prediction_count": 0
+    }
+  },
+  "prefix": {
+    "gt_ellipsoid": {
+      "totals": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 520,
+        "matched": 515,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+      },
+      "lineage": {
+        "all_edges": {
+          "tp": 492,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9959514170040485,
+          "recall": 0.9979716024340771,
+          "f1": 0.9969604863221885
+        },
+        "by_kind": {
+          "continuation": {
+            "tp": 458,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9978213507625272,
+            "f1": 0.9989094874591058
+          },
+          "division": {
+            "tp": 34,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "f1": 0.9714285714285714
+          }
+        },
+        "gt_annotated_edges": 493,
+        "gt_edges_excluded_unknown": 7,
+        "predicted_edges": 511,
+        "ignored_edges": [
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 5,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 6,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 5,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 6,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 6,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 7,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 6,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 7,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation"
+          }
+        ],
+        "unscorable_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_008_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_009_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00005"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00005"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_007_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00006"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00006"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_006_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 13,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "mapped_to": {
+              "frame": 14,
+              "cell_id": "SPIMA_t014_cell_020_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "mapped_to": {
+              "frame": 19,
+              "cell_id": "auto_f19_cell1_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "mapped_to": {
+              "frame": 30,
+              "cell_id": "auto_f30_cell4_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          }
+        ],
+        "false_edges": [
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00022"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00023"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          }
+        ],
+        "missing_edges": [
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          }
+        ],
+        "divisions": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9444444444444444,
+          "recall": 1.0,
+          "f1": 0.9714285714285714,
+          "gt_complete_binary_events": 17,
+          "predicted_complete_binary_events": 18,
+          "predicted_incomplete_division_parents": 0,
+          "false_events": [
+            {
+              "parent": {
+                "frame": 16,
+                "cell_id": "cell_00010"
+              },
+              "daughters": [
+                {
+                  "frame": 17,
+                  "cell_id": "cell_00022"
+                },
+                {
+                  "frame": 17,
+                  "cell_id": "cell_00023"
+                }
+              ]
+            }
+          ],
+          "unscorable_events": [],
+          "missed_events": []
+        }
+      }
+    },
+    "fixed18": {
+      "totals": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 520,
+        "matched": 515,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+      },
+      "lineage": {
+        "all_edges": {
+          "tp": 492,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9959514170040485,
+          "recall": 0.9979716024340771,
+          "f1": 0.9969604863221885
+        },
+        "by_kind": {
+          "continuation": {
+            "tp": 458,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9978213507625272,
+            "f1": 0.9989094874591058
+          },
+          "division": {
+            "tp": 34,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "f1": 0.9714285714285714
+          }
+        },
+        "gt_annotated_edges": 493,
+        "gt_edges_excluded_unknown": 7,
+        "predicted_edges": 511,
+        "ignored_edges": [
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 5,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 6,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 5,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 6,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 6,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 7,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 6,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 7,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation"
+          }
+        ],
+        "unscorable_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_008_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_009_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00005"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00005"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_007_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00006"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00006"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_006_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 13,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "mapped_to": {
+              "frame": 14,
+              "cell_id": "SPIMA_t014_cell_020_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "mapped_to": {
+              "frame": 19,
+              "cell_id": "auto_f19_cell1_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "mapped_to": {
+              "frame": 30,
+              "cell_id": "auto_f30_cell4_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          }
+        ],
+        "false_edges": [
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00022"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00023"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          }
+        ],
+        "missing_edges": [
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          }
+        ],
+        "divisions": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9444444444444444,
+          "recall": 1.0,
+          "f1": 0.9714285714285714,
+          "gt_complete_binary_events": 17,
+          "predicted_complete_binary_events": 18,
+          "predicted_incomplete_division_parents": 0,
+          "false_events": [
+            {
+              "parent": {
+                "frame": 16,
+                "cell_id": "cell_00010"
+              },
+              "daughters": [
+                {
+                  "frame": 17,
+                  "cell_id": "cell_00022"
+                },
+                {
+                  "frame": 17,
+                  "cell_id": "cell_00023"
+                }
+              ]
+            }
+          ],
+          "unscorable_events": [],
+          "missed_events": []
+        }
+      }
+    },
+    "neighbor": {
+      "totals": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 520,
+        "matched": 515,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+      },
+      "lineage": {
+        "all_edges": {
+          "tp": 492,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9959514170040485,
+          "recall": 0.9979716024340771,
+          "f1": 0.9969604863221885
+        },
+        "by_kind": {
+          "continuation": {
+            "tp": 458,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9978213507625272,
+            "f1": 0.9989094874591058
+          },
+          "division": {
+            "tp": 34,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "f1": 0.9714285714285714
+          }
+        },
+        "gt_annotated_edges": 493,
+        "gt_edges_excluded_unknown": 7,
+        "predicted_edges": 511,
+        "ignored_edges": [
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 5,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 6,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 5,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 6,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 6,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 7,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation"
+          },
+          {
+            "from": {
+              "frame": 6,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 7,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation"
+          }
+        ],
+        "unscorable_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_008_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_009_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00005"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00005"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_007_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00006"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00006"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_006_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 13,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "mapped_to": {
+              "frame": 14,
+              "cell_id": "SPIMA_t014_cell_020_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "mapped_to": {
+              "frame": 19,
+              "cell_id": "auto_f19_cell1_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "mapped_to": {
+              "frame": 30,
+              "cell_id": "auto_f30_cell4_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          }
+        ],
+        "false_edges": [
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00022"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00023"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          }
+        ],
+        "missing_edges": [
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "kind": "continuation"
+          }
+        ],
+        "divisions": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9444444444444444,
+          "recall": 1.0,
+          "f1": 0.9714285714285714,
+          "gt_complete_binary_events": 17,
+          "predicted_complete_binary_events": 18,
+          "predicted_incomplete_division_parents": 0,
+          "false_events": [
+            {
+              "parent": {
+                "frame": 16,
+                "cell_id": "cell_00010"
+              },
+              "daughters": [
+                {
+                  "frame": 17,
+                  "cell_id": "cell_00022"
+                },
+                {
+                  "frame": 17,
+                  "cell_id": "cell_00023"
+                }
+              ]
+            }
+          ],
+          "unscorable_events": [],
+          "missed_events": []
+        }
+      }
+    }
+  },
+  "per_frame": {
+    "gt_ellipsoid": [
+      {
+        "frame": 33,
+        "known_gt": 27,
+        "matched": 27,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 34,
+        "known_gt": 27,
+        "matched": 27,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 35,
+        "known_gt": 27,
+        "matched": 27,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 36,
+        "known_gt": 28,
+        "matched": 28,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 37,
+        "known_gt": 29,
+        "matched": 29,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 38,
+        "known_gt": 29,
+        "matched": 29,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 39,
+        "known_gt": 29,
+        "matched": 29,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 40,
+        "known_gt": 29,
+        "matched": 29,
+        "missing": 0,
+        "extra": 0
+      }
+    ],
+    "fixed18": [
+      {
+        "frame": 33,
+        "known_gt": 27,
+        "matched": 27,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 34,
+        "known_gt": 27,
+        "matched": 27,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 35,
+        "known_gt": 27,
+        "matched": 27,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 36,
+        "known_gt": 28,
+        "matched": 28,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 37,
+        "known_gt": 29,
+        "matched": 29,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 38,
+        "known_gt": 29,
+        "matched": 29,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 39,
+        "known_gt": 29,
+        "matched": 29,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 40,
+        "known_gt": 29,
+        "matched": 29,
+        "missing": 0,
+        "extra": 0
+      }
+    ],
+    "neighbor": [
+      {
+        "frame": 33,
+        "known_gt": 27,
+        "matched": 27,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 34,
+        "known_gt": 27,
+        "matched": 27,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 35,
+        "known_gt": 27,
+        "matched": 27,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 36,
+        "known_gt": 28,
+        "matched": 28,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 37,
+        "known_gt": 29,
+        "matched": 29,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 38,
+        "known_gt": 29,
+        "matched": 29,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 39,
+        "known_gt": 29,
+        "matched": 29,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "frame": 40,
+        "known_gt": 29,
+        "matched": 29,
+        "missing": 0,
+        "extra": 0
+      }
+    ]
+  },
+  "shape_summary": {
+    "matched": 225,
+    "median_iou": 0.5713429256594724,
+    "median_volume_ratio": 0.7156441694302808
+  },
+  "gt_sources": [
+    {
+      "frame": 33,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/33_27cells pos1 10242026.2310.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/33_27cells pos1 10242026.2310.csv",
+      "sha256": "730a56e8a996eb5223d6a97cb95f8603e941babb9fcb6c3fd6619ff0d45aaf28",
+      "excluded_trash": []
+    },
+    {
+      "frame": 34,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/34_27cells pos1 10242026.2317.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/34_27cells pos1 10242026.2317.csv",
+      "sha256": "a1d7980c09545ad3fc6e5f603ecef9e2dee7a6d9d4cc6192ef1662f7342dbfa3",
+      "excluded_trash": []
+    },
+    {
+      "frame": 35,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/35_27cells pos1 10252026.0148.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/35_27cells pos1 10252026.0148.csv",
+      "sha256": "ba272dbbf74d5b7deed2df48544e684cf92612704e8ec7d987b6984456b95f67",
+      "excluded_trash": []
+    },
+    {
+      "frame": 36,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/36_28cells pos1 10242026.2334.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/36_28cells pos1 10242026.2334.csv",
+      "sha256": "106cd2604964294a45d58fd4472637077162975118d6dbfee5fc3201d5d97697",
+      "excluded_trash": []
+    },
+    {
+      "frame": 37,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/37_29cells pos1 10242026.2349.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/37_29cells pos1 10242026.2349.csv",
+      "sha256": "ae0316f5acb9cad3a1d49ad6ebdd80f50893d49b71db6202578fb20cf8d0ed7a",
+      "excluded_trash": []
+    },
+    {
+      "frame": 38,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/38_29cells pos1 10242026.2359.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/38_29cells pos1 10242026.2359.csv",
+      "sha256": "4ebd7bfa1632b01739e721779801332cb2348a8fd613392453b87b77b13cca69",
+      "excluded_trash": []
+    },
+    {
+      "frame": 39,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/39_29cells pos1 10252026.0004.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/39_29cells pos1 10252026.0004.csv",
+      "sha256": "8b4d5de6fff78a51cd3fe8b705c3842284ba64c976bab33375e09460c8623df8",
+      "excluded_trash": []
+    },
+    {
+      "frame": 40,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/40_29cells pos1 10252026.0055.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/40_29cells pos1 10252026.0055.csv",
+      "sha256": "03add62537d3a96288923215356aa52a5b012a510928e57052539e426a26c2b7",
+      "excluded_trash": []
+    }
+  ],
+  "prefix_gt_sha256": "8702a935314807f35ca3279fe646ce084a0e367f91625c8696801765a0b56aee",
+  "model": {
+    "tracklets": "All native detections linked one to one with motion and appearance evidence calibrated from earlier algorithm predictions; dummy new and lost path options. These paths are not verified biological lineage. No separation distance gate.",
+    "survival": {
+      "beta_a": [
+        1.0002505054493938,
+        194.99974949455074
+      ],
+      "beta_b": [
+        7.894379370224545,
+        1.1056206297754545
+      ],
+      "survival_mean": [
+        0.11245555120680113,
+        0.9943621093646008
+      ],
+      "mixture_mean": [
+        0.20774897064979092,
+        0.792251029350209
+      ],
+      "persistent_component": 1
+    },
+    "observed_paths": 36,
+    "short_component_preferred": 7,
+    "inference": "Two geometric survival components with uniform beta and mixture priors; terminal paths right censored. Native filtering uses posterior persistent probability >=0.5 as an explicit equal loss decision rule, not a minimum length cutoff.",
+    "risks": [
+      "Two components and constant survival probability are assumptions. Variational posteriors may be overconfident.",
+      "Short true objects or association failures may be discarded; persistent artifacts may survive.",
+      "Conditioning on path birth does not estimate existence before first observation.",
+      "One to one paths can follow one daughter through a division; they must not be reported as lineage."
+    ]
+  },
+  "retiming": [
+    {
+      "frame": 33,
+      "decisions": [
+        {
+          "frame": 33,
+          "parent": "cell_00003",
+          "children": [
+            "cell_00046",
+            "cell_00047"
+          ],
+          "cells": [
+            {
+              "center_xyz": [
+                260.7963085412286,
+                98.02104812036778,
+                23.51284715855768
+              ],
+              "shape_matrix": [
+                [
+                  193.59779425025627,
+                  -48.51389891092491,
+                  0.011501335275417433
+                ],
+                [
+                  -48.51389891092491,
+                  165.0564004918228,
+                  0.5952805550570132
+                ],
+                [
+                  0.01150133527541725,
+                  0.5952805550570136,
+                  2.5074816122085055
+                ]
+              ]
+            },
+            {
+              "center_xyz": [
+                263.399248436227,
+                106.58773317994583,
+                26.426273900187137
+              ],
+              "shape_matrix": [
+                [
+                  115.71677011040128,
+                  14.71237089359693,
+                  -6.285799553870185
+                ],
+                [
+                  14.712370893596926,
+                  117.1945394994685,
+                  -6.187004051446499
+                ],
+                [
+                  -6.285799553870184,
+                  -6.187004051446501,
+                  4.699891589479326
+                ]
+              ]
+            }
+          ],
+          "single_model": "mother_translation",
+          "pair_improvement": 0.11501668257652417,
+          "paired_block_standard_error": 0.02296086020786762,
+          "spatial_blocks": 448,
+          "effective_blocks": 391.7854047844579,
+          "plain_prefers_pair": true,
+          "one_se_prefers_pair": true,
+          "block_complexity_penalty": 0.007619878357136236,
+          "block_mdl_prefers_pair": true,
+          "applied": true,
+          "reason": "Pair evidence exceeds block complexity penalty"
+        }
+      ]
+    },
+    {
+      "frame": 34,
+      "decisions": [
+        {
+          "frame": 34,
+          "parent": "cell_00003",
+          "children": [
+            "cell_00046",
+            "cell_00047"
+          ],
+          "cells": [
+            {
+              "center_xyz": [
+                260.423022521702,
+                97.54650307037184,
+                24.196617415847573
+              ],
+              "shape_matrix": [
+                [
+                  193.59779425025627,
+                  -48.51389891092491,
+                  0.011501335275417433
+                ],
+                [
+                  -48.51389891092491,
+                  165.0564004918228,
+                  0.5952805550570132
+                ],
+                [
+                  0.01150133527541725,
+                  0.5952805550570136,
+                  2.5074816122085055
+                ]
+              ]
+            },
+            {
+              "center_xyz": [
+                262.75686151408183,
+                108.01253590076671,
+                26.70545279735937
+              ],
+              "shape_matrix": [
+                [
+                  115.71677011040128,
+                  14.71237089359693,
+                  -6.285799553870185
+                ],
+                [
+                  14.712370893596926,
+                  117.1945394994685,
+                  -6.187004051446499
+                ],
+                [
+                  -6.285799553870184,
+                  -6.187004051446501,
+                  4.699891589479326
+                ]
+              ]
+            }
+          ],
+          "single_model": "single_future_1",
+          "pair_improvement": 0.1645981651990936,
+          "paired_block_standard_error": 0.02430519225854095,
+          "spatial_blocks": 616,
+          "effective_blocks": 525.2242091425042,
+          "plain_prefers_pair": true,
+          "one_se_prefers_pair": true,
+          "block_complexity_penalty": 0.005963001254916588,
+          "block_mdl_prefers_pair": true,
+          "applied": true,
+          "reason": "Pair evidence exceeds block complexity penalty"
+        }
+      ]
+    },
+    {
+      "frame": 35,
+      "decisions": [
+        {
+          "frame": 35,
+          "parent": "cell_00023",
+          "children": [
+            "cell_00048",
+            "cell_00049"
+          ],
+          "cells": [
+            {
+              "center_xyz": [
+                162.3400878802483,
+                190.81370545921,
+                37.595562037808634
+              ],
+              "shape_matrix": [
+                [
+                  113.5650133853912,
+                  3.871746552062968,
+                  3.866397326652903
+                ],
+                [
+                  3.871746552062969,
+                  186.7675448101422,
+                  -1.9503666447765609
+                ],
+                [
+                  3.866397326652904,
+                  -1.9503666447765615,
+                  2.447838835129989
+                ]
+              ]
+            },
+            {
+              "center_xyz": [
+                174.82469048691198,
+                190.24902538125096,
+                36.11828956469087
+              ],
+              "shape_matrix": [
+                [
+                  109.2409211600237,
+                  -5.964065891910858,
+                  4.3932359419532245
+                ],
+                [
+                  -5.96406589191086,
+                  176.7478695256366,
+                  -0.5218683263832854
+                ],
+                [
+                  4.393235941953225,
+                  -0.5218683263832843,
+                  3.5881322579453347
+                ]
+              ]
+            }
+          ],
+          "single_model": "single_future_1",
+          "pair_improvement": -1.0570262296794252e-05,
+          "paired_block_standard_error": 2.7514340150818368e-05,
+          "spatial_blocks": 441,
+          "effective_blocks": 395.79826077003645,
+          "plain_prefers_pair": false,
+          "one_se_prefers_pair": false,
+          "block_complexity_penalty": 0.007555496362349645,
+          "block_mdl_prefers_pair": false,
+          "applied": false,
+          "reason": "Single body evidence with complexity penalty preferred"
+        }
+      ]
+    },
+    {
+      "frame": 36,
+      "decisions": [
+        {
+          "frame": 36,
+          "parent": "cell_00022",
+          "children": [
+            "cell_00050",
+            "cell_00051"
+          ],
+          "cells": [
+            {
+              "center_xyz": [
+                223.09707641601602,
+                126.01553344726602,
+                34.4191513061523
+              ],
+              "shape_matrix": [
+                [
+                  101.28071533593749,
+                  2.552872482024109,
+                  3.321536980677011
+                ],
+                [
+                  2.552872482024112,
+                  154.39554043805236,
+                  -3.019446509763263
+                ],
+                [
+                  3.3215369806770108,
+                  -3.019446509763262,
+                  4.523651298962105
+                ]
+              ]
+            },
+            {
+              "center_xyz": [
+                201.80340665299843,
+                132.03717086188266,
+                33.30592842271131
+              ],
+              "shape_matrix": [
+                [
+                  102.38934131271134,
+                  -6.257992074120202,
+                  2.752722159702623
+                ],
+                [
+                  -6.2579920741201995,
+                  179.71477682729724,
+                  -4.882683633109498
+                ],
+                [
+                  2.752722159702623,
+                  -4.882683633109503,
+                  5.052314734737556
+                ]
+              ]
+            }
+          ],
+          "single_model": "mother_affine",
+          "pair_improvement": -0.1624333778313324,
+          "paired_block_standard_error": 0.037352416292453026,
+          "spatial_blocks": 576,
+          "effective_blocks": 442.4749163879603,
+          "plain_prefers_pair": false,
+          "one_se_prefers_pair": false,
+          "block_complexity_penalty": 0.006884439717448958,
+          "block_mdl_prefers_pair": false,
+          "applied": false,
+          "reason": "Single body evidence with complexity penalty preferred"
+        }
+      ]
+    },
+    {
+      "frame": 37,
+      "decisions": []
+    },
+    {
+      "frame": 38,
+      "decisions": []
+    },
+    {
+      "frame": 39,
+      "decisions": []
+    }
+  ],
+  "migration": {
+    "core_sha256": "1c0079677130d2c5b786e26e451701fa64680056d31310bd54f539ea3eb1fdde",
+    "reference_sha256": "4adb64641d9d4252ed55a0c512489542a6a19dfaa16f009e8fdeafe6557113a4",
+    "max_probability_difference": 0.0,
+    "component_parameters_equal": true,
+    "prefix_frames_exact": true,
+    "prefix_edges_exact": true,
+    "common_shape_comparison": {
+      "common_matched_gt": 215,
+      "old_median_iou": 0.7298886978553977,
+      "new_median_iou": 0.5806461298264577,
+      "new_volume_ratio_median": 0.7093747587379446
+    }
+  },
+  "tests": {
+    "count": 20,
+    "status": "passed",
+    "log_sha256": "4cec80b0bc439d3b5b3ef9e8d3a97f2bee95f71a6024e0cde685604fb0bdbe6f"
+  },
+  "artifacts": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_tracklets.py",
+      "sha256": "495fd8b306745dcd88e9047f7a97597b6f6877ecfa472b984604073c0ba548e2",
+      "bytes": 4248
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/path_survival_model.py",
+      "sha256": "b59b48e5c2dbc72e4a8a395db7ecfbde3d428e5c7ecc9792b7f0083c60193ded",
+      "bytes": 2274
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/joint_tracklet_texture.py",
+      "sha256": "b103207403bc49a6c1a87e7a9eb2b155a31046b0d20e93c2afe4b747eb6c1897",
+      "bytes": 4225
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/apply_path_survival.py",
+      "sha256": "c31653b73bf101974ad21c241d25693443ffa4fffaecd3020cb477f914991978",
+      "bytes": 1451
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_survival_linkage.py",
+      "sha256": "6c3045375916ca8d9852e11c915fa2421d3f0250b17fc94ef52f57ace47c322f",
+      "bytes": 3365
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_survival_retime.py",
+      "sha256": "d202274bf5a5482988d82556a68a176fbc8842e77fdcb765926f6de623063dd1",
+      "bytes": 2667
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_tracklets/paths.json",
+      "sha256": "6ae8642e436e7d0a02c6c810453a6b46f2f82c6f03393b0d887bfc0ffab9f1e3",
+      "bytes": 64195
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_tracklets/seal.json",
+      "sha256": "850aa2fe2981b12ec3a7264ebdb3f08edd7fb3ae601f4bf1f4e027fe0cd70ac3",
+      "bytes": 909
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_tracklets/survival.json",
+      "sha256": "4adb64641d9d4252ed55a0c512489542a6a19dfaa16f009e8fdeafe6557113a4",
+      "bytes": 12394
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/joint_tracklet_texture/seal.json",
+      "sha256": "2f16d2ed7dfec496e6c000f6299fd0c4820fcaaf92c7244af6a675944d0532b0",
+      "bytes": 665
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/joint_tracklet_texture/evaluation.json",
+      "sha256": "92237b09c1a9044958574414c6a4f8e6f5866e51a32708c2a02aae52114f1ed4",
+      "bytes": 311177
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/joint_tracklet_survival/seal.json",
+      "sha256": "d218315b9495e5ec20457ab923749bd3166324fbe6df0167de62b478c58c755f",
+      "bytes": 1100
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/joint_tracklet_survival/evaluation.json",
+      "sha256": "a20479450d8922a0734318084ab88946aee448bfe924a259d431664db28f3d96",
+      "bytes": 307433
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_survival_linkage/lineage.json",
+      "sha256": "3e6f88bc821aec8c281513597cb7daa6b2a1b4fcc1be658bb0bf9f428f46ac50",
+      "bytes": 1595641
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_survival_linkage/prediction_seal.json",
+      "sha256": "9a03a2cf0e7c65d4de5a73fa2e14c88cc40d7d91a425f9d127718caf2b681e4b",
+      "bytes": 1011
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_survival_linkage_evaluation/evaluation.json",
+      "sha256": "724b4e58da79ee5976af3cd46a9cbc6189ae7af6e02ad152794b3f9144e413a3",
+      "bytes": 1250476
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_survival_retime/lineage.json",
+      "sha256": "2bd362590d07e91b59259cfed861d7f2405af61fd9d67ade8787853f37085865",
+      "bytes": 686239
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_survival_retime/prediction_seal.json",
+      "sha256": "b584fd43f1b83d00717f1ba39f7577ee0ddee061ca9379082be0e5e7dd1cfb9c",
+      "bytes": 762
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_survival_retime_evaluation/evaluation.json",
+      "sha256": "568079fe32ca3548c73b89e34b77c6158a8655e1a784609c40d9b2d4a0ac3b15",
+      "bytes": 1253330
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/survival_core_migration.json",
+      "sha256": "c81aad49e3171a25a462f26100c88bca442f48d60178241f034ffdfe329c036d",
+      "bytes": 513
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/survival_core_tests.log",
+      "sha256": "4cec80b0bc439d3b5b3ef9e8d3a97f2bee95f71a6024e0cde685604fb0bdbe6f",
+      "bytes": 3151
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/export_survival_review.py",
+      "sha256": "ac08c622bd3d4f0da95a4bdce8775b0b842331336ecf41e642f90d44e8942b5e",
+      "bytes": 2846
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_survival_retime/Pos1_f1_40_algorithm_prediction_FOR_REVIEW.csv",
+      "sha256": "6e9f8ce453a070bcacbd48954d850c950ba51057fa3ec8c91dfe2962ee78274b",
+      "bytes": 257608
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_survival_retime/Pos1_f1_40_algorithm_prediction_FOR_REVIEW.validation.json",
+      "sha256": "b7b83327ad74635880e3a5a73a78e7e9ce02c484eb448e80074ff5a85409ad0a",
+      "bytes": 548
+    }
+  ],
+  "source_hashes": {
+    "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/temporal_survival.py": "1c0079677130d2c5b786e26e451701fa64680056d31310bd54f539ea3eb1fdde",
+    "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/temporal_evidence.py": "cddbad7c3a98954975a6da0f0719b63e9a85a4ea7e5e25dd4e627edf4d4e432c",
+    "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/temporal_registration.py": "abdfd2dd804a2eb89a9a0adacc8699542b54d07af4eece65eaaf9f27a7b5a15f",
+    "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/temporal_timing.py": "913e8e7e370a4210ae92aa7c046def35bfb8fa437ba9720e91a5ea0cb675c3bc",
+    "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/temporal_linkage.py": "b7bc3251c493c861b65cca60173d251f6fa173abd5b2d7b11e71c1f93f3df59c",
+    "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/assignment.py": "5c1c84ba852e94bf4dd16eafedd8ecf328280ad356c70f36aac2529d3c5b1aa5",
+    "/Users/wangyiding/CellUniverse/C++/scripts/tests/test_hayes_temporal_survival.py": "1a76faeea3be960cdf682477b8efc9a6e160a37edeee97798a7326dd13491de1"
+  },
+  "promoted": "Only general survival probability core and its tests. Full extension experiment not promoted as a unified runtime or stable YAML.",
+  "stable_yaml_replaced": false,
+  "studio_updated": false,
+  "next_steps": [
+    "Apply a uniform method to the full1-40 sequence; do not hardcode the32/33 boundary.",
+    "Verify extension lineage manually because33-40 supplied GT is single frame only.",
+    "Recover accurate body extent: center success comes with median shape IoU0.571 and under-sized bodies.",
+    "Validate other positions and stages; no generalization guarantee."
+  ],
+  "manual_review_export": {
+    "scope": "CSV numerical geometry and graph roundtrip through main evaluator, not Studio GUI verification. Predictions only; human GT untouched.",
+    "rows": 745,
+    "frames": 40,
+    "max_center_difference": 0.0,
+    "max_tensor_difference": 1.3642420526593924e-12,
+    "edges_equal": true,
+    "csv_sha256": "6e9f8ce453a070bcacbd48954d850c950ba51057fa3ec8c91dfe2962ee78274b",
+    "lineage_sha256": "2bd362590d07e91b59259cfed861d7f2405af61fd9d67ade8787853f37085865",
+    "exporter_sha256": "ac08c622bd3d4f0da95a4bdce8775b0b842331336ecf41e642f90d44e8942b5e"
+  },
+  "manual_review_csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_survival_retime/Pos1_f1_40_algorithm_prediction_FOR_REVIEW.csv"
+}

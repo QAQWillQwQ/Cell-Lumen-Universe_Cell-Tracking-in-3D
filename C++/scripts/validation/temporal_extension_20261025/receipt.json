@@ -1,0 +1,683 @@
+{
+  "schema": "celluniverse.temporal_extension.audit.v1",
+  "status": "completed_validation_failed_acceptance",
+  "experiment_root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025",
+  "method": "Frozen native brightness baseline extended from32 through40, then main temporal pipeline rerun on all40 frames. No G2 or new neural training.",
+  "scope": "Same Pos1 development sequence, not an independent dataset. GT used only for posthoc scoring; f33-40 single frame CSV files do not establish lineage.",
+  "prefix": {
+    "gt_ellipsoid": {
+      "totals": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 520,
+        "matched": 515,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+      },
+      "divisions": {
+        "tp": 17,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9444444444444444,
+        "recall": 1.0,
+        "f1": 0.9714285714285714,
+        "gt_complete_binary_events": 17,
+        "predicted_complete_binary_events": 18,
+        "predicted_incomplete_division_parents": 0,
+        "false_events": [
+          {
+            "parent": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "daughters": [
+              {
+                "frame": 17,
+                "cell_id": "cell_00022"
+              },
+              {
+                "frame": 17,
+                "cell_id": "cell_00023"
+              }
+            ]
+          }
+        ],
+        "unscorable_events": [],
+        "missed_events": []
+      }
+    },
+    "fixed18": {
+      "totals": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 520,
+        "matched": 515,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+      },
+      "divisions": {
+        "tp": 17,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9444444444444444,
+        "recall": 1.0,
+        "f1": 0.9714285714285714,
+        "gt_complete_binary_events": 17,
+        "predicted_complete_binary_events": 18,
+        "predicted_incomplete_division_parents": 0,
+        "false_events": [
+          {
+            "parent": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "daughters": [
+              {
+                "frame": 17,
+                "cell_id": "cell_00022"
+              },
+              {
+                "frame": 17,
+                "cell_id": "cell_00023"
+              }
+            ]
+          }
+        ],
+        "unscorable_events": [],
+        "missed_events": []
+      }
+    },
+    "neighbor": {
+      "totals": {
+        "known_gt": 515,
+        "unknown_gt_excluded": 5,
+        "predictions": 520,
+        "matched": 515,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+      },
+      "divisions": {
+        "tp": 17,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9444444444444444,
+        "recall": 1.0,
+        "f1": 0.9714285714285714,
+        "gt_complete_binary_events": 17,
+        "predicted_complete_binary_events": 18,
+        "predicted_incomplete_division_parents": 0,
+        "false_events": [
+          {
+            "parent": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "daughters": [
+              {
+                "frame": 17,
+                "cell_id": "cell_00022"
+              },
+              {
+                "frame": 17,
+                "cell_id": "cell_00023"
+              }
+            ]
+          }
+        ],
+        "unscorable_events": [],
+        "missed_events": []
+      }
+    }
+  },
+  "extension": {
+    "gt_ellipsoid": {
+      "totals": {
+        "known_gt": 225,
+        "predictions": 217,
+        "matched": 215,
+        "missing": 10,
+        "extra": 2,
+        "unknown_gt_excluded": 0,
+        "ignored_prediction_count": 0
+      },
+      "frames": [
+        {
+          "frame": 33,
+          "known_gt": 27,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 34,
+          "known_gt": 27,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 35,
+          "known_gt": 27,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 36,
+          "known_gt": 28,
+          "matched": 26,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 37,
+          "known_gt": 29,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 38,
+          "known_gt": 29,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 39,
+          "known_gt": 29,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 40,
+          "known_gt": 29,
+          "matched": 27,
+          "missing": 2,
+          "extra": 1
+        }
+      ]
+    },
+    "fixed18": {
+      "totals": {
+        "known_gt": 225,
+        "predictions": 217,
+        "matched": 217,
+        "missing": 8,
+        "extra": 0,
+        "unknown_gt_excluded": 0,
+        "ignored_prediction_count": 0
+      },
+      "frames": [
+        {
+          "frame": 33,
+          "known_gt": 27,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 34,
+          "known_gt": 27,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 35,
+          "known_gt": 27,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 36,
+          "known_gt": 28,
+          "matched": 27,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 37,
+          "known_gt": 29,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 38,
+          "known_gt": 29,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 39,
+          "known_gt": 29,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 40,
+          "known_gt": 29,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0
+        }
+      ]
+    },
+    "neighbor": {
+      "totals": {
+        "known_gt": 225,
+        "predictions": 217,
+        "matched": 211,
+        "missing": 14,
+        "extra": 6,
+        "unknown_gt_excluded": 0,
+        "ignored_prediction_count": 0
+      },
+      "frames": [
+        {
+          "frame": 33,
+          "known_gt": 27,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 34,
+          "known_gt": 27,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0
+        },
+        {
+          "frame": 35,
+          "known_gt": 27,
+          "matched": 25,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 36,
+          "known_gt": 28,
+          "matched": 26,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 37,
+          "known_gt": 29,
+          "matched": 27,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 38,
+          "known_gt": 29,
+          "matched": 27,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 39,
+          "known_gt": 29,
+          "matched": 27,
+          "missing": 2,
+          "extra": 1
+        },
+        {
+          "frame": 40,
+          "known_gt": 29,
+          "matched": 27,
+          "missing": 2,
+          "extra": 1
+        }
+      ]
+    }
+  },
+  "gt_sources": [
+    {
+      "frame": 33,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/33_27cells pos1 10242026.2310.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/33_27cells pos1 10242026.2310.csv",
+      "sha256": "730a56e8a996eb5223d6a97cb95f8603e941babb9fcb6c3fd6619ff0d45aaf28",
+      "excluded_trash": []
+    },
+    {
+      "frame": 34,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/34_27cells pos1 10242026.2317.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/34_27cells pos1 10242026.2317.csv",
+      "sha256": "a1d7980c09545ad3fc6e5f603ecef9e2dee7a6d9d4cc6192ef1662f7342dbfa3",
+      "excluded_trash": []
+    },
+    {
+      "frame": 35,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/35_27cells pos1 10252026.0148.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/35_27cells pos1 10252026.0148.csv",
+      "sha256": "ba272dbbf74d5b7deed2df48544e684cf92612704e8ec7d987b6984456b95f67",
+      "excluded_trash": []
+    },
+    {
+      "frame": 36,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/36_28cells pos1 10242026.2334.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/36_28cells pos1 10242026.2334.csv",
+      "sha256": "106cd2604964294a45d58fd4472637077162975118d6dbfee5fc3201d5d97697",
+      "excluded_trash": []
+    },
+    {
+      "frame": 37,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/37_29cells pos1 10242026.2349.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/37_29cells pos1 10242026.2349.csv",
+      "sha256": "ae0316f5acb9cad3a1d49ad6ebdd80f50893d49b71db6202578fb20cf8d0ed7a",
+      "excluded_trash": []
+    },
+    {
+      "frame": 38,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/38_29cells pos1 10242026.2359.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/38_29cells pos1 10242026.2359.csv",
+      "sha256": "4ebd7bfa1632b01739e721779801332cb2348a8fd613392453b87b77b13cca69",
+      "excluded_trash": []
+    },
+    {
+      "frame": 39,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/39_29cells pos1 10252026.0004.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/39_29cells pos1 10252026.0004.csv",
+      "sha256": "8b4d5de6fff78a51cd3fe8b705c3842284ba64c976bab33375e09460c8623df8",
+      "excluded_trash": []
+    },
+    {
+      "frame": 40,
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/40_29cells pos1 10252026.0055.csv",
+      "snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/40_29cells pos1 10252026.0055.csv",
+      "sha256": "03add62537d3a96288923215356aa52a5b012a510928e57052539e426a26c2b7",
+      "excluded_trash": []
+    }
+  ],
+  "prefix_gt_sha256": "8702a935314807f35ca3279fe646ce084a0e367f91625c8696801765a0b56aee",
+  "shape_summary": {
+    "matched": 215,
+    "median_iou": 0.7298886978553977,
+    "median_volume_ratio": 0.9855634105581292
+  },
+  "diagnosis": [
+    "Native f33 and f34 each miss one GT center and contain one extra; f35 native has all27 GT centers plus2 extras.",
+    "At f35 baseline contains two body proposals matching the missing upper and middle centers, but selected output merges one accurate native candidate into a neighboring body. This is body coverage evidence, not proof of the correct parent or division without lineage GT.",
+    "The promoted timing pass only retimes division families already present in baseline. The missing branch has no such baseline division through40, so temporal timing cannot propose its recovery. Fixed geometry linkage cannot restore a discarded body.",
+    "Inherited baseline costs still include heuristic constants. No new frame specific inference rule or forced GT cell count was introduced."
+  ],
+  "proposal_upper_bound": {
+    "caveat": "GT evaluated only after proposal seal. Maximum cardinality matching of unselected alternatives is a recall upper bound, NOT algorithm accuracy. Pool has many duplicate bodies; unmatched proposals are not final false positives. No lineage or joint nonoverlap feasibility asserted.",
+    "frames": [
+      {
+        "frame": 33,
+        "modes": {
+          "gt_ellipsoid": {
+            "known_gt": 27,
+            "pool_size": 406,
+            "maximum_matched": 27,
+            "uncovered": []
+          },
+          "fixed18": {
+            "known_gt": 27,
+            "pool_size": 406,
+            "maximum_matched": 27,
+            "uncovered": []
+          },
+          "neighbor": {
+            "known_gt": 27,
+            "pool_size": 406,
+            "maximum_matched": 27,
+            "uncovered": []
+          }
+        }
+      },
+      {
+        "frame": 34,
+        "modes": {
+          "gt_ellipsoid": {
+            "known_gt": 27,
+            "pool_size": 352,
+            "maximum_matched": 27,
+            "uncovered": []
+          },
+          "fixed18": {
+            "known_gt": 27,
+            "pool_size": 352,
+            "maximum_matched": 27,
+            "uncovered": []
+          },
+          "neighbor": {
+            "known_gt": 27,
+            "pool_size": 352,
+            "maximum_matched": 27,
+            "uncovered": []
+          }
+        }
+      },
+      {
+        "frame": 35,
+        "modes": {
+          "gt_ellipsoid": {
+            "known_gt": 27,
+            "pool_size": 294,
+            "maximum_matched": 27,
+            "uncovered": []
+          },
+          "fixed18": {
+            "known_gt": 27,
+            "pool_size": 294,
+            "maximum_matched": 27,
+            "uncovered": []
+          },
+          "neighbor": {
+            "known_gt": 27,
+            "pool_size": 294,
+            "maximum_matched": 27,
+            "uncovered": []
+          }
+        }
+      },
+      {
+        "frame": 36,
+        "modes": {
+          "gt_ellipsoid": {
+            "known_gt": 28,
+            "pool_size": 238,
+            "maximum_matched": 28,
+            "uncovered": []
+          },
+          "fixed18": {
+            "known_gt": 28,
+            "pool_size": 238,
+            "maximum_matched": 28,
+            "uncovered": []
+          },
+          "neighbor": {
+            "known_gt": 28,
+            "pool_size": 238,
+            "maximum_matched": 28,
+            "uncovered": []
+          }
+        }
+      },
+      {
+        "frame": 37,
+        "modes": {
+          "gt_ellipsoid": {
+            "known_gt": 29,
+            "pool_size": 180,
+            "maximum_matched": 29,
+            "uncovered": []
+          },
+          "fixed18": {
+            "known_gt": 29,
+            "pool_size": 180,
+            "maximum_matched": 29,
+            "uncovered": []
+          },
+          "neighbor": {
+            "known_gt": 29,
+            "pool_size": 180,
+            "maximum_matched": 29,
+            "uncovered": []
+          }
+        }
+      },
+      {
+        "frame": 38,
+        "modes": {
+          "gt_ellipsoid": {
+            "known_gt": 29,
+            "pool_size": 120,
+            "maximum_matched": 29,
+            "uncovered": []
+          },
+          "fixed18": {
+            "known_gt": 29,
+            "pool_size": 120,
+            "maximum_matched": 29,
+            "uncovered": []
+          },
+          "neighbor": {
+            "known_gt": 29,
+            "pool_size": 120,
+            "maximum_matched": 29,
+            "uncovered": []
+          }
+        }
+      },
+      {
+        "frame": 39,
+        "modes": {
+          "gt_ellipsoid": {
+            "known_gt": 29,
+            "pool_size": 58,
+            "maximum_matched": 29,
+            "uncovered": []
+          },
+          "fixed18": {
+            "known_gt": 29,
+            "pool_size": 58,
+            "maximum_matched": 29,
+            "uncovered": []
+          },
+          "neighbor": {
+            "known_gt": 29,
+            "pool_size": 58,
+            "maximum_matched": 29,
+            "uncovered": []
+          }
+        }
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/protocol.json",
+      "sha256": "6db95380aa5d5326d64e65231256779bdb81ff2c81a5a9c885667083de06fb34",
+      "bytes": 682
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/extend_baseline.py",
+      "sha256": "59ab70db2236c84f239710b2a5b375a6edfa48d0c46862bdccceb6ae4921e55d",
+      "bytes": 5440
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/baseline/manifest.json",
+      "sha256": "6e7f2a07b45c1b11b231280e308524356d79500792742dde5fba8f7b6c47eed8",
+      "bytes": 78519
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/baseline/lineage.json",
+      "sha256": "e4af6d7e46d1f64aa079349d82d0a3df9fd4708a52685bb8ce59802310b18534",
+      "bytes": 15531148
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/baseline/prediction_seal.json",
+      "sha256": "1555884abe74f0a6884c03adff01b9da2a5bd0c11aa398155821832e88cdf42b",
+      "bytes": 697
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/baseline/extension_events.jsonl.gz",
+      "sha256": "99f1546f8c4f15934698cbea907797b9939286faac04ec4224958e5ee591208a",
+      "bytes": 6668276
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/temporal/lineage.json",
+      "sha256": "d87b49820df8aeab2fb56cb0b1f04d327abc8a2499ceee9f36c6249dd154ad53",
+      "bytes": 1587073
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/temporal/prediction_seal.json",
+      "sha256": "d0103aca3cbac6bfff81756442dd4889e945038f268c85ae94a377579de02777",
+      "bytes": 16709
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/evaluate_extension.py",
+      "sha256": "061e8fd4859f55282ff118e84dfee67a63589704d0a5a65cfa9e990baf302411",
+      "bytes": 4089
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/baseline_evaluation/evaluation.json",
+      "sha256": "039517a6ab4f695ddb987b8ee7fa1d500bcbfad9a6cbd69c91cb5c098032860f",
+      "bytes": 1259844
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/temporal_evaluation/evaluation.json",
+      "sha256": "2adfd883b4d837f5198440d296de94f93d00bd604c3755bf0b5b40221b89b1a3",
+      "bytes": 1240876
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/f35_option_audit.json",
+      "sha256": "7aeee2ae0a238a55bb78e8296be3cf425e006c56daa1bd703831e336976ae74c",
+      "bytes": 134111
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/f35_pair_coverage_audit.json",
+      "sha256": "e557cf279fc868af9683e989dfcf5aef490ad378291cc65c31ddb04f66c36ae9",
+      "bytes": 5987
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_shape_ownership_audit.json",
+      "sha256": "2b17b3c4a1f362aedddb9d06f29ef31a0f4cfa5c16ad870e43cbc0ddb79b2ee3",
+      "bytes": 352797
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_temporal_proposals.py",
+      "sha256": "77d0c36e9d8bd110a6f7ca13268412b1e562109264b1a951e27f3537c1f93068",
+      "bytes": 1996
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/native_future_proposals/seal.json",
+      "sha256": "8894d8d13bf111b4ddd7b360d6052304805be836ac58a1444afacf87431f91dc",
+      "bytes": 3149
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/audit_future_coverage.py",
+      "sha256": "a5606d33c9e1857b7f3a552449ae638dd0c5a59aa1b8aca1bd39fe544925d7be",
+      "bytes": 2348
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/future_coverage_audit.json",
+      "sha256": "ec8a058f4cb366f7cbfc3a1dfce55ac106e8c67d3a53011afd455e6c787359cc",
+      "bytes": 459999
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/f33_35_baseline_raw_region.png",
+      "sha256": "f7659e28ffc2f915135f474bcffbf89f9169c5e43f69860dc7b04efeaa97f98d",
+      "bytes": 335264
+    }
+  ],
+  "stable_yaml_replaced": false,
+  "studio_updated": false,
+  "next_step": "Evaluate independent future native body alternatives with common 3D region model evidence and joint ownership. Do not select outputs with GT or treat proposal recall as final accuracy."
+}

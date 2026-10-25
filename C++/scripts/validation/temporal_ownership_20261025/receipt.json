@@ -1,0 +1,3044 @@
+{
+  "status": "core_promoted_experimental_workflow_not_stable",
+  "scope": "Pos1 f1-32 development sequence,515 knownGT and5Unknown excluded. Fixed geometry from prior temporal timing pass. Recursive links use newly predicted history, no GT read by inference. No new NN training, no G2, no unseen-position validation.",
+  "gt_sha256": "8702a935314807f35ca3279fe646ce084a0e367f91625c8696801765a0b56aee",
+  "method": {
+    "texture": "Every adjacent parent and child pair compared using actual21x21x21 3D intensity samples in physical ellipsoid coordinates, radius1.5, shared neighbor masking. Affine shape normalization does not estimate rotation. Nonnegative gain and free offset leave a normalized residual and gain.",
+    "calibration": "Fisher positive correlation and log1p(gain) compared under matched and unmatched Student t predictive densities. Earlier predicted links provide imperfect pseudo labels; other pairs supply negatives. Shared pooled feature scale, NIG kappa1 alpha2 prior. Zero preference before history exists. No hand-tuned mixture weight.",
+    "motion": "NIW posterior predictive Student t with zero prior drift,kappa1,nu5. Prior covariance from mean first-frame physical body covariance plus two voxel quantization covariances. Earlier continuations update drift and uncertainty. Explicit size-based prior, no distance gate.",
+    "integration": "Exact spatial assignment receives appearance log density ratio per proposed edge and predictive motion density for continuation or daughter midpoint. Division separation model remains maternal covariance. Every child pair stays eligible. Geometry is not regenerated recursively."
+  },
+  "results": {
+    "appearance_only": {
+      "gt_ellipsoid": {
+        "totals": {
+          "known_gt": 515,
+          "unknown_gt_excluded": 5,
+          "predictions": 520,
+          "matched": 515,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 5,
+          "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+        },
+        "edges": {
+          "tp": 490,
+          "fp": 4,
+          "fn": 3,
+          "precision": 0.9919028340080972,
+          "recall": 0.9939148073022313,
+          "f1": 0.9929078014184397
+        },
+        "divisions": {
+          "tp": 17,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.8947368421052632,
+          "recall": 1.0,
+          "f1": 0.9444444444444444,
+          "gt_complete_binary_events": 17,
+          "predicted_complete_binary_events": 19,
+          "predicted_incomplete_division_parents": 0
+        },
+        "false_edges": [
+          {
+            "from": {
+              "frame": 2,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 3,
+              "cell_id": "cell_00012"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 3,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 2,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 3,
+              "cell_id": "cell_00013"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 3,
+              "cell_id": "SPIMA_t001_cell_004_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00024"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00025"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          }
+        ],
+        "unscorable_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_008_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_009_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00005"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00005"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_007_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00006"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00006"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_006_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 13,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "mapped_to": {
+              "frame": 14,
+              "cell_id": "SPIMA_t014_cell_020_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00012"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00012"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "mapped_to": {
+              "frame": 19,
+              "cell_id": "auto_f19_cell1_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00012"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00012"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "mapped_to": {
+              "frame": 30,
+              "cell_id": "auto_f30_cell4_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          }
+        ]
+      },
+      "fixed18": {
+        "totals": {
+          "known_gt": 515,
+          "unknown_gt_excluded": 5,
+          "predictions": 520,
+          "matched": 515,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 5,
+          "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+        },
+        "edges": {
+          "tp": 490,
+          "fp": 4,
+          "fn": 3,
+          "precision": 0.9919028340080972,
+          "recall": 0.9939148073022313,
+          "f1": 0.9929078014184397
+        },
+        "divisions": {
+          "tp": 17,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.8947368421052632,
+          "recall": 1.0,
+          "f1": 0.9444444444444444,
+          "gt_complete_binary_events": 17,
+          "predicted_complete_binary_events": 19,
+          "predicted_incomplete_division_parents": 0
+        },
+        "false_edges": [
+          {
+            "from": {
+              "frame": 2,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 3,
+              "cell_id": "cell_00012"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 3,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 2,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 3,
+              "cell_id": "cell_00013"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 3,
+              "cell_id": "SPIMA_t001_cell_004_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00024"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00025"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          }
+        ],
+        "unscorable_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_008_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_009_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00005"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00005"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_007_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00006"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00006"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_006_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 13,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "mapped_to": {
+              "frame": 14,
+              "cell_id": "SPIMA_t014_cell_020_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00012"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00012"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "mapped_to": {
+              "frame": 19,
+              "cell_id": "auto_f19_cell1_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00012"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00012"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "mapped_to": {
+              "frame": 30,
+              "cell_id": "auto_f30_cell4_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          }
+        ]
+      },
+      "neighbor": {
+        "totals": {
+          "known_gt": 515,
+          "unknown_gt_excluded": 5,
+          "predictions": 520,
+          "matched": 515,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 5,
+          "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+        },
+        "edges": {
+          "tp": 490,
+          "fp": 4,
+          "fn": 3,
+          "precision": 0.9919028340080972,
+          "recall": 0.9939148073022313,
+          "f1": 0.9929078014184397
+        },
+        "divisions": {
+          "tp": 17,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.8947368421052632,
+          "recall": 1.0,
+          "f1": 0.9444444444444444,
+          "gt_complete_binary_events": 17,
+          "predicted_complete_binary_events": 19,
+          "predicted_incomplete_division_parents": 0
+        },
+        "false_edges": [
+          {
+            "from": {
+              "frame": 2,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 3,
+              "cell_id": "cell_00012"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 3,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 2,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 3,
+              "cell_id": "cell_00013"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 2,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 3,
+              "cell_id": "SPIMA_t001_cell_004_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00024"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00025"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          }
+        ],
+        "unscorable_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_008_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_009_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00005"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00005"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_007_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00006"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00006"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_006_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 13,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "mapped_to": {
+              "frame": 14,
+              "cell_id": "SPIMA_t014_cell_020_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00012"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00012"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "mapped_to": {
+              "frame": 19,
+              "cell_id": "auto_f19_cell1_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00012"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00012"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "mapped_to": {
+              "frame": 30,
+              "cell_id": "auto_f30_cell4_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          }
+        ]
+      }
+    },
+    "predictive_motion_only": {
+      "gt_ellipsoid": {
+        "totals": {
+          "known_gt": 515,
+          "unknown_gt_excluded": 5,
+          "predictions": 520,
+          "matched": 515,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 5,
+          "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+        },
+        "edges": {
+          "tp": 490,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.9939148073022313,
+          "recall": 0.9939148073022313,
+          "f1": 0.9939148073022313
+        },
+        "divisions": {
+          "tp": 16,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9411764705882353,
+          "recall": 0.9411764705882353,
+          "f1": 0.9411764705882353,
+          "gt_complete_binary_events": 17,
+          "predicted_complete_binary_events": 17,
+          "predicted_incomplete_division_parents": 0
+        },
+        "false_edges": [
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00021"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00022"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          }
+        ],
+        "unscorable_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_008_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_009_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00005"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00005"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_007_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00006"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00006"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_006_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 13,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "mapped_to": {
+              "frame": 14,
+              "cell_id": "SPIMA_t014_cell_020_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "mapped_to": {
+              "frame": 19,
+              "cell_id": "auto_f19_cell1_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "mapped_to": {
+              "frame": 30,
+              "cell_id": "auto_f30_cell4_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          }
+        ]
+      },
+      "fixed18": {
+        "totals": {
+          "known_gt": 515,
+          "unknown_gt_excluded": 5,
+          "predictions": 520,
+          "matched": 515,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 5,
+          "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+        },
+        "edges": {
+          "tp": 490,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.9939148073022313,
+          "recall": 0.9939148073022313,
+          "f1": 0.9939148073022313
+        },
+        "divisions": {
+          "tp": 16,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9411764705882353,
+          "recall": 0.9411764705882353,
+          "f1": 0.9411764705882353,
+          "gt_complete_binary_events": 17,
+          "predicted_complete_binary_events": 17,
+          "predicted_incomplete_division_parents": 0
+        },
+        "false_edges": [
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00021"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00022"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          }
+        ],
+        "unscorable_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_008_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_009_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00005"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00005"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_007_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00006"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00006"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_006_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 13,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "mapped_to": {
+              "frame": 14,
+              "cell_id": "SPIMA_t014_cell_020_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "mapped_to": {
+              "frame": 19,
+              "cell_id": "auto_f19_cell1_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "mapped_to": {
+              "frame": 30,
+              "cell_id": "auto_f30_cell4_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          }
+        ]
+      },
+      "neighbor": {
+        "totals": {
+          "known_gt": 515,
+          "unknown_gt_excluded": 5,
+          "predictions": 520,
+          "matched": 515,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 5,
+          "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+        },
+        "edges": {
+          "tp": 490,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.9939148073022313,
+          "recall": 0.9939148073022313,
+          "f1": 0.9939148073022313
+        },
+        "divisions": {
+          "tp": 16,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9411764705882353,
+          "recall": 0.9411764705882353,
+          "f1": 0.9411764705882353,
+          "gt_complete_binary_events": 17,
+          "predicted_complete_binary_events": 17,
+          "predicted_incomplete_division_parents": 0
+        },
+        "false_edges": [
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t001_cell_007_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t001_cell_007_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00021"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00022"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          }
+        ],
+        "unscorable_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_008_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_009_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00005"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00005"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_007_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00006"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00006"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_006_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 13,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "mapped_to": {
+              "frame": 14,
+              "cell_id": "SPIMA_t014_cell_020_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "mapped_to": {
+              "frame": 19,
+              "cell_id": "auto_f19_cell1_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "mapped_to": {
+              "frame": 30,
+              "cell_id": "auto_f30_cell4_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          }
+        ]
+      }
+    },
+    "predictive_motion_appearance": {
+      "gt_ellipsoid": {
+        "totals": {
+          "known_gt": 515,
+          "unknown_gt_excluded": 5,
+          "predictions": 520,
+          "matched": 515,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 5,
+          "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+        },
+        "edges": {
+          "tp": 492,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9959514170040485,
+          "recall": 0.9979716024340771,
+          "f1": 0.9969604863221885
+        },
+        "divisions": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9444444444444444,
+          "recall": 1.0,
+          "f1": 0.9714285714285714,
+          "gt_complete_binary_events": 17,
+          "predicted_complete_binary_events": 18,
+          "predicted_incomplete_division_parents": 0
+        },
+        "false_edges": [
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00022"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00023"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          }
+        ],
+        "unscorable_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_008_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_009_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00005"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00005"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_007_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00006"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00006"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_006_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 13,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "mapped_to": {
+              "frame": 14,
+              "cell_id": "SPIMA_t014_cell_020_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "mapped_to": {
+              "frame": 19,
+              "cell_id": "auto_f19_cell1_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "mapped_to": {
+              "frame": 30,
+              "cell_id": "auto_f30_cell4_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          }
+        ]
+      },
+      "fixed18": {
+        "totals": {
+          "known_gt": 515,
+          "unknown_gt_excluded": 5,
+          "predictions": 520,
+          "matched": 515,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 5,
+          "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+        },
+        "edges": {
+          "tp": 492,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9959514170040485,
+          "recall": 0.9979716024340771,
+          "f1": 0.9969604863221885
+        },
+        "divisions": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9444444444444444,
+          "recall": 1.0,
+          "f1": 0.9714285714285714,
+          "gt_complete_binary_events": 17,
+          "predicted_complete_binary_events": 18,
+          "predicted_incomplete_division_parents": 0
+        },
+        "false_edges": [
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00022"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00023"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          }
+        ],
+        "unscorable_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_008_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_009_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00005"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00005"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_007_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00006"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00006"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_006_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 13,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "mapped_to": {
+              "frame": 14,
+              "cell_id": "SPIMA_t014_cell_020_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "mapped_to": {
+              "frame": 19,
+              "cell_id": "auto_f19_cell1_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "mapped_to": {
+              "frame": 30,
+              "cell_id": "auto_f30_cell4_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          }
+        ]
+      },
+      "neighbor": {
+        "totals": {
+          "known_gt": 515,
+          "unknown_gt_excluded": 5,
+          "predictions": 520,
+          "matched": 515,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 5,
+          "median_matched_ellipsoid_volume_ratio": 1.0203312035330314
+        },
+        "edges": {
+          "tp": 492,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9959514170040485,
+          "recall": 0.9979716024340771,
+          "f1": 0.9969604863221885
+        },
+        "divisions": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9444444444444444,
+          "recall": 1.0,
+          "f1": 0.9714285714285714,
+          "gt_complete_binary_events": 17,
+          "predicted_complete_binary_events": 18,
+          "predicted_incomplete_division_parents": 0
+        },
+        "false_edges": [
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00022"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00010"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00023"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 16,
+              "cell_id": "SPIMA_t001_cell_001_10"
+            },
+            "mapped_to": {
+              "frame": 17,
+              "cell_id": "auto_f17_cell8_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          }
+        ],
+        "unscorable_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_008_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "SPIMA_t001_cell_009_1"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00005"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00005"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_005_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_007_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00006"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00006"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 10,
+              "cell_id": "SPIMA_t001_cell_006_1"
+            },
+            "mapped_to": {
+              "frame": 11,
+              "cell_id": "SPIMA_t011_cell_006_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_013_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 11,
+              "cell_id": "SPIMA_t009_cell_014_1"
+            },
+            "mapped_to": {
+              "frame": 12,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00009"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00009"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 13,
+              "cell_id": "SPIMA_t012_cell_018_1"
+            },
+            "mapped_to": {
+              "frame": 14,
+              "cell_id": "SPIMA_t014_cell_020_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 14,
+              "cell_id": "SPIMA_t001_cell_003_1"
+            },
+            "mapped_to": {
+              "frame": 15,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 18,
+              "cell_id": "cell_00008"
+            },
+            "to": {
+              "frame": 19,
+              "cell_id": "cell_00008"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 18,
+              "cell_id": "SPIMA_t012_cell_017_1"
+            },
+            "mapped_to": {
+              "frame": 19,
+              "cell_id": "auto_f19_cell1_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00003"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 29,
+              "cell_id": "SPIMA_t015_cell_004_1"
+            },
+            "mapped_to": {
+              "frame": 30,
+              "cell_id": "auto_f30_cell4_1"
+            },
+            "reason": "unresolved_gt_identity_gap"
+          }
+        ]
+      }
+    }
+  },
+  "findings": [
+    "Appearance alone does not removef3 false division: affinely normalized small-body texture fits the larger neighbor with a different brightness gain.",
+    "Original Gaussian motion atf3 uses8 previous continuations as if estimated covariance were known. Wrong death-plus-division costs24.6728 versus28.5997 for two continuations after appearance evidence.",
+    "Predictive motion alone fixesf3 but misses one realf12 division. Combined predictive motion and calibrated appearance retains515/515 centers with0miss0extra and17/17 true annotated divisions.",
+    "Only scored false division remaining isf16-to17, the omission previously identified by user and verified still present in latest CSV. Formal result17TP1FP0FN;492TP2FP1FN scored edges,10unscorable identity-gap edges. No silent GT repair/exclusion.",
+    "Tracked core reproduces all32 frames, geometry, edges and selected costs exactly; actualf3 TIFF descriptors match experimental implementation exactly. Stable preset and runtime entry point are not changed.",
+    "Shape remains imperfect: approximate median ellipsoidIoU0.676893,min0.209353; volume ratio0.209589..4.281761. Center completeness is not accurate cell-body segmentation."
+  ],
+  "checks": [
+    {
+      "passed": true,
+      "checks": [
+        "known brightness gain and offset recovered",
+        "negative contrast and constant target not rewarded",
+        "normalized residual invariant to positive affine brightness changes"
+      ],
+      "source_sha256": "812b985915a730c5821cdaf9a29fc0b595287d770d72a6315041148ed1eb7390"
+    },
+    {
+      "passed": true,
+      "checks": [
+        "Student t density equals independent scipy result",
+        "likelihood ratio invariant to affine feature units",
+        "no past labels gives zero appearance preference",
+        "history order invariant",
+        "unlabeled geometry source resolves without assigned identity"
+      ],
+      "source_sha256": "522f38cfafae4ee13894423b9d346b6c4788e44a1b5d7067e85a45a6d23f64e9"
+    },
+    {
+      "passed": true,
+      "checks": [
+        "predictive density matches scipy multivariate Student t",
+        "coordinate units add only expected density Jacobian",
+        "large movement remains finite, no distance cutoff",
+        "observed displacement updates posterior and degrees of freedom"
+      ],
+      "source_sha256": "ff849f527a490a2345eadbb12c0d850241a3b0f80454fd6bd1b4707a915a12b4"
+    },
+    {
+      "passed": true,
+      "frames_compared": 32,
+      "identical_geometries": true,
+      "identical_edges": true,
+      "maximum_selected_cost_error": 0.0,
+      "real_tiff_descriptor_max_error": 0.0,
+      "real_tiff_frame": 3,
+      "real_tiff_bodies_checked": 10,
+      "core_sha256": "cddbad7c3a98954975a6da0f0719b63e9a85a4ea7e5e25dd4e627edf4d4e432c",
+      "reference_output_sha256": "631e87e17af778f05c42e0d645ac246b288a9dbff811c8061194f41714fa99ca",
+      "promoted_output_sha256": "a12abb5e68f62dfeb7f2a096025d514bb78c931605b7598003b2a76c79a91bc8"
+    }
+  ],
+  "tracked_tests": {
+    "path": "C++/scripts/tests/test_hayes_temporal_evidence.py",
+    "passed": 7
+  },
+  "shape_audit": {
+    "prediction_sha256": "a12abb5e68f62dfeb7f2a096025d514bb78c931605b7598003b2a76c79a91bc8",
+    "gt_sha256": "8702a935314807f35ca3279fe646ce084a0e367f91625c8696801765a0b56aee",
+    "method": "Posthoc GT ellipsoid one-to-one center matches. Sobol 65536 points in each joint bounding box; IoU is approximate, not a voxel segmentation accuracy metric. Coarse comparison uses first 32768 points, not a statistical confidence interval.",
+    "known_observations": 515,
+    "iou_quantiles": {
+      "min": 0.20935286062987438,
+      "p10": 0.4619978202090233,
+      "median": 0.6768932617769827,
+      "p90": 0.8104365672877181,
+      "max": 0.9089982920324814
+    },
+    "volume_ratio_quantiles": {
+      "min": 0.2095886914610937,
+      "p10": 0.5436508607933129,
+      "median": 1.0203312035330314,
+      "p90": 1.6046920019508484,
+      "max": 4.28176126452596
+    },
+    "max_coarse_fine_difference": 0.002605010494115878,
+    "worst_iou": [
+      {
+        "frame": 15,
+        "cell": "cell_00008",
+        "gt": "SPIMA_t012_cell_017_1",
+        "volume_ratio": 0.2095886914610937,
+        "center_distance": 2.304547837144189,
+        "estimated_iou": 0.20935286062987438,
+        "coarse_iou": 0.2099236641221374
+      },
+      {
+        "frame": 29,
+        "cell": "cell_00003",
+        "gt": "SPIMA_t015_cell_004_1",
+        "volume_ratio": 4.28176126452596,
+        "center_distance": 0.18567154235871644,
+        "estimated_iou": 0.23279447080185087,
+        "coarse_iou": 0.23169802473477522
+      },
+      {
+        "frame": 7,
+        "cell": "cell_00008",
+        "gt": "SPIMA_t001_cell_008_1",
+        "volume_ratio": 0.23367549172838803,
+        "center_distance": 2.054549634601999,
+        "estimated_iou": 0.2335961955213099,
+        "coarse_iou": 0.23346163098388262
+      },
+      {
+        "frame": 9,
+        "cell": "cell_00008",
+        "gt": "SPIMA_t009_cell_013_1",
+        "volume_ratio": 0.24306349338915348,
+        "center_distance": 0.8030635487406604,
+        "estimated_iou": 0.24321329639889197,
+        "coarse_iou": 0.24361516034985423
+      },
+      {
+        "frame": 32,
+        "cell": "cell_00003",
+        "gt": "auto_f30_cell4_1",
+        "volume_ratio": 0.2680873429184746,
+        "center_distance": 5.6598581658922615,
+        "estimated_iou": 0.24633412708359442,
+        "coarse_iou": 0.24719453325810295
+      },
+      {
+        "frame": 25,
+        "cell": "cell_00008",
+        "gt": "auto_f19_cell1_1",
+        "volume_ratio": 0.24886307461879267,
+        "center_distance": 1.8307954345451702,
+        "estimated_iou": 0.2493732143898315,
+        "coarse_iou": 0.24844286629023807
+      },
+      {
+        "frame": 16,
+        "cell": "cell_00014",
+        "gt": "SPIMA_t001_cell_004_10",
+        "volume_ratio": 3.987177235528841,
+        "center_distance": 6.031942455296318,
+        "estimated_iou": 0.25031273053853803,
+        "coarse_iou": 0.24975935314124367
+      },
+      {
+        "frame": 31,
+        "cell": "cell_00003",
+        "gt": "auto_f30_cell4_1",
+        "volume_ratio": 0.47165183217517004,
+        "center_distance": 7.70083586488364,
+        "estimated_iou": 0.25895235276709083,
+        "coarse_iou": 0.25771136918411125
+      },
+      {
+        "frame": 23,
+        "cell": "cell_00026",
+        "gt": "SPIMA_t001_cell_002_111",
+        "volume_ratio": 3.7593446269898014,
+        "center_distance": 0.07660730611378368,
+        "estimated_iou": 0.26594650205761317,
+        "coarse_iou": 0.26568645247171296
+      },
+      {
+        "frame": 3,
+        "cell": "cell_00008",
+        "gt": "SPIMA_t001_cell_008_1",
+        "volume_ratio": 0.2672401095071849,
+        "center_distance": 0.27139566323798386,
+        "estimated_iou": 0.26800186578042096,
+        "coarse_iou": 0.26689562838349146
+      },
+      {
+        "frame": 20,
+        "cell": "cell_00012",
+        "gt": "SPIMA_t001_cell_002_11",
+        "volume_ratio": 3.648912964663369,
+        "center_distance": 1.2778464118891657,
+        "estimated_iou": 0.2691869428245861,
+        "coarse_iou": 0.26920758255743854
+      },
+      {
+        "frame": 13,
+        "cell": "cell_00008",
+        "gt": "SPIMA_t012_cell_017_1",
+        "volume_ratio": 0.2758720536169842,
+        "center_distance": 1.4197890853241548,
+        "estimated_iou": 0.27572736283598626,
+        "coarse_iou": 0.27644216776296643
+      }
+    ]
+  },
+  "limitations": [
+    "Prediction labels can reinforce earlier mistakes. Feature independence and priors are modeling assumptions, not universal laws.",
+    "Retimed geometry and proposals still come from a separate frozen baseline pass; complete portable workflow and fresh raw run pending.",
+    "No confidence claim for10unscorable links or missingGTdivision; shape differences and other positions remain unresolved."
+  ],
+  "artifact_manifest": [
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/temporal_evidence.py",
+      "sha256": "cddbad7c3a98954975a6da0f0719b63e9a85a4ea7e5e25dd4e627edf4d4e432c",
+      "bytes": 8448
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/tests/test_hayes_temporal_evidence.py",
+      "sha256": "39c75709e36b423ab0e4bb14037a8363817c704deb388e60bd6ea8af523f8627",
+      "bytes": 4372
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/affinity/protocol.json",
+      "sha256": "738da7002a2b428e064afbd344fb59f4d75b7eab368784c0c0133b5845315f94",
+      "bytes": 777
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/affinity/seal.json",
+      "sha256": "58604ddaad3a86e770225f5490c499b6410e9e94afedd1ac467ecd471f38ca62",
+      "bytes": 8267
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/appearance_linkage.py",
+      "sha256": "12f77d2b47eeba9d15dd5a290b1fc7db6bf9c13750339a31ba192bdbcb39f54c",
+      "bytes": 8321
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/audit_shapes.py",
+      "sha256": "3a106b8b05b82d3f07f0915f1db6e77556db67052efb0472e7afccde04281c2a",
+      "bytes": 2735
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/calibration_checks.json",
+      "sha256": "7ceea3a69027697059aaaed26808341eb6e7ea3001f86b0b26b7f4fee4b385d3",
+      "bytes": 394
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/check_affinity.py",
+      "sha256": "4e9d3a9b7be553be7e56ba320263f4d0eb00542a3cd17b90e05512e9e62593fe",
+      "bytes": 874
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/check_calibration.py",
+      "sha256": "f9f8bc83f6d01294252ed8a3d277d7ed99469a4d68330bd6233d1eb169bf6825",
+      "bytes": 1256
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/check_motion.py",
+      "sha256": "9fa296918488b510d395a69a179d13d72ea886fd58d3a59461ee8b256e177b57",
+      "bytes": 1163
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/evaluate.py",
+      "sha256": "3fc80f2f532131b1c6f65eefef0555a3c4f34c89678066e3c483dee471644591",
+      "bytes": 804
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/evaluate_motion.py",
+      "sha256": "00ab9ba6c4875a6be6e040a2021935d9325cf46432a7d7695b2df31313e70e6b",
+      "bytes": 894
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/evaluation.json",
+      "sha256": "6eb818653c74cbfc6ed445953fe8ebc54cdc2f68e265951f00831c796332152c",
+      "bytes": 855441
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/motion_checks.json",
+      "sha256": "4db8b980ef07b5ee4b548ba1529bfe1314a689bf037b43b51b86036880a35d8e",
+      "bytes": 374
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/motion_evaluation.json",
+      "sha256": "fc4879bfb74f0f64d653b5b10da274d699715e171d4d91469ad233b7a46c1573",
+      "bytes": 1807297
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/motion_linkage.py",
+      "sha256": "bcc8b18aae5d6b8eb200dde16ba7db7e5cd74177bbda40c285d58f80a9699f43",
+      "bytes": 8481
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/motion_predictive.py",
+      "sha256": "ff849f527a490a2345eadbb12c0d850241a3b0f80454fd6bd1b4707a915a12b4",
+      "bytes": 1477
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/numerical_checks.json",
+      "sha256": "b3839a6b20e6c90755c1dcda29c7ddd5ce591b804becf70ac30978ac91ca6898",
+      "bytes": 308
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/predictive_affinity.py",
+      "sha256": "522f38cfafae4ee13894423b9d346b6c4788e44a1b5d7067e85a45a6d23f64e9",
+      "bytes": 2097
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/predictive_motion_appearance/lineage.json",
+      "sha256": "631e87e17af778f05c42e0d645ac246b288a9dbff811c8061194f41714fa99ca",
+      "bytes": 1198016
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/predictive_motion_appearance/seal.json",
+      "sha256": "8d37a7a312c0b7535614cfcfbab77575e79e3e70e9f8b26562cb3b3fff83e450",
+      "bytes": 365
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/predictive_motion_only/lineage.json",
+      "sha256": "7ffb939754f96a453f6afbc9fb2205c2943d0b64086fa8375e3938800e059813",
+      "bytes": 1197824
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/predictive_motion_only/seal.json",
+      "sha256": "5938bf38cd4d88af821dd33ceb012b43eab7d5a4be141b9ae5d392e403528b35",
+      "bytes": 365
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/promoted_core/lineage.json",
+      "sha256": "a12abb5e68f62dfeb7f2a096025d514bb78c931605b7598003b2a76c79a91bc8",
+      "bytes": 1170305
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/promoted_core/seal.json",
+      "sha256": "b7a06f9524854a9396425c3958ca38780d3e5bf263a71d1a909c6bd72ebd155c",
+      "bytes": 365
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/promoted_core/shape_audit.json",
+      "sha256": "0205dc1e86bbc37eac9a82baf0fc44667cde59c4cc0483f675e1ffc3be029090",
+      "bytes": 140963
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/promoted_core_checks.json",
+      "sha256": "455ae97be0344db3e4020cf9b3304de94fff87ba0784aaeac1f6c5983586746b",
+      "bytes": 519
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/recursive_appearance.py",
+      "sha256": "1acc3a36c7ef15921e0834c9ea66b1ab2926663e90e825a0a330e82cc5789407",
+      "bytes": 3094
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/recursive_body/lineage.json",
+      "sha256": "f4ae9efac61060b8736419a522b08fdcb5e8b6e8bb63d18e1f5814ac1d747be6",
+      "bytes": 1152138
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/recursive_body/seal.json",
+      "sha256": "9da1cced4b87793e0e3a4f283902bd4dec0a207ba845585cc72d709022d991f6",
+      "bytes": 365
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/recursive_motion.py",
+      "sha256": "da682f60d7115e6957eff8b7b33da91ea14be1a6b203f2177c110384c79f6007",
+      "bytes": 3262
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/replay_promoted_core.py",
+      "sha256": "4615a27b50db581c0c3b007d68f2637c5a6979f01369d1b17c5e0d2742848b71",
+      "bytes": 3393
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/save_receipt.py",
+      "sha256": "a2e2870ae37ab9e13aa9f420d48458bb2bf22e48f0a4a9491caf6dfcf8838b76",
+      "bytes": 6076
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/texture_affinity.py",
+      "sha256": "812b985915a730c5821cdaf9a29fc0b595287d770d72a6315041148ed1eb7390",
+      "bytes": 3284
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/temporal_ownership_20261025/verify_promoted_core.py",
+      "sha256": "3774c6c812908cfe75a0ea842a80d6c80606fd9da9680b7e86996fa9b5a369f3",
+      "bytes": 1985
+    }
+  ]
+}

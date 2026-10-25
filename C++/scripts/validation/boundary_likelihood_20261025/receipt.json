@@ -1,0 +1,695 @@
+{
+  "status": "completed_local_controls_not_promoted",
+  "scope": "Pos1 f5,f12,f27 development data: 48 known GT observations, no Unknown. 40 frozen ownership families, 82 initial geometry hypotheses. No new neural training, no G2, no recursive temporal lineage claim. Every output chosen before separate GT evaluation.",
+  "gt_sha256": "8702a935314807f35ca3279fe646ce084a0e367f91625c8696801765a0b56aee",
+  "method": {
+    "likelihood": "Foreground and background raw intensity Gaussian densities estimated per ROI. A learned soft ellipsoid occupancy mixes the two densities. It permits heterogeneous interior intensity; it is not a Gaussian spatial brightness profile. Native neighboring occupancy includes centers outside ROI.",
+    "validation": "Each spatial holdout fold estimates its intensity distributions on training voxels only. Original geometry remains available, with boundary blur fitted under the same likelihood.",
+    "optimization": "Analytic gradient verified against independent finite differences. Unconstrained fit uses L-BFGS-B then eligibility checks. Controlled version uses same objective with SLSQP enforcing ROI bounds, existing minimum physical axis and mutual center exclusion during optimization.",
+    "numerical_limits": "250 optimizer iterations; dimensionless blur bounds 0.001 to 100. Center exclusion margin 1e-6 resolves numerical contact, not a dataset or division cutoff.",
+    "selection": "Same-count control and all-count control use existing exact spatial assignment with zero MIP gap. Candidate ownership and prior frame inputs remain frozen; these are geometry decisions only."
+  },
+  "results": {
+    "unconstrained": {
+      "baseline": {
+        "metrics": {
+          "gt_ellipsoid": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 47,
+            "matched": 47,
+            "missing": 1,
+            "extra": 0,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.1189497673994129
+          },
+          "fixed18": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 47,
+            "matched": 47,
+            "missing": 1,
+            "extra": 0,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.1189497673994129
+          },
+          "neighbor": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 47,
+            "matched": 46,
+            "missing": 2,
+            "extra": 1,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.1094241674451728
+          }
+        },
+        "error_frames": {
+          "gt_ellipsoid": [
+            {
+              "frame": 27,
+              "missing": 1,
+              "extra": 0
+            }
+          ],
+          "fixed18": [
+            {
+              "frame": 27,
+              "missing": 1,
+              "extra": 0
+            }
+          ],
+          "neighbor": [
+            {
+              "frame": 27,
+              "missing": 2,
+              "extra": 1
+            }
+          ]
+        },
+        "median_iou": 0.6552409920449228
+      },
+      "same_count": {
+        "metrics": {
+          "gt_ellipsoid": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 47,
+            "matched": 46,
+            "missing": 2,
+            "extra": 1,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.4838009278239452
+          },
+          "fixed18": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 47,
+            "matched": 46,
+            "missing": 2,
+            "extra": 1,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.4838009278239452
+          },
+          "neighbor": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 47,
+            "matched": 45,
+            "missing": 3,
+            "extra": 2,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.4450416799884371
+          }
+        },
+        "error_frames": {
+          "gt_ellipsoid": [
+            {
+              "frame": 27,
+              "missing": 2,
+              "extra": 1
+            }
+          ],
+          "fixed18": [
+            {
+              "frame": 27,
+              "missing": 2,
+              "extra": 1
+            }
+          ],
+          "neighbor": [
+            {
+              "frame": 27,
+              "missing": 3,
+              "extra": 2
+            }
+          ]
+        },
+        "median_iou": 0.5655749243516621
+      },
+      "all_counts": {
+        "metrics": {
+          "gt_ellipsoid": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 47,
+            "matched": 46,
+            "missing": 2,
+            "extra": 1,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.4838009278239452
+          },
+          "fixed18": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 47,
+            "matched": 46,
+            "missing": 2,
+            "extra": 1,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.4838009278239452
+          },
+          "neighbor": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 47,
+            "matched": 45,
+            "missing": 3,
+            "extra": 2,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.4450416799884371
+          }
+        },
+        "error_frames": {
+          "gt_ellipsoid": [
+            {
+              "frame": 27,
+              "missing": 2,
+              "extra": 1
+            }
+          ],
+          "fixed18": [
+            {
+              "frame": 27,
+              "missing": 2,
+              "extra": 1
+            }
+          ],
+          "neighbor": [
+            {
+              "frame": 27,
+              "missing": 3,
+              "extra": 2
+            }
+          ]
+        },
+        "median_iou": 0.5655749243516621
+      },
+      "f27_conditional_pair": [
+        {
+          "option_id": "baseline",
+          "eligible": true,
+          "cv_nll": -0.9464279740385668,
+          "centers": [
+            [
+              156.3803456021429,
+              134.05544302522298,
+              31.45479933711142
+            ]
+          ],
+          "distances": [
+            [
+              8.090288909572115,
+              10.129818670007744
+            ]
+          ]
+        },
+        {
+          "option_id": "refined_1",
+          "eligible": true,
+          "cv_nll": -0.9464279981409369,
+          "centers": [
+            [
+              156.38034559066688,
+              134.05544301305676,
+              31.454799335312167
+            ]
+          ],
+          "distances": [
+            [
+              8.090288914272968,
+              10.129818672371401
+            ]
+          ]
+        },
+        {
+          "option_id": "refined_2",
+          "eligible": false,
+          "cv_nll": -0.9501602204690403,
+          "centers": [
+            [
+              158.81726901433763,
+              133.38944895697472,
+              31.072716322124812
+            ],
+            [
+              148.1094341937413,
+              137.4567296378971,
+              32.325166185154906
+            ]
+          ],
+          "distances": [
+            [
+              6.60392553058272,
+              12.740291883100772
+            ],
+            [
+              16.6925084291676,
+              7.084911758250495
+            ]
+          ]
+        }
+      ]
+    },
+    "constrained": {
+      "baseline": {
+        "metrics": {
+          "gt_ellipsoid": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 47,
+            "matched": 47,
+            "missing": 1,
+            "extra": 0,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.1189497673994129
+          },
+          "fixed18": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 47,
+            "matched": 47,
+            "missing": 1,
+            "extra": 0,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.1189497673994129
+          },
+          "neighbor": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 47,
+            "matched": 46,
+            "missing": 2,
+            "extra": 1,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.1094241674451728
+          }
+        },
+        "error_frames": {
+          "gt_ellipsoid": [
+            {
+              "frame": 27,
+              "missing": 1,
+              "extra": 0
+            }
+          ],
+          "fixed18": [
+            {
+              "frame": 27,
+              "missing": 1,
+              "extra": 0
+            }
+          ],
+          "neighbor": [
+            {
+              "frame": 27,
+              "missing": 2,
+              "extra": 1
+            }
+          ]
+        },
+        "median_iou": 0.6552409920449228
+      },
+      "same_count": {
+        "metrics": {
+          "gt_ellipsoid": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 47,
+            "matched": 46,
+            "missing": 2,
+            "extra": 1,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.5273533223471913
+          },
+          "fixed18": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 47,
+            "matched": 46,
+            "missing": 2,
+            "extra": 1,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.5273533223471913
+          },
+          "neighbor": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 47,
+            "matched": 45,
+            "missing": 3,
+            "extra": 2,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.5225601756594533
+          }
+        },
+        "error_frames": {
+          "gt_ellipsoid": [
+            {
+              "frame": 27,
+              "missing": 2,
+              "extra": 1
+            }
+          ],
+          "fixed18": [
+            {
+              "frame": 27,
+              "missing": 2,
+              "extra": 1
+            }
+          ],
+          "neighbor": [
+            {
+              "frame": 27,
+              "missing": 3,
+              "extra": 2
+            }
+          ]
+        },
+        "median_iou": 0.5511971587254234
+      },
+      "all_counts": {
+        "metrics": {
+          "gt_ellipsoid": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 49,
+            "matched": 47,
+            "missing": 1,
+            "extra": 2,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.5321464690349296
+          },
+          "fixed18": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 49,
+            "matched": 47,
+            "missing": 1,
+            "extra": 2,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.5321464690349296
+          },
+          "neighbor": {
+            "known_gt": 48,
+            "unknown_gt_excluded": 0,
+            "predictions": 49,
+            "matched": 46,
+            "missing": 2,
+            "extra": 3,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.5273533223471913
+          }
+        },
+        "error_frames": {
+          "gt_ellipsoid": [
+            {
+              "frame": 5,
+              "missing": 0,
+              "extra": 1
+            },
+            {
+              "frame": 27,
+              "missing": 1,
+              "extra": 1
+            }
+          ],
+          "fixed18": [
+            {
+              "frame": 5,
+              "missing": 0,
+              "extra": 1
+            },
+            {
+              "frame": 27,
+              "missing": 1,
+              "extra": 1
+            }
+          ],
+          "neighbor": [
+            {
+              "frame": 5,
+              "missing": 0,
+              "extra": 1
+            },
+            {
+              "frame": 27,
+              "missing": 2,
+              "extra": 2
+            }
+          ]
+        },
+        "median_iou": 0.5452425373134329
+      },
+      "f27_conditional_pair": [
+        {
+          "option_id": "baseline",
+          "eligible": true,
+          "cv_nll": -0.9464282903421238,
+          "centers": [
+            [
+              156.38049672889528,
+              134.05545272365947,
+              31.454735243418686
+            ]
+          ],
+          "distances": [
+            [
+              8.090243162279934,
+              10.130113462506266
+            ]
+          ]
+        },
+        {
+          "option_id": "refined_1",
+          "eligible": true,
+          "cv_nll": -0.9464279886595814,
+          "centers": [
+            [
+              156.38049624693508,
+              134.05545296267047,
+              31.454735048912053
+            ]
+          ],
+          "distances": [
+            [
+              8.090243888727631,
+              10.130113914097612
+            ]
+          ]
+        },
+        {
+          "option_id": "refined_2",
+          "eligible": true,
+          "cv_nll": -0.9519979387302524,
+          "centers": [
+            [
+              160.7941360753443,
+              132.27910569649526,
+              31.004256398852174
+            ],
+            [
+              148.60482629501936,
+              137.67539654676648,
+              32.104829905461365
+            ]
+          ],
+          "distances": [
+            [
+              5.177283665125181,
+              14.30183625926009
+            ],
+            [
+              16.31650045248736,
+              7.640807858702238
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "numerical_checks": {
+    "passed": true,
+    "max_gradient_error": 5.697252999231628e-12,
+    "checks": [
+      "analytic gradient matches independent finite differences including boundary blur and neighbors",
+      "score invariant to body ordering"
+    ],
+    "source_sha256": "438371073da0e5826821e606241749d79c5979e83aaee7a52ae77e58c21400db"
+  },
+  "constraint_checks": {
+    "passed": true,
+    "eligible_options_checked": 81,
+    "two_body_options_checked": 18,
+    "ineligible": [
+      {
+        "frame": 5,
+        "parent": "cell_00003",
+        "option": "refined_2",
+        "message": "Optimization terminated successfully",
+        "minimum": -1.0208153549892685e-10
+      }
+    ],
+    "checks": [
+      "objective identical between constrained and unconstrained controls",
+      "all eligible raw ellipsoid extents remain in fixed ROI",
+      "all eligible physical minimum axes satisfy existing bound",
+      "all eligible daughter centers lie outside each other"
+    ],
+    "script_sha256": "c5052b7649adbacef360064dc83be9b1f92e5fdbcd42127b58b614af649598ba"
+  },
+  "findings": [
+    "Unconstrained full fits converged for all 82 seeds, but 9 failed domain bounds and 1 had internal center containment; 72 eligible. Constrained version has 81 eligible.",
+    "The f27 parent cell_00019 two-body option becomes feasible and selected without GT. One daughter remains at center distance 7.6408 versus unchanged strict neighbor gate 6.2918.",
+    "Constrained all-count geometry creates an extra split at f5 parent cell_00012. Across all three frames GT ellipsoid matching is 47/48, 1 missing, 2 extra; neighbor matching is 46/48, 2 missing, 3 extra.",
+    "Shape quality does not improve: approximate median matched ellipsoid IoU 0.5452 versus 0.6552 baseline. Different methods may have different matched subsets.",
+    "Feasibility during fitting removes one rejection mechanism but does not make single-frame appearance a reliable division criterion. This is not a stable algorithm improvement."
+  ],
+  "limitations": [
+    "No evaluation across Pos0-8 or independent unseen positions for this new method.",
+    "Latent intensity classes are not validated biological boundary probabilities.",
+    "No production source, stable YAML, checkpoint or application changed."
+  ],
+  "artifact_manifest": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/boundary_constrained.py",
+      "sha256": "3e74eeee1c1151545fae681d3f1f9811524548e23e7ad07bbf45b73a8a137de9",
+      "bytes": 8276
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/boundary_fit.py",
+      "sha256": "438371073da0e5826821e606241749d79c5979e83aaee7a52ae77e58c21400db",
+      "bytes": 7324
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/check_constraints.py",
+      "sha256": "c5052b7649adbacef360064dc83be9b1f92e5fdbcd42127b58b614af649598ba",
+      "bytes": 2010
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/check_gradient.py",
+      "sha256": "259984003aebc2ede2e99490ee012dcc202a5b4174bb97ea79ae6cb933fdff22",
+      "bytes": 1099
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/constrained_evaluation.json",
+      "sha256": "1f43d1c239021903c4c730e7b07ded7e3583be80bfe3c8f413d15f81ba7fe068",
+      "bytes": 29713
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/constrained_run/f0005.json",
+      "sha256": "70b18d7be73555e6661cafd99f29fcf520597587e478b19334d4195527724856",
+      "bytes": 105815
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/constrained_run/f0012.json",
+      "sha256": "b0eeb9b47448e669f0de3767c18285128f6c4cc046f0e39c56e6bdb23b0c6f91",
+      "bytes": 107305
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/constrained_run/f0027.json",
+      "sha256": "38fd6fe27783b223095b3dc65d66f6ffaf4b5390f87ce89df334efba3c4bb73a",
+      "bytes": 156271
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/constrained_run/protocol.json",
+      "sha256": "be1622df64ffd8d7c0ee392db63cf25fb4d8c772ee94798a80f2252434758928",
+      "bytes": 1170
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/constrained_run/seal.json",
+      "sha256": "c736f29a9f5892fc03c12797bcdd788274b98fd666c7e3af50fd37d7f0af5eb5",
+      "bytes": 930
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/constrained_selected.json",
+      "sha256": "9723dd8adcdd4bb705657c525aa3e75e6b8ce5dcfe6c7731af8c15d1f712b783",
+      "bytes": 126622
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/constrained_selection_seal.json",
+      "sha256": "cc2b7cea901a4c227ba1b2acfe4981e357063e40a1830fbe2aa5facce6289e3b",
+      "bytes": 91
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/constraint_checks.json",
+      "sha256": "ada40cb91cb8f9b40ed4216f4316b1fd94b8a879327bd151d4864194378b4ad6",
+      "bytes": 664
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/evaluate_boundary_fit.py",
+      "sha256": "c115d38a2958ef4f2f4d03bc5d3c5d3972d4306ab874378e7e5c8300953ff394",
+      "bytes": 2992
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/evaluate_constrained.py",
+      "sha256": "5adb3a5427b7f9aa2d0a215778c8f518974ae310443d54dd2266e3d9180e3cb0",
+      "bytes": 3052
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/evaluation.json",
+      "sha256": "cfed42e3a5ea372a8a3f66db87093ca98788d92b823663456d76c65cd95c06c0",
+      "bytes": 29235
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/fixed_original_scores.json",
+      "sha256": "91143b6064a41f8c3aa5a3b34161e449f4cab374a5f012ab2baecdef42fda758",
+      "bytes": 50251
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/numerical_checks.json",
+      "sha256": "43b8e1776b68b0cba8c01188fcb8f012fb7835622d2c8ae441cfc0a72d92cb86",
+      "bytes": 314
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/run/f0005.json",
+      "sha256": "22ac393007f7b4a3e331e891a86c2153833f0581396fe0c670e6d06c7591b05c",
+      "bytes": 102793
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/run/f0012.json",
+      "sha256": "defc34f4af8c6583e3ad92e27f0aa7fd84a2af9cd007a5abbedef13260921219",
+      "bytes": 104431
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/run/f0027.json",
+      "sha256": "1f407a3eac71ec3821eaf61e9a72e2a587b17ac9f3fe4400ab9d09ed9784834e",
+      "bytes": 151831
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/run/protocol.json",
+      "sha256": "354cb2a2ddad32eda75caedf8d501610c26dfd5619cde1789ca94d0c467f86b1",
+      "bytes": 1035
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/run/seal.json",
+      "sha256": "8d112a8575a28dfbd3b88535de1c1f27f62710708844e8d5e7d06e28f3802b92",
+      "bytes": 894
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/score_fixed.py",
+      "sha256": "41255fd324b528c5c8f1dbb021e4cdf4df23921389ad6157f8a087d8cc388d30",
+      "bytes": 1954
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/select_constrained.py",
+      "sha256": "1c688654c51dd72783cd3e62cfbb96dac96f1a9b5d0171282698572f487004fb",
+      "bytes": 2577
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/select_geometry.py",
+      "sha256": "3954a579738e2004f8042b490844ef305ef3818b786e0129b4754d4deaac766c",
+      "bytes": 2529
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/selected.json",
+      "sha256": "db492196eedbf4525e1f843265ca4be5442473b54f6bc921b1ad851e0cb3cd76",
+      "bytes": 125206
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/boundary_likelihood_20261025/selection_seal.json",
+      "sha256": "95d8d6e08bd945ece7401bfc7dfc5d682eea4f6132907b054d38a48a57c44132",
+      "bytes": 91
+    }
+  ]
+}
