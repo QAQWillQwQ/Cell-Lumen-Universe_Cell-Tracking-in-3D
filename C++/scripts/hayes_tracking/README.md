@@ -1190,3 +1190,324 @@ workflow. Image preparation/orchestration still reside in the external
 experimental drivers. Stable presets and Studio are unchanged; no neural
 training ran. Full results and source hashes are indexed in
 `../validation/discrete_configuration_20261025/receipt.json`.
+
+### Template provenance and spatial dependence control (2026-10-25)
+
+All 29 regions with competing object counts were reconstructed from raw TIFF
+and reproduced their saved image energies. Residual correlation at a displacement
+equal to the original block width has median 0.277 across the winning options
+and three axes. Paired loss diagnostics use four block sizes and two grid phases;
+their standard errors are descriptive and still assume independent blocks.
+They do not establish a calibrated effective sample size. In particular, f36
+continues to prefer the wrong smaller count even with larger uncertainty blocks.
+Scalar confidence reduction alone is therefore not a demonstrated solution.
+
+The existing factor sources also mix proposal histories. At f35-39, already
+continuing daughters in library B can receive future templates because the
+source assignment starts from library A. At f40 both daughters can instead
+inherit the same merged parent template. A uniform control prefers each
+candidate's previous same-ID track in its own library whenever available,
+otherwise retaining the original source. All 39 frame factors were rebuilt;
+1,485 source choices and 65 diagnostic option energies were independently
+checked. The main discrete optimizer and fixed-geometry relinker then ran
+through f40, with 39 transitions passing structural and objective audits.
+
+This control is not adopted as a replacement. Prefix f1-32 still matches
+515/515 known centers but gains one extra at f16; divisions are 17 TP, 2 FP,
+0 FN. Five Unknown observations are excluded. One formal false division is
+the existing f16-to17 GT disagreement, the other is newly introduced at f16.
+Extension f33-40 reaches 221/225 with 4 misses and 1 extra under GT ellipsoid
+matching, 222/225 with 3 misses and no extras under fixed18, and 218/225 with
+7 misses and 4 extras under neighbor matching. Frames 39 and 40 pass all three
+center criteria, but f37 gains a miss. Fixed18 misses remain at f35-37.
+Extension matched median approximate ellipsoid IoU is 0.718719. Single-frame
+GT cannot validate the extension lineage. These are Pos1 development controls,
+not evidence of cross-dataset generalization or fresh native detection.
+
+No inference uses GT, no new neural training ran, and stable presets remain
+unchanged. Raw evidence, driver hashes, failed initial diagnostic test log,
+successful rerun and compact comparisons are indexed in
+`../validation/template_dependence_20261025/receipt.json`.
+
+### Probabilistic count sequence control (2026-10-25)
+
+A separate control tests whether temporal count evidence alone resolves the
+remaining failures. Within each of the eight prediction-derived interaction
+groups, all feasible local configurations are collapsed by total count using
+their minimum summed image energy. Exact sequence decoding combines those
+energies with Dirichlet-multinomial offspring counts (zero, one or two children)
+and Gamma-Poisson births. Only earlier first-pass predicted events update these
+distributions. Disappearance and new appearance remain possible; there is no
+hard persistence rule, fixed gap length or per-frame count correction. The
+group partition and first-pass history can themselves be wrong.
+
+Five numerical checks cover probability normalization, explicit two-parent
+enumeration, birth convolution, exhaustive path agreement and nonzero support
+for count decreases and increases. Every computed count min-marginal was also
+checked by independently decoding a path with that state fixed. This verifies
+the objective calculation, not its biological calibration.
+
+All 40 output counts remain identical to the previous own-track template
+control. Geometry differs at six frames, but center totals are unchanged:
+prefix 515/515 with one extra, and extension 221/225 with four misses and one
+extra under GT ellipsoid matching. Fixed18 extension has three misses and no
+extras; neighbor matching has seven misses and four extras. Even after all
+other frames reoptimize, the extra-count alternatives at f35-37 cost 31.136,
+204.779 and 17.834 more, while removing the f16 extra costs 68.678 more. These
+are conditional objective differences, not calibrated odds. Enlarging a
+temporal penalty specifically to overcome them would not establish a general
+solution. No lineage or shape-IoU result is claimed for this control, and no
+new algorithm or stable preset is adopted. GT is read only after the geometry
+seal; five prefix Unknown observations are excluded. Source and validation
+evidence are in `../validation/count_sequence_20261025/receipt.json`.
+
+### Correlation and template weighting controls (2026-10-25)
+
+Three further image controls inspect all 29 regions with competing counts,
+without GT or final output selection. A common separable 3D AR1 residual model
+is estimated from training-fold candidate residuals only. Whitening requires
+all eight stencil voxels to belong to the same fold. An independent-noise
+control uses exactly the same guarded voxels, separating covariance effects
+from the changed sample support. Original full-ROI energies reproduce all 65
+saved options. Five numerical checks cover known AR inversion, identity,
+fold isolation, held-out target perturbation and coordinate-unit invariance.
+
+Whitening suppresses the f16 split preference but also loses local support
+for multiple bodies at f33, f34 and f38-40. It is not adopted. Candidate-defined
+background correlations decline with distance from cell shapes: median axis
+correlation is 0.477, 0.191 and 0.148 outside radii 1, 1.5 and 2 after fitting
+a linear background plane. These are diagnostic masks, not inference gates;
+they may contain unmodeled foreground. Correlated fitting error cannot be
+assumed to represent pure acquisition noise.
+
+The existing template weight is own squared divided by the sum of all Gaussian
+windows, so it contains an additional own-window attenuation beyond relative
+ownership. Removing that extra factor favors the three-body option at f35,
+but also new splits at f29 and f30. Retaining signed background-subtracted
+source values instead of clipping negative noise restores the two-body option
+at f37, but loses the f35 gain and favors new splits at f19 and f30. Three
+partition checks pass; the signed variant repeats those and adds one noise
+centering check. These local preferences are not reported as final detection
+or lineage metrics. No full replay, neural training, stable YAML update or
+production algorithm change follows these rejected controls. Detailed scores,
+limitations and source hashes are indexed in
+`../validation/image_model_controls_20261025/receipt.json`.
+
+### Spatial risk and count sequence control (2026-10-25)
+
+Paired spatial-block loss covariance gives a Student t approximation to the
+probability that each local configuration has the lowest expected validation
+risk. This is an experimental observation potential, not a calibrated
+biological likelihood. Probabilities are summed across shapes with the same
+count before exact sequence decoding with the previous offspring and birth
+model. No temporal weight was tuned. The diagnostic supports up to three
+distinct risk alternatives and raises for more; it never truncates candidates.
+Fixed-count regions retain their original minimum-energy shape.
+
+Five risk checks and two probability aggregation checks pass, in addition to
+repeating the five existing count-model checks. All 29 variable-count regions
+are included and every feasible group count is independently forced through
+the sequence decoder to check its objective. Prediction geometry is sealed
+before GT evaluation. Raw TIFF texture descriptors are then recomputed for
+the selected shapes and neighbors, followed by the main fixed-geometry linker
+across all 40 frames. This is not a fresh native detection run.
+
+The f16 extra introduced by the earlier own-track control disappears. Prefix
+f1-32 matches 515/515 known centers with no misses or extras under all three
+criteria, excluding five Unknown observations. Lineage returns to 492 TP,
+2 FP and 1 FN edges; divisions are 17 TP, 1 FP and 0 FN, retaining the formal
+f16-to17 GT disagreement. Extension f33-40 gives 221/225 with four misses and
+one extra under GT ellipsoid matching, 222/225 with three misses and no extras
+under fixed18, and 218/225 with seven misses and four extras under neighbor
+matching. Fixed18 misses are at f35-37. Extension lineage remains unverified.
+
+Approximate matched ellipsoid IoU uses the same deterministic Sobol sampling:
+prefix median is 0.659985 and extension median 0.718719. The prefix is slightly
+worse than the retained exported result (0.665886); f37 also gains a miss even
+though extension aggregate center errors improve. Consequently this is kept
+as a separate candidate, not a stable replacement. Independent spatial-block
+and region assumptions, candidate multiplicity, fixed proposal geometry and
+incorrect template history remain limitations. No neural training, production
+algorithm change, stable YAML replacement or overwrite of the user's review
+CSV follows. Evidence is in
+`../validation/spatial_risk_sequence_20261025/receipt.json`.
+
+### Remaining candidate coverage and loss attribution (2026-10-25)
+
+Post-seal diagnosis separates missing proposals from rejected proposals. All
+14 missing-observation cases across the three matching criteria were inspected.
+The fixed18 misses at f35-37 each already have a nearby candidate, at calibrated
+distances 0.190, 2.399 and 3.909 respectively. Replacing just their interaction
+region with the available higher-count configuration restores that frame to
+zero fixed18 misses and extras without a center containment conflict. These
+GT-informed counterfactuals are diagnostic only, never predictions or exports.
+
+All 65 original option energies across 29 variable-count regions were reproduced
+from raw TIFF. Validation losses were partitioned into the missed GT ellipsoid,
+other known GT ellipsoids, Unknown ellipsoids, and their exterior. The disjoint
+contributions sum to each original loss. Ellipsoid exterior is not necessarily
+pure background: halos, uncertain boundaries and unannotated signal remain.
+
+At f35, the higher-count alternative improves loss in the missed ellipsoid by
+0.09872 in total-mean contribution, but loses 0.04703 in other known cells and
+0.08239 outside GT. At f36 the corresponding changes are -0.02947, +0.02544 and
++0.15558. Exterior accounts for 90.8% and 94.8% of these sampled regions. At
+f37, the loss increase is dominated by other known cells (+0.03901), despite
+an improvement at the missed cell (-0.01821). Incremental complexity terms
+are only 0.00378, 0.00278 and 0.00641 respectively; the fitted image term itself
+already prefers fewer bodies. Gaussian loss includes fitted variance, so its
+improvement is not equivalent to a smaller squared residual: f36 squared error
+inside the missed ellipsoid actually rises from 12.42 to 13.10 after target
+normalization in the higher-count alternative.
+
+This evidence does not justify simply reweighting foreground, removing count
+penalties, or accepting candidates using GT. It motivates testing whether each
+alternative's geometry and brightness template can be fitted consistently,
+instead of comparing fixed shapes with unequal fitting errors. Predictions,
+stable presets and the user's review CSV remain unchanged. Source hashes,
+per-option diagnostics and validation checks are indexed in
+`../validation/remaining_candidate_loss_20261025/receipt.json`.
+
+### Radius fitting numerical control (2026-10-25)
+
+A mechanistic ablation allows each body one isotropic log-radius adjustment,
+fitted independently on each training fold with nonnegative brightness gains
+and a free offset. Validation pixels do not participate in fitting. The same
+MDL expression includes the additional radius parameters. A unit-variance
+Gaussian log-radius prior prevents unbounded scaling; this is an explicit
+modelling assumption, not a biological calibration. Centers, orientations and
+anisotropic ratios remain fixed, so this is not full geometry refinement.
+
+Four synthetic radius checks cover recovery, validation-target isolation,
+brightness-unit invariance and two-fold scoring. Four additional checks on an
+integer synthetic volume with linear interpolation compare BFGS and Powell,
+recover the known radius, and check validation isolation. Repeated execution
+of the first four checks is not counted as additional tests.
+
+The BFGS real-data control was deliberately interrupted after repeated numerical
+precision-loss reports. Its saved snapshot contains five complete regions and
+ten options, of which only two have both folds converged. These failed fits
+are not accepted as valid results. A Powell probe on the first chronological
+variable-count region converges for both alternatives and retains the original
+single-body preference: fitted objectives are about 0.90324 and 1.01789. This
+one-region check does not establish stability on the remaining data.
+
+The full Powell control over all 29 regions finished with all 65 alternatives
+and 130 fold fits converged. Several local count preferences changed, but
+this does not constitute complete detection or lineage improvement. The
+control is not promoted. Source hashes, stopped-run evidence, numerical
+checks and final control results are recorded in
+`../validation/radius_template_fit_20261025/receipt.json`.
+
+
+## Solid ellipsoid contact and local fitting (2026-10-25)
+
+The previous assignment rule only rejects center containment. It does not
+exclude intersecting interiors when both centers remain outside the other
+body. The retained f1-40 export has 18 such pairs in 17 frames. At f35,
+cell_00046 and cell_00039 intersect over roughly one third of each body; the
+latest f35 manual reference has no intersecting pairs. The older f1-32 GT
+itself has two mildly intersecting pairs, so exact reproduction of every GT
+ellipsoid and strict nonintersection are not identical validation targets.
+
+`ellipsoid_contact.py` evaluates full solid contact with the Perram-Wertheim
+function, concavity bounds and a separating-plane witness. It does not sample
+only center lines or surface points. `contact_refinement.py` uses these
+directions to constrain image-based radius fitting, including every candidate
+pair and each fixed outside body. Neither module changes stable defaults.
+Fifteen geometric and fitting tests passed, including analytic contact,
+affine invariance, an active overlap constraint and heldout target isolation.
+
+A GT-free f35 diagnostic compared all three existing local configurations.
+The main source implementation selected three bodies over either two-body
+configuration, then refitted radii on all local pixels. Only afterward was
+the candidate compared with the requested 1210 version of f35 GT: all three center criteria
+matched 27/27 with zero missing and extra, and the whole frame had zero true
+intersections. This is a local geometry result with fixed surrounding bodies,
+not a rerun of the full lineage. The three affected volumes remain about
+1.615, 0.476 and 2.064 times their GT volumes; center recovery is not shape
+completion. Fixed centers, orientations and axis ratios remain a limitation.
+The existing review CSV and stable YAML were not replaced.
+
+Reproducible artifacts, source hashes and detailed post-seal metrics are in
+`../validation/contact_refinement_20261025/receipt.json`; the separate full
+contact audit is in `../validation/ellipsoid_contact_20261025/receipt.json`.
+
+A subsequent control fitted all three physical principal radii independently,
+with the same contact constraints and extra parameters counted in MDL. It
+also selected three bodies and matched all 27 centers without intersections.
+However, lower image cost did not consistently improve shape: IoU of the
+three affected cells was approximately 0.585, 0.315 and 0.269; the small
+bright cell grew to 2.855 times its GT volume. Mean IoU over all 27 matched
+cells was 0.678. This control is not promoted as a new best shape result.
+GT is an approximate manual ellipsoid reference, so exact overlap is not
+required, but these local discrepancies remain too large to call repaired.
+The existing template's Gaussian window extends beyond the displayed solid
+shell; image fit quality must not be equated with accurate solid boundaries.
+
+The full Powell numerical control has now terminated successfully: all 29
+regions, 65 alternatives and 130 fold fits converged. These are unconstrained
+radius comparisons, not new complete segmentations. Several local body-count
+preferences changed, including new two-body preference at f8 and three-body
+preference at f15; f35 prefers three bodies but f37 still prefers one. Thus
+optimizer convergence does not resolve reliable counting or shape accuracy.
+Final results and all changed local preferences are preserved in the radius
+validation receipt; the stable preset and exported full run remain unchanged.
+
+### Global contact selection and complete sequence check
+
+`contact_configurations.py` chooses whole configurations with the same parent
+and incoming-link equalities as the discrete solver. It checks all selected
+solid bodies, adds exclusions for conflicting configurations, and solves
+again. Invalid event sizes are rejected: a division must contain exactly two
+children. Infeasibility and time limits are reported, without silently dropping
+an individual body or relaxing a contact check. Competing configurations may
+have different counts; contact constraints alone do not guarantee recall.
+Near tangency is explicitly reported within numerical tolerance, rather than
+claimed as a formal exact-arithmetic separation proof.
+
+Successful radius fits can have tiny SLSQP constraint violations. Violations
+no worse than the optimizer's stated tolerance receive an analytic inward
+correction to the same support planes; amplitudes and objective are then
+recomputed. Larger violations remain failed fits. The correction introduces
+no biological distance or dataset-specific gap. The contact, fitting and
+global-selection modules have 22 focused tests; their current source hashes
+and test scope are in `../validation/contact_selection_20261025/receipt.json`.
+
+The complete f1-40 regression reuses sealed brightness and temporal proposals.
+All frames are selected again with recursive predicted history, followed by
+texture recomputation and full fixed-geometry relinking. Regions containing
+intersecting bodies or different count alternatives are refitted uniformly;
+unaffected factors are reused. This is a rerun of the changed processing
+stages, not a fresh execution of the native detector. It uses no human GT
+for fitting or choosing configurations. Offline templates, mandatory support
+coverage and candidate-dependent event normalization remain limitations.
+Final GT evaluation must be performed only after sealing the entire sequence.
+
+The complete run is now sealed and evaluated. All 7,499 solid-body pairs across
+40 frames pass the numerical contact check. Prefix f1-32 matches 515/515 known
+GT observations under all three center criteria, excluding five Unknown
+observations, but has one new extra at f16. Mean matched ellipsoid IoU changes
+from 0.65150 to 0.64597. Explicit lineage scoring changes from 492 TP, 2 FP,
+1 FN to 491 TP, 4 FP, 2 FN. All 17 annotated binary divisions are recovered;
+there is a new false f15-to-f16 division in addition to the previously disclosed
+f16-to-f17 annotation disagreement. Ten GT connections remain unscorable due
+to identity gaps. No claim of completely correct lineage is justified.
+
+For f33-40, the GT-ellipsoid and fixed-distance criteria now match 225/225
+with zero missing or extra; the neighbor-relative criterion has one mismatch
+at f33. There is no reliable lineage GT for this extension. At f35, the current
+1259 reference matches all 27 centers; mean ellipsoid IoU is 0.6814, with the
+three difficult local bodies at about 0.541, 0.282 and 0.414. Counting and
+contact improved, but their size estimates remain imperfect. Therefore this
+run is a review candidate, not a new stable YAML or a regression-free release.
+
+`../export_hayes_studio_review.py` exports a sealed sequence using only schema
+and calibration from the reference CSV. It preserves predicted relationships,
+uses explicit family colors and leaves every observation unreviewed. The
+installed Studio importer roundtrip preserved all 746 bodies and 736 edges
+under two display calibrations. The user-requested f1-40 CSV was replaced
+after archiving the prior bytes; no frame splicing or GT shape substitution
+was used. Results, publication hashes, known limitations and supplemental
+input provenance are indexed in
+`../validation/contact_full_sequence_20261025/receipt.json`.

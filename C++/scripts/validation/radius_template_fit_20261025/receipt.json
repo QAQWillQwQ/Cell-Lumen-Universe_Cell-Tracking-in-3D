@@ -1,0 +1,442 @@
+{
+  "schema": "celluniverse.radius_template_fit.audit.v1",
+  "status": "full_radius_control_complete_not_promoted",
+  "scope": "Mechanistic isotropic-radius adjustment only, no GT inference or neural training. Existing centers, directions and anisotropic ratios fixed; not a complete geometry optimizer.",
+  "method": "Each training fold independently fits one log-radius per body and nonnegative amplitudes with free offset, evaluates untouched validation voxels, and counts radius parameters in existing MDL. Unit-variance Gaussian log-radius prior is a model assumption, not biological calibration.",
+  "tests": {
+    "synthetic_radius_checks": 4,
+    "synthetic_integer_interpolation_checks": 4,
+    "real_first_region_both_options_converged": true
+  },
+  "interrupted_bfgs": {
+    "terminal_exit_code": 130,
+    "reason": "Stopped after repeated precision-loss reports; avoid treating failed optimization as verified results.",
+    "saved_regions": 5,
+    "saved_options": 10,
+    "fully_converged_options": 2,
+    "fold_messages": {
+      "Optimization terminated successfully.": 10,
+      "Desired error not necessarily achieved due to precision loss.": 10
+    }
+  },
+  "powell_probe": {
+    "protocol": {
+      "gt_access": false,
+      "driver_sha256": "b99a4f5858789f08bae137ce819c9f3a3f29d9a61f183359a869542a7ccd080c",
+      "inventory_sha256": "d5c5236bf470c279d3177d0c035e0858d4e6a7bbbe713509273f36725d599bca",
+      "numerical_optimizer": "Powell, maxiter30 xtol1e-5 ftol1e-8. First chronological variable-count region only; diagnostic, no GT selection.",
+      "method": "Each alternative independently fits one log-radius per body on each training fold, followed by untouched validation pixels. Same source provenance and NNLS amplitudes. Gaussian log-radius prior with unit variance; MDL counts fitted radius parameters. No GT.",
+      "model_sha256": "8146e5815c291737a1bb6f138beb73514a5751403e4f9fdb5e525e3248bc7a96",
+      "limits": "Mechanistic isotropic-radius ablation only. Centers, orientation and anisotropic shape fixed. Offline proposal sources can be wrong. Numerical convergence reported; failed optimizations not accepted as verified candidates."
+    },
+    "status": "complete",
+    "regions": [
+      {
+        "frame": 2,
+        "region": 2,
+        "options": [
+          {
+            "variants": [
+              2
+            ],
+            "count": 1,
+            "baseline": {
+              "cv_nll": 0.8685149522904614,
+              "penalty": 0.03350260409369476,
+              "objective": 0.9020175563841561,
+              "effective_blocks": 916.0590516048192,
+              "folds": [
+                {
+                  "nll": 0.8587475591748654,
+                  "mse": 0.3259125316498789,
+                  "variance": 0.3388172738000309,
+                  "weights": [
+                    0.013153461761853589,
+                    0.0,
+                    0.03708233802392448,
+                    0.006139379665597655,
+                    0.00892264982290119,
+                    0.012152097796118621,
+                    0.8976813581292471
+                  ],
+                  "offset": -0.08991643995688026
+                },
+                {
+                  "nll": 0.8782823454060574,
+                  "mse": 0.33888564355328726,
+                  "variance": 0.32584424505171095,
+                  "weights": [
+                    0.011965712793944788,
+                    0.0,
+                    0.035862904025420105,
+                    0.006679934607912738,
+                    0.007695412563495274,
+                    0.0117867294546934,
+                    0.8899664973618692
+                  ],
+                  "offset": -0.09035441329336852
+                }
+              ]
+            },
+            "fitted": {
+              "cv_nll": 0.8660152545646123,
+              "penalty": 0.03722511565966084,
+              "objective": 0.9032403702242731,
+              "folds": [
+                {
+                  "log_radius": [
+                    0.026240610246244956
+                  ],
+                  "weights": [
+                    229461.77361751164,
+                    0.0,
+                    5.594141011763418,
+                    0.0,
+                    796271266.9891839,
+                    9.766548525373523,
+                    0.028033029776841543
+                  ],
+                  "offset": -0.10813214395594689,
+                  "variance": 0.33795906712179236,
+                  "train_objective": -0.5424144946580074,
+                  "initial_objective": -0.5411021029750419,
+                  "converged": true,
+                  "message": "Optimization terminated successfully.",
+                  "iterations": 2,
+                  "evaluations": 60,
+                  "effective_training_blocks": 457.6105421556697,
+                  "validation_nll": 0.854504616495178,
+                  "validation_mse": 0.32307624898088466
+                },
+                {
+                  "log_radius": [
+                    0.03786947643898148
+                  ],
+                  "weights": [
+                    223789.23477184237,
+                    0.0,
+                    5.55422637123089,
+                    0.0,
+                    711258845.4789983,
+                    10.191610688124719,
+                    0.02744449924623559
+                  ],
+                  "offset": -0.11716498530073471,
+                  "variance": 0.32256693775984335,
+                  "train_objective": -0.5657207385951578,
+                  "initial_objective": -0.5606124054316877,
+                  "converged": true,
+                  "message": "Optimization terminated successfully.",
+                  "iterations": 2,
+                  "evaluations": 87,
+                  "effective_training_blocks": 458.4492773867589,
+                  "validation_nll": 0.8775258926340467,
+                  "validation_mse": 0.3382499242820823
+                }
+              ],
+              "converged": true,
+              "effective_blocks": 916.0590516048192
+            }
+          },
+          {
+            "variants": [
+              11,
+              12
+            ],
+            "count": 2,
+            "baseline": {
+              "cv_nll": 1.0650722560975865,
+              "penalty": 0.03722511565966084,
+              "objective": 1.1022973717572473,
+              "effective_blocks": 916.0590516048192,
+              "folds": [
+                {
+                  "nll": 1.0524071622748055,
+                  "mse": 0.47985172211160154,
+                  "variance": 0.50430872602884,
+                  "weights": [
+                    0.0009313646003676972,
+                    0.0047431679791291835,
+                    0.013559412859319945,
+                    0.0004896252780366274,
+                    0.0,
+                    0.0,
+                    0.5141136784293194,
+                    0.5241754620074394
+                  ],
+                  "offset": 0.06675744730510741
+                },
+                {
+                  "nll": 1.0777373499203677,
+                  "mse": 0.5047228389984272,
+                  "variance": 0.479439528192699,
+                  "weights": [
+                    9.095976269823312e-05,
+                    0.004639229562169039,
+                    0.01448706873359744,
+                    0.002174804870575339,
+                    0.0,
+                    0.0,
+                    0.5241929527363729,
+                    0.5068123818122621
+                  ],
+                  "offset": 0.06384104345813046
+                }
+              ]
+            },
+            "fitted": {
+              "cv_nll": 0.9732189740115913,
+              "penalty": 0.04467013879159301,
+              "objective": 1.0178891128031844,
+              "folds": [
+                {
+                  "log_radius": [
+                    0.5251337281690047,
+                    0.22488708374044178
+                  ],
+                  "weights": [
+                    300243.7795885604,
+                    29.717536149914125,
+                    4.324305393426067,
+                    0.0,
+                    837604039.8275088,
+                    10.291735207207388,
+                    0.012056729621412113,
+                    0.02907205391147344
+                  ],
+                  "offset": -0.13667137736216317,
+                  "variance": 0.41861879771514615,
+                  "train_objective": -0.4350407127318745,
+                  "initial_objective": -0.34228309630749965,
+                  "converged": true,
+                  "message": "Optimization terminated successfully.",
+                  "iterations": 4,
+                  "evaluations": 214,
+                  "effective_training_blocks": 457.6105421556697,
+                  "validation_nll": 0.9612877857618682,
+                  "validation_mse": 0.3999873597452672
+                },
+                {
+                  "log_radius": [
+                    0.47776929075192676,
+                    0.2404002866694305
+                  ],
+                  "weights": [
+                    265306.0494124153,
+                    16.605499412164104,
+                    4.565740761937905,
+                    0.0,
+                    714229877.7030504,
+                    9.56677279659865,
+                    0.012718913059944641,
+                    0.028036386511530797
+                  ],
+                  "offset": -0.12321770937028359,
+                  "variance": 0.39895868340312834,
+                  "train_objective": -0.459136726967644,
+                  "initial_objective": -0.3675636594854012,
+                  "converged": true,
+                  "message": "Optimization terminated successfully.",
+                  "iterations": 3,
+                  "evaluations": 161,
+                  "effective_training_blocks": 458.4492773867589,
+                  "validation_nll": 0.9851501622613142,
+                  "validation_mse": 0.4194335127056604
+                }
+              ],
+              "converged": true,
+              "effective_blocks": 916.0590516048192
+            }
+          }
+        ],
+        "provenance": [
+          {
+            "variant": 2,
+            "source_library": 0,
+            "original": {
+              "source_frame": 1,
+              "source_library": 0,
+              "source_cell": "cell_00002"
+            },
+            "own_previous_available": true,
+            "child": "cell_00002",
+            "source_frame": 1,
+            "source_cell": "cell_00002",
+            "event": "continuation"
+          },
+          {
+            "variant": 11,
+            "source_library": 1,
+            "original": {
+              "source_frame": 3,
+              "source_library": 1,
+              "source_cell": "cell_00009"
+            },
+            "own_previous_available": false,
+            "child": "cell_00009",
+            "source_frame": 3,
+            "source_cell": "cell_00009",
+            "event": "division"
+          },
+          {
+            "variant": 12,
+            "source_library": 1,
+            "original": {
+              "source_frame": 3,
+              "source_library": 1,
+              "source_cell": "cell_00010"
+            },
+            "own_previous_available": false,
+            "child": "cell_00010",
+            "source_frame": 3,
+            "source_cell": "cell_00010",
+            "event": "division"
+          }
+        ]
+      }
+    ]
+  },
+  "numerical_check": {
+    "status": "passed",
+    "tests": 4,
+    "driver_sha256": "2228881e0b9f7e46654ec59e5b6f2b4b603b0565fc524a03817afac25c4464df",
+    "ground_truth_access": false,
+    "known_synthetic_log_radius": 0.18,
+    "results": {
+      "BFGS": {
+        "log_radius": [
+          0.17964195119254409
+        ],
+        "objective": -4.600944775003469,
+        "success": true,
+        "message": "Optimization terminated successfully.",
+        "evaluations": 24
+      },
+      "Powell": {
+        "log_radius": [
+          0.17964195901964997
+        ],
+        "objective": -4.600944775003661,
+        "success": true,
+        "message": "Optimization terminated successfully.",
+        "evaluations": 48
+      }
+    },
+    "limits": "One synthetic integer volume with linear interpolation, not proof of convergence on real data or justification to adopt a failed real fit."
+  },
+  "full_control": {
+    "driver": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/audit_radius_powell_full.py",
+    "log": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/radius_powell_full.log",
+    "session_id": 47009,
+    "scope": "All29 variable-count regions, same settings. Save and stop on nonconvergence. Results pending; not a final detection benchmark."
+  },
+  "evidence_root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025",
+  "artifacts": {
+    "radius_template_fit.py": {
+      "sha256": "8146e5815c291737a1bb6f138beb73514a5751403e4f9fdb5e525e3248bc7a96",
+      "bytes": 3717
+    },
+    "audit_radius_fit.py": {
+      "sha256": "67dde5a4be1eafd49f1d94d8cace66f197bb1f86bfed87d999783e89865d7fc1",
+      "bytes": 6104
+    },
+    "radius_fit_audit.json": {
+      "sha256": "c6f1990e62dac4bfc70aaa30940cae26533425ce39b3fe783144efffe815b0c1",
+      "bytes": 46289
+    },
+    "radius_fit_audit.log": {
+      "sha256": "fbb9139608dd8d485c85fe2fea5a269ad53afd1eb13f2a3565b5df560afcda38",
+      "bytes": 8105
+    },
+    "audit_radius_numerics.py": {
+      "sha256": "2228881e0b9f7e46654ec59e5b6f2b4b603b0565fc524a03817afac25c4464df",
+      "bytes": 2605
+    },
+    "audit_radius_numerics.json": {
+      "sha256": "c0bd5ca32e00357741322345fd7de93392056d90d2178447e1b32cb2ff3e177f",
+      "bytes": 819
+    },
+    "audit_radius_powell_probe.py": {
+      "sha256": "b99a4f5858789f08bae137ce819c9f3a3f29d9a61f183359a869542a7ccd080c",
+      "bytes": 6651
+    },
+    "radius_powell_probe.json": {
+      "sha256": "29d0e1be2bc3c3f4754d7a0f330746270ed2de97f4ae88e7a2753bfa695819d4",
+      "bytes": 9722
+    },
+    "radius_powell_probe.log": {
+      "sha256": "c2471be3ea6cd279439f796843b37e79a97ba5ec0baa58e912639ecfacd40369",
+      "bytes": 213
+    },
+    "audit_radius_powell_full.py": {
+      "sha256": "1392ab61cee355bbbad6ed3bb60379da45dfcc9a75b120316a482b75550a2159",
+      "bytes": 6910
+    }
+  },
+  "unchanged": "Stable YAML, exported prediction CSV, main production algorithm and ML checkpoints unchanged.",
+  "completed_full_control": {
+    "status": "complete",
+    "regions": 29,
+    "options": 65,
+    "folds": 130,
+    "all_fold_optimizations_converged": true,
+    "exit_code": 0,
+    "changed_local_preferences": [
+      {
+        "frame": 8,
+        "region": 0,
+        "baseline_option": 0,
+        "fitted_option": 1,
+        "baseline_count": 1,
+        "fitted_count": 2,
+        "baseline_min": 1.2824505755955162,
+        "fitted_min": 1.2310048993269624
+      },
+      {
+        "frame": 15,
+        "region": 4,
+        "baseline_option": 0,
+        "fitted_option": 2,
+        "baseline_count": 2,
+        "fitted_count": 3,
+        "baseline_min": 1.0989827980888491,
+        "fitted_min": 1.0085303293452743
+      },
+      {
+        "frame": 35,
+        "region": 8,
+        "baseline_option": 1,
+        "fitted_option": 2,
+        "baseline_count": 2,
+        "fitted_count": 3,
+        "baseline_min": 0.9819060021896135,
+        "fitted_min": 0.8282558689049084
+      },
+      {
+        "frame": 36,
+        "region": 9,
+        "baseline_option": 0,
+        "fitted_option": 2,
+        "baseline_count": 2,
+        "fitted_count": 3,
+        "baseline_min": 0.889109268427397,
+        "fitted_min": 0.8780479916980675
+      }
+    ],
+    "files": [
+      {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/audit_radius_powell_full.py",
+        "sha256": "1392ab61cee355bbbad6ed3bb60379da45dfcc9a75b120316a482b75550a2159"
+      },
+      {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/radius_powell_full.json",
+        "sha256": "f9b366e087e3b5deec836814123a820260c5bb28eff48bffa8a7f8d1411a0d1e"
+      },
+      {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/radius_powell_full.log",
+        "sha256": "fda258e307023085160af5dd5df801dac4c8f83b711be7aaec3e5aee62662f91"
+      }
+    ],
+    "scope": "Unconstrained isotropic radius ablation; no complete output geometry or new lineage. Local cost minima alone are not full sequence predictions; fitted fold geometry differs between folds."
+  }
+}

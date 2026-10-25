@@ -1,0 +1,39 @@
+{
+  "schema": "studio_prediction_export_validation_v1",
+  "source": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/discrete_main_core_relinked/lineage.json",
+  "source_sha256": "2f47dcfe9e8b040929c9a1172009284c61ac8c2058cb17507759d171aee0855e",
+  "schema_template": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/🎞️f1~32✅pos1_Lineage_10252026.0115.csv",
+  "schema_template_sha256": "8702a935314807f35ca3279fe646ce084a0e367f91625c8696801765a0b56aee",
+  "template_usage": "header and voxel calibration only",
+  "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/Pos1_f1_40_Studio_Review/Pos1_f1_40_PredictedLineage_20261025.csv",
+  "csv_sha256": "0473710d922ab5713e9ebb4d776a0b50507c1375658e53fa276146dfaa08c783",
+  "frames": 40,
+  "rows": 741,
+  "tracks": 53,
+  "root_count": 9,
+  "edges": 732,
+  "validation": [
+    {
+      "display_z_scale": 3.9877300613496933,
+      "rows": 741,
+      "edges": 732,
+      "maximum_center_error": 0.0,
+      "maximum_relative_tensor_error": 1.182110567177562e-15
+    },
+    {
+      "display_z_scale": 4.0,
+      "rows": 741,
+      "edges": 732,
+      "maximum_center_error": 0.0,
+      "maximum_relative_tensor_error": 1.9391790693152426e-15
+    }
+  ],
+  "divisions": 22,
+  "review_status": "All predictions require review; f33-40 lineage has no verified reference.",
+  "selection": "Retained full run preserving f1-32 result. No GT selection or frame splicing.",
+  "known_limits": "f1-32 known GT centers 515/515, excludes 5 Unknown; lineage not perfect. f33-40 fixed-distance: 221/225, 4 missing, 0 extra. Ellipsoid criterion: 219/225, 6 missing, 2 extra.",
+  "gui_scope": "Actual Studio CSV loader checked without opening GPU viewer; importer uses finalized internally for editable imported shapes, regardless of review status.",
+  "exporter_path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/Pos1_f1_40_Studio_Review/export_review.py",
+  "exporter_sha256": "b6951e651bf5521caa690c5643e641196adce21959c9919f90990717789bbd6c",
+  "studio_reader_sha256": "dec5474adb1694fce1d36c9a83833e0ae7786b977978c14bb64902672cbb3dc2"
+}

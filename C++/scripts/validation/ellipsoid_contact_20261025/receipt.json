@@ -1,0 +1,994 @@
+{
+  "schema": "ellipsoid_contact_audit_v1",
+  "source_hashes": {
+    "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/pos1_extension_20261025/discrete_main_core_relinked/lineage.json": "2f47dcfe9e8b040929c9a1172009284c61ac8c2058cb17507759d171aee0855e",
+    "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/35_27cells pos1 10252026.1210.csv": "fc0a1bb8860d81b51bd554651c7f5ed200c719d999a824bd2eb5834a60164ff1",
+    "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/\ud83c\udf9e\ufe0ff1~32\u2705pos1_Lineage_10252026.0115.csv": "8702a935314807f35ca3279fe646ce084a0e367f91625c8696801765a0b56aee"
+  },
+  "method": "Perram-Wertheim contact: numerical concavity bounds; F<1 means intersecting solid interiors, not projection overlap.",
+  "production_assignment_unchanged": true,
+  "tests": "7 unittest methods passed",
+  "prediction_contacts": [
+    {
+      "frame": 1,
+      "a": "cell_00003",
+      "b": "cell_00004",
+      "center_containment": [
+        3.5979234723413183,
+        2.1799524632723157
+      ],
+      "contact_value": 0.6863662354725671,
+      "lower_bound": 0.6863662353725671,
+      "upper_bound": 0.6863662356035376,
+      "relation": "intersecting",
+      "lambda": 0.4380950927734375,
+      "iterations": 16,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        0.7719692566797705,
+        0.2960457959476771,
+        0.5625125362540722
+      ],
+      "plane_offset": 257.9278169669935,
+      "projection_gap": -4.067888087146372,
+      "left_support": 259.96176101056665,
+      "right_support": 255.89387292342028
+    },
+    {
+      "frame": 4,
+      "a": "cell_00012",
+      "b": "cell_00013",
+      "center_containment": [
+        3.7147047583546198,
+        4.294245312328234
+      ],
+      "contact_value": 0.9923660969089461,
+      "lower_bound": 0.992366096808946,
+      "upper_bound": 0.9923660970725213,
+      "relation": "intersecting",
+      "lambda": 0.5181732177734375,
+      "iterations": 16,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        -0.13677846941866287,
+        -0.9767853187307682,
+        0.16486992271339118
+      ],
+      "plane_offset": -165.58866109615946,
+      "projection_gap": -0.0570230426037881,
+      "left_support": -165.56014957485758,
+      "right_support": -165.61717261746136
+    },
+    {
+      "frame": 15,
+      "a": "cell_00003",
+      "b": "cell_00015",
+      "center_containment": [
+        5.937847518936405,
+        1.0561003832361764
+      ],
+      "contact_value": 0.516119388210212,
+      "lower_bound": 0.516119388110212,
+      "upper_bound": 0.51611938839561,
+      "relation": "intersecting",
+      "lambda": 0.29718017578125,
+      "iterations": 16,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        -0.2710336889952659,
+        -0.4850384346724723,
+        0.8314315704374565
+      ],
+      "plane_offset": -97.78074180445896,
+      "projection_gap": -5.04705480902247,
+      "left_support": -95.25721439994771,
+      "right_support": -100.30426920897018
+    },
+    {
+      "frame": 16,
+      "a": "cell_00003",
+      "b": "cell_00015",
+      "center_containment": [
+        6.951113132007167,
+        1.0205293983074981
+      ],
+      "contact_value": 0.35927883527767396,
+      "lower_bound": 0.35927883517767395,
+      "upper_bound": 0.35927883538253125,
+      "relation": "intersecting",
+      "lambda": 0.27707672119140625,
+      "iterations": 17,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        -0.23670840787748898,
+        -0.5566810694299233,
+        -0.7962884631705154
+      ],
+      "plane_offset": -139.9871229111812,
+      "projection_gap": -9.462793574634588,
+      "left_support": -135.2557261238639,
+      "right_support": -144.71851969849848
+    },
+    {
+      "frame": 22,
+      "a": "cell_00003",
+      "b": "cell_00015",
+      "center_containment": [
+        10.69398464408466,
+        1.8408119182704747
+      ],
+      "contact_value": 0.9178367013898509,
+      "lower_bound": 0.9178367012898508,
+      "upper_bound": 0.9178367015633186,
+      "relation": "intersecting",
+      "lambda": 0.29340362548828125,
+      "iterations": 17,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        -0.8357360634922747,
+        -0.5459308328097658,
+        -0.05920099632668614
+      ],
+      "plane_offset": -257.7321068829575,
+      "projection_gap": -1.2388968941341432,
+      "left_support": -257.1126584358904,
+      "right_support": -258.35155533002455
+    },
+    {
+      "frame": 23,
+      "a": "cell_00003",
+      "b": "cell_00015",
+      "center_containment": [
+        9.528599711743931,
+        1.4313269137268383
+      ],
+      "contact_value": 0.7331780961059667,
+      "lower_bound": 0.7331780960059667,
+      "upper_bound": 0.7331780962598787,
+      "relation": "intersecting",
+      "lambda": 0.28130340576171875,
+      "iterations": 17,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        -0.2454470515735679,
+        -0.5746457916948885,
+        -0.7807291200930047
+      ],
+      "plane_offset": -142.04600410007546,
+      "projection_gap": -2.9359830928352153,
+      "left_support": -140.57801255365786,
+      "right_support": -143.51399564649307
+    },
+    {
+      "frame": 24,
+      "a": "cell_00003",
+      "b": "cell_00015",
+      "center_containment": [
+        4.3168300232095085,
+        1.4859865130265817
+      ],
+      "contact_value": 0.5789430636549577,
+      "lower_bound": 0.5789430635549577,
+      "upper_bound": 0.5789430638100662,
+      "relation": "intersecting",
+      "lambda": 0.371826171875,
+      "iterations": 17,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        -0.18895457390695417,
+        -0.3259764498747619,
+        -0.9263020690502037
+      ],
+      "plane_offset": -105.91133752790532,
+      "projection_gap": -3.536546832989387,
+      "left_support": -104.14306411141062,
+      "right_support": -107.67961094440001
+    },
+    {
+      "frame": 27,
+      "a": "cell_00003",
+      "b": "cell_00028",
+      "center_containment": [
+        3.0273511727183577,
+        3.353420513986003
+      ],
+      "contact_value": 0.7610277392710914,
+      "lower_bound": 0.7610277391710913,
+      "upper_bound": 0.7610277394324103,
+      "relation": "intersecting",
+      "lambda": 0.5147018432617188,
+      "iterations": 17,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        -0.5401169393812008,
+        -0.3590632193816084,
+        -0.7611486689739392
+      ],
+      "plane_offset": -193.35144915005537,
+      "projection_gap": -1.6670586736887003,
+      "left_support": -192.51791981321102,
+      "right_support": -194.18497848689972
+    },
+    {
+      "frame": 27,
+      "a": "cell_00032",
+      "b": "cell_00033",
+      "center_containment": [
+        2.4082848186437773,
+        3.334041567904426
+      ],
+      "contact_value": 0.6979526731657733,
+      "lower_bound": 0.6979526730657732,
+      "upper_bound": 0.6979526733637803,
+      "relation": "intersecting",
+      "lambda": 0.5403594970703125,
+      "iterations": 16,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        -0.2490536310446828,
+        0.18050164255732623,
+        0.9515205966754299
+      ],
+      "plane_offset": 15.97853016976837,
+      "projection_gap": -1.2433750729877175,
+      "left_support": 16.600217706262228,
+      "right_support": 15.35684263327451
+    },
+    {
+      "frame": 29,
+      "a": "cell_00003",
+      "b": "cell_00028",
+      "center_containment": [
+        4.743249008341686,
+        2.337665224209836
+      ],
+      "contact_value": 0.8002334412150005,
+      "lower_bound": 0.8002334411150005,
+      "upper_bound": 0.8002334414020943,
+      "relation": "intersecting",
+      "lambda": 0.41324615478515625,
+      "iterations": 17,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        -0.4725710757306328,
+        -0.14183717333322482,
+        -0.8698038828630471
+      ],
+      "plane_offset": -164.26912731933356,
+      "projection_gap": -1.3013952050253579,
+      "left_support": -163.61842971682088,
+      "right_support": -164.91982492184624
+    },
+    {
+      "frame": 32,
+      "a": "cell_00026",
+      "b": "cell_00003",
+      "center_containment": [
+        1.0331587305337842,
+        20.002325468932835
+      ],
+      "contact_value": 0.5526605110269238,
+      "lower_bound": 0.5526605109269238,
+      "upper_bound": 0.5526605111979002,
+      "relation": "intersecting",
+      "lambda": 0.8078460693359375,
+      "iterations": 16,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        -0.16679937080868973,
+        -0.33639192589074507,
+        0.9268324779016652
+      ],
+      "plane_offset": -57.7358113635692,
+      "projection_gap": -5.541664579074485,
+      "left_support": -54.96497907403195,
+      "right_support": -60.50664365310644
+    },
+    {
+      "frame": 33,
+      "a": "cell_00046",
+      "b": "cell_00047",
+      "center_containment": [
+        4.0465050663356,
+        3.4338528124544663
+      ],
+      "contact_value": 0.8760857776444955,
+      "lower_bound": 0.8760857775444955,
+      "upper_bound": 0.8760857778309498,
+      "relation": "intersecting",
+      "lambda": 0.48217010498046875,
+      "iterations": 17,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        0.052121768081403355,
+        0.07273286147099349,
+        0.9959885803332836
+      ],
+      "plane_offset": 46.01634813202496,
+      "projection_gap": -0.2520773487456509,
+      "left_support": 46.14238680639779,
+      "right_support": 45.89030945765214
+    },
+    {
+      "frame": 34,
+      "a": "cell_00046",
+      "b": "cell_00047",
+      "center_containment": [
+        3.25325816126212,
+        3.3000617404338657
+      ],
+      "contact_value": 0.7792358418555949,
+      "lower_bound": 0.7792358417555949,
+      "upper_bound": 0.7792358419761594,
+      "relation": "intersecting",
+      "lambda": 0.5044631958007812,
+      "iterations": 17,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        0.05160625515064527,
+        0.11741014341715769,
+        0.991741726787821
+      ],
+      "plane_offset": 50.827294649280006,
+      "projection_gap": -0.5097266229885236,
+      "left_support": 51.08215796077427,
+      "right_support": 50.572431337785744
+    },
+    {
+      "frame": 35,
+      "a": "cell_00046",
+      "b": "cell_00039",
+      "center_containment": [
+        1.4255293728174248,
+        1.0260343680763906
+      ],
+      "contact_value": 0.20138711719883712,
+      "lower_bound": 0.2013871170988371,
+      "upper_bound": 0.2013871173118872,
+      "relation": "intersecting",
+      "lambda": 0.4343414306640625,
+      "iterations": 16,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        0.004606761802295324,
+        -0.047487484870993635,
+        0.9988612098416495
+      ],
+      "plane_offset": 23.117690508497176,
+      "projection_gap": -6.632009777839798,
+      "left_support": 26.433695397417075,
+      "right_support": 19.801685619577277,
+      "estimated_intersection_fraction_of_each_body": [
+        0.3184967041015625,
+        0.35326385498046875
+      ],
+      "intersection_volume_estimates_raw_voxel": [
+        2197.4649166116096,
+        2199.895772182577
+      ],
+      "volume_estimate_method": "131072 deterministic Sobol samples uniformly distributed inside each ellipsoid, diagnostic only",
+      "matched_gt": [
+        [
+          35,
+          "SPIMA_t035_cell_002"
+        ],
+        [
+          35,
+          "SPIMA_t035_cell_001"
+        ]
+      ]
+    },
+    {
+      "frame": 36,
+      "a": "cell_00046",
+      "b": "cell_00039",
+      "center_containment": [
+        1.385282656667026,
+        1.1763065993915334
+      ],
+      "contact_value": 0.20025731360332732,
+      "lower_bound": 0.20025731350332732,
+      "upper_bound": 0.2002573137566171,
+      "relation": "intersecting",
+      "lambda": 0.482513427734375,
+      "iterations": 16,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        -0.037561429191290734,
+        -0.008894986232417402,
+        0.9992547314158852
+      ],
+      "plane_offset": 16.356449382427876,
+      "projection_gap": -7.3994159464595946,
+      "left_support": 20.056157355657675,
+      "right_support": 12.65674140919808
+    },
+    {
+      "frame": 37,
+      "a": "cell_00046",
+      "b": "cell_00053",
+      "center_containment": [
+        3.496896159288742,
+        4.598314924345752
+      ],
+      "contact_value": 0.9328785411938815,
+      "lower_bound": 0.9328785410938815,
+      "upper_bound": 0.932878541390724,
+      "relation": "intersecting",
+      "lambda": 0.5284423828125,
+      "iterations": 17,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        0.19156938029958817,
+        0.1223784807194732,
+        0.9738196342179722
+      ],
+      "plane_offset": 85.65022597823395,
+      "projection_gap": -0.2703577074686052,
+      "left_support": 85.78540483196825,
+      "right_support": 85.51504712449965
+    },
+    {
+      "frame": 39,
+      "a": "cell_00046",
+      "b": "cell_00052",
+      "center_containment": [
+        2.4637666250595904,
+        1.5446206243084852
+      ],
+      "contact_value": 0.3298828538917892,
+      "lower_bound": 0.32988285379178917,
+      "upper_bound": 0.32988285408430934,
+      "relation": "intersecting",
+      "lambda": 0.42578125,
+      "iterations": 16,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        0.018370229863445574,
+        -0.06855718457595875,
+        0.9974780434163862
+      ],
+      "plane_offset": 24.560325172187326,
+      "projection_gap": -4.806636336044885,
+      "left_support": 26.96364334020977,
+      "right_support": 22.157007004164885
+    },
+    {
+      "frame": 40,
+      "a": "cell_00046",
+      "b": "cell_00052",
+      "center_containment": [
+        1.1134235086391921,
+        1.9588622708928556
+      ],
+      "contact_value": 0.2218548549289902,
+      "lower_bound": 0.2218548548289902,
+      "upper_bound": 0.22185485507959932,
+      "relation": "intersecting",
+      "lambda": 0.5921783447265625,
+      "iterations": 16,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        0.13294591535719558,
+        0.06341372458756418,
+        0.989092555387902
+      ],
+      "plane_offset": 67.87807259849768,
+      "projection_gap": -8.285047171230403,
+      "left_support": 72.02059618411289,
+      "right_support": 63.73554901288249
+    }
+  ],
+  "latest_f35_gt_contacts": [],
+  "prefix_gt_contacts": [
+    {
+      "frame": 15,
+      "a": "SPIMA_t001_cell_004_10",
+      "b": "SPIMA_t015_cell_004_1",
+      "center_containment": [
+        3.100359621170676,
+        5.155146608392227
+      ],
+      "contact_value": 0.9717496169768131,
+      "lower_bound": 0.971749616876813,
+      "upper_bound": 0.9717496171540105,
+      "relation": "intersecting",
+      "lambda": 0.5615692138671875,
+      "iterations": 17,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        0.26131134303715237,
+        0.42982835744342246,
+        -0.8642707707296419
+      ],
+      "plane_offset": 84.11954526422356,
+      "projection_gap": -0.2087008054097339,
+      "left_support": 84.22389566692843,
+      "right_support": 84.0151948615187
+    },
+    {
+      "frame": 31,
+      "a": "SPIMA_t001_cell_007_110",
+      "b": "SPIMA_t011_cell_007_101",
+      "center_containment": [
+        4.628573679361767,
+        2.8280597273482204
+      ],
+      "contact_value": 0.8107590594219645,
+      "lower_bound": 0.8107590593219645,
+      "upper_bound": 0.8107590596040254,
+      "relation": "intersecting",
+      "lambda": 0.4432830810546875,
+      "iterations": 16,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        0.11726325282032654,
+        0.001937251541005367,
+        0.9930989762327133
+      ],
+      "plane_offset": 46.5245349486461,
+      "projection_gap": -0.7760868790297337,
+      "left_support": 46.912578388160966,
+      "right_support": 46.13649150913123
+    }
+  ],
+  "f35_fixed18": {
+    "known_gt": 27,
+    "unknown_gt_excluded": 0,
+    "predictions": 26,
+    "matched": 26,
+    "missing": 1,
+    "extra": 0,
+    "ignored_prediction_count": 0,
+    "pairs": [
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00008"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_027"
+        },
+        "gt_row_1based": 26,
+        "center_distance": 1.413859412897985,
+        "ellipsoid_rho": 0.16425020611678154,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 0.7447549011108304
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00009"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_029"
+        },
+        "gt_row_1based": 28,
+        "center_distance": 1.9498127422747702,
+        "ellipsoid_rho": 0.15593466481777055,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 0.9363833309721606
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00022"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_019"
+        },
+        "gt_row_1based": 18,
+        "center_distance": 2.5901256961857575,
+        "ellipsoid_rho": 0.18765453981470567,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.0091615515859436
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00023"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_008"
+        },
+        "gt_row_1based": 8,
+        "center_distance": 1.3449291843717637,
+        "ellipsoid_rho": 0.10235942169944383,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.6138949839097503
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00024"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_017"
+        },
+        "gt_row_1based": 16,
+        "center_distance": 1.4487892512928737,
+        "ellipsoid_rho": 0.09980530972050873,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.2117587835166497
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00025"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_015"
+        },
+        "gt_row_1based": 14,
+        "center_distance": 1.3302352275272054,
+        "ellipsoid_rho": 0.08068062494057364,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.332003573850112
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00026"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_009"
+        },
+        "gt_row_1based": 9,
+        "center_distance": 0.46816095108492656,
+        "ellipsoid_rho": 0.028345862072837374,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.1186677773016773
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00027"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_018"
+        },
+        "gt_row_1based": 17,
+        "center_distance": 4.582333482206223,
+        "ellipsoid_rho": 0.39194223628129926,
+        "neighbor_gate": 14.484645378831635,
+        "ellipsoid_volume_ratio": 1.280007935254307
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00029"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_005"
+        },
+        "gt_row_1based": 5,
+        "center_distance": 3.381323419626833,
+        "ellipsoid_rho": 0.190578697615706,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.0573051951490113
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00030"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_016"
+        },
+        "gt_row_1based": 15,
+        "center_distance": 2.335905425721845,
+        "ellipsoid_rho": 0.14647699579463316,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.109878773805556
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00031"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_013"
+        },
+        "gt_row_1based": 12,
+        "center_distance": 2.0569375919510695,
+        "ellipsoid_rho": 0.17315008092946238,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.5412734172331672
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00032"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_007"
+        },
+        "gt_row_1based": 7,
+        "center_distance": 2.187533280982227,
+        "ellipsoid_rho": 0.13032511372398758,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 0.9097042111287392
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00033"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_014"
+        },
+        "gt_row_1based": 13,
+        "center_distance": 1.5475902835827278,
+        "ellipsoid_rho": 0.11079508938118524,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.592852208972131
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00034"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_025"
+        },
+        "gt_row_1based": 24,
+        "center_distance": 2.702791190749692,
+        "ellipsoid_rho": 0.184481946199084,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 0.8552704006729424
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00035"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_022"
+        },
+        "gt_row_1based": 21,
+        "center_distance": 3.2314065422488922,
+        "ellipsoid_rho": 0.23350957334595382,
+        "neighbor_gate": 17.233460704670964,
+        "ellipsoid_volume_ratio": 0.8364058704897506
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00036"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_010"
+        },
+        "gt_row_1based": 10,
+        "center_distance": 1.0974314698851797,
+        "ellipsoid_rho": 0.0881871707980805,
+        "neighbor_gate": 15.015504523129946,
+        "ellipsoid_volume_ratio": 1.0403025524304967
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00037"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_011"
+        },
+        "gt_row_1based": 11,
+        "center_distance": 0.669618549096088,
+        "ellipsoid_rho": 0.041488842337991154,
+        "neighbor_gate": 15.015504523129946,
+        "ellipsoid_volume_ratio": 0.7074739303008787
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00038"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_003"
+        },
+        "gt_row_1based": 4,
+        "center_distance": 0.7449117004857527,
+        "ellipsoid_rho": 0.046931909802354,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.0128688403339767
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00039"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_001"
+        },
+        "gt_row_1based": 2,
+        "center_distance": 11.85272840766084,
+        "ellipsoid_rho": 0.8447947067800119,
+        "neighbor_gate": 13.876848617898068,
+        "ellipsoid_volume_ratio": 2.088392299471282
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00040"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_024"
+        },
+        "gt_row_1based": 23,
+        "center_distance": 2.627019053339498,
+        "ellipsoid_rho": 0.17591044111759147,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.1357691788877073
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00041"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_028"
+        },
+        "gt_row_1based": 27,
+        "center_distance": 1.450436308972172,
+        "ellipsoid_rho": 0.0880545612341788,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 0.8848199963114409
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00042"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_021"
+        },
+        "gt_row_1based": 20,
+        "center_distance": 1.2489195747985231,
+        "ellipsoid_rho": 0.11384358819172011,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.114146993601184
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00043"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_020"
+        },
+        "gt_row_1based": 19,
+        "center_distance": 1.9334647405974028,
+        "ellipsoid_rho": 0.13994938063066847,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.1652981746584723
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00044"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_023"
+        },
+        "gt_row_1based": 22,
+        "center_distance": 2.4302736598855508,
+        "ellipsoid_rho": 0.2305634973618959,
+        "neighbor_gate": 14.484645378831635,
+        "ellipsoid_volume_ratio": 1.5096040766361718
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00045"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_026"
+        },
+        "gt_row_1based": 25,
+        "center_distance": 3.2477548754377414,
+        "ellipsoid_rho": 0.22779189816749773,
+        "neighbor_gate": 17.233460704670964,
+        "ellipsoid_volume_ratio": 1.0649211127689127
+      },
+      {
+        "prediction": {
+          "frame": 35,
+          "cell_id": "cell_00046"
+        },
+        "gt": {
+          "frame": 35,
+          "cell_id": "SPIMA_t035_cell_002"
+        },
+        "gt_row_1based": 3,
+        "center_distance": 12.709494936773655,
+        "ellipsoid_rho": 0.9565720301251657,
+        "neighbor_gate": 11.949363655338187,
+        "ellipsoid_volume_ratio": 1.9216340054253336
+      }
+    ],
+    "missing_gt": [
+      {
+        "frame": 35,
+        "cell_id": "SPIMA_t035_cell_006"
+      }
+    ],
+    "extra_predictions": [],
+    "ignored_predictions": []
+  },
+  "f35_overlap_detail": [
+    {
+      "frame": 35,
+      "a": "cell_00046",
+      "b": "cell_00039",
+      "center_containment": [
+        1.4255293728174248,
+        1.0260343680763906
+      ],
+      "contact_value": 0.20138711719883712,
+      "lower_bound": 0.2013871170988371,
+      "upper_bound": 0.2013871173118872,
+      "relation": "intersecting",
+      "lambda": 0.4343414306640625,
+      "iterations": 16,
+      "tolerance": 1e-10,
+      "normal_xyz": [
+        0.004606761802295324,
+        -0.047487484870993635,
+        0.9988612098416495
+      ],
+      "plane_offset": 23.117690508497176,
+      "projection_gap": -6.632009777839798,
+      "left_support": 26.433695397417075,
+      "right_support": 19.801685619577277,
+      "estimated_intersection_fraction_of_each_body": [
+        0.3184967041015625,
+        0.35326385498046875
+      ],
+      "intersection_volume_estimates_raw_voxel": [
+        2197.4649166116096,
+        2199.895772182577
+      ],
+      "volume_estimate_method": "131072 deterministic Sobol samples uniformly distributed inside each ellipsoid, diagnostic only",
+      "matched_gt": [
+        [
+          35,
+          "SPIMA_t035_cell_002"
+        ],
+        [
+          35,
+          "SPIMA_t035_cell_001"
+        ]
+      ]
+    }
+  ],
+  "code_hashes": {
+    "C++/scripts/hayes_tracking/ellipsoid_contact.py": "173bf338a554512760507dba70393931d8e1a28ebf6b6aff6e450965153e8785",
+    "C++/scripts/tests/test_hayes_ellipsoid_contact.py": "b729c9d9c09e0acbac51cc989f5d90478db2c21043dc90e07a6c570c3c35bd86"
+  }
+}

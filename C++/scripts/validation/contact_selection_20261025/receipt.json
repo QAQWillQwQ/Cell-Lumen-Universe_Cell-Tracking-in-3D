@@ -1,0 +1,30 @@
+{
+  "schema": "contact_selection_validation_v1",
+  "status": "full_sequence_evaluated_not_promoted",
+  "source_sha256": {
+    "C++/scripts/hayes_tracking/ellipsoid_contact.py": "173bf338a554512760507dba70393931d8e1a28ebf6b6aff6e450965153e8785",
+    "C++/scripts/hayes_tracking/contact_refinement.py": "c6ded6d3804c7b6c2ebcbb66e872cd24f3ea8e4bf32b3bdd4ae4a2b6094bfa2e",
+    "C++/scripts/hayes_tracking/contact_configurations.py": "1139d62faf398f822694dd1a101ef60579f577f7ca8485253b1e820de28fdd11",
+    "C++/scripts/tests/test_hayes_ellipsoid_contact.py": "b729c9d9c09e0acbac51cc989f5d90478db2c21043dc90e07a6c570c3c35bd86",
+    "C++/scripts/tests/test_hayes_contact_refinement.py": "ef4b2d152e08359a3c6aed203c98c3aadcc54c7b15993ca1574640885306480f",
+    "C++/scripts/tests/test_hayes_contact_configurations.py": "8452e04d6e8d66deeca763231dd144fea78555b9d8694232f1b18ec337a7b4a2"
+  },
+  "tests": {
+    "contact": 7,
+    "radius_fit": 9,
+    "global_configuration": 6,
+    "total": 22,
+    "last_full_batch_seconds": 0.182,
+    "report_precision_followup": {
+      "global_configuration": 6,
+      "seconds": 0.02
+    }
+  },
+  "method": "One complete configuration per region; one event per parent; one incoming event per selected body. Lazy cuts reject resolved solid intersections both within and across configurations. Division must have exactly two children. Counts may change between whole configurations. No individual child is deleted from an accepted configuration.",
+  "numerical_feasibility": "Successful SLSQP fits with support violations no worse than 1e-8 are brought back to the same support planes by an analytic inward radius correction; brightness gains and cost are then recomputed. Larger violations remain failures. Final contact check uses 1e-10 numerical tolerance and lists near tangent pairs explicitly.",
+  "GT_used_by_modules": false,
+  "limits": "Numerical contact checks are not formal interval arithmetic proofs. Mandatory candidate coverage and alternative proposal quality remain limitations. No recall, shape accuracy or biological lineage guarantee is implied by nonintersection. Stable defaults unchanged.",
+  "full_run": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/contact_full_sequence",
+  "full_evaluation_receipt": "/Users/wangyiding/CellUniverse/C++/scripts/validation/contact_full_sequence_20261025/receipt.json",
+  "full_evaluation_receipt_sha256": "8737129a30fa4aea3d0ad69c74402943977f7d795e4a1bfd016f56778c58a8c2"
+}

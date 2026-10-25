@@ -1,0 +1,574 @@
+{
+  "schema": "celluniverse.remaining_candidate_and_loss.audit.v1",
+  "status": "diagnosis_complete_no_prediction_change",
+  "scope": "Post-seal diagnostics on existing Pos1 f1-40 predictions. GT used for error localization and pixel-region attribution only, never candidate correction or inference. All29 variable-count image regions and 14 missing-observation criterion cases inspected.",
+  "coverage": [
+    {
+      "frame": 35,
+      "criterion": "fixed18",
+      "missing_gt": "SPIMA_t035_cell_006",
+      "gt_center_xyz": [
+        263.856445,
+        108.671204,
+        26.8893623
+      ],
+      "selected_summary": {
+        "matched": 26,
+        "missing": 1,
+        "extra": 0
+      },
+      "nearest_candidates": [
+        {
+          "variant": 44,
+          "library": 1,
+          "library_index": 18,
+          "distance": 0.18996615846631842,
+          "rho": 0.01636200748406344,
+          "center_xyz": [
+            263.675598144531,
+            108.615409851074,
+            26.8934593200684
+          ]
+        },
+        {
+          "variant": 8,
+          "library": 0,
+          "library_index": 8,
+          "distance": 13.07444790408216,
+          "rho": 1.5736702910061222,
+          "center_xyz": [
+            258.2378962952755,
+            100.29515851811018,
+            24.80947407381887
+          ]
+        },
+        {
+          "variant": 43,
+          "library": 1,
+          "library_index": 17,
+          "distance": 17.479800824329256,
+          "rho": 1.917972527218519,
+          "center_xyz": [
+            255.0,
+            99.0,
+            24.0
+          ]
+        },
+        {
+          "variant": 10,
+          "library": 0,
+          "library_index": 10,
+          "distance": 18.6567855550357,
+          "rho": 2.3957462756396337,
+          "center_xyz": [
+            259.2218506853769,
+            95.49710158935576,
+            29.9820877208395
+          ]
+        },
+        {
+          "variant": 33,
+          "library": 1,
+          "library_index": 7,
+          "distance": 27.4545878143931,
+          "rho": 3.296258796626382,
+          "center_xyz": [
+            259.0,
+            91.0,
+            32.0
+          ]
+        },
+        {
+          "variant": 4,
+          "library": 0,
+          "library_index": 4,
+          "distance": 46.678055996568986,
+          "rho": 5.211637728112208,
+          "center_xyz": [
+            296.598754882812,
+            134.795196533203,
+            21.7396106719971
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "region": 8,
+          "option": 0,
+          "selected": false,
+          "body_count": 2,
+          "variants": [
+            8,
+            10
+          ],
+          "contains_physical_conflict": false,
+          "recovers_this_gt": false,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0,
+          "risk_probability": 0.0093959125821045
+        },
+        {
+          "region": 8,
+          "option": 1,
+          "selected": true,
+          "body_count": 2,
+          "variants": [
+            8,
+            33
+          ],
+          "contains_physical_conflict": false,
+          "recovers_this_gt": false,
+          "matched": 26,
+          "missing": 1,
+          "extra": 0,
+          "risk_probability": 0.691499940009517
+        },
+        {
+          "region": 8,
+          "option": 2,
+          "selected": false,
+          "body_count": 3,
+          "variants": [
+            33,
+            43,
+            44
+          ],
+          "contains_physical_conflict": false,
+          "recovers_this_gt": true,
+          "matched": 27,
+          "missing": 0,
+          "extra": 0,
+          "risk_probability": 0.2991041474083785
+        }
+      ]
+    },
+    {
+      "frame": 36,
+      "criterion": "fixed18",
+      "missing_gt": "selected_candidate_1399",
+      "gt_center_xyz": [
+        262.543488,
+        102.689568,
+        26.829247
+      ],
+      "selected_summary": {
+        "matched": 27,
+        "missing": 1,
+        "extra": 0
+      },
+      "nearest_candidates": [
+        {
+          "variant": 46,
+          "library": 1,
+          "library_index": 19,
+          "distance": 2.3990716567702903,
+          "rho": 0.20402111801663345,
+          "center_xyz": [
+            261.529571533203,
+            101.110198974609,
+            27.2028369903564
+          ]
+        },
+        {
+          "variant": 9,
+          "library": 0,
+          "library_index": 9,
+          "distance": 13.735818329595281,
+          "rho": 1.6096005663372692,
+          "center_xyz": [
+            255.84926092060786,
+            97.79386226667117,
+            24.09186578835549
+          ]
+        },
+        {
+          "variant": 11,
+          "library": 0,
+          "library_index": 11,
+          "distance": 16.931146760178432,
+          "rho": 1.3880012662077277,
+          "center_xyz": [
+            257.0,
+            93.44937716511754,
+            30.094139271801538
+          ]
+        },
+        {
+          "variant": 34,
+          "library": 1,
+          "library_index": 7,
+          "distance": 24.642559979924936,
+          "rho": 2.012058763533863,
+          "center_xyz": [
+            256.757904052734,
+            92.3900756835938,
+            32.2358589172363
+          ]
+        },
+        {
+          "variant": 45,
+          "library": 1,
+          "library_index": 18,
+          "distance": 27.940354822315797,
+          "rho": 3.3671928524431163,
+          "center_xyz": [
+            247.956176757812,
+            93.0983734130859,
+            21.3755626678467
+          ]
+        },
+        {
+          "variant": 35,
+          "library": 1,
+          "library_index": 8,
+          "distance": 52.0690676611297,
+          "rho": 8.666715657090545,
+          "center_xyz": [
+            313.285888671875,
+            93.3244323730469,
+            28.5737171173096
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "region": 9,
+          "option": 0,
+          "selected": true,
+          "body_count": 2,
+          "variants": [
+            9,
+            11
+          ],
+          "contains_physical_conflict": false,
+          "recovers_this_gt": false,
+          "matched": 27,
+          "missing": 1,
+          "extra": 0,
+          "risk_probability": 0.9999116099594318
+        },
+        {
+          "region": 9,
+          "option": 1,
+          "selected": false,
+          "body_count": 2,
+          "variants": [
+            9,
+            34
+          ],
+          "contains_physical_conflict": false,
+          "recovers_this_gt": false,
+          "matched": 27,
+          "missing": 1,
+          "extra": 0,
+          "risk_probability": 4.570077631546948e-06
+        },
+        {
+          "region": 9,
+          "option": 2,
+          "selected": false,
+          "body_count": 3,
+          "variants": [
+            34,
+            45,
+            46
+          ],
+          "contains_physical_conflict": false,
+          "recovers_this_gt": true,
+          "matched": 28,
+          "missing": 0,
+          "extra": 0,
+          "risk_probability": 8.381996293654949e-05
+        }
+      ]
+    },
+    {
+      "frame": 37,
+      "criterion": "fixed18",
+      "missing_gt": "selected_candidate_1408",
+      "gt_center_xyz": [
+        265.004974,
+        107.796074,
+        26.521467
+      ],
+      "selected_summary": {
+        "matched": 28,
+        "missing": 1,
+        "extra": 0
+      },
+      "nearest_candidates": [
+        {
+          "variant": 48,
+          "library": 1,
+          "library_index": 20,
+          "distance": 3.9093687675198936,
+          "rho": 0.3765172729970437,
+          "center_xyz": [
+            263.751007080078,
+            104.144989013672,
+            26.6756401062012
+          ]
+        },
+        {
+          "variant": 10,
+          "library": 0,
+          "library_index": 10,
+          "distance": 14.40133263730233,
+          "rho": 1.7444036545496646,
+          "center_xyz": [
+            255.9927225742991,
+            98.78166274580326,
+            24.845942908290326
+          ]
+        },
+        {
+          "variant": 47,
+          "library": 1,
+          "library_index": 19,
+          "distance": 27.423523085753146,
+          "rho": 3.5168104080939213,
+          "center_xyz": [
+            246.453308105469,
+            90.4144058227539,
+            23.950439453125
+          ]
+        },
+        {
+          "variant": 35,
+          "library": 1,
+          "library_index": 7,
+          "distance": 28.17605770627921,
+          "rho": 2.620929829058981,
+          "center_xyz": [
+            256.0,
+            88.0,
+            31.0
+          ]
+        },
+        {
+          "variant": 12,
+          "library": 0,
+          "library_index": 12,
+          "distance": 31.63728276346117,
+          "rho": 3.0446292729446682,
+          "center_xyz": [
+            253.6132505814112,
+            88.0,
+            31.994478924412007
+          ]
+        },
+        {
+          "variant": 30,
+          "library": 1,
+          "library_index": 2,
+          "distance": 42.493675920420365,
+          "rho": 5.650146626274194,
+          "center_xyz": [
+            293.520172119141,
+            130.770767211914,
+            21.1318969726562
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "region": 10,
+          "option": 0,
+          "selected": true,
+          "body_count": 1,
+          "variants": [
+            10
+          ],
+          "contains_physical_conflict": false,
+          "recovers_this_gt": false,
+          "matched": 28,
+          "missing": 1,
+          "extra": 0,
+          "risk_probability": 0.8113127426501052
+        },
+        {
+          "region": 10,
+          "option": 1,
+          "selected": false,
+          "body_count": 2,
+          "variants": [
+            47,
+            48
+          ],
+          "contains_physical_conflict": false,
+          "recovers_this_gt": true,
+          "matched": 29,
+          "missing": 0,
+          "extra": 0,
+          "risk_probability": 0.18868725734989478
+        }
+      ]
+    }
+  ],
+  "loss_attribution": [
+    {
+      "frame": 35,
+      "region": 8,
+      "selected_count": 2,
+      "alternative_count": 3,
+      "cv_nll_increase": 0.03070770730122896,
+      "complexity_increase": 0.003777448483038806,
+      "partitions": {
+        "missed_gt": {
+          "fraction": 0.012180372363220799,
+          "contribution_increase": -0.09871876112352324,
+          "selected_mse": 9.181444147489563,
+          "alternative_mse": 4.126657975799063
+        },
+        "other_known_gt": {
+          "fraction": 0.08002476072567972,
+          "contribution_increase": 0.04703429240163601,
+          "selected_mse": 0.8334938022451777,
+          "alternative_mse": 1.3125668498014795
+        },
+        "unknown_gt": {
+          "fraction": 0.0,
+          "contribution_increase": 0.0,
+          "selected_mse": null,
+          "alternative_mse": null
+        },
+        "outside_gt": {
+          "fraction": 0.9077948669110995,
+          "contribution_increase": 0.08239217602311621,
+          "selected_mse": 0.1840425641350839,
+          "alternative_mse": 0.23616737800389662
+        }
+      }
+    },
+    {
+      "frame": 36,
+      "region": 9,
+      "selected_count": 2,
+      "alternative_count": 3,
+      "cv_nll_increase": 0.15156119561895642,
+      "complexity_increase": 0.002780851963718009,
+      "partitions": {
+        "missed_gt": {
+          "fraction": 0.006397435546179347,
+          "contribution_increase": -0.029465065654302958,
+          "selected_mse": 12.417319532303445,
+          "alternative_mse": 13.096140008759884
+        },
+        "other_known_gt": {
+          "fraction": 0.045871119756705665,
+          "contribution_increase": 0.02544278970711271,
+          "selected_mse": 0.9630903697802358,
+          "alternative_mse": 1.6382674125503067
+        },
+        "unknown_gt": {
+          "fraction": 0.0,
+          "contribution_increase": 0.0,
+          "selected_mse": null,
+          "alternative_mse": null
+        },
+        "outside_gt": {
+          "fraction": 0.947731444697115,
+          "contribution_increase": 0.1555834715661467,
+          "selected_mse": 0.18701349805699735,
+          "alternative_mse": 0.2631386844204822
+        }
+      }
+    },
+    {
+      "frame": 37,
+      "region": 10,
+      "selected_count": 1,
+      "alternative_count": 2,
+      "cv_nll_increase": 0.030534943461830277,
+      "complexity_increase": 0.006413275012843556,
+      "partitions": {
+        "missed_gt": {
+          "fraction": 0.01747836416086883,
+          "contribution_increase": -0.018207825060251398,
+          "selected_mse": 6.624305761850837,
+          "alternative_mse": 6.210765038583456
+        },
+        "other_known_gt": {
+          "fraction": 0.08824028508399796,
+          "contribution_increase": 0.03900622159272529,
+          "selected_mse": 0.5739808118504937,
+          "alternative_mse": 0.8649025190707097
+        },
+        "unknown_gt": {
+          "fraction": 0.0,
+          "contribution_increase": 0.0,
+          "selected_mse": null,
+          "alternative_mse": null
+        },
+        "outside_gt": {
+          "fraction": 0.8942813507551333,
+          "contribution_increase": 0.009736546929356438,
+          "selected_mse": 0.16228368008747418,
+          "alternative_mse": 0.16371436776576861
+        }
+      }
+    }
+  ],
+  "checks": {
+    "all65_original_option_energies_reproduced": true,
+    "all29_region_masks_exhaustive": true,
+    "partition_loss_contributions_sum_to_original_cv_nll": true,
+    "sealed_prediction_unchanged": true,
+    "nearest_six_display_only": true
+  },
+  "conclusion": "Correct center candidates and legal count alternatives already exist at f35-37; each restores fixed18 frame matching in a one-region counterfactual. Current fitted image score prefers fewer cells even before the incremental complexity penalty. Outside-GT ellipsoid regions dominate f35 and f36 losses; neighboring known cells dominate f37. At f36, correct-count option also has worse MSE inside the missed GT ellipsoid, so simple foreground reweighting is not established as a solution.",
+  "limitations": [
+    "GT ellipsoids are approximate bodies, not exact foreground masks; outside GT is not proven pure background.",
+    "One-region GT counterfactual is diagnostic only and must never be exported as an algorithm prediction.",
+    "Student t risk probability is not biological confidence; candidate coordinates and template assumptions remain imperfect.",
+    "No fresh native detector run, ML training, cross-position validation, stable YAML replacement, or user CSV overwrite."
+  ],
+  "next_action": "Test fitting candidate geometry and source image template together under the same training and validation protocol for every alternative, rather than changing count penalties or choosing configurations by GT.",
+  "evidence_root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025",
+  "artifacts": {
+    "audit_remaining_candidate_coverage.py": {
+      "sha256": "a98299c44cd8ce871b045a05a9305d07f356f9748fee6129110509649c947968",
+      "bytes": 4426
+    },
+    "remaining_candidate_coverage.json": {
+      "sha256": "03e04cafcdcb57d955ee820c7a46567678559e1f038920a093d97ba0b757183a",
+      "bytes": 47552
+    },
+    "remaining_candidate_coverage.log": {
+      "sha256": "77e12b3c965ad774928e426228ac16e58499ba896b38ff30629f9e69bfb8a885",
+      "bytes": 5700
+    },
+    "audit_loss_region_attribution.py": {
+      "sha256": "949aa5e3559530aeb061b6c6698d5748501f4aae30de5c0dd863ae052786996a",
+      "bytes": 7695
+    },
+    "loss_region_attribution.json": {
+      "sha256": "1fee134fb5aa7e81cc82a913a2dc80ad7eff26bbbb027c701fab6cca06ff47f9",
+      "bytes": 163818
+    },
+    "loss_region_attribution.log": {
+      "sha256": "765f4286d9ba383ebfa6b275df0cbe9311bc1354805dbc158a08a6c6caafc252",
+      "bytes": 874
+    },
+    "risk_count_sequence/geometry_seal.json": {
+      "sha256": "ddc92aa5e0ed470a57644f4faf0dbeea664e9b39245a3728ba12aea18c9aa8d6",
+      "bytes": 314
+    },
+    "risk_count_sequence/choices.json": {
+      "sha256": "682cff706fbc2214e4443f1675acf81b00560cb51160633cdfee0f17cf648ef5",
+      "bytes": 159425
+    },
+    "spatial_risk_audit.json": {
+      "sha256": "6d45786e108e69aa650013f750655001350209179359b336802e6142eb33f13d",
+      "bytes": 202746
+    }
+  },
+  "unreviewed_prediction_exclusion": {
+    "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/Pos1_f1_40_PredictedLineage_20261025.csv",
+    "sha256": "0473710d922ab5713e9ebb4d776a0b50507c1375658e53fa276146dfaa08c783",
+    "rows": 741,
+    "all_review_status": "not_reviewed",
+    "note": "New copy observed in Human_Annotation; unchanged from delivered prediction. Preserved, excluded from trusted GT for this evaluation. No repository-wide automatic exclusion implementation claimed."
+  }
+}

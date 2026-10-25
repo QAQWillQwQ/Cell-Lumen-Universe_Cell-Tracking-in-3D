@@ -1,0 +1,301 @@
+{
+  "status": "complete",
+  "scope": "New f35 GT evaluated against already sealed predictions; no inference or model changes.",
+  "new_gt_source": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/35_27cells pos1 10252026.1210.csv",
+  "new_gt_snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_updates_20261025/35_27cells pos1 10252026.1210.csv",
+  "new_gt_sha256": "fc0a1bb8860d81b51bd554651c7f5ed200c719d999a824bd2eb5834a60164ff1",
+  "old_gt_path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/gt_references/35_27cells pos1 10252026.0148.csv",
+  "old_gt_sha256": "ba272dbbf74d5b7deed2df48544e684cf92612704e8ec7d987b6984456b95f67",
+  "known_cells": 27,
+  "changed_cells": [
+    {
+      "cell_id": "SPIMA_t035_cell_001",
+      "center_change": 4.258330757632927,
+      "relative_tensor_change": 0.22834543496572365
+    },
+    {
+      "cell_id": "SPIMA_t035_cell_006",
+      "center_change": 1.3136459306977177,
+      "relative_tensor_change": 0.7236552640969994
+    },
+    {
+      "cell_id": "SPIMA_t035_cell_008",
+      "center_change": 4.0000000467443897e-07,
+      "relative_tensor_change": 0.13405395378532736
+    },
+    {
+      "cell_id": "SPIMA_t035_cell_013",
+      "center_change": 0.0,
+      "relative_tensor_change": 0.020458081736409478
+    },
+    {
+      "cell_id": "SPIMA_t035_cell_014",
+      "center_change": 0.8207158387681137,
+      "relative_tensor_change": 0.2565654018795992
+    },
+    {
+      "cell_id": "SPIMA_t035_cell_015",
+      "center_change": 2.782811677854622,
+      "relative_tensor_change": 0.07899574107159132
+    },
+    {
+      "cell_id": "SPIMA_t035_cell_017",
+      "center_change": 1.2019455845516025,
+      "relative_tensor_change": 0.0
+    },
+    {
+      "cell_id": "SPIMA_t035_cell_020",
+      "center_change": 1.8351815551114041,
+      "relative_tensor_change": 0.16758799100009797
+    },
+    {
+      "cell_id": "SPIMA_t035_cell_021",
+      "center_change": 0.0,
+      "relative_tensor_change": 0.146200853620712
+    },
+    {
+      "cell_id": "SPIMA_t035_cell_023",
+      "center_change": 6.215208839237453,
+      "relative_tensor_change": 0.14564053798496754
+    },
+    {
+      "cell_id": "SPIMA_t035_cell_024",
+      "center_change": 1.0243156153560464,
+      "relative_tensor_change": 0.1453858411294002
+    },
+    {
+      "cell_id": "SPIMA_t035_cell_026",
+      "center_change": 2.0407352320771586,
+      "relative_tensor_change": 0.229178831982181
+    },
+    {
+      "cell_id": "SPIMA_t035_cell_027",
+      "center_change": 0.9940491710437206,
+      "relative_tensor_change": 0.5545219929921184
+    },
+    {
+      "cell_id": "SPIMA_t035_cell_029",
+      "center_change": 0.0,
+      "relative_tensor_change": 0.2574850670400726
+    }
+  ],
+  "results": [
+    {
+      "run": "discrete_main_core_relinked",
+      "prediction_sha256": "2f47dcfe9e8b040929c9a1172009284c61ac8c2058cb17507759d171aee0855e",
+      "results": {
+        "gt_ellipsoid": {
+          "old": {
+            "known_gt": 27,
+            "matched": 26,
+            "missing": 1,
+            "extra": 0,
+            "missing_gt": [
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_006"
+              }
+            ],
+            "extra_predictions": []
+          },
+          "new": {
+            "known_gt": 27,
+            "matched": 26,
+            "missing": 1,
+            "extra": 0,
+            "missing_gt": [
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_006"
+              }
+            ],
+            "extra_predictions": []
+          }
+        },
+        "fixed18": {
+          "old": {
+            "known_gt": 27,
+            "matched": 26,
+            "missing": 1,
+            "extra": 0,
+            "missing_gt": [
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_006"
+              }
+            ],
+            "extra_predictions": []
+          },
+          "new": {
+            "known_gt": 27,
+            "matched": 26,
+            "missing": 1,
+            "extra": 0,
+            "missing_gt": [
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_006"
+              }
+            ],
+            "extra_predictions": []
+          }
+        },
+        "neighbor": {
+          "old": {
+            "known_gt": 27,
+            "matched": 25,
+            "missing": 2,
+            "extra": 1,
+            "missing_gt": [
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_002"
+              },
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_006"
+              }
+            ],
+            "extra_predictions": [
+              {
+                "frame": 35,
+                "cell_id": "cell_00046"
+              }
+            ]
+          },
+          "new": {
+            "known_gt": 27,
+            "matched": 25,
+            "missing": 2,
+            "extra": 1,
+            "missing_gt": [
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_002"
+              },
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_006"
+              }
+            ],
+            "extra_predictions": [
+              {
+                "frame": 35,
+                "cell_id": "cell_00046"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "run": "risk_count_relinked",
+      "prediction_sha256": "eae32868dec2d88d8aee5630a80e59516420614aef8119dfb78dfbbf64c28183",
+      "results": {
+        "gt_ellipsoid": {
+          "old": {
+            "known_gt": 27,
+            "matched": 26,
+            "missing": 1,
+            "extra": 0,
+            "missing_gt": [
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_006"
+              }
+            ],
+            "extra_predictions": []
+          },
+          "new": {
+            "known_gt": 27,
+            "matched": 26,
+            "missing": 1,
+            "extra": 0,
+            "missing_gt": [
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_006"
+              }
+            ],
+            "extra_predictions": []
+          }
+        },
+        "fixed18": {
+          "old": {
+            "known_gt": 27,
+            "matched": 26,
+            "missing": 1,
+            "extra": 0,
+            "missing_gt": [
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_006"
+              }
+            ],
+            "extra_predictions": []
+          },
+          "new": {
+            "known_gt": 27,
+            "matched": 26,
+            "missing": 1,
+            "extra": 0,
+            "missing_gt": [
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_006"
+              }
+            ],
+            "extra_predictions": []
+          }
+        },
+        "neighbor": {
+          "old": {
+            "known_gt": 27,
+            "matched": 25,
+            "missing": 2,
+            "extra": 1,
+            "missing_gt": [
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_002"
+              },
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_006"
+              }
+            ],
+            "extra_predictions": [
+              {
+                "frame": 35,
+                "cell_id": "cell_00046"
+              }
+            ]
+          },
+          "new": {
+            "known_gt": 27,
+            "matched": 25,
+            "missing": 2,
+            "extra": 1,
+            "missing_gt": [
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_002"
+              },
+              {
+                "frame": 35,
+                "cell_id": "SPIMA_t035_cell_006"
+              }
+            ],
+            "extra_predictions": [
+              {
+                "frame": 35,
+                "cell_id": "cell_00046"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "ongoing_radius_run": "No GT input, unchanged. Future final evaluation must report this updated GT separately from frozen old-reference comparisons."
+}

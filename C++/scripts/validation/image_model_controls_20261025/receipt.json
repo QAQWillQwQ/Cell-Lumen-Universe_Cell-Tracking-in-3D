@@ -1,0 +1,2102 @@
+{
+  "schema": "celluniverse.image_model_controls.audit.v1",
+  "status": "diagnostics_complete_no_replacement",
+  "scope": "All29 variable-count proposal regions in the same Pos1 development sequence. No GT read by these controls, no final geometry selection or new lineage. Local count preferences are not a complete detection evaluation or biological probability.",
+  "methods": {
+    "correlation": "Common separable 3D AR1 learned from median candidate residual on training fold only. Full8-voxel stencil must belong to same fold, avoiding direct train/test pixel mixing. Guarded independent control uses same voxels. Candidate-specific amplitude and residual variance are refitted; unchanged effective block count remains an assumption.",
+    "partition": "Use own/(own+neighbors) instead of own squared/(own+neighbors). This removes extra Gaussian apodization. All sources, background subtraction, clipping, fitting, ROI and penalty held unchanged.",
+    "signed_partition": "Same partition variant, but signed background-subtracted source retained rather than clipping negative values. This removes rectified-noise mean bias, but is still a noisy template approximation.",
+    "background": "Candidate-defined exterior at ellipsoid radii1,1.5,2 with fitted linear background plane; diagnostic radii only, not inference gates. Regions can contain missed signal and do not prove pure camera noise."
+  },
+  "checks": {
+    "correlation_tests": 5,
+    "partition_tests": 3,
+    "signed_partition_tests": 4,
+    "distinct_test_checks": 9,
+    "note": "Signed variant repeats the three partition tests and adds one centered-noise check; do not count them as four new tests.",
+    "original_energies_reproduced": 65,
+    "source_hashes_verified": true
+  },
+  "background_correlations": [
+    {
+      "radius": 1.0,
+      "axis_estimates": 87,
+      "median": 0.47732465675215857,
+      "minimum": 0.2484844158038561,
+      "maximum": 0.7102558099645694
+    },
+    {
+      "radius": 1.5,
+      "axis_estimates": 87,
+      "median": 0.19086757808423707,
+      "minimum": 0.0897154872368497,
+      "maximum": 0.5074468496475973
+    },
+    {
+      "radius": 2.0,
+      "axis_estimates": 87,
+      "median": 0.14827861014200686,
+      "minimum": 0.05475697159767081,
+      "maximum": 0.4086063043342982
+    }
+  ],
+  "comparisons": [
+    {
+      "frame": 2,
+      "region": 2,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          826.3013472321666,
+          1009.7694849584287
+        ],
+        "guarded_independent": [
+          741.5646729565633,
+          898.9918140714562
+        ],
+        "correlated": [
+          690.9704858037888,
+          693.6863777444039
+        ],
+        "partition": [
+          960.927351900145,
+          1037.4622317705137
+        ],
+        "signed_partition": [
+          966.8140021455049,
+          1030.4672203527466
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.5809787303838732,
+            0.6067199591014151,
+            0.5158696657268486
+          ],
+          "training_adjacent_pairs": [
+            46373,
+            45841,
+            25114
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.5639102443407344,
+            0.5828697464651692,
+            0.5144881907659141
+          ],
+          "training_adjacent_pairs": [
+            46423,
+            45895,
+            25138
+          ]
+        }
+      ],
+      "original_points": 107052,
+      "guarded_points": 37328
+    },
+    {
+      "frame": 3,
+      "region": 2,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          488.9113369686885,
+          601.505375529015
+        ],
+        "guarded_independent": [
+          448.4180710639063,
+          512.3257492178658
+        ],
+        "correlated": [
+          399.17946884703383,
+          402.0845730158846
+        ],
+        "partition": [
+          500.17881236499557,
+          588.8746363875832
+        ],
+        "signed_partition": [
+          518.8041523148644,
+          619.6313370379927
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.6463342756225139,
+            0.6411937328343779,
+            0.4716190324917192
+          ],
+          "training_adjacent_pairs": [
+            25361,
+            25142,
+            14746
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.6407785953363914,
+            0.6435624264419202,
+            0.46890195789861433
+          ],
+          "training_adjacent_pairs": [
+            25343,
+            25117,
+            14742
+          ]
+        }
+      ],
+      "original_points": 59538,
+      "guarded_points": 21206
+    },
+    {
+      "frame": 5,
+      "region": 0,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          704.4755149321988,
+          795.8258523200244
+        ],
+        "guarded_independent": [
+          687.8347796008837,
+          775.6082166041343
+        ],
+        "correlated": [
+          687.7723370544436,
+          692.8411147756921
+        ],
+        "partition": [
+          704.0471411043037,
+          779.9400859569691
+        ],
+        "signed_partition": [
+          686.4677539782251,
+          803.2481470340988
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.4731179762453855,
+            0.48140303714680305,
+            0.42526915108051716
+          ],
+          "training_adjacent_pairs": [
+            29070,
+            29040,
+            16830
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.461228926178782,
+            0.4661137212323482,
+            0.41686308308833875
+          ],
+          "training_adjacent_pairs": [
+            29051,
+            29021,
+            16815
+          ]
+        }
+      ],
+      "original_points": 67301,
+      "guarded_points": 25065
+    },
+    {
+      "frame": 8,
+      "region": 0,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          1084.5692031399697,
+          1115.5758957055307
+        ],
+        "guarded_independent": [
+          908.5863581003998,
+          921.8750237154795
+        ],
+        "correlated": [
+          865.5581316037113,
+          869.0590406087317
+        ],
+        "partition": [
+          1078.3159577535787,
+          1087.9149540240048
+        ],
+        "signed_partition": [
+          1013.4030394945228,
+          1035.0664438106244
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.4087588042210127,
+            0.4209430472526045,
+            0.33607716737412185
+          ],
+          "training_adjacent_pairs": [
+            39985,
+            39816,
+            20769
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.4080508858972016,
+            0.41564102094415584,
+            0.34967182468953334
+          ],
+          "training_adjacent_pairs": [
+            39972,
+            39798,
+            20760
+          ]
+        }
+      ],
+      "original_points": 92691,
+      "guarded_points": 30780
+    },
+    {
+      "frame": 8,
+      "region": 7,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          864.3218774449102,
+          1212.4418726812942
+        ],
+        "guarded_independent": [
+          751.3554870241538,
+          1064.0153101640465
+        ],
+        "correlated": [
+          851.7658924857093,
+          856.3424097041334
+        ],
+        "partition": [
+          828.1376426748694,
+          1130.6321256238696
+        ],
+        "signed_partition": [
+          759.3004959822454,
+          1066.6311793280966
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.5853475422345839,
+            0.5897167102650895,
+            0.4798332750002137
+          ],
+          "training_adjacent_pairs": [
+            49275,
+            49217,
+            26201
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.5863050267761997,
+            0.5907447366443259,
+            0.49193333715084275
+          ],
+          "training_adjacent_pairs": [
+            49310,
+            49258,
+            26196
+          ]
+        }
+      ],
+      "original_points": 113576,
+      "guarded_points": 39416
+    },
+    {
+      "frame": 10,
+      "region": 4,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          112.77377653703572,
+          214.08651873355265
+        ],
+        "guarded_independent": [
+          101.05225511692886,
+          175.52554581432733
+        ],
+        "correlated": [
+          114.13776134577415,
+          116.56985341546816
+        ],
+        "partition": [
+          94.97430485051832,
+          211.42339514486844
+        ],
+        "signed_partition": [
+          94.42215217143745,
+          211.52642082936308
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.7014348786983483,
+            0.7085307608774082,
+            0.47530603821945233
+          ],
+          "training_adjacent_pairs": [
+            6452,
+            6387,
+            3324
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.7240741816131764,
+            0.7275598990163104,
+            0.5059614071797199
+          ],
+          "training_adjacent_pairs": [
+            6412,
+            6355,
+            3312
+          ]
+        }
+      ],
+      "original_points": 14990,
+      "guarded_points": 4825
+    },
+    {
+      "frame": 10,
+      "region": 6,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          394.1651633521506,
+          472.837372131922
+        ],
+        "guarded_independent": [
+          334.4906158183902,
+          402.4273018761396
+        ],
+        "correlated": [
+          293.5397880208516,
+          296.87353903052957
+        ],
+        "partition": [
+          382.1916282973303,
+          460.59399509720896
+        ],
+        "signed_partition": [
+          377.48458197877034,
+          466.1237174266276
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.7224977160807291,
+            0.7232840382970398,
+            0.5573369185417519
+          ],
+          "training_adjacent_pairs": [
+            18372,
+            18294,
+            9242
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.6930835572679744,
+            0.6985182450172249,
+            0.5486744697135694
+          ],
+          "training_adjacent_pairs": [
+            18453,
+            18369,
+            9227
+          ]
+        }
+      ],
+      "original_points": 42729,
+      "guarded_points": 13653
+    },
+    {
+      "frame": 10,
+      "region": 8,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          611.9313968726635,
+          797.3644432154305
+        ],
+        "guarded_independent": [
+          522.9126903709995,
+          688.0539770763546
+        ],
+        "correlated": [
+          498.6993449772443,
+          501.92746489516264
+        ],
+        "partition": [
+          622.9910579857276,
+          814.756463538058
+        ],
+        "signed_partition": [
+          608.2017841425755,
+          833.2836306011664
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.7186540804326919,
+            0.7214183457834159,
+            0.48174774058344516
+          ],
+          "training_adjacent_pairs": [
+            28759,
+            28724,
+            15562
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.7435550382076832,
+            0.7382448480649869,
+            0.5273147201119244
+          ],
+          "training_adjacent_pairs": [
+            28794,
+            28753,
+            15574
+          ]
+        }
+      ],
+      "original_points": 66976,
+      "guarded_points": 22967
+    },
+    {
+      "frame": 11,
+      "region": 7,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          522.7845802175101,
+          555.7543047120063
+        ],
+        "guarded_independent": [
+          470.9728436687045,
+          509.53671015196005
+        ],
+        "correlated": [
+          454.04387367974573,
+          457.23716465942556
+        ],
+        "partition": [
+          514.951819063542,
+          542.4439957770953
+        ],
+        "signed_partition": [
+          471.1329765351858,
+          500.4071995473248
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.6712133835664261,
+            0.6715545710881456,
+            0.5281343163169209
+          ],
+          "training_adjacent_pairs": [
+            22365,
+            22058,
+            12635
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.6471829208227193,
+            0.6536593770669704,
+            0.49134846836898016
+          ],
+          "training_adjacent_pairs": [
+            22400,
+            22101,
+            12609
+          ]
+        }
+      ],
+      "original_points": 51967,
+      "guarded_points": 18472
+    },
+    {
+      "frame": 12,
+      "region": 0,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          679.5412776622447,
+          1008.0590124899836
+        ],
+        "guarded_independent": [
+          639.2585861479134,
+          930.2252465698288
+        ],
+        "correlated": [
+          679.8350691517717,
+          684.0628776088445
+        ],
+        "partition": [
+          636.25736645474,
+          944.4845101904044
+        ],
+        "signed_partition": [
+          574.0220264727325,
+          924.6301200264722
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.658717201344316,
+            0.6706436561419943,
+            0.6107309055206411
+          ],
+          "training_adjacent_pairs": [
+            43276,
+            42676,
+            23902
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.6482985393306058,
+            0.6625162747629403,
+            0.5951375439735418
+          ],
+          "training_adjacent_pairs": [
+            43308,
+            42701,
+            23975
+          ]
+        }
+      ],
+      "original_points": 99305,
+      "guarded_points": 35889
+    },
+    {
+      "frame": 13,
+      "region": 0,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          570.5122168903246,
+          889.6374616765045
+        ],
+        "guarded_independent": [
+          510.3307421750897,
+          798.7457452846711
+        ],
+        "correlated": [
+          535.5117273345929,
+          540.3681633762892
+        ],
+        "partition": [
+          550.1841664505181,
+          871.1316264051901
+        ],
+        "signed_partition": [
+          526.4482600712648,
+          859.0861196177342
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.6018675931616616,
+            0.610167591938177,
+            0.4649985278192835
+          ],
+          "training_adjacent_pairs": [
+            41407,
+            41797,
+            21952
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.6067663917583896,
+            0.6123390555121239,
+            0.4646704574481473
+          ],
+          "training_adjacent_pairs": [
+            41372,
+            41773,
+            22027
+          ]
+        }
+      ],
+      "original_points": 96161,
+      "guarded_points": 32867
+    },
+    {
+      "frame": 14,
+      "region": 0,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          829.1017547999943,
+          893.6336923240141
+        ],
+        "guarded_independent": [
+          744.2611652691195,
+          806.2622016026401
+        ],
+        "correlated": [
+          645.1192934522959,
+          649.3741490934528
+        ],
+        "partition": [
+          768.4704549364141,
+          881.0055637834209
+        ],
+        "signed_partition": [
+          679.7351119370754,
+          911.0513275686792
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.5889939870584916,
+            0.6145145423438704,
+            0.48318414300117946
+          ],
+          "training_adjacent_pairs": [
+            54124,
+            54137,
+            28976
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.5820767955085654,
+            0.6062917423027356,
+            0.49196674143071667
+          ],
+          "training_adjacent_pairs": [
+            53992,
+            54011,
+            28829
+          ]
+        }
+      ],
+      "original_points": 125628,
+      "guarded_points": 42779
+    },
+    {
+      "frame": 15,
+      "region": 2,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          629.797810090916,
+          1038.8899078958748
+        ],
+        "guarded_independent": [
+          527.0259847349017,
+          870.342332242271
+        ],
+        "correlated": [
+          637.6890914588952,
+          641.4951634772563
+        ],
+        "partition": [
+          597.332293537876,
+          1017.7345918908732
+        ],
+        "signed_partition": [
+          539.5825616644051,
+          991.4039791529773
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.6140902767379937,
+            0.6259663703909661,
+            0.537851775513479
+          ],
+          "training_adjacent_pairs": [
+            36939,
+            37631,
+            19501
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.6179990375659151,
+            0.6266210224790553,
+            0.5401153177325456
+          ],
+          "training_adjacent_pairs": [
+            36857,
+            37548,
+            19423
+          ]
+        }
+      ],
+      "original_points": 86472,
+      "guarded_points": 28880
+    },
+    {
+      "frame": 15,
+      "region": 4,
+      "candidate_counts": [
+        2,
+        2,
+        3
+      ],
+      "energies": {
+        "original": [
+          476.38480079104005,
+          491.83809302609177,
+          530.406203618812
+        ],
+        "guarded_independent": [
+          383.428482906684,
+          394.1241888037228,
+          413.1760370570009
+        ],
+        "correlated": [
+          372.3851357372471,
+          372.896917344452,
+          375.35333383914593
+        ],
+        "partition": [
+          480.2597931351109,
+          470.0934783401609,
+          490.81854930386936
+        ],
+        "signed_partition": [
+          471.9478295720934,
+          460.1078009187749,
+          474.09725151669846
+        ]
+      },
+      "winner_counts": {
+        "original": 2,
+        "guarded_independent": 2,
+        "correlated": 2,
+        "partition": 2,
+        "signed_partition": 2
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.4556741049180691,
+            0.47179772260564046,
+            0.37561716115828575
+          ],
+          "training_adjacent_pairs": [
+            19942,
+            19871,
+            10081
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.4451816265234072,
+            0.4561527902904976,
+            0.38533856802734323
+          ],
+          "training_adjacent_pairs": [
+            20134,
+            20057,
+            10183
+          ]
+        }
+      ],
+      "original_points": 46685,
+      "guarded_points": 14864
+    },
+    {
+      "frame": 16,
+      "region": 4,
+      "candidate_counts": [
+        2,
+        2,
+        3
+      ],
+      "energies": {
+        "original": [
+          809.4363699705845,
+          934.9292498312282,
+          734.9667867622491
+        ],
+        "guarded_independent": [
+          726.5282772424412,
+          837.1964997846939,
+          602.0441287483214
+        ],
+        "correlated": [
+          681.5529550584182,
+          681.3697269695289,
+          683.6192166417919
+        ],
+        "partition": [
+          814.2578747928065,
+          833.9529252752443,
+          664.2795229939388
+        ],
+        "signed_partition": [
+          806.2945697319958,
+          815.7010923487051,
+          617.6636511269746
+        ]
+      },
+      "winner_counts": {
+        "original": 3,
+        "guarded_independent": 3,
+        "correlated": 2,
+        "partition": 3,
+        "signed_partition": 3
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.683396392806917,
+            0.6921390349616204,
+            0.5237441073510445
+          ],
+          "training_adjacent_pairs": [
+            37439,
+            37752,
+            20986
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.71972172740107,
+            0.7195718193892965,
+            0.6025293049801711
+          ],
+          "training_adjacent_pairs": [
+            37131,
+            37463,
+            20707
+          ]
+        }
+      ],
+      "original_points": 87573,
+      "guarded_points": 30508
+    },
+    {
+      "frame": 18,
+      "region": 3,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          649.186671272434,
+          792.7179438316449
+        ],
+        "guarded_independent": [
+          611.2418294523617,
+          744.8917910073978
+        ],
+        "correlated": [
+          622.1573095359618,
+          624.3082825637264
+        ],
+        "partition": [
+          599.7945821937176,
+          659.6104823416284
+        ],
+        "signed_partition": [
+          532.4368896268843,
+          601.2599088405051
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.5561196833638777,
+            0.5769052244406403,
+            0.4991817684628209
+          ],
+          "training_adjacent_pairs": [
+            38456,
+            38113,
+            21481
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.5598857034109556,
+            0.5757747270354174,
+            0.48451587337669505
+          ],
+          "training_adjacent_pairs": [
+            38425,
+            38068,
+            21476
+          ]
+        }
+      ],
+      "original_points": 88526,
+      "guarded_points": 32048
+    },
+    {
+      "frame": 19,
+      "region": 4,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          858.2574029730305,
+          1033.7842252148655
+        ],
+        "guarded_independent": [
+          731.5722322633612,
+          882.0815938879285
+        ],
+        "correlated": [
+          763.1584728357054,
+          765.5831857116901
+        ],
+        "partition": [
+          818.7000501744027,
+          900.4815027047968
+        ],
+        "signed_partition": [
+          748.9811044472941,
+          740.2737457091953
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 2
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.5101024836476094,
+            0.5136401293291767,
+            0.42512486765924323
+          ],
+          "training_adjacent_pairs": [
+            44075,
+            44008,
+            23406
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.519222505363553,
+            0.5358031054324744,
+            0.44698049581364657
+          ],
+          "training_adjacent_pairs": [
+            44245,
+            44181,
+            23522
+          ]
+        }
+      ],
+      "original_points": 102569,
+      "guarded_points": 34729
+    },
+    {
+      "frame": 25,
+      "region": 1,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          454.72522085459224,
+          547.8182676230183
+        ],
+        "guarded_independent": [
+          418.1524549983819,
+          515.483665012116
+        ],
+        "correlated": [
+          409.8223771470002,
+          414.6208638034604
+        ],
+        "partition": [
+          423.105671225845,
+          523.249498120408
+        ],
+        "signed_partition": [
+          403.1903196348884,
+          486.5677770692583
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.5620655866250405,
+            0.5803886263741436,
+            0.48019658088439604
+          ],
+          "training_adjacent_pairs": [
+            24698,
+            24677,
+            13868
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.5783893928614582,
+            0.5891496827249392,
+            0.4942138206452864
+          ],
+          "training_adjacent_pairs": [
+            24770,
+            24747,
+            13977
+          ]
+        }
+      ],
+      "original_points": 57602,
+      "guarded_points": 20524
+    },
+    {
+      "frame": 26,
+      "region": 15,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          379.34712017272767,
+          492.9367626734003
+        ],
+        "guarded_independent": [
+          352.0081771080159,
+          475.67560501190917
+        ],
+        "correlated": [
+          300.2653071566086,
+          303.03164951285123
+        ],
+        "partition": [
+          373.2308667291234,
+          475.35841869455015
+        ],
+        "signed_partition": [
+          360.27959075581543,
+          467.9997388340522
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.7639514278876961,
+            0.7836169023670706,
+            0.53904689734114
+          ],
+          "training_adjacent_pairs": [
+            18739,
+            18837,
+            10264
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.7750770115398805,
+            0.7895454498682367,
+            0.5180574312997894
+          ],
+          "training_adjacent_pairs": [
+            18718,
+            18800,
+            10299
+          ]
+        }
+      ],
+      "original_points": 43320,
+      "guarded_points": 15419
+    },
+    {
+      "frame": 29,
+      "region": 0,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          469.0947272608959,
+          533.597091303056
+        ],
+        "guarded_independent": [
+          438.36541691912083,
+          506.4242037312023
+        ],
+        "correlated": [
+          416.6740946353788,
+          417.358357061922
+        ],
+        "partition": [
+          434.06345293139384,
+          419.61898790189855
+        ],
+        "signed_partition": [
+          406.21286686296617,
+          407.7641140875623
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 1,
+        "partition": 2,
+        "signed_partition": 1
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.5469284713873355,
+            0.5632770471555127,
+            0.4726323267128002
+          ],
+          "training_adjacent_pairs": [
+            26645,
+            26211,
+            14841
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.5417061399325329,
+            0.553332851741991,
+            0.4458692969768777
+          ],
+          "training_adjacent_pairs": [
+            26586,
+            26174,
+            14832
+          ]
+        }
+      ],
+      "original_points": 61674,
+      "guarded_points": 21721
+    },
+    {
+      "frame": 30,
+      "region": 0,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          435.70840018513667,
+          509.2219160887196
+        ],
+        "guarded_independent": [
+          403.2866159895301,
+          467.51850541697286
+        ],
+        "correlated": [
+          387.97272161427344,
+          385.3076957800083
+        ],
+        "partition": [
+          429.58552307981364,
+          405.95976544149914
+        ],
+        "signed_partition": [
+          417.4972934773745,
+          410.1062356341189
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 1,
+        "correlated": 2,
+        "partition": 2,
+        "signed_partition": 2
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.4892819017319783,
+            0.5033146699946118,
+            0.4097069994565502
+          ],
+          "training_adjacent_pairs": [
+            26165,
+            25962,
+            14430
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.4691502077611377,
+            0.48661568889560497,
+            0.39236526879807987
+          ],
+          "training_adjacent_pairs": [
+            26033,
+            25833,
+            14357
+          ]
+        }
+      ],
+      "original_points": 60347,
+      "guarded_points": 21355
+    },
+    {
+      "frame": 33,
+      "region": 8,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          201.59580699612883,
+          178.8780140764909
+        ],
+        "guarded_independent": [
+          171.3642826997133,
+          157.83153452594104
+        ],
+        "correlated": [
+          139.28611755924817,
+          140.91368288516577
+        ],
+        "partition": [
+          196.02462568782684,
+          168.47465181549808
+        ],
+        "signed_partition": [
+          194.2962987523934,
+          168.14524739627282
+        ]
+      },
+      "winner_counts": {
+        "original": 2,
+        "guarded_independent": 2,
+        "correlated": 1,
+        "partition": 2,
+        "signed_partition": 2
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.5290401148422678,
+            0.5292710286601902,
+            0.4038239546148705
+          ],
+          "training_adjacent_pairs": [
+            6883,
+            6851,
+            3518
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.531211953209626,
+            0.565960182922721,
+            0.40395773612629904
+          ],
+          "training_adjacent_pairs": [
+            6842,
+            6823,
+            3567
+          ]
+        }
+      ],
+      "original_points": 16264,
+      "guarded_points": 5022
+    },
+    {
+      "frame": 34,
+      "region": 8,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          437.62183090381217,
+          355.0746824410019
+        ],
+        "guarded_independent": [
+          385.48103793383643,
+          315.6198818271123
+        ],
+        "correlated": [
+          304.7321307399077,
+          306.99491860654547
+        ],
+        "partition": [
+          440.00292676618704,
+          329.9230448274287
+        ],
+        "signed_partition": [
+          440.0623603937143,
+          342.71052398453304
+        ]
+      },
+      "winner_counts": {
+        "original": 2,
+        "guarded_independent": 2,
+        "correlated": 1,
+        "partition": 2,
+        "signed_partition": 2
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.6334679792556429,
+            0.6531196316150779,
+            0.5681127584233936
+          ],
+          "training_adjacent_pairs": [
+            15858,
+            16049,
+            8314
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.6322885519152623,
+            0.6517259689866313,
+            0.5614996061985755
+          ],
+          "training_adjacent_pairs": [
+            15634,
+            15833,
+            8134
+          ]
+        }
+      ],
+      "original_points": 37066,
+      "guarded_points": 12002
+    },
+    {
+      "frame": 35,
+      "region": 8,
+      "candidate_counts": [
+        2,
+        2,
+        3
+      ],
+      "energies": {
+        "original": [
+          915.0914275286417,
+          884.1706169617801,
+          915.2232446041469
+        ],
+        "guarded_independent": [
+          864.7222010293309,
+          853.781752021472,
+          857.0118060756053
+        ],
+        "correlated": [
+          716.3373520980781,
+          717.3206473795939,
+          720.5891852481622
+        ],
+        "partition": [
+          874.9211895419252,
+          831.6352073418014,
+          786.2139232540784
+        ],
+        "signed_partition": [
+          850.3030019493011,
+          800.5339215878707,
+          802.6543873361107
+        ]
+      },
+      "winner_counts": {
+        "original": 2,
+        "guarded_independent": 2,
+        "correlated": 2,
+        "partition": 3,
+        "signed_partition": 2
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.6056072461467098,
+            0.6149963768516961,
+            0.4912257174127971
+          ],
+          "training_adjacent_pairs": [
+            44960,
+            45315,
+            24970
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.6475761857332043,
+            0.6416924107234729,
+            0.558506925430415
+          ],
+          "training_adjacent_pairs": [
+            45169,
+            45531,
+            25069
+          ]
+        }
+      ],
+      "original_points": 105005,
+      "guarded_points": 37115
+    },
+    {
+      "frame": 36,
+      "region": 9,
+      "candidate_counts": [
+        2,
+        2,
+        3
+      ],
+      "energies": {
+        "original": [
+          1144.6842990955201,
+          1267.1856145168304,
+          1343.3920674563535
+        ],
+        "guarded_independent": [
+          1069.8720476983765,
+          1168.1513506145723,
+          1226.414087666621
+        ],
+        "correlated": [
+          981.6403252172099,
+          981.9224479926283,
+          986.055237590365
+        ],
+        "partition": [
+          1103.6156240541368,
+          1214.041003082354,
+          1265.4188384507797
+        ],
+        "signed_partition": [
+          1087.3720560239367,
+          1203.4429827589076,
+          1315.705209296915
+        ]
+      },
+      "winner_counts": {
+        "original": 2,
+        "guarded_independent": 2,
+        "correlated": 2,
+        "partition": 2,
+        "signed_partition": 2
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.6859381389001601,
+            0.6878748569373503,
+            0.5881836218679759
+          ],
+          "training_adjacent_pairs": [
+            63015,
+            62659,
+            33739
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.70990942469324,
+            0.717185578918952,
+            0.6340578911101034
+          ],
+          "training_adjacent_pairs": [
+            63163,
+            62807,
+            33802
+          ]
+        }
+      ],
+      "original_points": 145996,
+      "guarded_points": 50119
+    },
+    {
+      "frame": 37,
+      "region": 10,
+      "candidate_counts": [
+        1,
+        2
+      ],
+      "energies": {
+        "original": [
+          480.002381959129,
+          497.79611949450555
+        ],
+        "guarded_independent": [
+          409.48161633576746,
+          408.8377755656032
+        ],
+        "correlated": [
+          338.08943033598354,
+          341.169881371983
+        ],
+        "partition": [
+          477.17244441048734,
+          488.8431133399303
+        ],
+        "signed_partition": [
+          489.12589719769653,
+          472.9337879134768
+        ]
+      },
+      "winner_counts": {
+        "original": 1,
+        "guarded_independent": 2,
+        "correlated": 1,
+        "partition": 1,
+        "signed_partition": 2
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.6484283283596648,
+            0.6601842531261016,
+            0.5138547812567525
+          ],
+          "training_adjacent_pairs": [
+            22792,
+            22563,
+            11877
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.6436672922610648,
+            0.6490344479160952,
+            0.49773167242151806
+          ],
+          "training_adjacent_pairs": [
+            22608,
+            22385,
+            11787
+          ]
+        }
+      ],
+      "original_points": 53037,
+      "guarded_points": 17152
+    },
+    {
+      "frame": 38,
+      "region": 10,
+      "candidate_counts": [
+        2,
+        2,
+        3
+      ],
+      "energies": {
+        "original": [
+          1042.1981412121672,
+          1057.4957505611326,
+          769.7990854342013
+        ],
+        "guarded_independent": [
+          967.4193394654357,
+          991.4002827245048,
+          723.2615831954896
+        ],
+        "correlated": [
+          724.0884146955719,
+          724.1553674328624,
+          727.4426617194981
+        ],
+        "partition": [
+          997.4834897858225,
+          1042.0349271890595,
+          676.5832003225855
+        ],
+        "signed_partition": [
+          975.9383668658476,
+          1031.0073441857292,
+          654.4676606491464
+        ]
+      },
+      "winner_counts": {
+        "original": 3,
+        "guarded_independent": 3,
+        "correlated": 2,
+        "partition": 3,
+        "signed_partition": 3
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.8013347886852568,
+            0.8027687506247015,
+            0.7128457306374981
+          ],
+          "training_adjacent_pairs": [
+            42837,
+            42980,
+            23521
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.8331265819329888,
+            0.83833445841757,
+            0.7546451417378802
+          ],
+          "training_adjacent_pairs": [
+            43055,
+            43165,
+            23595
+          ]
+        }
+      ],
+      "original_points": 99901,
+      "guarded_points": 34902
+    },
+    {
+      "frame": 39,
+      "region": 10,
+      "candidate_counts": [
+        2,
+        2,
+        3
+      ],
+      "energies": {
+        "original": [
+          813.2766697240146,
+          840.0754713092621,
+          752.0389529985094
+        ],
+        "guarded_independent": [
+          777.8389478443919,
+          824.4756309791626,
+          750.6795197609179
+        ],
+        "correlated": [
+          637.3440069068456,
+          637.8414851926389,
+          639.6875307551359
+        ],
+        "partition": [
+          772.7983512388096,
+          783.2113952357763,
+          631.6172832700744
+        ],
+        "signed_partition": [
+          742.7920898763938,
+          743.1477429525825,
+          576.7849699672772
+        ]
+      },
+      "winner_counts": {
+        "original": 3,
+        "guarded_independent": 3,
+        "correlated": 2,
+        "partition": 3,
+        "signed_partition": 3
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.6805712569408571,
+            0.6768325306351293,
+            0.5608703237618129
+          ],
+          "training_adjacent_pairs": [
+            45038,
+            45304,
+            25534
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.6584150410813544,
+            0.6555915252235338,
+            0.541410373907429
+          ],
+          "training_adjacent_pairs": [
+            45057,
+            45312,
+            25523
+          ]
+        }
+      ],
+      "original_points": 104513,
+      "guarded_points": 38138
+    },
+    {
+      "frame": 40,
+      "region": 10,
+      "candidate_counts": [
+        2,
+        2,
+        3
+      ],
+      "energies": {
+        "original": [
+          1233.0598754653342,
+          1187.9361875873576,
+          1122.8342482265714
+        ],
+        "guarded_independent": [
+          1160.3230522324598,
+          1121.7685063456856,
+          1067.8954220473993
+        ],
+        "correlated": [
+          974.67643149172,
+          974.7641945328807,
+          978.9466557900216
+        ],
+        "partition": [
+          1160.4771622648527,
+          1113.212705221242,
+          943.8629410103771
+        ],
+        "signed_partition": [
+          1131.3266702303022,
+          1104.9868091402232,
+          965.9117835859478
+        ]
+      },
+      "winner_counts": {
+        "original": 3,
+        "guarded_independent": 3,
+        "correlated": 2,
+        "partition": 3,
+        "signed_partition": 3
+      },
+      "correlation_models": [
+        {
+          "fold": 0,
+          "rho_xyz": [
+            0.6817113833299943,
+            0.6865373342315847,
+            0.6018450508731699
+          ],
+          "training_adjacent_pairs": [
+            57384,
+            57553,
+            32592
+          ]
+        },
+        {
+          "fold": 1,
+          "rho_xyz": [
+            0.6781774109134251,
+            0.6893775410890096,
+            0.6174681579678486
+          ],
+          "training_adjacent_pairs": [
+            57182,
+            57376,
+            32480
+          ]
+        }
+      ],
+      "original_points": 133612,
+      "guarded_points": 47999
+    }
+  ],
+  "decision": "Reject all three image alternatives as replacements. Correlated control loses local support for multiple bodies at f33,f34,f38,f39,f40, despite suppressing f16 split. Partition alone favors3 bodies at f35 but also new splits at f29,f30. Signed partition restores2 bodies at f37, but does not retain f35 gain and favors new splits at f19,f30. These are local diagnostics, not final global errors; no full replay was generated.",
+  "interpretation": "Residual spatial dependence cannot simply be equated with acquisition noise. Window attenuation and source rectification materially affect count evidence, yet neither isolated correction provides a general cell-count model. Current best retained pipeline, stable YAML and Studio unchanged. No new neural training or per-frame tuning.",
+  "evidence": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/correlated_residual_audit.py",
+      "sha256": "359ae86e14fdbd52d797ba691046905d5b79987fb3b2bc195b367580d707fcfd"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/correlated_residual_audit.json",
+      "sha256": "d2f825ce8cb38356ddb447fa5b0f04ec24a5fd34ff013f9dca5e291d12aa9b20"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/correlated_residual_audit.log",
+      "sha256": "4d420de3eaeb5f02fe2ffeb8880b79df606e45f5a34ce72ea15c09202e868947"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/noise_domain_audit.py",
+      "sha256": "63bc5fe7366917b332daf945a8c1475aae26b42ac0be77fac9e68ebc0e109059"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/noise_domain_audit.json",
+      "sha256": "6ff663856058c9b4fb632c32a3eedcbbbf89ecc432f6fdc911c745ed07a9720c"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/noise_domain_audit.log",
+      "sha256": "abf5f2c76d6455de2e88fa3fac30131622e2b8a9595198c4d157f8e9816e85c7"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/partition_texture_audit.py",
+      "sha256": "46629e0a38dc79906464d39170211a3096f8e163ff7814dfb2d2ea1abdf59f9d"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/partition_texture_audit.json",
+      "sha256": "9e224db13d311b30999cb20bc85f938bc8991aa82a3c7bd752b72fa66ebfb667"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/partition_texture_audit.log",
+      "sha256": "1161dc7dcecd4cd62e65b0baf6fd2774b0069d534b58cdbb410357319889b92c"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/signed_partition_texture_audit.py",
+      "sha256": "ca2376e5889dd3ded939ffb00b5efbd47f209449c0f0ad0bd695df6c53e184cb"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/signed_partition_texture_audit.json",
+      "sha256": "b78eda0d59b80ae972e1590b9f2ab7226c5ebaa2f353e2521cc3928f8957f392"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/signed_partition_texture_audit.log",
+      "sha256": "b1d02bc584c22502576d2d5e4cdeb3146d37c656c4ad3968326c6c35a1b5a708"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/correlated_residual_model.py",
+      "sha256": "c02a5e0d58182eee135ea3695400918eaddfdd43ceb5d4db564cbbe688a20160"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/partition_texture_model.py",
+      "sha256": "7511ee8d48519e7b09611086a9dd1998928d4519da900addb640f42e956e9199"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/signed_partition_texture_model.py",
+      "sha256": "f41c14650cfe20818a7b4c5bca2e1a4a06a9bb86082c5f34e64fead4ad6bf645"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/own_track_template_audit.json",
+      "sha256": "9779fbb9de89461b136902ee156cd5233fa47092ad4a6bdbaa9454e3c17bb26a"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/own_track_image_factors/image_factor_seal.json",
+      "sha256": "f6e449bc57cab487f4e2b16411899fbe00548e4497455a22496863973b501d48"
+    }
+  ]
+}
