@@ -92,3 +92,111 @@ Unknown edges excluded. This sequence was used for method development. It does
 not prove full surface accuracy or independent generalization. Consult the
 source integration validation receipts for the outcome of the new execution,
 rather than assuming that source migration alone reproduces the result.
+
+## Optional 3D basin hierarchy experiment, 2026-10-24
+
+The new `hierarchy.py` module supplements existing proposals with connected
+unions of more than two native candidate groups. It processes all watershed
+saddle levels, merging equal levels together so edge iteration order cannot
+invent intermediate groups. Each new union supplies a moment seed and a moved
+parent seed. Residual pulling and joint assignment still decide whether to use
+it. There is no valley depth acceptance threshold or candidate count cap.
+The hierarchy is a structured proposal family, not exhaustive connected subset
+enumeration or proof that a basin union is one biological cell.
+
+A full sequential Pos1 f1-26 experiment using verified native brightness
+captures matched 361 known GT observations with zero missing and extra under
+all three center criteria. Five Unknown observations were excluded. All eight
+CSV division events matched; one additional f16-to-f17 division conflicts with
+the CSV, and the user reports that annotation link may be missing. Do not call
+that discrepancy a confirmed biological false division. The original CSV was
+not edited. No neural training or neural inference was used.
+
+This module is bound to `../hayes_hierarchy_runtime.py` and
+`../../config/Yaml_Cell_Illuminate/Cell_illuminate_BasinHierarchyLineage_20261024.1935.yaml`.
+A fresh native detection run through that entry reproduced all 26 frames:
+identities, candidate ownership, chosen hypotheses, centers, full tensors and
+lineage matched the sealed experiment. All three center criteria again gave
+361 matched, zero missing and extra. Historical pinned helpers and entries
+remain unchanged. The separate entry preserves those historical hash bindings.
+Source Studio routing and a real detection also passed with an unrelated,
+renamed YAML. This does not update or verify the installed Studio app.
+The 62 algorithm and regression tests passed using the documented unittest
+commands. The original experiment and subsequent integration evidence are
+recorded separately in `../validation/hayes_hierarchy_20261024/`.
+
+The rejected predecessor consumed native candidates merely because their
+centers fell inside a fitted ellipsoid. It fixed f19 but introduced later
+missing cells; that rule is not part of this module. Shape quality remains
+incomplete: even the successful center result includes a matched predicted
+ellipsoid about 3.99 times the GT volume. Pos1 is a development sequence and does
+not establish Pos0-8 generalization.
+
+A posthoc shape audit estimates ellipsoid IoU using 65,536 Sobol points in each
+joint bounding box. Across 359 GT observations matched by both methods, median
+native IoU was 0.548 and final IoU 0.666. This is approximate ellipsoid agreement,
+not accuracy against biological voxel masks. Individual shapes regressed;
+final volumes ranged from 0.179 to 3.987 times GT across all 361 known matches.
+In three audited shape extremes (f16, f23, f25), substituting GT geometry after
+inference raised the full ROI score, mainly through the residual term. The
+reconstructed selected scores matched their recorded values within 1e-9.
+This implicates the fitted constant foreground/background image model in those
+examples; broader causality and a replacement objective remain unverified.
+No GT geometry was used in inference, and no parameter was tuned by this audit.
+
+## Pos4 check without parameter changes
+
+The same hierarchy preset was tested on Pos4 f1-10, alongside the unchanged
+production G2 model. Pos4 is absent from G2's training frame keys; neither arm
+was tuned on these ten frames. The 96 known GT observations contain no Unknown
+objects. These are independent frame annotations, so lineage is not scored.
+
+| Method | GT ellipsoid missing, extra | Fixed 18 missing, extra | Neighbor missing, extra |
+| --- | --- | --- | --- |
+| Production G2 | 17, 12 | 12, 7 | 13, 8 |
+| Basin hierarchy, ML disabled | 15, 7 | 13, 5 | 17, 9 |
+
+Both fail the zero missing requirement. G2 executed the model on nine frames;
+f9 abstained because a frame feature was outside training bounds and returned
+the native baseline. Of its 13 neighbor misses, four had a matched native
+candidate rejected by ML, five lost their native match during grouping or
+movement, and four already lacked a native one-to-one match. The same metric
+also shows three previously unmatched GT observations recovered by G2.
+
+The retained candidate pool covers 96 observations under GT ellipsoid and fixed
+distance criteria, and 95 under neighbor distance. This is a posthoc diagnostic
+upper bound containing background candidates, not a usable segmentation. The
+old 2048 ledger cap remains in G2. These results contradict a generalization
+claim based only on Pos1. Full evidence and raw/model/GT bindings are recorded
+in `../validation/pavac_pos4_20261024/receipt.json`; no model, parameter or
+production algorithm was changed by this comparison.
+
+### Optional ML geometry experiment
+
+A separate Pos4 experiment keeps native and hierarchy proposals, then offers
+frozen G2 geometries as additional single and pair hypotheses. ML cannot delete
+the original proposals. Each ML group may be used at most once, while original
+native candidates retain their existing assignment constraints. Image costs,
+penalties and ROI settings were unchanged. The first frame still uses native
+initialization. This is an experimental integration, not a stable YAML release.
+
+| Method | GT ellipsoid missing, extra | Fixed 18 missing, extra | Neighbor missing, extra |
+| --- | --- | --- | --- |
+| Optional ML geometry | 7, 11 | 2, 6 | 6, 10 |
+
+Across 96 known observations, neighbor matching recovers 13 observations lost
+by the hierarchy arm but loses two it previously matched. Those two losses are
+f3 M006 and f4 selected_candidate_517. This improves recall but fails zero
+missing. The unchanged G2 checkpoint supplies 31 selected optional hypotheses
+across eight frames; f9 has no ML proposals because G2 abstained. No training
+was performed. Six focused proposal and assignment tests passed.
+
+A frozen assignment audit reproduced the original decisions for f3, f4 and f6.
+Removing only ellipsoid containment exclusions did not reduce neighbor misses
+in f3 or f6; f4 improved from two misses to one but its fixed distance result
+worsened. The relaxed outputs have geometric conflicts, so this diagnostic is
+not a proposed production fix. Correctly placed alternatives can lose through
+shared candidate ownership and inaccurate fitted ellipsoids, not just ML
+rejection. Pos4 already informed this method design; it is not a blind test.
+See `../validation/pavac_pos4_20261024/optional_ml_receipt.json` for sealed
+outputs, all three metric definitions, code hashes and remaining limitations.

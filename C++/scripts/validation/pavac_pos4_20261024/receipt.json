@@ -1,0 +1,1288 @@
+{
+  "schema": "pavac_pos4_frozen_comparison_v1",
+  "status": "both_methods_fail_zero_missing_goal",
+  "scope": "Pos4 f1-10: 96 known observations, zero Unknown. Pos4 absent from frozen G2 training frame keys and not used to tune hierarchy developed on Pos1. This is only an early 10-frame test, not all Pos0-8. Per-frame GT cannot verify lineage.",
+  "g2_totals": {
+    "gt_ellipsoid": {
+      "known_gt": 96,
+      "unknown_gt_excluded": 0,
+      "predictions": 91,
+      "matched": 79,
+      "missing": 17,
+      "extra": 12,
+      "ignored_prediction_count": 0
+    },
+    "fixed18": {
+      "known_gt": 96,
+      "unknown_gt_excluded": 0,
+      "predictions": 91,
+      "matched": 84,
+      "missing": 12,
+      "extra": 7,
+      "ignored_prediction_count": 0
+    },
+    "neighbor": {
+      "known_gt": 96,
+      "unknown_gt_excluded": 0,
+      "predictions": 91,
+      "matched": 83,
+      "missing": 13,
+      "extra": 8,
+      "ignored_prediction_count": 0
+    }
+  },
+  "hierarchy_totals": {
+    "gt_ellipsoid": {
+      "known_gt": 96,
+      "unknown_gt_excluded": 0,
+      "predictions": 88,
+      "matched": 81,
+      "missing": 15,
+      "extra": 7,
+      "ignored_prediction_count": 0
+    },
+    "fixed18": {
+      "known_gt": 96,
+      "unknown_gt_excluded": 0,
+      "predictions": 88,
+      "matched": 83,
+      "missing": 13,
+      "extra": 5,
+      "ignored_prediction_count": 0
+    },
+    "neighbor": {
+      "known_gt": 96,
+      "unknown_gt_excluded": 0,
+      "predictions": 88,
+      "matched": 79,
+      "missing": 17,
+      "extra": 9,
+      "ignored_prediction_count": 0
+    }
+  },
+  "baseline_centers_before_G2": {
+    "gt_ellipsoid": {
+      "matched": 85,
+      "missing": 11,
+      "extra": 31
+    },
+    "fixed18": {
+      "matched": 93,
+      "missing": 3,
+      "extra": 23
+    },
+    "neighbor": {
+      "matched": 89,
+      "missing": 7,
+      "extra": 27
+    }
+  },
+  "g2_paired_changes": {
+    "gt_ellipsoid": {
+      "lost": [
+        {
+          "frame": 1,
+          "gt_id": "M001"
+        },
+        {
+          "frame": 1,
+          "gt_id": "M002"
+        },
+        {
+          "frame": 1,
+          "gt_id": "M004"
+        },
+        {
+          "frame": 3,
+          "gt_id": "M006"
+        },
+        {
+          "frame": 4,
+          "gt_id": "M008"
+        },
+        {
+          "frame": 6,
+          "gt_id": "M002"
+        },
+        {
+          "frame": 7,
+          "gt_id": "M003"
+        },
+        {
+          "frame": 10,
+          "gt_id": "M002"
+        },
+        {
+          "frame": 10,
+          "gt_id": "M003"
+        },
+        {
+          "frame": 10,
+          "gt_id": "selected_candidate_607"
+        },
+        {
+          "frame": 10,
+          "gt_id": "selected_candidate_695"
+        }
+      ],
+      "recovered": [
+        {
+          "frame": 1,
+          "gt_id": "selected_candidate_170"
+        },
+        {
+          "frame": 4,
+          "gt_id": "selected_candidate_160"
+        },
+        {
+          "frame": 4,
+          "gt_id": "selected_candidate_517"
+        },
+        {
+          "frame": 5,
+          "gt_id": "selected_candidate_164"
+        },
+        {
+          "frame": 5,
+          "gt_id": "selected_candidate_588"
+        }
+      ]
+    },
+    "fixed18": {
+      "lost": [
+        {
+          "frame": 1,
+          "gt_id": "M001"
+        },
+        {
+          "frame": 1,
+          "gt_id": "M002"
+        },
+        {
+          "frame": 3,
+          "gt_id": "M006"
+        },
+        {
+          "frame": 4,
+          "gt_id": "M008"
+        },
+        {
+          "frame": 6,
+          "gt_id": "M001"
+        },
+        {
+          "frame": 6,
+          "gt_id": "M002"
+        },
+        {
+          "frame": 7,
+          "gt_id": "M003"
+        },
+        {
+          "frame": 10,
+          "gt_id": "M002"
+        },
+        {
+          "frame": 10,
+          "gt_id": "M003"
+        },
+        {
+          "frame": 10,
+          "gt_id": "selected_candidate_695"
+        }
+      ],
+      "recovered": [
+        {
+          "frame": 3,
+          "gt_id": "selected_candidate_431"
+        }
+      ]
+    },
+    "neighbor": {
+      "lost": [
+        {
+          "frame": 1,
+          "gt_id": "M001"
+        },
+        {
+          "frame": 1,
+          "gt_id": "M002"
+        },
+        {
+          "frame": 1,
+          "gt_id": "M004"
+        },
+        {
+          "frame": 3,
+          "gt_id": "M006"
+        },
+        {
+          "frame": 4,
+          "gt_id": "M008"
+        },
+        {
+          "frame": 7,
+          "gt_id": "M003"
+        },
+        {
+          "frame": 10,
+          "gt_id": "M002"
+        },
+        {
+          "frame": 10,
+          "gt_id": "M003"
+        },
+        {
+          "frame": 10,
+          "gt_id": "selected_candidate_695"
+        }
+      ],
+      "recovered": [
+        {
+          "frame": 3,
+          "gt_id": "selected_candidate_431"
+        },
+        {
+          "frame": 4,
+          "gt_id": "selected_candidate_517"
+        },
+        {
+          "frame": 5,
+          "gt_id": "selected_candidate_588"
+        }
+      ]
+    }
+  },
+  "neighbor_miss_attribution": {
+    "ML rejected baseline match": 4,
+    "ML merged or moved baseline match": 5,
+    "Native baseline had no one-to-one match": 4
+  },
+  "candidate_coverage_upper_bound": {
+    "gt_ellipsoid": {
+      "known_gt": 96,
+      "matched": 96,
+      "missing": 0
+    },
+    "fixed18": {
+      "known_gt": 96,
+      "matched": 96,
+      "missing": 0
+    },
+    "neighbor": {
+      "known_gt": 96,
+      "matched": 95,
+      "missing": 1
+    }
+  },
+  "candidate_warning": "Old G2 still uses capped 2048 ledger plus native originals. Candidate matching is a posthoc oracle upper bound, not real predictions or evidence that grouping is feasible. f6 still has one unmatched GT under neighbor criterion.",
+  "per_frame": [
+    {
+      "frame": 1,
+      "ml_applied": true,
+      "ml_status": "completed",
+      "ml_reason": null,
+      "baseline_count": 9,
+      "final_count": 6,
+      "g2": {
+        "gt_ellipsoid": {
+          "matched": 5,
+          "missing": 4,
+          "extra": 1
+        },
+        "fixed18": {
+          "matched": 6,
+          "missing": 3,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 5,
+          "missing": 4,
+          "extra": 1
+        }
+      },
+      "hierarchy": {
+        "gt_ellipsoid": {
+          "matched": 7,
+          "missing": 2,
+          "extra": 2
+        },
+        "fixed18": {
+          "matched": 8,
+          "missing": 1,
+          "extra": 1
+        },
+        "neighbor": {
+          "matched": 8,
+          "missing": 1,
+          "extra": 1
+        }
+      },
+      "misses": [
+        {
+          "gt_id": "M001",
+          "gt_center_raw": [
+            250.227997,
+            137.37291,
+            26.216436
+          ],
+          "baseline_matching_row": 6,
+          "attribution": "ML rejected baseline match",
+          "rejected": [
+            {
+              "original_row": 6,
+              "candidate_id": 538,
+              "selection_logit": -5.847297668457031,
+              "reason": "selection_nonpositive"
+            }
+          ],
+          "retained": []
+        },
+        {
+          "gt_id": "M002",
+          "gt_center_raw": [
+            224.465485,
+            132.622269,
+            20.115637
+          ],
+          "baseline_matching_row": 5,
+          "attribution": "ML rejected baseline match",
+          "rejected": [
+            {
+              "original_row": 5,
+              "candidate_id": 497,
+              "selection_logit": -1.1138242483139038,
+              "reason": "selection_nonpositive"
+            }
+          ],
+          "retained": []
+        },
+        {
+          "gt_id": "M004",
+          "gt_center_raw": [
+            225.093094,
+            142.125168,
+            25.558527
+          ],
+          "baseline_matching_row": 7,
+          "attribution": "ML merged or moved baseline match",
+          "rejected": [],
+          "retained": [
+            {
+              "output_row": 5,
+              "kind": "selected_group",
+              "original_rows": [
+                7
+              ],
+              "candidate_ids": [
+                490,
+                498
+              ],
+              "x": 221.843918,
+              "y": 138.1722335,
+              "z": 25.0
+            }
+          ]
+        },
+        {
+          "gt_id": "M005",
+          "gt_center_raw": [
+            217.580521,
+            135.099792,
+            24.359718
+          ],
+          "baseline_matching_row": null,
+          "attribution": "Native baseline had no one-to-one match",
+          "rejected": [],
+          "retained": []
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "ml_applied": true,
+      "ml_status": "completed",
+      "ml_reason": null,
+      "baseline_count": 10,
+      "final_count": 7,
+      "g2": {
+        "gt_ellipsoid": {
+          "matched": 7,
+          "missing": 0,
+          "extra": 0
+        },
+        "fixed18": {
+          "matched": 7,
+          "missing": 0,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 7,
+          "missing": 0,
+          "extra": 0
+        }
+      },
+      "hierarchy": {
+        "gt_ellipsoid": {
+          "matched": 7,
+          "missing": 0,
+          "extra": 2
+        },
+        "fixed18": {
+          "matched": 7,
+          "missing": 0,
+          "extra": 2
+        },
+        "neighbor": {
+          "matched": 7,
+          "missing": 0,
+          "extra": 2
+        }
+      },
+      "misses": []
+    },
+    {
+      "frame": 3,
+      "ml_applied": true,
+      "ml_status": "completed",
+      "ml_reason": null,
+      "baseline_count": 8,
+      "final_count": 7,
+      "g2": {
+        "gt_ellipsoid": {
+          "matched": 6,
+          "missing": 2,
+          "extra": 1
+        },
+        "fixed18": {
+          "matched": 7,
+          "missing": 1,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 7,
+          "missing": 1,
+          "extra": 0
+        }
+      },
+      "hierarchy": {
+        "gt_ellipsoid": {
+          "matched": 7,
+          "missing": 1,
+          "extra": 1
+        },
+        "fixed18": {
+          "matched": 7,
+          "missing": 1,
+          "extra": 1
+        },
+        "neighbor": {
+          "matched": 7,
+          "missing": 1,
+          "extra": 1
+        }
+      },
+      "misses": [
+        {
+          "gt_id": "M006",
+          "gt_center_raw": [
+            230.896713,
+            126.09938,
+            20.511623
+          ],
+          "baseline_matching_row": 4,
+          "attribution": "ML merged or moved baseline match",
+          "rejected": [],
+          "retained": [
+            {
+              "output_row": 5,
+              "kind": "selected_group",
+              "original_rows": [
+                4
+              ],
+              "candidate_ids": [
+                431,
+                453
+              ],
+              "x": 244.5,
+              "y": 135.5,
+              "z": 23.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "ml_applied": true,
+      "ml_status": "completed",
+      "ml_reason": null,
+      "baseline_count": 12,
+      "final_count": 8,
+      "g2": {
+        "gt_ellipsoid": {
+          "matched": 8,
+          "missing": 1,
+          "extra": 0
+        },
+        "fixed18": {
+          "matched": 8,
+          "missing": 1,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 8,
+          "missing": 1,
+          "extra": 0
+        }
+      },
+      "hierarchy": {
+        "gt_ellipsoid": {
+          "matched": 8,
+          "missing": 1,
+          "extra": 1
+        },
+        "fixed18": {
+          "matched": 8,
+          "missing": 1,
+          "extra": 1
+        },
+        "neighbor": {
+          "matched": 8,
+          "missing": 1,
+          "extra": 1
+        }
+      },
+      "misses": [
+        {
+          "gt_id": "M008",
+          "gt_center_raw": [
+            294.608032,
+            208.549713,
+            15.418885
+          ],
+          "baseline_matching_row": 10,
+          "attribution": "ML rejected baseline match",
+          "rejected": [
+            {
+              "original_row": 10,
+              "candidate_id": 605,
+              "selection_logit": -1.5966616868972778,
+              "reason": "selection_nonpositive"
+            }
+          ],
+          "retained": []
+        }
+      ]
+    },
+    {
+      "frame": 5,
+      "ml_applied": true,
+      "ml_status": "completed",
+      "ml_reason": null,
+      "baseline_count": 11,
+      "final_count": 9,
+      "g2": {
+        "gt_ellipsoid": {
+          "matched": 9,
+          "missing": 0,
+          "extra": 0
+        },
+        "fixed18": {
+          "matched": 9,
+          "missing": 0,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 9,
+          "missing": 0,
+          "extra": 0
+        }
+      },
+      "hierarchy": {
+        "gt_ellipsoid": {
+          "matched": 8,
+          "missing": 1,
+          "extra": 0
+        },
+        "fixed18": {
+          "matched": 8,
+          "missing": 1,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 7,
+          "missing": 2,
+          "extra": 1
+        }
+      },
+      "misses": []
+    },
+    {
+      "frame": 6,
+      "ml_applied": true,
+      "ml_status": "completed",
+      "ml_reason": null,
+      "baseline_count": 11,
+      "final_count": 8,
+      "g2": {
+        "gt_ellipsoid": {
+          "matched": 8,
+          "missing": 2,
+          "extra": 0
+        },
+        "fixed18": {
+          "matched": 8,
+          "missing": 2,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 8,
+          "missing": 2,
+          "extra": 0
+        }
+      },
+      "hierarchy": {
+        "gt_ellipsoid": {
+          "matched": 7,
+          "missing": 3,
+          "extra": 1
+        },
+        "fixed18": {
+          "matched": 8,
+          "missing": 2,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 7,
+          "missing": 3,
+          "extra": 1
+        }
+      },
+      "misses": [
+        {
+          "gt_id": "M001",
+          "gt_center_raw": [
+            252.171371,
+            155.700455,
+            26.96335
+          ],
+          "baseline_matching_row": null,
+          "attribution": "Native baseline had no one-to-one match",
+          "rejected": [],
+          "retained": []
+        },
+        {
+          "gt_id": "M002",
+          "gt_center_raw": [
+            260.5383,
+            169.094803,
+            30.373621
+          ],
+          "baseline_matching_row": null,
+          "attribution": "Native baseline had no one-to-one match",
+          "rejected": [],
+          "retained": []
+        }
+      ]
+    },
+    {
+      "frame": 7,
+      "ml_applied": true,
+      "ml_status": "completed",
+      "ml_reason": null,
+      "baseline_count": 15,
+      "final_count": 11,
+      "g2": {
+        "gt_ellipsoid": {
+          "matched": 9,
+          "missing": 2,
+          "extra": 2
+        },
+        "fixed18": {
+          "matched": 10,
+          "missing": 1,
+          "extra": 1
+        },
+        "neighbor": {
+          "matched": 10,
+          "missing": 1,
+          "extra": 1
+        }
+      },
+      "hierarchy": {
+        "gt_ellipsoid": {
+          "matched": 9,
+          "missing": 2,
+          "extra": 0
+        },
+        "fixed18": {
+          "matched": 9,
+          "missing": 2,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 8,
+          "missing": 3,
+          "extra": 1
+        }
+      },
+      "misses": [
+        {
+          "gt_id": "M003",
+          "gt_center_raw": [
+            245.468689,
+            167.659073,
+            26.88172
+          ],
+          "baseline_matching_row": 10,
+          "attribution": "ML rejected baseline match",
+          "rejected": [
+            {
+              "original_row": 10,
+              "candidate_id": 524,
+              "selection_logit": -0.5877379179000854,
+              "reason": "selection_nonpositive"
+            }
+          ],
+          "retained": []
+        }
+      ]
+    },
+    {
+      "frame": 8,
+      "ml_applied": true,
+      "ml_status": "completed",
+      "ml_reason": null,
+      "baseline_count": 12,
+      "final_count": 11,
+      "g2": {
+        "gt_ellipsoid": {
+          "matched": 11,
+          "missing": 0,
+          "extra": 0
+        },
+        "fixed18": {
+          "matched": 11,
+          "missing": 0,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 11,
+          "missing": 0,
+          "extra": 0
+        }
+      },
+      "hierarchy": {
+        "gt_ellipsoid": {
+          "matched": 9,
+          "missing": 2,
+          "extra": 0
+        },
+        "fixed18": {
+          "matched": 9,
+          "missing": 2,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 8,
+          "missing": 3,
+          "extra": 1
+        }
+      },
+      "misses": []
+    },
+    {
+      "frame": 9,
+      "ml_applied": false,
+      "ml_status": "abstained",
+      "ml_reason": "outside_training_bounds",
+      "baseline_count": 15,
+      "final_count": 15,
+      "g2": {
+        "gt_ellipsoid": {
+          "matched": 9,
+          "missing": 2,
+          "extra": 6
+        },
+        "fixed18": {
+          "matched": 10,
+          "missing": 1,
+          "extra": 5
+        },
+        "neighbor": {
+          "matched": 10,
+          "missing": 1,
+          "extra": 5
+        }
+      },
+      "hierarchy": {
+        "gt_ellipsoid": {
+          "matched": 9,
+          "missing": 2,
+          "extra": 0
+        },
+        "fixed18": {
+          "matched": 9,
+          "missing": 2,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 9,
+          "missing": 2,
+          "extra": 0
+        }
+      },
+      "misses": [
+        {
+          "gt_id": "M001",
+          "gt_center_raw": [
+            262.940704,
+            169.367767,
+            29.358717
+          ],
+          "baseline_matching_row": null,
+          "attribution": "Native baseline had no one-to-one match",
+          "rejected": [],
+          "retained": []
+        }
+      ]
+    },
+    {
+      "frame": 10,
+      "ml_applied": true,
+      "ml_status": "completed",
+      "ml_reason": null,
+      "baseline_count": 13,
+      "final_count": 9,
+      "g2": {
+        "gt_ellipsoid": {
+          "matched": 7,
+          "missing": 4,
+          "extra": 2
+        },
+        "fixed18": {
+          "matched": 8,
+          "missing": 3,
+          "extra": 1
+        },
+        "neighbor": {
+          "matched": 8,
+          "missing": 3,
+          "extra": 1
+        }
+      },
+      "hierarchy": {
+        "gt_ellipsoid": {
+          "matched": 10,
+          "missing": 1,
+          "extra": 0
+        },
+        "fixed18": {
+          "matched": 10,
+          "missing": 1,
+          "extra": 0
+        },
+        "neighbor": {
+          "matched": 10,
+          "missing": 1,
+          "extra": 0
+        }
+      },
+      "misses": [
+        {
+          "gt_id": "M002",
+          "gt_center_raw": [
+            266.224701,
+            173.731735,
+            27.932079
+          ],
+          "baseline_matching_row": 9,
+          "attribution": "ML merged or moved baseline match",
+          "rejected": [],
+          "retained": [
+            {
+              "output_row": 6,
+              "kind": "selected_group",
+              "original_rows": [
+                7,
+                9
+              ],
+              "candidate_ids": [
+                607,
+                610
+              ],
+              "x": 265.3387755,
+              "y": 163.7404175,
+              "z": 28.0072775
+            }
+          ]
+        },
+        {
+          "gt_id": "M003",
+          "gt_center_raw": [
+            265.15509,
+            218.972198,
+            13.737487
+          ],
+          "baseline_matching_row": 11,
+          "attribution": "ML merged or moved baseline match",
+          "rejected": [],
+          "retained": [
+            {
+              "output_row": 7,
+              "kind": "selected_group",
+              "original_rows": [
+                11,
+                13
+              ],
+              "candidate_ids": [
+                619,
+                695
+              ],
+              "x": 285.63784799999996,
+              "y": 221.91140000000001,
+              "z": 13.26344395
+            }
+          ]
+        },
+        {
+          "gt_id": "selected_candidate_695",
+          "gt_center_raw": [
+            303.712433,
+            225.441772,
+            12.227699
+          ],
+          "baseline_matching_row": 13,
+          "attribution": "ML merged or moved baseline match",
+          "rejected": [],
+          "retained": [
+            {
+              "output_row": 7,
+              "kind": "selected_group",
+              "original_rows": [
+                11,
+                13
+              ],
+              "candidate_ids": [
+                619,
+                695
+              ],
+              "x": 285.63784799999996,
+              "y": 221.91140000000001,
+              "z": 13.26344395
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "bindings": {
+    "scope": "Posthoc evaluation only; no GT passed to inference. Pos4 absent from frozen G2 training frame keys. GT single frames do not establish lineage.",
+    "training_domain_sha256": "6a468855cc629b05efb709626d280fab7ad35948e8b6d9f6d942608aeb9e7cce",
+    "frames": [
+      {
+        "key": "pos4_f001",
+        "frame": 1,
+        "original_gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/1_9cells pos4 10122026.1846.csv",
+        "gt_snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/gt_snapshots/1_9cells pos4 10122026.1846.csv",
+        "gt_sha256": "918d44624bf87bc05940f52f53cf962e8a06b5cbe3236f52651b4f0e00c669c7",
+        "raw": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos4/SPIMA/SPIMA_t001.tif",
+        "raw_sha256": "ba56d2d87ff789b8113e512a13a1baa345725c23279f8eacc111ad5e362ba521",
+        "shape_zyx": [
+          50,
+          328,
+          1000
+        ],
+        "known": 9,
+        "unknown": 0,
+        "excluded_trash": [],
+        "training_frame_overlap": false
+      },
+      {
+        "key": "pos4_f002",
+        "frame": 2,
+        "original_gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/2_7cells pos4 10122026.1851.csv",
+        "gt_snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/gt_snapshots/2_7cells pos4 10122026.1851.csv",
+        "gt_sha256": "d766dcc9c894683d98d12fb99fc36b8929f47d8afff6f9e94d7935787e2ca9a7",
+        "raw": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos4/SPIMA/SPIMA_t002.tif",
+        "raw_sha256": "f48cc0aa2b59833c86e76a1f178081303326d3c1a741a6eb4c6cda77f308ed90",
+        "shape_zyx": [
+          50,
+          328,
+          1000
+        ],
+        "known": 7,
+        "unknown": 0,
+        "excluded_trash": [],
+        "training_frame_overlap": false
+      },
+      {
+        "key": "pos4_f003",
+        "frame": 3,
+        "original_gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/3_8cells pos4 10122026.1913.csv",
+        "gt_snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/gt_snapshots/3_8cells pos4 10122026.1913.csv",
+        "gt_sha256": "f37b8f81f675e5a322951bab6b10cb5451a488518517b66f5d3ab64695d6365c",
+        "raw": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos4/SPIMA/SPIMA_t003.tif",
+        "raw_sha256": "10eaa19a436e8f515b5f6ccd523588741d7f738ede794184675323f20228aeac",
+        "shape_zyx": [
+          50,
+          328,
+          1000
+        ],
+        "known": 8,
+        "unknown": 0,
+        "excluded_trash": [],
+        "training_frame_overlap": false
+      },
+      {
+        "key": "pos4_f004",
+        "frame": 4,
+        "original_gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/4_9cells pos4 10122026.1924.csv",
+        "gt_snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/gt_snapshots/4_9cells pos4 10122026.1924.csv",
+        "gt_sha256": "01a2c47745650f09ca5dcd39035f500348f2b2f24cb5d550829eef62e58f6075",
+        "raw": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos4/SPIMA/SPIMA_t004.tif",
+        "raw_sha256": "98c6e31d4ea38b193989cd67c0f4c9de5f70cb536b9138a29b206aed10f678c9",
+        "shape_zyx": [
+          50,
+          328,
+          1000
+        ],
+        "known": 9,
+        "unknown": 0,
+        "excluded_trash": [],
+        "training_frame_overlap": false
+      },
+      {
+        "key": "pos4_f005",
+        "frame": 5,
+        "original_gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/5_9cells🧬1 pos4 10122026.1932.csv",
+        "gt_snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/gt_snapshots/5_9cells🧬1 pos4 10122026.1932.csv",
+        "gt_sha256": "96db1420a9ef48c41265af1de9ab8c8ed7923d1a83ac67193ad4412fd6e8688f",
+        "raw": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos4/SPIMA/SPIMA_t005.tif",
+        "raw_sha256": "e6484b957cd9d28ae101946132c2f1db7183cba4b730d90c6477f42a7dd90ea0",
+        "shape_zyx": [
+          50,
+          328,
+          1000
+        ],
+        "known": 9,
+        "unknown": 0,
+        "excluded_trash": [],
+        "training_frame_overlap": false
+      },
+      {
+        "key": "pos4_f006",
+        "frame": 6,
+        "original_gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/6_10cells pos4 10122026.1937.csv",
+        "gt_snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/gt_snapshots/6_10cells pos4 10122026.1937.csv",
+        "gt_sha256": "6f90ef166a7ca114a0b48801027391dfba9e66a1af5f98db7b19e14c8d0ab71a",
+        "raw": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos4/SPIMA/SPIMA_t006.tif",
+        "raw_sha256": "4960b29a54fc02dd0b2d139f792a93df7a62f52dc3951a5fc60595908c470384",
+        "shape_zyx": [
+          50,
+          328,
+          1000
+        ],
+        "known": 10,
+        "unknown": 0,
+        "excluded_trash": [],
+        "training_frame_overlap": false
+      },
+      {
+        "key": "pos4_f007",
+        "frame": 7,
+        "original_gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/7_11cells pos4 10122026.1943.csv",
+        "gt_snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/gt_snapshots/7_11cells pos4 10122026.1943.csv",
+        "gt_sha256": "43bb1f1fa8df399056ad7673595fb6dea59541606d5358f23cdde139e21ca078",
+        "raw": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos4/SPIMA/SPIMA_t007.tif",
+        "raw_sha256": "9d346fc236648ced87739b3e68720cb7adcb547361072778d6c48c9343119aed",
+        "shape_zyx": [
+          50,
+          328,
+          1000
+        ],
+        "known": 11,
+        "unknown": 0,
+        "excluded_trash": [],
+        "training_frame_overlap": false
+      },
+      {
+        "key": "pos4_f008",
+        "frame": 8,
+        "original_gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/8_11cells pos4 10122026.1946.csv",
+        "gt_snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/gt_snapshots/8_11cells pos4 10122026.1946.csv",
+        "gt_sha256": "ecb6473dd09a2975f1d071d938ba51f9ab0be42e696bba3c76847daa0a08eecc",
+        "raw": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos4/SPIMA/SPIMA_t008.tif",
+        "raw_sha256": "ecce036f6cf58f4723c721686aca8d63af0ee8539f24fe4e43eee8fa2c2f411a",
+        "shape_zyx": [
+          50,
+          328,
+          1000
+        ],
+        "known": 11,
+        "unknown": 0,
+        "excluded_trash": [],
+        "training_frame_overlap": false
+      },
+      {
+        "key": "pos4_f009",
+        "frame": 9,
+        "original_gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/9_11cells pos4 10122026.2229.csv",
+        "gt_snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/gt_snapshots/9_11cells pos4 10122026.2229.csv",
+        "gt_sha256": "6f86a3181eb617d3039da1151da9f80e7f8343fca4dbdadee6b1a55f999289af",
+        "raw": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos4/SPIMA/SPIMA_t009.tif",
+        "raw_sha256": "f79b0b16f68429f5b3744f1bccc751c07d5b9cabc145b17fcc1bf1324b0973a7",
+        "shape_zyx": [
+          50,
+          328,
+          1000
+        ],
+        "known": 11,
+        "unknown": 0,
+        "excluded_trash": [],
+        "training_frame_overlap": false
+      },
+      {
+        "key": "pos4_f010",
+        "frame": 10,
+        "original_gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/10_11cells pos4 10122026.2246.csv",
+        "gt_snapshot": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/gt_snapshots/10_11cells pos4 10122026.2246.csv",
+        "gt_sha256": "61a2a14fb6150c673a8d610171895e16eef9efb389695a109532b0c9448947fc",
+        "raw": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos4/SPIMA/SPIMA_t010.tif",
+        "raw_sha256": "f117bd2cbd2a2f497294d9b65fcc6b63d051a8cf8c949548469821e51dc6cadd",
+        "shape_zyx": [
+          50,
+          328,
+          1000
+        ],
+        "known": 11,
+        "unknown": 0,
+        "excluded_trash": [],
+        "training_frame_overlap": false
+      }
+    ]
+  },
+  "resources": {
+    "runtime": {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_hierarchy_runtime.py",
+      "sha256": "32c656844259c9fd9f5cea0730230fa26fc095cb1cd7b23affee407035c63eae"
+    },
+    "binary": {
+      "path": "/Users/wangyiding/CellUniverse/C++/runtime/cell_lumen_g2_expanded108_s300r300/native/celluniverse",
+      "sha256": "82d8c28684b0331fdfc4e12bb092e4b92d957348b1093f3cc23341b7b27f241c"
+    },
+    "source_config": {
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Yaml_Cell_Illuminate/Cell_illuminate_G2GeometrySelectionRelation_20261004.1522.yaml",
+      "sha256": "7f99b2b9ed19bb5c9f013bfef84a8849e67af3d75fa5cf988183fea86be1e1e7"
+    },
+    "helper:__init__.py": {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/__init__.py",
+      "sha256": "54d9ff0b310890721f0548eee4bdb74851a348868f5df05066fa69ce552505d3"
+    },
+    "helper:regions.py": {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/regions.py",
+      "sha256": "27702000af3ac72c20005eb66ba89312ac82e27f63ecd31e7aa191812e1184e1"
+    },
+    "helper:proposals.py": {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/proposals.py",
+      "sha256": "1120b77971aa3f36f5454357d487debafbc0a1884fa3b60c4fc95d00b5592c50"
+    },
+    "helper:assignment.py": {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/assignment.py",
+      "sha256": "5c1c84ba852e94bf4dd16eafedd8ecf328280ad356c70f36aac2529d3c5b1aa5"
+    },
+    "helper:hierarchy.py": {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/hierarchy.py",
+      "sha256": "db9cea7afd0228cea34b309d803bb26427bcd996b34873a58a4b7d6ee06cb035"
+    }
+  },
+  "hierarchy_seal": {
+    "schema": "celluniverse_hayes_demo_v1",
+    "gt_reads": 0,
+    "manifest_sha256": "5fb8f55f46834899c4e454c371f7c5364e7c05fcfba1b13adfc3729b2a466721",
+    "events_sha256": "aac8ad61fb0cb27a44221f0eb370051e24bf54ba1ff30f6b9391a79f22d20d89",
+    "lineage_sha256": "819243e6d1f9c6e8d293a31c65b221d987af1eabbc0ef4c6f2d768f071afed66",
+    "created_unix": 1792897392.399977
+  },
+  "evidence": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/pos4_evaluation.json",
+      "sha256": "2916bdb826c67ac9ab41da1c0d530eaf08c8b7474edb4d789618c46dd872d507"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/pos4_hierarchy_evaluation.json",
+      "sha256": "353e78b0073b19816b750dfd48a43904fd25d23a6d7a82546ff5d844b4409a65"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/candidate_coverage.json",
+      "sha256": "5f5059e80ab38a2a4ae5e401f2c828ba36b8b0d9cd82c590706bcd65fccea4ef"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/gt_coverage.json",
+      "sha256": "88f8aee8aad2c4e15dc04a7ca04c4a9025e44249e5b3d34fb2c64e967cda34d3"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/pos4_gt_bindings.json",
+      "sha256": "5eb73be0878b81223820d8e564837f5de8ebaabdcfe7f7ee34d8c21f60c684a2"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/pos4_raw_only.json",
+      "sha256": "f4c175e1ef90d2e44de1df7a19988c22600cb50a4002aa888ab8eefb968f4c4d"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/evaluate_pos4.py",
+      "sha256": "48c6f3a313a8ef5e0c80f74e35e006bdef728efecad21f7deb6bca08689625bb"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/evaluate_pos4_hierarchy.py",
+      "sha256": "95d3d35855d67af1585a477066ec08311d7d47ade590d8b82b386609f4d58cc7"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/candidate_coverage.py",
+      "sha256": "349f61a8a6d78cc5f4bacd33e9e9bb1499c5fbea7e778283f8b32823ebb038ca"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos0_8_baseline_20261024/audit_gt_coverage.py",
+      "sha256": "ba559575d1028891ae3ebd121ead4c1daade811e8a60f8dab842c44f4126ff88"
+    }
+  ],
+  "coverage": {
+    "current_frames": 140,
+    "by_position": {
+      "0": 15,
+      "1": 38,
+      "2": 23,
+      "3": 6,
+      "4": 10,
+      "5": 5,
+      "6": 9,
+      "7": 6,
+      "8": 28
+    },
+    "new_frame_keys": [
+      "pos1_f029",
+      "pos1_f031",
+      "pos1_f032",
+      "pos4_f001",
+      "pos4_f002",
+      "pos4_f003",
+      "pos4_f004",
+      "pos4_f005",
+      "pos4_f006",
+      "pos4_f007",
+      "pos4_f008",
+      "pos4_f009",
+      "pos4_f010",
+      "pos6_f019"
+    ],
+    "changed_or_alternative_count": 27,
+    "multiple_version_count": 28,
+    "excluded_previous_keys": [
+      "pos8_f003"
+    ]
+  },
+  "production_changed": false,
+  "neural_training_started": false,
+  "full_goal_achieved": false
+}

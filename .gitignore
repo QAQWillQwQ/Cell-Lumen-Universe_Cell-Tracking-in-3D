@@ -416,6 +416,8 @@ C++/ChangeLog/
 # Local scratch experiments. Promote accepted YAML/CSV files into C++/config
 # before committing them.
 /C++/tmp/
+/C++/tmp
+/C++/output
 
 # Documentation and conversation/experience notes remain local for now.
 # Existing historical files already tracked by Git are not removed by this rule.
