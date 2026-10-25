@@ -1,0 +1,89 @@
+{
+  "scope": "Posthoc audit using latest GT 0115 and unchanged sealed G2 outputs. Evaluation gate is diagnostic, never an inference rule. Candidate proximity alone does not establish its identity. Positive candidates can merge with neighbors or move through group averaging. Raw logits are not calibrated probabilities.",
+  "totals": {
+    "matched": 354,
+    "missing": 7,
+    "extra": 0
+  },
+  "missing": [
+    {
+      "frame": 4,
+      "gt": "SPIMA_t001_cell_002_11",
+      "neighbor_gate": 7.32630501567369,
+      "classification": "all_local_candidates_rejected",
+      "candidates_within_gate": 2,
+      "positive_within_gate": 0,
+      "nearest_candidate_distance": 4.854251349371394,
+      "nearest_candidate_id": 693
+    },
+    {
+      "frame": 5,
+      "gt": "SPIMA_t001_cell_001_10",
+      "neighbor_gate": 18.0,
+      "classification": "all_local_candidates_rejected",
+      "candidates_within_gate": 4,
+      "positive_within_gate": 0,
+      "nearest_candidate_distance": 5.713768966301847,
+      "nearest_candidate_id": 363
+    },
+    {
+      "frame": 8,
+      "gt": "SPIMA_t001_cell_005_1",
+      "neighbor_gate": 18.0,
+      "classification": "all_local_candidates_rejected",
+      "candidates_within_gate": 15,
+      "positive_within_gate": 0,
+      "nearest_candidate_distance": 2.8422724378569137,
+      "nearest_candidate_id": 218
+    },
+    {
+      "frame": 10,
+      "gt": "SPIMA_t001_cell_007_1",
+      "neighbor_gate": 18.0,
+      "classification": "all_local_candidates_rejected",
+      "candidates_within_gate": 12,
+      "positive_within_gate": 0,
+      "nearest_candidate_distance": 4.465728555991384,
+      "nearest_candidate_id": 499
+    },
+    {
+      "frame": 13,
+      "gt": "SPIMA_t001_cell_003_1",
+      "neighbor_gate": 14.760115763398153,
+      "classification": "all_local_candidates_rejected",
+      "candidates_within_gate": 2,
+      "positive_within_gate": 0,
+      "nearest_candidate_distance": 1.6330110203731012,
+      "nearest_candidate_id": 589
+    },
+    {
+      "frame": 15,
+      "gt": "SPIMA_t001_cell_004_10",
+      "neighbor_gate": 12.014626021772182,
+      "classification": "all_local_candidates_rejected",
+      "candidates_within_gate": 3,
+      "positive_within_gate": 0,
+      "nearest_candidate_distance": 3.5166483380710685,
+      "nearest_candidate_id": 561
+    },
+    {
+      "frame": 19,
+      "gt": "SPIMA_t015_cell_004_1",
+      "neighbor_gate": 13.517928088501064,
+      "classification": "all_local_candidates_rejected",
+      "candidates_within_gate": 2,
+      "positive_within_gate": 0,
+      "nearest_candidate_distance": 0.6764954055786275,
+      "nearest_candidate_id": 564
+    }
+  ],
+  "artifact": {
+    "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/ml_score_audit_20261025/missing_audit.json",
+    "sha256": "759de4cb73637a241b7980beb03f24e4cd68ce824086dbf6cc13831a3e6e98fc"
+  },
+  "script": {
+    "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/ml_score_audit_20261025/audit_missing.py",
+    "sha256": "882a2c6e068a05e29fc7864c162e7196bfc39884717c940be8f38cc2cfda6287"
+  },
+  "interpretation": "All seven missed GT neighborhoods contain sampled candidates, but all local selection logits are nonpositive. This locates rejection before grouping; proximity alone does not prove every candidate is a valid nucleus. No threshold change or retraining performed."
+}

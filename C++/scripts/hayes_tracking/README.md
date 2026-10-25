@@ -200,3 +200,73 @@ shared candidate ownership and inaccurate fitted ellipsoids, not just ML
 rejection. Pos4 already informed this method design; it is not a blind test.
 See `../validation/pavac_pos4_20261024/optional_ml_receipt.json` for sealed
 outputs, all three metric definitions, code hashes and remaining limitations.
+
+### Completed Pos1 regression and updated annotations, 2026-10-25
+
+The optional ML experiment completed f1-26. Against the frozen 10242026.1821
+GT, it matched 361 known observations with zero misses and three extras under
+fixed and neighbor distance matching; GT ellipsoid matching gave 360 matches,
+one miss and four extras. Extras occur at f2, f15 and f16; the stricter center
+criterion also flags f22. This experiment is not promoted to a stable preset.
+G2 training includes f1-15, f25 and f26, so this is not independent validation.
+
+All 25 frozen transition assignments were reconstructed exactly. Removing only
+ML proposal options, with history and evaluated geometries unchanged, removed
+the f2 extra under neighbor matching; f15 and f16 remained. The extra bodies
+were selected native hypotheses, so direct ML geometry is not their sole cause.
+A joint f2 image comparison on the same 25,333 voxels still favored the wrong
+three-body scene over the two-body scene, even with separate fitted foreground
+brightnesses. This diagnostic changes no predictions and establishes no new
+general solution.
+
+The newer 10252026.0115 CSV was also scored against both unchanged sealed runs
+over f1-26. Center totals stayed unchanged. The brightness run now has 339
+matching edges and nine unscorable edges. Its two extra division edges and one
+missing continuation still concern the reported f16-to-f17 annotation conflict.
+Neither full lineage correctness nor exact shape accuracy is established.
+The user's newly authorized f1-32 scope is a separate evaluation, not covered
+by these 26-frame results. Compact provenance and metrics are in
+`../validation/optional_ml_pos1_20261025/receipt.json`.
+
+
+## Pos1 extension through frame 32, 2026-10-25
+
+The unchanged brightness hierarchy completed f1-32 against GT
+`pos1_Lineage_10252026.0115.csv`. The first 26 frames exactly reproduce the
+previous sealed cells, full tensors, identities and lineage. Across 515 known
+observations, GT ellipsoid and fixed-distance matching give 514 matched, 1
+missing and 0 extra. Neighbor-distance matching gives 513 matched, 2 missing
+and 1 extra. All center errors occur at f27. Five Unknown observations are
+excluded. Literal CSV division scoring is 15 TP, 3 FP and 2 FN; one FP is the
+previously reported omitted f17 annotation. Ten graph edges are unscorable.
+This is not a successful full 32-frame result or a generalization claim.
+
+At f27, parent 00019 has a lower pixel residual for a two-body alternative
+(0.502457 versus 0.504987), but the fixed 0.03 extra-body penalty reverses the
+final score. Neither proposed fitted pair matches both daughter centers under
+the neighbor criterion. Parent 00014 has two locally correct pairs, but loses
+candidate ownership to a neighboring parent's division. Neither failure has
+been fixed by this audit. No parameter was changed to fit these cases.
+
+Using the latest GT, the f25 cell 00008 has 0.249 times GT volume yet residual
+0.320631 versus 0.588269 for GT shape at the same predicted center. The earlier
+0.179 volume ratio and 0.665579 counterfactual residual used the older GT.
+At f16 and f23, the same image model favors oversized shapes. Reconstructed
+counterfactual scores are diagnostic, not inference outputs.
+
+Observed tracking time on this Mac for f26-32 was 44.7-76.4 seconds per frame,
+with median 62.5 seconds and 2.54 seconds per previous parent on average. These
+intervals include image loading, all candidate pulling and joint assignment,
+but exclude native detection. A separate identical native f27 rerun took 9.74
+seconds. This is a measurement with concurrent diagnostics, not an optimized
+benchmark or a speed guarantee. Receipts and exact experiment paths are in
+`../validation/pos1_f1_32_20261025/receipt.json`.
+
+The frozen G2 missing-cell audit against the latest GT found seven missing
+observations (f4, f5, f8, f10, f13, f15, f19) under neighbor-distance matching.
+Each neighborhood contained candidates, but all their selection logits were
+nonpositive and therefore rejected before grouping. This identifies the loss
+stage; it does not establish that every nearby candidate is a valid cell or
+that making all logits positive would improve detection. No retraining or
+threshold adjustment was performed. See
+`../validation/optional_ml_pos1_20261025/missing_audit_receipt.json`.

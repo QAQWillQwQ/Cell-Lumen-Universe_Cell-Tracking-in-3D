@@ -1,0 +1,81 @@
+{
+  "scope": "Diagnostic forward replay on cached image features, not training, not a new segmentation result.",
+  "frames": 36,
+  "reproduced_group_decodings": 35,
+  "abstained": [
+    {
+      "pos": 4,
+      "frame": 9
+    }
+  ],
+  "checkpoint_sha256": "3258c35b6b89acd3447f65e3817d512bf06e491857dc4fbbb317f5a49b6aacd0",
+  "evidence": {
+    "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/ml_score_audit_20261025/index.json",
+    "sha256": "64f724f9eb88b9d30d11853c6f0694f4b5d3320fcea79a8806ed6e8d5c579b39"
+  },
+  "script": {
+    "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/ml_score_audit_20261025/replay_scores.py",
+    "sha256": "f35538f5f27bfabf429190851089e6bdab66a507e249663c8b840dd91c37c998"
+  },
+  "f2_example": {
+    "original_rows": [
+      5,
+      6,
+      7
+    ],
+    "nodes": [
+      {
+        "index": 504,
+        "candidate_id": 504,
+        "original_row": 5,
+        "selection": 3.929661989212036
+      },
+      {
+        "index": 525,
+        "candidate_id": 525,
+        "original_row": 6,
+        "selection": -8.732492446899414
+      },
+      {
+        "index": 558,
+        "candidate_id": 558,
+        "original_row": 7,
+        "selection": 13.402256965637207
+      }
+    ],
+    "edges": [
+      {
+        "rows": [
+          5,
+          6
+        ],
+        "affinity": 36.16716384887695,
+        "ownership": 23.334484100341797
+      },
+      {
+        "rows": [
+          5,
+          7
+        ],
+        "affinity": -14.418206214904785,
+        "ownership": -20.493593215942383
+      },
+      {
+        "rows": [
+          6,
+          7
+        ],
+        "affinity": 18.866823196411133,
+        "ownership": -0.3930138349533081
+      }
+    ],
+    "interpretation": "The native candidate at original row 6 has selection logit -8.73249, so the G2 decoder rejects it. Optional geometry fusion nevertheless requires all native candidates to be assigned, and chooses a native division using this source. This demonstrates lost model information in this case, not proof that all model rejections are safe."
+  },
+  "limitations": [
+    "Logits are not calibrated probabilities.",
+    "Pos1 development frames overlap G2 training.",
+    "Native source binding is retained from the prior verified input mapping.",
+    "Do not impose ML rejection as a hard gate; Pos4 already contains ML rejections of real cells.",
+    "No new G2 development run planned while Pos1 f1-32 brightness tracking is priority."
+  ]
+}

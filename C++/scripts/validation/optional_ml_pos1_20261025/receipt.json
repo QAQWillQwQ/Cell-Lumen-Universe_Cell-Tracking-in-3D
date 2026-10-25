@@ -1,0 +1,523 @@
+{
+  "schema": "optional_ml_pos1_regression_v1",
+  "status": "complete_not_promoted",
+  "method": "Frozen G2 geometries are optional seeds. Native and hierarchy seeds retained; image objective unchanged. No neural training. This is a separate experimental runtime, not the released brightness preset.",
+  "previous_gt": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_updated_gt_20261024/references/pos1_lineage_10242026.1821_original.csv",
+    "sha256": "cb53fd3d126af9e3ccfdc2f3872a9f424c34505d06d8a97a32c59bfee19582fc"
+  },
+  "original_metrics": {
+    "gt_ellipsoid": {
+      "centers": {
+        "known_gt": 361,
+        "unknown_gt_excluded": 5,
+        "predictions": 369,
+        "matched": 360,
+        "missing": 1,
+        "extra": 4,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 0.9929950501198727
+      },
+      "edges": {
+        "tp": 330,
+        "fp": 10,
+        "fn": 6,
+        "precision": 0.9705882352941176,
+        "recall": 0.9821428571428571,
+        "f1": 0.9763313609467456
+      },
+      "divisions": {
+        "tp": 8,
+        "fp": 3,
+        "fn": 0
+      },
+      "unscorable_edges": 13,
+      "error_frames": [
+        {
+          "frame": 2,
+          "missing": 0,
+          "extra": 1
+        },
+        {
+          "frame": 15,
+          "missing": 0,
+          "extra": 1
+        },
+        {
+          "frame": 16,
+          "missing": 0,
+          "extra": 1
+        },
+        {
+          "frame": 22,
+          "missing": 1,
+          "extra": 1
+        }
+      ]
+    },
+    "fixed18": {
+      "centers": {
+        "known_gt": 361,
+        "unknown_gt_excluded": 5,
+        "predictions": 369,
+        "matched": 361,
+        "missing": 0,
+        "extra": 3,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 0.993975781527658
+      },
+      "edges": {
+        "tp": 332,
+        "fp": 8,
+        "fn": 4,
+        "precision": 0.9764705882352941,
+        "recall": 0.9880952380952381,
+        "f1": 0.9822485207100592
+      },
+      "divisions": {
+        "tp": 8,
+        "fp": 3,
+        "fn": 0
+      },
+      "unscorable_edges": 13,
+      "error_frames": [
+        {
+          "frame": 2,
+          "missing": 0,
+          "extra": 1
+        },
+        {
+          "frame": 15,
+          "missing": 0,
+          "extra": 1
+        },
+        {
+          "frame": 16,
+          "missing": 0,
+          "extra": 1
+        }
+      ]
+    },
+    "neighbor": {
+      "centers": {
+        "known_gt": 361,
+        "unknown_gt_excluded": 5,
+        "predictions": 369,
+        "matched": 361,
+        "missing": 0,
+        "extra": 3,
+        "ignored_prediction_count": 5,
+        "median_matched_ellipsoid_volume_ratio": 0.993975781527658
+      },
+      "edges": {
+        "tp": 332,
+        "fp": 8,
+        "fn": 4,
+        "precision": 0.9764705882352941,
+        "recall": 0.9880952380952381,
+        "f1": 0.9822485207100592
+      },
+      "divisions": {
+        "tp": 8,
+        "fp": 3,
+        "fn": 0
+      },
+      "unscorable_edges": 13,
+      "error_frames": [
+        {
+          "frame": 2,
+          "missing": 0,
+          "extra": 1
+        },
+        {
+          "frame": 15,
+          "missing": 0,
+          "extra": 1
+        },
+        {
+          "frame": 16,
+          "missing": 0,
+          "extra": 1
+        }
+      ]
+    }
+  },
+  "training_overlap_frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    25,
+    26
+  ],
+  "prediction_seal": {
+    "schema": "celluniverse_hayes_demo_v1",
+    "gt_reads": 0,
+    "manifest_sha256": "7ff7b5792127ff6dca7e9027fcd90c4a91950f77054a745b9a58401a58f974af",
+    "events_sha256": "a406d035a288246f8a911cfdfa836816bb5a2718a7908a831f819e87101f5f1b",
+    "lineage_sha256": "ce40d4e6bdc4f0e2564793bc698850db5c5ec28a42bb1a5047461166eeeca25c"
+  },
+  "new_gt": {
+    "original_path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/🎞️f1~32✅pos1_Lineage_10252026.0115.csv",
+    "snapshot_path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_gt_update_20261025/pos1_lineage_10252026.0115_snapshot.csv",
+    "sha256": "8702a935314807f35ca3279fe646ce084a0e367f91625c8696801765a0b56aee"
+  },
+  "new_gt_metrics": {
+    "brightness": {
+      "gt_ellipsoid": {
+        "centers": {
+          "known_gt": 361,
+          "unknown_gt_excluded": 5,
+          "predictions": 366,
+          "matched": 361,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 5,
+          "median_matched_ellipsoid_volume_ratio": 0.9961639783607701
+        },
+        "edges": {
+          "tp": 339,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9941348973607038,
+          "recall": 0.9970588235294118,
+          "f1": 0.9955947136563876
+        },
+        "divisions": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 9,
+        "error_frames": []
+      },
+      "fixed18": {
+        "centers": {
+          "known_gt": 361,
+          "unknown_gt_excluded": 5,
+          "predictions": 366,
+          "matched": 361,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 5,
+          "median_matched_ellipsoid_volume_ratio": 0.9961639783607701
+        },
+        "edges": {
+          "tp": 339,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9941348973607038,
+          "recall": 0.9970588235294118,
+          "f1": 0.9955947136563876
+        },
+        "divisions": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 9,
+        "error_frames": []
+      },
+      "neighbor": {
+        "centers": {
+          "known_gt": 361,
+          "unknown_gt_excluded": 5,
+          "predictions": 366,
+          "matched": 361,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 5,
+          "median_matched_ellipsoid_volume_ratio": 0.9961639783607701
+        },
+        "edges": {
+          "tp": 339,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9941348973607038,
+          "recall": 0.9970588235294118,
+          "f1": 0.9955947136563876
+        },
+        "divisions": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 9,
+        "error_frames": []
+      }
+    },
+    "optional_ml": {
+      "gt_ellipsoid": {
+        "centers": {
+          "known_gt": 361,
+          "unknown_gt_excluded": 5,
+          "predictions": 369,
+          "matched": 360,
+          "missing": 1,
+          "extra": 4,
+          "ignored_prediction_count": 5,
+          "median_matched_ellipsoid_volume_ratio": 1.0021435624251822
+        },
+        "edges": {
+          "tp": 334,
+          "fp": 10,
+          "fn": 6,
+          "precision": 0.9709302325581395,
+          "recall": 0.9823529411764705,
+          "f1": 0.9766081871345029
+        },
+        "divisions": {
+          "tp": 8,
+          "fp": 3,
+          "fn": 0
+        },
+        "unscorable_edges": 9,
+        "error_frames": [
+          {
+            "frame": 2,
+            "missing": 0,
+            "extra": 1
+          },
+          {
+            "frame": 15,
+            "missing": 0,
+            "extra": 1
+          },
+          {
+            "frame": 16,
+            "missing": 0,
+            "extra": 1
+          },
+          {
+            "frame": 22,
+            "missing": 1,
+            "extra": 1
+          }
+        ]
+      },
+      "fixed18": {
+        "centers": {
+          "known_gt": 361,
+          "unknown_gt_excluded": 5,
+          "predictions": 369,
+          "matched": 361,
+          "missing": 0,
+          "extra": 3,
+          "ignored_prediction_count": 5,
+          "median_matched_ellipsoid_volume_ratio": 1.0044353708601754
+        },
+        "edges": {
+          "tp": 336,
+          "fp": 8,
+          "fn": 4,
+          "precision": 0.9767441860465116,
+          "recall": 0.9882352941176471,
+          "f1": 0.9824561403508771
+        },
+        "divisions": {
+          "tp": 8,
+          "fp": 3,
+          "fn": 0
+        },
+        "unscorable_edges": 9,
+        "error_frames": [
+          {
+            "frame": 2,
+            "missing": 0,
+            "extra": 1
+          },
+          {
+            "frame": 15,
+            "missing": 0,
+            "extra": 1
+          },
+          {
+            "frame": 16,
+            "missing": 0,
+            "extra": 1
+          }
+        ]
+      },
+      "neighbor": {
+        "centers": {
+          "known_gt": 361,
+          "unknown_gt_excluded": 5,
+          "predictions": 369,
+          "matched": 361,
+          "missing": 0,
+          "extra": 3,
+          "ignored_prediction_count": 5,
+          "median_matched_ellipsoid_volume_ratio": 1.0044353708601754
+        },
+        "edges": {
+          "tp": 336,
+          "fp": 8,
+          "fn": 4,
+          "precision": 0.9767441860465116,
+          "recall": 0.9882352941176471,
+          "f1": 0.9824561403508771
+        },
+        "divisions": {
+          "tp": 8,
+          "fp": 3,
+          "fn": 0
+        },
+        "unscorable_edges": 9,
+        "error_frames": [
+          {
+            "frame": 2,
+            "missing": 0,
+            "extra": 1
+          },
+          {
+            "frame": 15,
+            "missing": 0,
+            "extra": 1
+          },
+          {
+            "frame": 16,
+            "missing": 0,
+            "extra": 1
+          }
+        ]
+      }
+    }
+  },
+  "frozen_assignment": {
+    "transitions_reproduced": 25,
+    "all_three_center_evaluations_reproduced": true,
+    "scope": "Same history and finalists; removal of ML evidence options only, not a sequential rerun.",
+    "neighbor_differences": [
+      {
+        "frame": 2,
+        "actual": {
+          "matched": 10,
+          "missing": 0,
+          "extra": 1
+        },
+        "without_ml": {
+          "matched": 10,
+          "missing": 0,
+          "extra": 0
+        }
+      }
+    ]
+  },
+  "joint_scene_probe": {
+    "scope": "Fixed f2 alternatives, common full 3D ROI, all remaining cells held fixed. Free shared background and nonnegative foreground contrast. Diagnostic only: no GT reads, no acceptance threshold, no changed predictions. Selected parent indices refer to this recorded case, not an inference rule.",
+    "roi_low_xyz": [
+      233,
+      161,
+      19
+    ],
+    "roi_high_xyz": [
+      282,
+      208,
+      30
+    ],
+    "raw_sha256": "6fd2b3d7c2b06902ea6144ab5c551140f335d3f66d12a94dc4589f8619b8cff9",
+    "scores": [
+      {
+        "scene": "actual",
+        "model": "single_foreground",
+        "local_body_count": 3,
+        "normalized_residual": 0.6841740134683514,
+        "mse": 1907.1413909823684,
+        "contrasts": [
+          78.3699865266928
+        ],
+        "voxel_count": 25333
+      },
+      {
+        "scene": "actual",
+        "model": "individual_foregrounds",
+        "local_body_count": 3,
+        "normalized_residual": 0.34928828209671536,
+        "mse": 973.6443171742711,
+        "contrasts": [
+          203.11387499340748,
+          36.88969195038096,
+          40.56418701390521
+        ],
+        "voxel_count": 25333
+      },
+      {
+        "scene": "native_only",
+        "model": "single_foreground",
+        "local_body_count": 2,
+        "normalized_residual": 0.7831172232060297,
+        "mse": 2182.946503326203,
+        "contrasts": [
+          69.2671440942116
+        ],
+        "voxel_count": 25333
+      },
+      {
+        "scene": "native_only",
+        "model": "individual_foregrounds",
+        "local_body_count": 2,
+        "normalized_residual": 0.47573478805469765,
+        "mse": 1326.1151221308617,
+        "contrasts": [
+          243.39978874325908,
+          35.990921698665
+        ],
+        "voxel_count": 25333
+      }
+    ]
+  },
+  "evidence": {
+    "evaluation.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/ml_proposal_fusion_20261024/pos1_regression/evaluation.json",
+      "sha256": "d440fc16ed1f754c6589f0642e53a61558e92d6cce5a24a4b1165d9728535955"
+    },
+    "evaluate_pos1.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/ml_proposal_fusion_20261024/pos1_regression/evaluate_pos1.py",
+      "sha256": "418739d594a4d3f1b2ef734b9cbec2a75adbd46afb42e0b3a460a11e541e7ce1"
+    },
+    "frozen_optional_choices_without_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/ml_proposal_fusion_20261024/pos1_regression/frozen_optional_choices_without_gt.json",
+      "sha256": "4178095db18812b795393b4d6c7c4127967e07641c9767b7c0843ccd207e6415"
+    },
+    "frozen_optional_choices_posthoc_gt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/ml_proposal_fusion_20261024/pos1_regression/frozen_optional_choices_posthoc_gt.json",
+      "sha256": "1b7eb648ff7ad5deb16791964fbd153afcaa0facb9502054cb18c9f0b7a2586c"
+    },
+    "audit_optional_choices.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/ml_proposal_fusion_20261024/pos1_regression/audit_optional_choices.py",
+      "sha256": "45b47a53be32d01192d7a18eca4a240ba32fe4b136fdb7897f05093414eb7ee3"
+    },
+    "joint_scene_probe.py": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/ml_proposal_fusion_20261024/pos1_regression/joint_scene_probe.py",
+      "sha256": "3b0e6eb5247c0373129e398d337c062c82b6e8193da1ccd6890f9750c1fe025b"
+    },
+    "input_validation.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/ml_proposal_fusion_20261024/pos1_regression/input_validation.json",
+      "sha256": "05ae1f0ed9bbaa6ea2cbac8f5ff46ca2c405872445bccd9c56aac39fdbcb8c83"
+    }
+  },
+  "latest_gt_evidence": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_gt_update_20261025/evaluation.json",
+    "sha256": "5d6d0c35326e0034e6408b8d6d398f9f0f2ab7360b158a26d429ba3dc780f0c1"
+  },
+  "limitations": [
+    "Pos1 is method development, not independent validation.",
+    "5 Unknown observations excluded; center success does not establish geometry accuracy.",
+    "f16 to f17 GT discrepancy persists in both CSV versions. Latest GT has 9 unscorable predicted edges.",
+    "Three optional ML extras are selected native hypotheses; do not attribute them to direct ML output alone.",
+    "Joint scene probe uses one observed f2 failure, no new inference rule or broad accuracy claim.",
+    "Full Pos0-8 zero missing goal remains unachieved."
+  ],
+  "full_goal_achieved": false
+}
