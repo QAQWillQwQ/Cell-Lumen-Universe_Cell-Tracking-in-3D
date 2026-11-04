@@ -1,0 +1,19 @@
+{
+  "schema": "decision_replay_export_validation_v1",
+  "date": "2026-11-03",
+  "unit_tests_passed": 5,
+  "real_Studio_TraceIndex_load_passed": true,
+  "frames": 40,
+  "retained_observations": 746,
+  "events": 725,
+  "event_kinds": [
+    "initialization",
+    "decision"
+  ],
+  "perturbations_reconstructed": false,
+  "replay_scope": "recorded_final_decisions_only",
+  "manifest_path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/diagnostic_replays_20261103/Pos1_f1_40_final_decisions/manifest.json",
+  "manifest_sha256": "68087b503eb9b87a998a74f6f4f9892a8a9e80872c2f6b57f89454f174fa1f8d",
+  "audit_receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/diagnostic_replays_20261103/audit_receipt.json",
+  "algorithm_accuracy_claim": "None. Historical contact regression still requires review. No raw-image full-pipeline f1-41 all-correct trace found."
+}

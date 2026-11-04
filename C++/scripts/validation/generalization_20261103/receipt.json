@@ -1,0 +1,288 @@
+{
+  "schema": "pavac_position_transfer_validation_v1",
+  "updated_unix": 1793743650.971807,
+  "scope": "Transfer promoted Pos1 settings to Pos0 and Pos2 without position-specific tuning. No claim of tracking or segmentation accuracy without manual review.",
+  "inference_pipeline": [
+    "native Cell Lumen brightness segmentation (neural controller disabled)",
+    "3D basin hierarchy proposals, perturbation pixel costs, frame assignment",
+    "temporal registration and joint lineage assignment (completion reported separately)"
+  ],
+  "ground_truth_used_in_inference": false,
+  "neural_training_started": false,
+  "neural_inference_enabled": false,
+  "training_overlap": "No neural model in this run; algorithm settings were developed using Pos1. Pos0/Pos2 continuous lineage correctness has not been assessed.",
+  "unknown_objects": "No GT-based exclusion or correction in inference or exported predictions",
+  "csv_template_usage": "Header and voxel calibration only, no annotated centers, shapes, identities, counts or links copied",
+  "scientific_settings_unchanged": true,
+  "exporter_tests_passed": 5,
+  "partial_cache_guard_tests_passed": 5,
+  "runs": {
+    "Pos0": {
+      "baseline_directory": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_pos0_pos2_20261103/Pos0_baseline",
+      "baseline_status": "complete",
+      "frames": [
+        1,
+        30
+      ],
+      "code_sha256": "32c656844259c9fd9f5cea0730230fa26fc095cb1cd7b23affee407035c63eae",
+      "config_sha256": "fce02a8f677f96f121f2448ee4ffa8bbe76014575ad24bbc1a8d46e4cfbf843a",
+      "native_binary_sha256": "82d8c28684b0331fdfc4e12bb092e4b92d957348b1093f3cc23341b7b27f241c",
+      "native_source_config_sha256": "7f99b2b9ed19bb5c9f013bfef84a8849e67af3d75fa5cf988183fea86be1e1e7",
+      "settings": {
+        "roi_extent_multiplier": 1.5,
+        "screen_voxels": 4096,
+        "step_fractions": [
+          0.2,
+          0.08
+        ],
+        "minimum_axis": 0.5,
+        "search_radius_multiplier": 2.5,
+        "extra_body_penalty": 0.03,
+        "motion_weight": 0.01,
+        "volume_weight": 0.01,
+        "birth_cost": 0.6,
+        "disappearance_cost": 1.05,
+        "unobserved_penalty": 0.15
+      },
+      "full_actual_trial_replay": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_pos0_pos2_20261103/Pos0_baseline/manifest.json",
+      "baseline_elapsed_seconds": 3008.1773681640625,
+      "manifest_sha256": "b221bf0a4803154e7b6d9c589cf4821bd2795ea1884021c7f149e81ffc2e2895",
+      "lineage_sha256": "de82b755cb5c0f34af721028e92c3b69c47c165d1c3c6f3a6cb0c0a2d83e1298",
+      "actual_recorded_events": 1515222,
+      "trace_bytes": 3048302646,
+      "hierarchy_csv": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_review_20261103/Pos0_f1_30_HierarchyOnly_NeedsReview_20261103.csv",
+        "sha256": "425c8b2ee20d317b3a6eaae0777127dac99d3e44ca06f82513fb844f230b1158",
+        "rows": 358,
+        "predicted_edges": 351,
+        "predicted_divisions": 15,
+        "families": 7,
+        "review_status": "All observations remain not_reviewed; family colors do not imply correctness",
+        "import_validation": [
+          {
+            "display_z_scale": 3.9877300613496933,
+            "rows": 358,
+            "edges": 351,
+            "maximum_center_error": 0.0,
+            "maximum_relative_tensor_error": 1.9896710452237388e-15,
+            "families": 7,
+            "distinct_colors": 7,
+            "center_shell_and_synced_colors_verified": true,
+            "unreviewed": 358,
+            "manual_linked": 0
+          },
+          {
+            "display_z_scale": 4.0,
+            "rows": 358,
+            "edges": 351,
+            "maximum_center_error": 0.0,
+            "maximum_relative_tensor_error": 3.1127321810613883e-15,
+            "families": 7,
+            "distinct_colors": 7,
+            "center_shell_and_synced_colors_verified": true,
+            "unreviewed": 358,
+            "manual_linked": 0
+          }
+        ],
+        "receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_review_20261103/Pos0_f1_30_HierarchyOnly_NeedsReview_20261103.review.json"
+      },
+      "temporal_csv": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_review_20261103/Pos0_f1_30_PredictedLineage_NeedsReview_20261103.csv",
+        "sha256": "550d4a477191e275061f6f82be7b0fa4727561791715a549d0b849c0f0aef113",
+        "rows": 363,
+        "predicted_edges": 350,
+        "predicted_divisions": 10,
+        "families": 13,
+        "review_status": "All observations remain not_reviewed; family colors do not imply correctness",
+        "import_validation": [
+          {
+            "display_z_scale": 3.9877300613496933,
+            "rows": 363,
+            "edges": 350,
+            "maximum_center_error": 0.0,
+            "maximum_relative_tensor_error": 1.2582332168873213e-15,
+            "families": 13,
+            "distinct_colors": 13,
+            "center_shell_and_synced_colors_verified": true,
+            "unreviewed": 363,
+            "manual_linked": 0
+          },
+          {
+            "display_z_scale": 4.0,
+            "rows": 363,
+            "edges": 350,
+            "maximum_center_error": 0.0,
+            "maximum_relative_tensor_error": 1.5158535654366157e-15,
+            "families": 13,
+            "distinct_colors": 13,
+            "center_shell_and_synced_colors_verified": true,
+            "unreviewed": 363,
+            "manual_linked": 0
+          }
+        ],
+        "receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_review_20261103/Pos0_f1_30_PredictedLineage_NeedsReview_20261103.review.json"
+      },
+      "temporal_directory": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_pos0_pos2_20261103/Pos0_temporal",
+      "temporal_complete": true,
+      "temporal_log": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_pos0_pos2_20261103/Pos0_verified_finish.log",
+      "final_temporal_decision_replay": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_pos0_pos2_20261103/Pos0_final_decisions_replay/manifest.json",
+      "hierarchy_decision_replay": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_review_20261103/Pos0_HierarchyOnly_DecisionReplay/manifest.json",
+      "temporal_elapsed_seconds": 2299.78160738945,
+      "temporal_lineage_sha256": "a98e89646f20a41d73705f3e22fac0178cca1c900e8b65c8b2ec883b1f66566a",
+      "temporal_stage_seconds": {
+        "registration": 1657.016386170002,
+        "pairs": 0.34023329200408625,
+        "timing": 556.0658390829967,
+        "affinity": 57.148985585001356,
+        "timed_geometry": 1.2182769589999225,
+        "assignment": 11.983631875000356
+      },
+      "final_import_validation": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_pos0_pos2_20261103/Pos0_final_import_validation.json"
+    },
+    "Pos2": {
+      "baseline_directory": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_pos0_pos2_20261103/Pos2_f1_23_baseline",
+      "baseline_status": "complete",
+      "frames": [
+        1,
+        23
+      ],
+      "code_sha256": "7a5c7de235bf3f77e7a821da4016eed97b9a0de07dda7dfce5ffd99d3914752a",
+      "config_sha256": "e4de4d1151f60a46bdb0a63359b5ef07badb60f274a38562de663e827a760fc4",
+      "native_binary_sha256": "82d8c28684b0331fdfc4e12bb092e4b92d957348b1093f3cc23341b7b27f241c",
+      "native_source_config_sha256": "7f99b2b9ed19bb5c9f013bfef84a8849e67af3d75fa5cf988183fea86be1e1e7",
+      "settings": {
+        "roi_extent_multiplier": 1.5,
+        "screen_voxels": 4096,
+        "step_fractions": [
+          0.2,
+          0.08
+        ],
+        "minimum_axis": 0.5,
+        "search_radius_multiplier": 2.5,
+        "extra_body_penalty": 0.03,
+        "motion_weight": 0.01,
+        "volume_weight": 0.01,
+        "birth_cost": 0.6,
+        "disappearance_cost": 1.05,
+        "unobserved_penalty": 0.15
+      },
+      "full_actual_trial_replay": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_pos0_pos2_20261103/Pos2_f1_23_baseline/manifest.json",
+      "baseline_elapsed_seconds": 996.4513087272644,
+      "manifest_sha256": "079bb393e10ef24ceaa08f46979d35abc984807ad9bc2323ad3783c970f76202",
+      "lineage_sha256": "9a12096700cb9095a65ed885aef9c8c1fc4d6270ccc0fbe797a1d18be550cf33",
+      "actual_recorded_events": 713879,
+      "trace_bytes": 1387643925,
+      "hierarchy_csv": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_review_20261103/Pos2_f1_23_HierarchyOnly_NeedsReview_20261103.csv",
+        "sha256": "9369c3bfdd9d710a05f11142a0374f5f441813b7e4e11c500c69471153c66af0",
+        "rows": 229,
+        "predicted_edges": 220,
+        "predicted_divisions": 9,
+        "families": 9,
+        "review_status": "All observations remain not_reviewed; family colors do not imply correctness",
+        "import_validation": [
+          {
+            "display_z_scale": 3.9877300613496933,
+            "rows": 229,
+            "edges": 220,
+            "maximum_center_error": 0.0,
+            "maximum_relative_tensor_error": 1.1785304930037186e-15,
+            "families": 9,
+            "distinct_colors": 9,
+            "center_shell_and_synced_colors_verified": true,
+            "unreviewed": 229,
+            "manual_linked": 0
+          },
+          {
+            "display_z_scale": 4.0,
+            "rows": 229,
+            "edges": 220,
+            "maximum_center_error": 0.0,
+            "maximum_relative_tensor_error": 1.5180404346254325e-15,
+            "families": 9,
+            "distinct_colors": 9,
+            "center_shell_and_synced_colors_verified": true,
+            "unreviewed": 229,
+            "manual_linked": 0
+          }
+        ],
+        "receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_review_20261103/Pos2_f1_23_HierarchyOnly_NeedsReview_20261103.review.json"
+      },
+      "temporal_csv": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_review_20261103/Pos2_f1_23_PredictedLineage_NeedsReview_20261103.csv",
+        "sha256": "92c54a1dec1f191a1abc323ac1818a7a9c2e75f226113358274573069e691052",
+        "rows": 229,
+        "predicted_edges": 213,
+        "predicted_divisions": 2,
+        "families": 16,
+        "review_status": "All observations remain not_reviewed; family colors do not imply correctness",
+        "import_validation": [
+          {
+            "display_z_scale": 3.9877300613496933,
+            "rows": 229,
+            "edges": 213,
+            "maximum_center_error": 0.0,
+            "maximum_relative_tensor_error": 1.1481292546212822e-15,
+            "families": 16,
+            "distinct_colors": 16,
+            "center_shell_and_synced_colors_verified": true,
+            "unreviewed": 229,
+            "manual_linked": 0
+          },
+          {
+            "display_z_scale": 4.0,
+            "rows": 229,
+            "edges": 213,
+            "maximum_center_error": 0.0,
+            "maximum_relative_tensor_error": 1.3062288089553864e-15,
+            "families": 16,
+            "distinct_colors": 16,
+            "center_shell_and_synced_colors_verified": true,
+            "unreviewed": 229,
+            "manual_linked": 0
+          }
+        ],
+        "receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_review_20261103/Pos2_f1_23_PredictedLineage_NeedsReview_20261103.review.json"
+      },
+      "temporal_directory": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_pos0_pos2_20261103/Pos2_temporal",
+      "temporal_complete": true,
+      "temporal_log": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_pos0_pos2_20261103/Pos2_verified_finish.log",
+      "final_temporal_decision_replay": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_pos0_pos2_20261103/Pos2_final_decisions_replay/manifest.json",
+      "hierarchy_decision_replay": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_review_20261103/Pos2_HierarchyOnly_DecisionReplay/manifest.json",
+      "temporal_elapsed_seconds": 1254.9153769016266,
+      "temporal_lineage_sha256": "657f16dbe3dc999987aa1ed104ab119381dd8c0b05bfa6e675f40730f1bc72e5",
+      "temporal_stage_seconds": {
+        "registration": 1070.7838634580012,
+        "pairs": 0.09046333299829712,
+        "timing": 128.01793483300298,
+        "affinity": 35.79908387299656,
+        "timed_geometry": 0.7387219579995872,
+        "assignment": 14.7502483749995
+      },
+      "final_import_validation": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_pos0_pos2_20261103/Pos2_final_import_validation.json",
+      "baseline_elapsed_scope": "Recovered tracking run with hashchecked native cache; excludes earlier native computation",
+      "preceding_native_run_seconds_including_failed_f24": 1103.3754286766052
+    }
+  },
+  "Pos2_f24_input_issue": {
+    "status": "corrupt truncated TIFF; excluded from recovered1-23 run, not silently filled",
+    "valid_f23_bytes": 32806372,
+    "f24_bytes": 1245184,
+    "valid_shape_zyx": [
+      50,
+      328,
+      1000
+    ],
+    "f24_decoded_shape": [
+      328,
+      1000
+    ],
+    "diagnostic": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_pos0_pos2_20261103/Pos2_f24_input_diagnostic.json",
+    "failed_native_log": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_pos0_pos2_20261103/Pos2_available_f1_24_baseline/segmentation/f0024/native.log",
+    "cache_recovery_receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_pos0_pos2_20261103/Pos2_partial_cache_recovery_receipt.json",
+    "numerical_function_ast_identity": "passed; cache adapter changes loading only, pinned main runtime unchanged"
+  },
+  "replay_scope": "Compact replay is recorded decisions only, not synthesized perturbations. Full hierarchy trial trace is a distinct earlier pipeline stage; do not call it the final temporal optimization trace.",
+  "gui_validation": "Actual Studio CSV importer, geometry, center/shell/synchronized colors verified; GPU view not visually inspected.",
+  "replay_import_validation": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/generalization_review_20261103/hierarchy_replay_import_validation.json"
+}

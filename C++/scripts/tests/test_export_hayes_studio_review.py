@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from export_hayes_studio_review import checked_seal, export, EXPERIMENTS
+from types import SimpleNamespace
+from export_hayes_studio_review import checked_seal, export, EXPERIMENTS, verify_unreviewed_inventory
 
 ROOT = EXPERIMENTS
 
@@ -41,6 +42,22 @@ class ExportSealTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             export(self.source,self.root/'unused_manifest',self.root/'unused_schema',target)
         self.assertEqual(target.read_text(),'unique user edit')
+
+
+class ExportInventoryTests(unittest.TestCase):
+    def test_suggested_anchor_still_requires_confirmation(self):
+        inventory = SimpleNamespace(frames=(1,2,3), gaps=(), anchor_frame=3,
+                                    anchor_confirmation_required=True, trusted_prefix_confirmed=False)
+        verify_unreviewed_inventory(inventory, [1,2,3])
+        inventory.anchor_confirmation_required = False
+        with self.assertRaises(AssertionError):
+            verify_unreviewed_inventory(inventory, [1,2,3])
+
+    def test_confirmed_prediction_is_rejected_even_at_first_frame(self):
+        inventory = SimpleNamespace(frames=(1,2), gaps=(), anchor_frame=1,
+                                    anchor_confirmation_required=False, trusted_prefix_confirmed=True)
+        with self.assertRaises(AssertionError):
+            verify_unreviewed_inventory(inventory, [1,2])
 
 
 if __name__=='__main__':

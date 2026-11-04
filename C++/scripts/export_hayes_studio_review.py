@@ -18,7 +18,7 @@ from types import SimpleNamespace
 
 REPO = Path(__file__).resolve().parents[2]
 EXPERIMENTS = Path('/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬')
-INSTALLED_SOURCE = REPO / 'Cell_Genesis_Studio/Dist/Cell Genesis Studio.app/Contents/Resources/app/src'
+INSTALLED_SOURCE = REPO / 'Cell_Universe_Studio/Dist/Cell Universe Studio.app/Contents/Resources/app/src'
 
 
 def sha(path):
@@ -31,6 +31,17 @@ def checked_seal(source, seal_path):
     if seal.get('status') != 'complete' or seal.get('lineage_sha256') != source_hash:
         raise ValueError('Export requires a complete seal matching these exact prediction bytes')
     return source_hash, sha(seal_path)
+
+
+def verify_unreviewed_inventory(inventory, frame_numbers):
+    # A suggested anchor is not a confirmed prefix. Studio asks the reviewer
+    # before trusting links in a prediction that has not been reviewed yet.
+    unexpected_trust = bool(inventory.trusted_prefix_confirmed) or (
+        inventory.anchor_frame != frame_numbers[0]
+        and not inventory.anchor_confirmation_required
+    )
+    if inventory.frames != tuple(frame_numbers) or inventory.gaps or unexpected_trust:
+        raise AssertionError('Studio selection inventory differs or wrongly trusts the proposal prefix')
 
 
 def export(source, manifest_path, schema_csv, target, *, seal_path=None,
@@ -51,12 +62,12 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
     sys.path.insert(0, str(studio_source))
     sys.path.insert(1, str(REPO / 'C++/scripts'))
     import numpy as np
-    import celluniverse_napari_app.auto_lineage_io as installed_reader
-    from celluniverse_napari_app.geometry import rotation_matrix_to_euler, rotation_matrix_from_euler
-    from celluniverse_napari_app.lineage_selection import inspect_csv_selection
-    from celluniverse_napari_app.annotation_metadata import annotation_color
-    from celluniverse_napari_app.initial_state_tool import InitialStateBuilder
-    from celluniverse_napari_app.synced_review import _cell_color
+    import celluniverse_napari_app.tracking.auto_lineage_io as installed_reader
+    from celluniverse_napari_app.core.geometry import rotation_matrix_to_euler, rotation_matrix_from_euler
+    from celluniverse_napari_app.tracking.lineage_selection import inspect_csv_selection
+    from celluniverse_napari_app.annotations.annotation_metadata import annotation_color
+    from celluniverse_napari_app.editor.initial_state_tool import InitialStateBuilder
+    from celluniverse_napari_app.editor.synced_review import _cell_color
     from evaluate_hayes_demo import read_predictions
     if studio_source.resolve() not in Path(installed_reader.__file__).resolve().parents:
         raise RuntimeError('Loaded Studio reader does not come from the requested installation')
@@ -142,8 +153,7 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
         handle.write(buf.getvalue().encode('utf-8-sig'))
 
     inventory = inspect_csv_selection([target])
-    if inventory.frames != tuple(frame_numbers) or inventory.gaps or inventory.anchor_frame != frame_numbers[0]:
-        raise AssertionError('Studio selection inventory differs or wrongly trusts the proposal prefix')
+    verify_unreviewed_inventory(inventory, frame_numbers)
     editor = SimpleNamespace(_center_point_color_hex='#808080', _ellipsoid_shell_color_hex='#00ffff')
     editor._rgba_for_cell = lambda cell, alpha: (*annotation_color(cell), alpha)
     checks = []
