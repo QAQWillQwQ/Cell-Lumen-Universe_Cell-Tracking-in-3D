@@ -1,0 +1,339 @@
+{
+  "scope": "One shared development YAML, sealed full upstream runs reused. New final stage reads source TIFFs if it has an eligible case. Verified user CSV via the installed Studio importer. No new training. GT only in evaluation.",
+  "matching": "One predicted center per annotated oriented ellipsoid. Unknown and explicitly abnormal labels excluded from normal counts. Predicted contact means solid 3D ellipsoid intersection.",
+  "profile_sha256": "1fc611fa952c3275ee79ab087d736b12e9616285b6ac6ca16214b2a067fc6af0",
+  "sources": {
+    "hayes_supported_center_runtime.py": "218dcc2fc7fd3d86d859a381aa21dee6ba4c4fa404cfcffb647c219ca12c8019",
+    "cell_lumen_radial_center_detector.py": "ab35655b74b46ef611ed71f9adaad163d704ae18b59e8d27aab7df6e04a2e59f",
+    "cell_lumen_surface_detector.py": "73b360034ba87000d1a22370063c483cc59c8f5d221ea5db264eec0c37f2b860",
+    "hayes_joint/birth_shape.py": "927590332193ebd35a84184ef6069d184ad9734044aa23b81a3abcca5159f085",
+    "hayes_tracking/candidate_contact.py": "4587c202910067834ad90a9a2aea89768c96a92c462a3d8043df5d2c8de030a6",
+    "hayes_tracking/final_contact.py": "1f65cad73cb17fa5fea3195b810b7942a620af59770b92759a3a9221231f435d",
+    "hayes_tracking/ellipsoid_contact.py": "173bf338a554512760507dba70393931d8e1a28ebf6b6aff6e450965153e8785",
+    "hayes_temporal_runtime.py": "5633cbe7218df43fb360ae9137097a89ce44d91fcdcac1ac5886643336adf543",
+    "hayes_joint/fragment_texture.py": "3a3c9c5580b1a00e294859e9ee20841892c7a8e1949a04c46c16efb4523183aa",
+    "hayes_tracking/contact_refinement.py": "c6ded6d3804c7b6c2ebcbb66e872cd24f3ea8e4bf32b3bdd4ae4a2b6094bfa2e"
+  },
+  "positions": {
+    "Pos0": {
+      "frames": 30,
+      "rows": 359,
+      "tested_pairs": 2117,
+      "changes": [
+        {
+          "frame": 15,
+          "id": "cell_00016",
+          "anchor": "cell_00008"
+        },
+        {
+          "frame": 16,
+          "id": "cell_00016",
+          "anchor": "cell_00008"
+        },
+        {
+          "frame": 17,
+          "id": "cell_00016",
+          "anchor": "cell_00008"
+        },
+        {
+          "frame": 29,
+          "id": "cell_00031",
+          "anchor": "cell_00008"
+        },
+        {
+          "frame": 30,
+          "id": "cell_00032",
+          "anchor": "cell_00008"
+        }
+      ],
+      "prediction_sha256": "84f4650a9935037401e5ce5876014ee427d0d81a61f633c5ee50a944c23e98f6",
+      "parent_sha256": "5dd897454d906e748d8067a1752e3a88990a80044b002ab8392242f4a5fd0f1d",
+      "csv_name": "Pos0_f1_30_PredictedLineage_NeedsReview.csv",
+      "csv_sha256": "c1cbedcdd98aca4acb4a569c8a803b71d2f96ec1b946c977d5043713dd241d89",
+      "scores": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 283,
+          "matched": 283,
+          "missing": 34,
+          "extra": 0,
+          "ignored_prediction_count": 0,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000005465246
+        },
+        "edges": {
+          "tp": 274,
+          "fp": 1,
+          "fn": 29,
+          "precision": 0.9963636363636363,
+          "recall": 0.9042904290429042,
+          "f1": 0.9480968858131488
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "gt_sha256": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a",
+      "matched_shape_iou": {
+        "median": 0.9673390961367712,
+        "percentile10": 0.6889155188147638,
+        "count": 317
+      }
+    },
+    "Pos1": {
+      "frames": 57,
+      "rows": 1383,
+      "tested_pairs": 19784,
+      "changes": [],
+      "prediction_sha256": "7397e5ee3d52342adbe29d99d9990375775d860f1203bf19bd786376ba8c14d2",
+      "parent_sha256": "1e6c7fb1c80987d88a9ecd0824d2aece90dbbc7017cc671ac45f8459ff8991ab",
+      "csv_name": "Pos1_f1_57_PredictedLineage_NeedsReview.csv",
+      "csv_sha256": "07770f254b9249bcdc16987885006fe67e22c476f956de911873e25801097427",
+      "scores": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1255,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 21,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9991816693944353,
+          "recall": 0.9991816693944353,
+          "f1": 0.9991816693944353
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "gt_sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+      "matched_shape_iou": {
+        "median": 0.7006379237834389,
+        "percentile10": 0.5107659897775239,
+        "count": 1234
+      }
+    },
+    "Pos2": {
+      "frames": 23,
+      "rows": 223,
+      "tested_pairs": 1050,
+      "changes": [],
+      "prediction_sha256": "356ee5e0ad62c825ab5cad88c098524f6486b6c5e5031cadc7f022aaba443b6b",
+      "parent_sha256": "3379f96ffea45e50478f6b980d7086d251d166e0e728034a1f53569d437b7eb1",
+      "csv_name": "Pos2_f1_23_PredictedLineage_NeedsReview.csv",
+      "csv_sha256": "c24f3a13fec03ff9501085d2ca857973d7a003faf4b3c713d9c951887146eafa",
+      "scores": {
+        "centers": {
+          "known_gt": 200,
+          "unknown_gt_excluded": 23,
+          "predictions": 200,
+          "matched": 200,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 0,
+          "median_matched_ellipsoid_volume_ratio": 1.0371814002107236
+        },
+        "edges": {
+          "tp": 193,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9897435897435898,
+          "recall": 0.9948453608247423,
+          "f1": 0.9922879177377892
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "gt_sha256": "726a64426cceb69687dfb24eb2662064f323d902ae830a5bc5865eeb1668f9fb",
+      "matched_shape_iou": {
+        "median": 0.7226433066782858,
+        "percentile10": 0.5703330166884328,
+        "count": 200
+      }
+    },
+    "Pos3": {
+      "frames": 80,
+      "rows": 1568,
+      "tested_pairs": 20484,
+      "changes": [
+        {
+          "frame": 65,
+          "id": "cell_00078",
+          "anchor": "cell_00002"
+        }
+      ],
+      "prediction_sha256": "515de2a97a9a889d28beb7d1f6f415390e048481129b4b1fec015fe1fe983fa8",
+      "parent_sha256": "272fcfb12acbe6befb700096a8cd090a0277585ae97695cbe55ef1685490cac7",
+      "csv_name": "Pos3_f1_80_PredictedLineage_NeedsReview.csv",
+      "csv_sha256": "6b83c2b21a958c0aff121f6c6102ac9a2e9b73f56e0980729d765172db885b8c",
+      "scores": {
+        "centers": {
+          "known_gt": 102,
+          "matched": 89,
+          "missing": 13,
+          "extra": 2
+        }
+      },
+      "score_scope": "Sparse single frame labels only; no lineage GT."
+    },
+    "Pos4": {
+      "frames": 23,
+      "rows": 274,
+      "tested_pairs": 1639,
+      "changes": [],
+      "prediction_sha256": "09c772961efcfb2ec4c2057c4bc132b21e34206bb70d520f90a6ae898a3f8c4b",
+      "parent_sha256": "56ebecb9073735e8dbf7044510914a14bb1c5608044fce8e32282a9b7f740883",
+      "csv_name": "Pos4_f1_23_PredictedLineage_NeedsReview.csv",
+      "csv_sha256": "26787927ba14a58d963370df9456be507e76909ba496e2f0378c9d4c7f1e09f4",
+      "scores": {
+        "centers": {
+          "known_gt": 96,
+          "matched": 72,
+          "missing": 24,
+          "extra": 4
+        }
+      },
+      "score_scope": "Sparse single frame labels only; no lineage GT."
+    },
+    "Pos5": {
+      "frames": 80,
+      "rows": 1669,
+      "tested_pairs": 23435,
+      "changes": [],
+      "prediction_sha256": "46261002c93813fb97727d9214f59a01a52cada6db3542feff09c068491303a4",
+      "parent_sha256": "ac57a257294503a2341eccda9df632058e31c0d1aef589867740cb1e75419890",
+      "csv_name": "Pos5_f1_80_PredictedLineage_NeedsReview.csv",
+      "csv_sha256": "201d1e0636febda45a145e1ff405d3eade07a7fff3812d9b476d0687919f14d1",
+      "scores": {
+        "centers": {
+          "known_gt": 49,
+          "matched": 40,
+          "missing": 9,
+          "extra": 1
+        }
+      },
+      "score_scope": "Sparse single frame labels only; no lineage GT."
+    },
+    "Pos6": {
+      "frames": 80,
+      "rows": 1950,
+      "tested_pairs": 31077,
+      "changes": [],
+      "prediction_sha256": "df0b8b67d4a0541ea282c5da76dda35b89cb5c4af34d6cfa0871d23c7477b0ca",
+      "parent_sha256": "63eb5aed81cc12aa98ba0ab8afb693cfdcce91853c1dccc4273a9d19233025d1",
+      "csv_name": "Pos6_f1_80_PredictedLineage_NeedsReview.csv",
+      "csv_sha256": "81d8066508e5258216c8ea546abbcd03f22e556d41f4a43a8a7559bb25428f21",
+      "scores": {
+        "centers": {
+          "known_gt": 147,
+          "matched": 129,
+          "missing": 18,
+          "extra": 5
+        }
+      },
+      "score_scope": "Sparse single frame labels only; no lineage GT."
+    },
+    "Pos7": {
+      "frames": 80,
+      "rows": 2209,
+      "tested_pairs": 38457,
+      "changes": [],
+      "prediction_sha256": "1a81362bf99618429cae4ed7ad661624754031a51343c02d9b6651df45ae03e6",
+      "parent_sha256": "40dace510f9d8848d1f2c1ba45e7c1f62d190a2861ceacdd676318088aceb0f3",
+      "csv_name": "Pos7_f1_80_PredictedLineage_NeedsReview.csv",
+      "csv_sha256": "a7fc6b3119678e33d7232c84b02627ca66114535a00fdf7dfc89a2715ee5cde5",
+      "scores": {
+        "centers": {
+          "known_gt": 68,
+          "matched": 63,
+          "missing": 5,
+          "extra": 2
+        }
+      },
+      "score_scope": "Sparse single frame labels only; no lineage GT."
+    },
+    "Pos8": {
+      "frames": 80,
+      "rows": 1592,
+      "tested_pairs": 21505,
+      "changes": [],
+      "prediction_sha256": "da3f8e59428fa50561055baa89ee28599ed9449d82ac917dda59baf123baaa65",
+      "parent_sha256": "eb7599b79d433436c1c12603d2961a30cd92771a560d8a5c8e1c5018dae2842b",
+      "csv_name": "Pos8_f1_80_PredictedLineage_NeedsReview.csv",
+      "csv_sha256": "dbe41434b73e8ee8f856aff82b562d2ea11b6b304da22948e3163d9a11b75035",
+      "scores": {
+        "centers": {
+          "known_gt": 221,
+          "matched": 187,
+          "missing": 34,
+          "extra": 5
+        }
+      },
+      "score_scope": "Sparse single frame labels only; no lineage GT."
+    }
+  },
+  "pos0_reference_sensitivity_missing_extra": {
+    "all": [
+      34,
+      0
+    ],
+    "coarse": [
+      34,
+      0
+    ],
+    "fine": [
+      34,
+      0
+    ],
+    "even": [
+      34,
+      1
+    ],
+    "odd": [
+      34,
+      1
+    ]
+  },
+  "negative_control": {
+    "detail": "Texture test with ancestry deliberately hidden for nearby dividing cells. Production protects known dividing tracks.",
+    "eligible": 102,
+    "positive": 3
+  },
+  "transfer_scope": {
+    "summary": "Scored all predicted bodies, then normal predictions, against the same sparse known centers. GT may lack abnormal labels. This does not verify biological identities.",
+    "geometry_missing": 39,
+    "normal_missing": 103
+  },
+  "fresh_pos0_f1_3": {
+    "seal_sha256": "9eb0cc5f1dddae960802f047ec9a664837f5e404fc476a74596c8daa1bf27799",
+    "input_sha256": [
+      "ebd2f3e28e83f2e03d532378a1d1271a403efbfe8c576a30bc269ca0e8d06613",
+      "bce742ff9f67fb273882faf02817448d349f77d7345fc91f065a8a2cc46866cd",
+      "aef1ef41a8cadb9cec68cbdf47453e519ecd412c25362ab9a4c77405b2ff1cd0"
+    ]
+  },
+  "qualified": "Pos0 has partially annotated abnormal identities. Pos1 f47-48 has a mixed normal and abnormal sister: the correct endpoints but wrong link type. Pos2 f4-5 lower group is one false division against the reference, pending human review. Pos3 f65 newly tagged with no annotation at that frame.",
+  "differences_sha256": "dcf8ca9388e81a54d71f89359584ddf5f5842429b03e604d4dd1fbac0786d8e7",
+  "fresh_pos0_f1_30": {
+    "seal_sha256": "fd2f8244a56f9440692beba90c87ef3ab9a3a5c47211dc0a253146f566a76088",
+    "lineage_sha256": "5064ee47095a0ca8a4801beab0392f0a604600363eb1c8328363ead706583dbb",
+    "detections_reused": 0,
+    "verified": "All 30 frames: exported geometry, labels and lineage edges equal to sealed-parent replay."
+  }
+}

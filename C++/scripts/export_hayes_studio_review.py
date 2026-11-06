@@ -84,8 +84,9 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
         voxel = [float(template['voxel_size_' + axis]) for axis in 'xyz']
     if len(fields) != len(set(fields)) or min(voxel) <= 0 or not np.all(np.isfinite(voxel)) or voxel[0] != voxel[1]:
         raise ValueError('Invalid CSV header or unsupported saved calibration')
-    if 'lineageColorMode' not in fields:
-        fields.append('lineageColorMode')
+    for field in ('lineageColorMode', 'cellLabels'):
+        if field not in fields:
+            fields.append(field)
     scale = voxel[2] / voxel[0]
     S = np.diag([1., 1., scale])
     parents, starts, roots, observations, incoming = {}, {}, {}, {}, {}
@@ -127,6 +128,9 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
         angles = rotation_matrix_to_euler(basis)
         x, y, z = cell['center_xyz']
         rgb = colorsys.hsv_to_rgb((root_order[roots[cid]] * .61803398875) % 1, .72, 1.)
+        labels = cell.get('cellLabels', [])
+        if not isinstance(labels, list) or not all(isinstance(label, str) for label in labels):
+            raise ValueError(f'Expected a list of predicted labels for frame {f}, cell {cid}')
         row = dict.fromkeys(fields, '')
         row.update(file=volume_by_frame[f].name, name=name(cid), cellType='Mature cell',
                    x=x, y=y, z=z*scale, displayZ=z, aRadius=a, bRadius=b,
@@ -135,18 +139,23 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
                    nodeId=name(cid), parentId=name(parents[cid]), lineageRoot=name(roots[cid]),
                    lineageColor='#'+''.join(f'{round(v*255):02x}' for v in rgb),
                    lineageColorMode='family', manualLineageLinked='0',
-                   annotationGeometrySchema=json.dumps(fields, ensure_ascii=False), cellLabels='[]',
+                   annotationGeometrySchema=json.dumps(fields, ensure_ascii=False), cellLabels=json.dumps(labels, ensure_ascii=False),
                    autoLineageStatus='needs_review', autoLineageReviewStatus='not_reviewed',
                    autoLineageSource=f'{source.parent.name}; sha256={source_hash}',
                    autoLineageEvidence=json.dumps({'event':cell['event'],'track_id':cid,
-                                                  'incoming_edge':incoming.get((f,cid))},separators=(',',':')),
+                                                  'incoming_edge':incoming.get((f,cid)),
+                                                  **{k:cell[k] for k in ('abnormal_review','abnormal_fragment_review',
+                                                                        'spatial_background_review')
+                                                     if k in cell}},separators=(',',':')),
                    notes='Algorithm prediction, not human GT. Cell type is generic; biological stage not inferred.',
                    description=f'{dataset} predicted geometry and lineage; manual review required.')
         for axis, value in zip('xyz', voxel):
             row['voxel_size_'+axis] = repr(value)
         rows.append(row)
     buf = io.StringIO(newline='')
-    writer = csv.DictWriter(buf, fieldnames=fields, lineterminator='\n')
+    # Single-frame annotation templates can lack every lineage column. Each
+    # generated row starts with the original fields, then appends its metadata.
+    writer = csv.DictWriter(buf, fieldnames=list(rows[0]) if rows else fields, lineterminator='\n')
     writer.writeheader(); writer.writerows(rows)
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open('xb') as handle:
@@ -170,6 +179,12 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
                 row = source_row.values
                 cid = cell.source_node_id.removeprefix(prefix)
                 original = observations[f, cid]
+                if set(cell.cell_labels) != set(original.get('cellLabels', [])):
+                    raise AssertionError('Studio importer changed the predicted labels')
+                evidence = json.loads(row['autoLineageEvidence'])
+                for key in ('abnormal_review', 'abnormal_fragment_review', 'spatial_background_review'):
+                    if evidence.get(key) != original.get(key):
+                        raise AssertionError('Studio import lost the provisional classification evidence')
                 center_error = max(center_error, float(np.max(np.abs(np.asarray([cell.x,cell.y,cell.z])-original['center_xyz']))))
                 basis = np.linalg.solve(D, rotation_matrix_from_euler(cell.theta_x,cell.theta_y,cell.theta_z) @ D)
                 actual_q = basis @ np.diag(np.asarray([cell.a,cell.b,cell.c])**2) @ basis.T

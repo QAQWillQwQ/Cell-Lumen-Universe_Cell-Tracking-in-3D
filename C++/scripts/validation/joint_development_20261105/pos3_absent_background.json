@@ -1,0 +1,276 @@
+{
+  "status": "verified_component_not_stable_release",
+  "date": "2026-11-05",
+  "component": "hayes_joint.absent_background.annotate_absent_background",
+  "method": "Compare the same raw 3D voxels with a predicted normal body template, independent fixed coordinate fluorescence from frames outside the target track lifetime, and their mixture. Spatial block heldout errors and leave one out reference controls support provisional review labels, not biological confirmation.",
+  "invariants": [
+    "No records deleted",
+    "Centers, shape matrices, track identities and lineage edges unchanged",
+    "Existing abnormal labels never removed",
+    "All observations outside predicted division families traversed before GT evaluation",
+    "No GT available to inference API; predictions sealed before separate evaluation"
+  ],
+  "source_sha256": {
+    "hayes_joint/absent_background.py": "a51900d96a0a20bcba3b70ea1c02fa87fe3309325a45dd91093218b98c787693",
+    "hayes_joint/fragment_texture.py": "3a3c9c5580b1a00e294859e9ee20841892c7a8e1949a04c46c16efb4523183aa",
+    "tests/test_hayes_absent_background.py": "e9586ed6c87193e984c18bde37ef863217e4c5b5ad90f111d9964d7fc2f9e81e"
+  },
+  "reference_policy": {
+    "max_reference_frames": 7,
+    "meaning": "Computational budget for nearest independent image references per observation; not cell candidate count truncation",
+    "minimum_reference_frames": 3,
+    "insufficient_reference": "Preserve every label and record",
+    "eligible_tracks": "All predicted tracks outside division families",
+    "references_exclude": "Target track lifetime and another unflagged predicted body occupying target ellipsoid"
+  },
+  "tests": {
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 OPENBLAS_NUM_THREADS=1 python -m pytest C++/scripts/tests/test_hayes_absent_background.py C++/scripts/tests/test_hayes_fragment_texture.py -q",
+    "passed": 21,
+    "new_component_cases": 16,
+    "existing_texture_cases": 5,
+    "coverage": "Raw 3D fixed texture vs superimposed foreground; geometry and lineage preservation; lifetime and occupied references; every observation visited; insufficient references; missing image evidence; preserving existing labels; reference budget validation",
+    "unittest_discovery": "Root unittest discovery imports module successfully, but actual 21 function tests execute via pytest, not unittest.",
+    "root_unittest_regression": {
+      "command": "OPENBLAS_NUM_THREADS=1 python -m unittest discover -s C++/scripts/tests -p 'test_hayes*.py' -q",
+      "passed": 116,
+      "includes_new_pytest_functions": false
+    }
+  },
+  "extraction_equivalence": {
+    "exact_predictions": true,
+    "exact_numeric_trials": true,
+    "gt_access": false,
+    "datasets": [
+      {
+        "pos": 0,
+        "exact_prediction_equal": true,
+        "exact_numeric_trials_equal": true,
+        "record_count_and_geometry_and_links_unchanged": true,
+        "source_prediction_sha256": "84f4650a9935037401e5ce5876014ee427d0d81a61f633c5ee50a944c23e98f6",
+        "sealed_prediction_sha256": "4c3a8a4f7b82da766cee39069d981b7c30aa09b4bd9550a4f8ac87e6c431a55d",
+        "manifest_sha256": "98cd142fdcb1ff90f38441c0033952e69f8b9fe713dfc55154c0ef3d4a5678ee",
+        "eligible_tracks": 7,
+        "eligible_observations": 93,
+        "scored": 33,
+        "unscored": 60,
+        "new_labels": [],
+        "elapsed_seconds": 8.835040583000591
+      },
+      {
+        "pos": 1,
+        "exact_prediction_equal": true,
+        "exact_numeric_trials_equal": true,
+        "record_count_and_geometry_and_links_unchanged": true,
+        "source_prediction_sha256": "7397e5ee3d52342adbe29d99d9990375775d860f1203bf19bd786376ba8c14d2",
+        "sealed_prediction_sha256": "c8449d3656d96e8d22450010160e36f96e9fe76b85b687a2792588fc40d7e5d1",
+        "manifest_sha256": "0698dfd267e8b35bf7ef278f668923ed1f27e84659fd847151148fc50017adf4",
+        "eligible_tracks": 4,
+        "eligible_observations": 185,
+        "scored": 14,
+        "unscored": 171,
+        "new_labels": [],
+        "elapsed_seconds": 10.994119458999194
+      },
+      {
+        "pos": 2,
+        "exact_prediction_equal": true,
+        "exact_numeric_trials_equal": true,
+        "record_count_and_geometry_and_links_unchanged": true,
+        "source_prediction_sha256": "356ee5e0ad62c825ab5cad88c098524f6486b6c5e5031cadc7f022aaba443b6b",
+        "sealed_prediction_sha256": "8e39c69a34d249350f312a10fec35a4a957e5586b0d2feba2ca3aa8f4daf8504",
+        "manifest_sha256": "3850bf7a7738e53bab0888349de829543ee90abb202b23bea8dc72064189109f",
+        "eligible_tracks": 2,
+        "eligible_observations": 46,
+        "scored": 0,
+        "unscored": 46,
+        "new_labels": [],
+        "elapsed_seconds": 1.5308698329990875
+      },
+      {
+        "pos": 3,
+        "exact_prediction_equal": true,
+        "exact_numeric_trials_equal": true,
+        "record_count_and_geometry_and_links_unchanged": true,
+        "source_prediction_sha256": "515de2a97a9a889d28beb7d1f6f415390e048481129b4b1fec015fe1fe983fa8",
+        "sealed_prediction_sha256": "08d0494df3cd6730283f4230b1106cbca760155341c6522eabcb34f06491220a",
+        "manifest_sha256": "6850e7838658f9078640c65a8ca23c5f5ac3a0f2eb964f38998197c4eec89911",
+        "eligible_tracks": 25,
+        "eligible_observations": 181,
+        "scored": 101,
+        "unscored": 80,
+        "new_labels": [
+          {
+            "frame": 1,
+            "cell_id": "cell_00001"
+          },
+          {
+            "frame": 20,
+            "cell_id": "cell_00026"
+          },
+          {
+            "frame": 74,
+            "cell_id": "cell_00114"
+          }
+        ],
+        "elapsed_seconds": 70.92036029100018
+      }
+    ]
+  },
+  "aggregate_scope": {
+    "eligible_observations": 505,
+    "actually_scored": 148,
+    "not_scored": 357,
+    "scored_normal_gt_matches": 24,
+    "newly_marked_normal_gt_matches": 0,
+    "normal_controls_by_position": {
+      "Pos0": 17,
+      "Pos1": 0,
+      "Pos2": 0,
+      "Pos3": 7
+    }
+  },
+  "evaluation_scope": {
+    "matching": "GT ellipsoid center matching, not perfect 3D shape or held out generalization",
+    "trusted_frames": {
+      "Pos0": "1-30",
+      "Pos1": "1-57",
+      "Pos2": "1-23",
+      "Pos3": "1-46"
+    },
+    "normal_metric": "Excludes Abnormal Spheroid predictions and known abnormal or Unknown GT as implemented by evaluate_joint_lineage; raw geometry result also retained"
+  },
+  "pos3_effect": {
+    "normal_centers_before": {
+      "matched": 407,
+      "known_gt": 413,
+      "missing": 6,
+      "extra": 3
+    },
+    "normal_centers_after": {
+      "matched": 407,
+      "known_gt": 413,
+      "missing": 6,
+      "extra": 1
+    },
+    "raw_geometry_unchanged": {
+      "matched": 411,
+      "known_gt": 413,
+      "missing": 2,
+      "extra": 20
+    },
+    "lineage_edges_unchanged": {
+      "tp": 398,
+      "fp": 2,
+      "fn": 10
+    },
+    "divisions_unchanged": {
+      "tp": 14,
+      "fp": 1,
+      "fn": 0
+    },
+    "new_review_labels": [
+      {
+        "frame": 1,
+        "cell_id": "cell_00001",
+        "gt_state": "extra_unmatched",
+        "matched_gt": null
+      },
+      {
+        "frame": 20,
+        "cell_id": "cell_00026",
+        "gt_state": "extra_unmatched",
+        "matched_gt": null
+      },
+      {
+        "frame": 74,
+        "cell_id": "cell_00114",
+        "gt_state": "untrusted_frame",
+        "matched_gt": null
+      }
+    ]
+  },
+  "limitations": [
+    "This review component was developed using these datasets and is not a held out generalization result.",
+    "24 scored normal controls had no new abnormal label; 357 eligible observations had no score. Do not claim all normal cells were tested.",
+    "A stationary untracked normal cell can resemble fixed texture. A positive result is provisional evidence, not a biological identity guarantee.",
+    "Tracks already assigned to a predicted division family are protected and cannot be corrected here.",
+    "Normal templates inherit possible errors from predicted division families.",
+    "Pos3 f74 new label has no trusted GT verification.",
+    "Pos3 old incorrect abnormal labels on normal cell_00002 f1-4 remain; this method intentionally does not clear prior labels.",
+    "Pos0 prior abnormal classification errors and Pos2 incomplete abnormal GT labels remain separate issues; this stage does not establish clean overall tracking."
+  ],
+  "evidence_files": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/absence_variant.py",
+      "sha256": "7bd1d68ef1824ff8155ba2a2191bce1b70dd6539fabd85fb7df4ce13ce8f35a9"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/evaluate_variant.py",
+      "sha256": "e3556b6c68d6661f89bcc1e61de2868ce08cc8936fe31c4414d66ca31a16ec0c"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/verify_module.py",
+      "sha256": "26649f40dc1edd01caa54bd480f57e7d8c7a610c6579ca81bccdaf2e0a772f75"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/variant/module_equivalence.json",
+      "sha256": "2abc2557676491f8e118405ba87fb7196d187c5876b85ddcc84c59889072a14d"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/variant/summary.json",
+      "sha256": "6f211b5bb9bf52e02a614deb91930554a05319864a1e606342a06061f52a1262"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/baseline_evaluation.json",
+      "sha256": "da7abbbdb55d14d83b3e2b35cf532392e9b927a500dc18b107a72af02571ab5c"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/variant/Pos0/prediction_seal.json",
+      "sha256": "4a6c1e715c7abf33eb227048cb4746d0a1a64fdd6941b65656e1a067938774ed"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/variant/Pos0/diagnostic.json",
+      "sha256": "518823280a18b72dd3b2b7dd7b34044e90331377d9a6487ffbe9f6242ccb5db0"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/variant/Pos0/evaluation.json",
+      "sha256": "413b1606497fd886d4634abab2292377ed4778436ea1a43463de0879c9141cc4"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/variant/Pos1/prediction_seal.json",
+      "sha256": "b66b0a731d7b73a3dcda88b90066a06f33c07d924b7ec5c7236dd98d1296bde3"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/variant/Pos1/diagnostic.json",
+      "sha256": "2d298a80a49e96757278fe95fa9d4c5c6aa11e6102c7492ed503b5f117962b65"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/variant/Pos1/evaluation.json",
+      "sha256": "b96d7d622dfcd43e5319043d6991aebe0073373dbbdfc45afc5b34391b5d095c"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/variant/Pos2/prediction_seal.json",
+      "sha256": "5ed6812642be9068e34607cf7bbbe6a5da81e9c0a954ec642d3c52c14ad52984"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/variant/Pos2/diagnostic.json",
+      "sha256": "decc8ba4bef6ca6a7cdb4af05ac2c254445eed5636c4461a5c915fc23f0486bd"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/variant/Pos2/evaluation.json",
+      "sha256": "5417eb7d3c88113a1b7a43ea7668a705835565b7dfb29b8f4754d4a5769f796b"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/variant/Pos3/prediction_seal.json",
+      "sha256": "afc0c8b8d1765779f787331f19346744ab1b0ae200060b323b81a73ae0bc3086"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/variant/Pos3/diagnostic.json",
+      "sha256": "c97a8c0adc528701b6bad9add51f257f8e5c3e36b4b81c8a85f3e243f0d33085"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/background/variant/Pos3/evaluation.json",
+      "sha256": "1959ea11d81058dbb45bbe54004b3ee48269d4c0db354f9fff149070397dca34"
+    }
+  ]
+}

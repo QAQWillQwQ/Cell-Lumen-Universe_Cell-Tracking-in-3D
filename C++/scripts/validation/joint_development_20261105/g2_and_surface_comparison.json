@@ -1,0 +1,853 @@
+{
+  "scope": "Predictions precede GT scoring. Match each normal GT once when an output center is inside its oriented ellipsoid. Explicit unknown and abnormal records are excluded. A missed cell record is one cell at one time.",
+  "positions": {
+    "0": {
+      "raw": {
+        "known_gt": 317,
+        "matched": 307,
+        "missing": 10,
+        "extra": 105
+      },
+      "g2": {
+        "known_gt": 317,
+        "matched": 302,
+        "missing": 15,
+        "extra": 12
+      },
+      "g2_off": {
+        "known_gt": 317,
+        "matched": 307,
+        "missing": 10,
+        "extra": 105
+      },
+      "training_overlap": {
+        "seen_ML_used": {
+          "frames": 11,
+          "known_gt": 92,
+          "seen_in_off_only": 0,
+          "seen_in_g2_only": 1,
+          "g2_missed": 2,
+          "g2_extra": 4,
+          "g2_empty_frames": 0,
+          "off_missed": 3,
+          "off_extra": 36,
+          "off_empty_frames": 0,
+          "pure_missed": 3,
+          "pure_extra": 36,
+          "pure_empty_frames": 0
+        },
+        "unseen_ML_used": {
+          "frames": 18,
+          "known_gt": 219,
+          "seen_in_off_only": 6,
+          "seen_in_g2_only": 0,
+          "g2_missed": 13,
+          "g2_extra": 4,
+          "g2_empty_frames": 0,
+          "off_missed": 7,
+          "off_extra": 65,
+          "off_empty_frames": 0,
+          "pure_missed": 7,
+          "pure_extra": 65,
+          "pure_empty_frames": 0
+        },
+        "unseen_ML_bypassed": {
+          "frames": 1,
+          "known_gt": 6,
+          "seen_in_off_only": 0,
+          "seen_in_g2_only": 0,
+          "g2_missed": 0,
+          "g2_extra": 4,
+          "g2_empty_frames": 0,
+          "off_missed": 0,
+          "off_extra": 4,
+          "off_empty_frames": 0,
+          "pure_missed": 0,
+          "pure_extra": 4,
+          "pure_empty_frames": 0
+        }
+      },
+      "frozen_ml_stage_coverage": {
+        "known": 311,
+        "input_nodes": 59794,
+        "active_nodes": 314,
+        "groups": 309,
+        "input_coverage": 311,
+        "active_coverage": 296,
+        "group_member_coverage": 296,
+        "representative_matched": 296,
+        "actual_matched": 296
+      },
+      "ml_active_frames": 29,
+      "exclusive_temporal_reserve": {
+        "known_gt": 317,
+        "matched": 304,
+        "missing": 13,
+        "extra": 12
+      },
+      "selected_complete": {
+        "centers": {
+          "known_gt": 317,
+          "matched": 283,
+          "missing": 34,
+          "extra": 5
+        },
+        "edges": {
+          "tp": 274,
+          "fp": 4,
+          "fn": 29,
+          "precision": 0.9856115107913669,
+          "recall": 0.9042904290429042,
+          "f1": 0.9432013769363167
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "matched_shape": {
+          "median": 0.9687575060079314,
+          "percentile10": 0.6889155188147638,
+          "count": 317
+        },
+        "intersections": 0
+      },
+      "experimental_surface_complete": {
+        "centers": {
+          "known_gt": 317,
+          "matched": 282,
+          "missing": 35,
+          "extra": 11
+        },
+        "edges": {
+          "tp": 271,
+          "fp": 7,
+          "fn": 32,
+          "precision": 0.9748201438848921,
+          "recall": 0.8943894389438944,
+          "f1": 0.9328743545611016
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "matched_shape": {
+          "median": 0.8108806646683153,
+          "percentile10": 0.5995338578499874,
+          "count": 316
+        },
+        "intersections": 0,
+        "lineage_sha256": "8c8683db84c497dd23eab62ffac2a5ba2890bc8299230ec2c8f81844252167a9"
+      }
+    },
+    "1": {
+      "raw": {
+        "known_gt": 1234,
+        "matched": 1227,
+        "missing": 7,
+        "extra": 97
+      },
+      "g2": {
+        "known_gt": 1234,
+        "matched": 1216,
+        "missing": 18,
+        "extra": 13
+      },
+      "g2_off": {
+        "known_gt": 1234,
+        "matched": 1227,
+        "missing": 7,
+        "extra": 97
+      },
+      "training_overlap": {
+        "seen_ML_used": {
+          "frames": 23,
+          "known_gt": 379,
+          "seen_in_off_only": 5,
+          "seen_in_g2_only": 0,
+          "g2_missed": 8,
+          "g2_extra": 3,
+          "g2_empty_frames": 0,
+          "off_missed": 3,
+          "off_extra": 51,
+          "off_empty_frames": 0,
+          "pure_missed": 3,
+          "pure_extra": 51,
+          "pure_empty_frames": 0
+        },
+        "unseen_ML_used": {
+          "frames": 32,
+          "known_gt": 805,
+          "seen_in_off_only": 7,
+          "seen_in_g2_only": 1,
+          "g2_missed": 9,
+          "g2_extra": 7,
+          "g2_empty_frames": 0,
+          "off_missed": 3,
+          "off_extra": 43,
+          "off_empty_frames": 0,
+          "pure_missed": 3,
+          "pure_extra": 43,
+          "pure_empty_frames": 0
+        },
+        "unseen_ML_bypassed": {
+          "frames": 2,
+          "known_gt": 50,
+          "seen_in_off_only": 0,
+          "seen_in_g2_only": 0,
+          "g2_missed": 1,
+          "g2_extra": 3,
+          "g2_empty_frames": 0,
+          "off_missed": 1,
+          "off_extra": 3,
+          "off_empty_frames": 0,
+          "pure_missed": 1,
+          "pure_extra": 3,
+          "pure_empty_frames": 0
+        }
+      },
+      "frozen_ml_stage_coverage": {
+        "known": 1184,
+        "input_nodes": 114040,
+        "active_nodes": 1343,
+        "groups": 1326,
+        "input_coverage": 1184,
+        "active_coverage": 1168,
+        "group_member_coverage": 1167,
+        "representative_matched": 1167,
+        "actual_matched": 1167
+      },
+      "ml_active_frames": 55,
+      "exclusive_temporal_reserve": {
+        "known_gt": 1234,
+        "matched": 1222,
+        "missing": 12,
+        "extra": 12
+      },
+      "selected_complete": {
+        "centers": {
+          "known_gt": 1234,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 1
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9991816693944353,
+          "recall": 0.9991816693944353,
+          "f1": 0.9991816693944353
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "matched_shape": {
+          "median": 0.7006379237834389,
+          "percentile10": 0.5103153295170485,
+          "count": 1234
+        },
+        "intersections": 0
+      },
+      "experimental_surface_complete": {
+        "centers": {
+          "known_gt": 1234,
+          "matched": 1226,
+          "missing": 8,
+          "extra": 8
+        },
+        "edges": {
+          "tp": 1209,
+          "fp": 8,
+          "fn": 13,
+          "precision": 0.9934264585045193,
+          "recall": 0.9893617021276596,
+          "f1": 0.991389913899139
+        },
+        "divisions": {
+          "tp": 38,
+          "fp": 0,
+          "fn": 1
+        },
+        "matched_shape": {
+          "median": 0.7048004589010812,
+          "percentile10": 0.5082307731317244,
+          "count": 1226
+        },
+        "intersections": 0,
+        "lineage_sha256": "085018e356710de2ee81d9ce0a67b2d96aaded7bae33c87697652f12b9b91fba"
+      }
+    },
+    "2": {
+      "raw": {
+        "known_gt": 200,
+        "matched": 196,
+        "missing": 4,
+        "extra": 79
+      },
+      "g2": {
+        "known_gt": 200,
+        "matched": 200,
+        "missing": 0,
+        "extra": 0
+      },
+      "g2_off": {
+        "known_gt": 200,
+        "matched": 196,
+        "missing": 4,
+        "extra": 79
+      },
+      "training_overlap": {
+        "seen_ML_used": {
+          "frames": 23,
+          "known_gt": 200,
+          "seen_in_off_only": 0,
+          "seen_in_g2_only": 4,
+          "g2_missed": 0,
+          "g2_extra": 0,
+          "g2_empty_frames": 0,
+          "off_missed": 4,
+          "off_extra": 79,
+          "off_empty_frames": 0,
+          "pure_missed": 4,
+          "pure_extra": 79,
+          "pure_empty_frames": 0
+        }
+      },
+      "frozen_ml_stage_coverage": {
+        "known": 200,
+        "input_nodes": 47387,
+        "active_nodes": 223,
+        "groups": 223,
+        "input_coverage": 200,
+        "active_coverage": 200,
+        "group_member_coverage": 200,
+        "representative_matched": 200,
+        "actual_matched": 200
+      },
+      "ml_active_frames": 23,
+      "exclusive_temporal_reserve": {
+        "known_gt": 200,
+        "matched": 200,
+        "missing": 0,
+        "extra": 0
+      },
+      "selected_complete": {
+        "centers": {
+          "known_gt": 200,
+          "matched": 200,
+          "missing": 0,
+          "extra": 0
+        },
+        "edges": {
+          "tp": 193,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9897435897435898,
+          "recall": 0.9948453608247423,
+          "f1": 0.9922879177377892
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "matched_shape": {
+          "median": 0.7236123947204252,
+          "percentile10": 0.5703330166884328,
+          "count": 200
+        },
+        "intersections": 0
+      },
+      "experimental_surface_complete": {
+        "centers": {
+          "known_gt": 200,
+          "matched": 200,
+          "missing": 0,
+          "extra": 0
+        },
+        "edges": {
+          "tp": 193,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9897435897435898,
+          "recall": 0.9948453608247423,
+          "f1": 0.9922879177377892
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "matched_shape": {
+          "median": 0.7309659869531464,
+          "percentile10": 0.5770014250949517,
+          "count": 200
+        },
+        "intersections": 0,
+        "lineage_sha256": "665f5f1405534b155ec84dbed7111162c42f971af8b8b46423894bc59d0e6298"
+      }
+    }
+  },
+  "held_out": {
+    "4": {
+      "frames": 10,
+      "metrics": {
+        "native_brightness": {
+          "matched": 85,
+          "missed": 11,
+          "extra": 31,
+          "empty": 0,
+          "ml": 0
+        },
+        "G2": {
+          "matched": 79,
+          "missed": 17,
+          "extra": 12,
+          "empty": 0,
+          "ml": 9
+        },
+        "G2_controller_off": {
+          "matched": 85,
+          "missed": 11,
+          "extra": 31,
+          "empty": 0,
+          "ml": 0
+        }
+      },
+      "losses": {
+        "removed_by_selection": 5,
+        "retained_in_group": 6
+      },
+      "ml_active_coverage": {
+        "known": 85,
+        "input_nodes": 18530,
+        "active_nodes": 83,
+        "groups": 76,
+        "input_coverage": 85,
+        "active_coverage": 78,
+        "group_member_coverage": 74,
+        "representative_matched": 74,
+        "actual_matched": 70
+      }
+    },
+    "6": {
+      "frames": 7,
+      "metrics": {
+        "native_brightness": {
+          "matched": 111,
+          "missed": 2,
+          "extra": 18,
+          "empty": 0,
+          "ml": 0
+        },
+        "G2": {
+          "matched": 111,
+          "missed": 2,
+          "extra": 5,
+          "empty": 0,
+          "ml": 6
+        },
+        "G2_controller_off": {
+          "matched": 111,
+          "missed": 2,
+          "extra": 18,
+          "empty": 0,
+          "ml": 0
+        }
+      },
+      "losses": {},
+      "ml_active_coverage": {
+        "known": 96,
+        "input_nodes": 12393,
+        "active_nodes": 100,
+        "groups": 96,
+        "input_coverage": 95,
+        "active_coverage": 94,
+        "group_member_coverage": 94,
+        "representative_matched": 94,
+        "actual_matched": 94
+      }
+    },
+    "7": {
+      "frames": 2,
+      "metrics": {
+        "native_brightness": {
+          "matched": 12,
+          "missed": 0,
+          "extra": 3,
+          "empty": 0,
+          "ml": 0
+        },
+        "G2": {
+          "matched": 12,
+          "missed": 0,
+          "extra": 0,
+          "empty": 0,
+          "ml": 2
+        },
+        "G2_controller_off": {
+          "matched": 12,
+          "missed": 0,
+          "extra": 3,
+          "empty": 0,
+          "ml": 0
+        }
+      },
+      "losses": {},
+      "ml_active_coverage": {
+        "known": 12,
+        "input_nodes": 4111,
+        "active_nodes": 14,
+        "groups": 14,
+        "input_coverage": 12,
+        "active_coverage": 12,
+        "group_member_coverage": 12,
+        "representative_matched": 12,
+        "actual_matched": 12
+      }
+    }
+  },
+  "source_files": {
+    "g2_comparison/Pos0_comparison.json": "b306bc9ddef64a5f0c790336ceb1f86cc88c2ad5e4948533e479d20ccc153ad1",
+    "review_delivery/Pos0/evaluation.json": "cbfbcf3c3a2c055455b48e69199da6d33e41b4d21f823203b39c40d28065bc30",
+    "surface_integrated/Pos0/integrated_verification.json": "2dc7a4edb29a12b02480696856c047be0249d12be5b70fe202941cabe0c65865",
+    "g2_comparison/candidate_coverage/Pos0.json": "c93455baf109c50508615fd68bd4587876d0b17628497dd7c5d47b39387a54be",
+    "g2_comparison/stratified/Pos0_stratified.json": "ad9dd1a386d47abe32229b90cc95916097cff40d4dc8157f4dea51e7c5207b94",
+    "g2_comparison/reserve_temporal/Pos0_exclusive_scores.json": "342a7ebd9e1464a01c55d299748193b7bf32b1e8499e1b1accdf3f28f93796ea",
+    "g2_comparison/Pos1_comparison.json": "439c109edfd01e8dfc2adc7bed6fc51e84b1666e5fd9f2a84289a88e019f496c",
+    "review_delivery/Pos1/evaluation.json": "2ee2178db8828694fd0891abb887218534493be2fa74ced4b5eaf4cbc19b8e23",
+    "surface_integrated/Pos1/integrated_verification.json": "fb5185b2deefc0eabafeaa5430314d3aacc9c544da220f9147294db72b42d079",
+    "g2_comparison/candidate_coverage/Pos1.json": "26078b591264a54e38b059148bc7812e68dc14a8e283395b06d3b3b30daf18b4",
+    "g2_comparison/stratified/Pos1_stratified.json": "893769f32626a2b5b8e6bec531ab878a28f38d312ad567ae2c0601b19753eba0",
+    "g2_comparison/reserve_temporal/Pos1_exclusive_scores.json": "fd033e47225950c930756487f5a3f2e66de3af555ec1f36d22f9ae9f8cb033aa",
+    "g2_comparison/Pos2_comparison.json": "fe6188d958a5a556ce5ad5af1563f5e90720a2a5424ae852c71af91a45e1d19c",
+    "review_delivery/Pos2/evaluation.json": "637b8daaff3f2c43603569d8896a2cdc877d3e75d7f055bd0d671cbe19a8e33a",
+    "surface_integrated/Pos2/integrated_verification.json": "dea72259cdcc995ae7b091b8ce6482ef5425c1da475ab2d3a2a494c78a1333a8",
+    "g2_comparison/candidate_coverage/Pos2.json": "e418e931a7212d5884d5df24472e08ac1e4f7fe81ffb013e42bdecb6ac4c5ed7",
+    "g2_comparison/stratified/Pos2_stratified.json": "87860bbbc14d35aad9eac61c7b16231193249c7bdb6119ffa717cc06ff18ce69",
+    "g2_comparison/reserve_temporal/Pos2_exclusive_scores.json": "b52109d86736d83a10dee3281d36875dc047bc00bf515e8977fa44dd048893bf",
+    "g2_comparison/independent_frames/verified_summary.json": "c7c3580464d0ff39f22c28c2a956c02da03e97f130e3e33adc52b306574e3fcf",
+    "g2_comparison/candidate_coverage/Pos4.json": "e39f8cb2572a2c7273d98d80454f82da13514a87545801667629b673ac27614f",
+    "g2_comparison/candidate_coverage/Pos6.json": "b4793088ef3cc5574c86c16d3abe0dcaee49dee5b8e6b6cdef0909c9f339eacd",
+    "g2_comparison/candidate_coverage/Pos7.json": "b5a446a71e2b8fe622d2c7231fca167b473bc29b449c78f6c2dbebba8c99f700",
+    "ownership_family/Pos0/complete.json": "91c223787c1ed3ef796641125f0836e964d8ca36714553473cf01ffe4d6e4c71",
+    "temporal_surface/Pos0/comparison.json": "64a3b10aa9172e57d25d593a96bb6994de34f4b9c549670c9c9e525674aec924",
+    "temporal_surface/Pos1/comparison.json": "f7230fdfc1f97ed0fd2bd4cb2a061b254ece5c6f0551e8b46cecbe50f9c8da4d",
+    "temporal_surface/Pos2/comparison.json": "58c40400fc12b69dc697e1677ab4f2ac32cb47b3d3d2f70bf263cdd291beed89",
+    "temporal_surface/Pos3/comparison.json": "c7b661ff4d2f4e9cb768fb1fa6f63412cadfaca793b37d109075abc3bcd34b36",
+    "temporal_surface/Pos4/comparison.json": "38e27dc7c61dbcf4ff2387f08c786a63050318ab505c46091efde854dc4f9c69",
+    "temporal_surface/Pos5/comparison.json": "2a7a0e5310c16d9e84ab9191094ab14a78dcec2de9b51c45a02b271044b83f1e",
+    "temporal_surface/Pos6/comparison.json": "91dde84a0f93a65947a6d7dd6c1610f52a4e5daffc6901bdb82722e4ecefcc60",
+    "temporal_surface/Pos7/comparison.json": "9f21c8150e6459db387cb40c6ff10e9429c3b7ce97d10c8a8076ddc0d47729c0",
+    "temporal_surface/Pos8/comparison.json": "83077eaed24cb5b0e8b5e3af367edc769c4fff4d80d14bff1b2da5823328b85b",
+    "g2_comparison/complement_tracks/Pos0_touching_scores.json": "17f687410c0b25ea7f03d78d8cf20251e0a43ad4f2de2f85649510a17cfd3101",
+    "g2_comparison/complement_tracks/Pos1_touching_scores.json": "ec4dad2ecca9f307829e0ab43dd8202a5ee0c534aa605b11d0aba044ec452cd9",
+    "g2_comparison/complement_tracks/Pos2_touching_scores.json": "ac29b58dc17265c0eb63ff1f8d48cc9718098641c40dcce7ae35426b27f75ebd",
+    "g2_comparison/complement_tracks/Pos4_touching_scores.json": "7bbccf998d2ad6c458815cb7ba976849d2b5196d647a33c5f5b25a78163e8d0b",
+    "g2_comparison/complement_tracks/Pos6_touching_scores.json": "7d7f37c91b6c462f1a2c3956d522ecf059778be2e282de30b8ffa030749d482c",
+    "g2_comparison/complement_tracks/Pos7_touching_scores.json": "1507d346937b6b481159b99762d390d9211d4d874f0cff1b681e9c2bcfac6a28",
+    "audit/Pos1_f36_center_and_annotations.json": "b27edff80246336612ede6501a2ff87fa0abe12019ba08075059cf1465022641"
+  },
+  "pos0_targeted_pose_control": {
+    "interpretation": "Changing the frame 4 pose after the surface run restores one center. Reassigning families across the complete sequence introduces three extra divisions; rejected.",
+    "scores": {
+      "centers": {
+        "known_gt": 317,
+        "unknown_gt_excluded": 7,
+        "predictions": 296,
+        "matched": 283,
+        "missing": 34,
+        "extra": 10,
+        "ignored_prediction_count": 3,
+        "median_matched_ellipsoid_volume_ratio": 1.0062254058736249
+      },
+      "edges": {
+        "tp": 271,
+        "fp": 13,
+        "fn": 32,
+        "precision": 0.954225352112676,
+        "recall": 0.8943894389438944,
+        "f1": 0.9233390119250426
+      },
+      "divisions": {
+        "tp": 10,
+        "fp": 3,
+        "fn": 0
+      },
+      "unscorable_edges": 1
+    }
+  },
+  "conclusions": [
+    "The surface detector preserves native centers and improves raw shape estimates but worsens full sequence tracking in Pos0 and Pos1. It does not replace the selected development profile.",
+    "Pos2 G2 evaluation frames all overlap training. The paired controls isolate model invocation without changing the detector profile otherwise. No model retraining.",
+    "Pos4, Pos6 and Pos7 records are individual unseen frames. Their totals cannot verify a complete lineage.",
+    "The temporal reserve uses unmatched, one-to-one G2 support in adjoining available frames. Centers are scored after inference; these are single-frame detector outputs with a neighboring-frame correction, not a full tracker."
+  ],
+  "boundary_only_temporal_control": {
+    "0": {
+      "old": {
+        "median": 0.9687575060079314,
+        "percentile10": 0.6889155188147638,
+        "count": 317
+      },
+      "new": {
+        "median": 0.9630960931759909,
+        "percentile10": 0.6936771787040662,
+        "count": 317
+      }
+    },
+    "1": {
+      "old": {
+        "median": 0.7006379237834389,
+        "percentile10": 0.5103153295170485,
+        "count": 1234
+      },
+      "new": {
+        "median": 0.7028252157443737,
+        "percentile10": 0.5115477752113292,
+        "count": 1234
+      }
+    },
+    "2": {
+      "old": {
+        "median": 0.7236123947204252,
+        "percentile10": 0.5703330166884328,
+        "count": 200
+      },
+      "new": {
+        "median": 0.7229564170877945,
+        "percentile10": 0.5713311434823755,
+        "count": 200
+      }
+    },
+    "3": {
+      "old": {
+        "median": 0.6756314189150034,
+        "percentile10": 0.4484311775447707,
+        "count": 98
+      },
+      "new": {
+        "median": 0.6756314189150034,
+        "percentile10": 0.4484311775447707,
+        "count": 98
+      }
+    },
+    "4": {
+      "old": {
+        "median": 0.6562424717800173,
+        "percentile10": 0.3653163493839359,
+        "count": 81
+      },
+      "new": {
+        "median": 0.6562424717800173,
+        "percentile10": 0.3653163493839359,
+        "count": 81
+      }
+    },
+    "5": {
+      "old": {
+        "median": 0.5731642749769776,
+        "percentile10": 0.4043129817302288,
+        "count": 45
+      },
+      "new": {
+        "median": 0.5731642749769776,
+        "percentile10": 0.4043129817302288,
+        "count": 45
+      }
+    },
+    "6": {
+      "old": {
+        "median": 0.7014887819949958,
+        "percentile10": 0.47421584527806493,
+        "count": 136
+      },
+      "new": {
+        "median": 0.7025219797799165,
+        "percentile10": 0.47421584527806493,
+        "count": 136
+      }
+    },
+    "7": {
+      "old": {
+        "median": 0.6295943195684988,
+        "percentile10": 0.3252311479580601,
+        "count": 66
+      },
+      "new": {
+        "median": 0.6295943195684988,
+        "percentile10": 0.3252311479580601,
+        "count": 66
+      }
+    },
+    "8": {
+      "old": {
+        "median": 0.6253524157691701,
+        "percentile10": 0.32452616689512814,
+        "count": 218
+      },
+      "new": {
+        "median": 0.6244763984616746,
+        "percentile10": 0.3279061421269317,
+        "count": 218
+      }
+    }
+  },
+  "corroborated_g2_main_proposals": {
+    "0": {
+      "before": {
+        "known_gt": 317,
+        "matched": 317,
+        "missing": 0,
+        "extra": 35
+      },
+      "after": {
+        "known_gt": 317,
+        "matched": 317,
+        "missing": 0,
+        "extra": 35
+      }
+    },
+    "1": {
+      "before": {
+        "known_gt": 1234,
+        "matched": 1234,
+        "missing": 0,
+        "extra": 5
+      },
+      "after": {
+        "known_gt": 1234,
+        "matched": 1234,
+        "missing": 0,
+        "extra": 5
+      }
+    },
+    "2": {
+      "before": {
+        "known_gt": 200,
+        "matched": 200,
+        "missing": 0,
+        "extra": 0
+      },
+      "after": {
+        "known_gt": 200,
+        "matched": 200,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    "4": {
+      "before": {
+        "known_gt": 96,
+        "matched": 81,
+        "missing": 15,
+        "extra": 5
+      },
+      "after": {
+        "known_gt": 96,
+        "matched": 82,
+        "missing": 14,
+        "extra": 5
+      }
+    },
+    "6": {
+      "before": {
+        "known_gt": 113,
+        "matched": 105,
+        "missing": 8,
+        "extra": 4
+      },
+      "after": {
+        "known_gt": 113,
+        "matched": 105,
+        "missing": 8,
+        "extra": 4
+      }
+    },
+    "7": {
+      "before": {
+        "known_gt": 12,
+        "matched": 12,
+        "missing": 0,
+        "extra": 1
+      },
+      "after": {
+        "known_gt": 12,
+        "matched": 12,
+        "missing": 0,
+        "extra": 1
+      }
+    }
+  },
+  "pos1_remaining_extra": {
+    "frame": 36,
+    "prediction": "cell_00003",
+    "neighbors": [
+      {
+        "frame": 35,
+        "prediction_label": [],
+        "nearest": [
+          {
+            "identity": "auto_f33_cell27_1",
+            "rho": 0.9201296732329185,
+            "label": "[\"Abnormal Spheroid\"]",
+            "category": "",
+            "distance": 12.234142060206784
+          },
+          {
+            "identity": "auto_f30_cell4_1",
+            "rho": 2.031897814267883,
+            "label": "[\"Abnormal Spheroid\"]",
+            "category": "",
+            "distance": 14.409091133371442
+          }
+        ]
+      },
+      {
+        "frame": 36,
+        "prediction_label": [],
+        "nearest": [
+          {
+            "identity": "auto_f33_cell27_1",
+            "rho": 1.133936905565171,
+            "label": "[\"Abnormal Spheroid\"]",
+            "category": "",
+            "distance": 12.964938408345475
+          },
+          {
+            "identity": "auto_f30_cell4_1",
+            "rho": 1.4820172766789879,
+            "label": "[\"Abnormal Spheroid\"]",
+            "category": "",
+            "distance": 12.61156767652205
+          }
+        ]
+      },
+      {
+        "frame": 37,
+        "prediction_label": [],
+        "nearest": [
+          {
+            "identity": "auto_f33_cell27_1",
+            "rho": 0.47225931273825056,
+            "label": "[\"Abnormal Spheroid\"]",
+            "category": "",
+            "distance": 7.160062345802488
+          },
+          {
+            "identity": "SPIMA_t001_cell_004_110",
+            "rho": 1.8074999114935064,
+            "label": "[]",
+            "category": "",
+            "distance": 30.277815814690886
+          }
+        ]
+      }
+    ],
+    "interpretation": "This continuing track sits inside an abnormal GT ellipsoid in frames 35 and 37 and outside in 36. The scoring rule counts the untagged prediction as extra only in frame 36; it does not identify the physical object."
+  }
+}

@@ -1,0 +1,472 @@
+{
+  "scope": "Experimental, post-inference comparison to corrected GT. No stable YAML promoted. Independent native, temporal and joint inputs are bound by content hashes. Geometric center matches and normal-category matches are counted separately.",
+  "profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+  "sources": {
+    "hayes_family_pose_runtime.py": "31de3ae733ed83e0e2150fe068f51ea0bf74bb447730a85fa6bb0a25236337f1",
+    "hayes_transient_runtime.py": "41e4e09f7d303a6e0978fd20612f1876826d5050a65ecc930f6fcb601325fc61"
+  },
+  "development": {
+    "Pos0": {
+      "frames": 30,
+      "raw_baseline_config_sha256": "edb7d939aebbc2f9d1265f3b5e390db3d9a9ab921b1a98280ba9ec656b3a55ee",
+      "used_strict_uniform_raw_recheck": true,
+      "gt_sha256": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a",
+      "prediction_sha256": "5dd897454d906e748d8067a1752e3a88990a80044b002ab8392242f4a5fd0f1d",
+      "csv_sha256": "431c4cfbbabc59dbec9dc7b3a7908eaef5c8342919ae88c89697fba21f4d0b7f",
+      "geometry": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 359,
+          "matched": 317,
+          "missing": 0,
+          "extra": 35,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 34,
+          "fn": 1,
+          "precision": 0.8988095238095238,
+          "recall": 0.9966996699669967,
+          "f1": 0.945226917057903
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "normal_only": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 288,
+          "matched": 283,
+          "missing": 34,
+          "extra": 5,
+          "ignored_prediction_count": 0,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000005465246
+        },
+        "edges": {
+          "tp": 274,
+          "fp": 4,
+          "fn": 29,
+          "precision": 0.9856115107913669,
+          "recall": 0.9042904290429042,
+          "f1": 0.9432013769363167
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "shape_iou": {
+        "median": 0.9687575060079314,
+        "percentile10": 0.6889155188147638,
+        "count": 317
+      },
+      "solid_intersections": 0
+    },
+    "Pos1": {
+      "frames": 57,
+      "raw_baseline_config_sha256": "edb7d939aebbc2f9d1265f3b5e390db3d9a9ab921b1a98280ba9ec656b3a55ee",
+      "used_strict_uniform_raw_recheck": true,
+      "gt_sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+      "prediction_sha256": "1e6c7fb1c80987d88a9ecd0824d2aece90dbbc7017cc671ac45f8459ff8991ab",
+      "csv_sha256": "580a1daec6e6284472d3c8fff709e2fad587e599711d2bad419f46bbbc4fc548",
+      "geometry": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 5,
+          "ignored_prediction_count": 144,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "normal_only": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1255,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 1,
+          "ignored_prediction_count": 20,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9991816693944353,
+          "recall": 0.9991816693944353,
+          "f1": 0.9991816693944353
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "shape_iou": {
+        "median": 0.7006379237834389,
+        "percentile10": 0.5103153295170485,
+        "count": 1234
+      },
+      "solid_intersections": 0
+    },
+    "Pos2": {
+      "frames": 23,
+      "raw_baseline_config_sha256": "edb7d939aebbc2f9d1265f3b5e390db3d9a9ab921b1a98280ba9ec656b3a55ee",
+      "used_strict_uniform_raw_recheck": true,
+      "gt_sha256": "726a64426cceb69687dfb24eb2662064f323d902ae830a5bc5865eeb1668f9fb",
+      "prediction_sha256": "3379f96ffea45e50478f6b980d7086d251d166e0e728034a1f53569d437b7eb1",
+      "csv_sha256": "94d087f0d87bbd80aff36e8745ec303edb6dc30ea1f972194e48faf6847a9684",
+      "geometry": {
+        "centers": {
+          "known_gt": 200,
+          "unknown_gt_excluded": 23,
+          "predictions": 223,
+          "matched": 200,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 23,
+          "median_matched_ellipsoid_volume_ratio": 1.0371814002107236
+        },
+        "edges": {
+          "tp": 193,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9897435897435898,
+          "recall": 0.9948453608247423,
+          "f1": 0.9922879177377892
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "normal_only": {
+        "centers": {
+          "known_gt": 200,
+          "unknown_gt_excluded": 23,
+          "predictions": 200,
+          "matched": 200,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 0,
+          "median_matched_ellipsoid_volume_ratio": 1.0371814002107236
+        },
+        "edges": {
+          "tp": 193,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9897435897435898,
+          "recall": 0.9948453608247423,
+          "f1": 0.9922879177377892
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "shape_iou": {
+        "median": 0.7236123947204252,
+        "percentile10": 0.5703330166884328,
+        "count": 200
+      },
+      "solid_intersections": 0
+    }
+  },
+  "transfer": {
+    "Pos4": {
+      "frames": 23,
+      "rows": 274,
+      "csv_sha256": "76dd74d3d5fbff4196db05c7ec2a4e4e74aadece35afc7b823d84765db62c5cb",
+      "centers": {
+        "labeled_frames": 10,
+        "matched": 81,
+        "known_gt": 96,
+        "missing": 15,
+        "extra": 5
+      },
+      "lineage": "Human continuous GT not available"
+    },
+    "Pos3": {
+      "frames": 80,
+      "rows": 1568,
+      "csv_sha256": "d5f8bd511aaf0cc6ef71afde3451139a555e132afe46c6481c8dc6ac71cc1bf5",
+      "centers": {
+        "labeled_frames": 6,
+        "matched": 98,
+        "known_gt": 102,
+        "missing": 4,
+        "extra": 5
+      },
+      "lineage": "Human continuous GT not available"
+    },
+    "Pos5": {
+      "frames": 80,
+      "rows": 1669,
+      "csv_sha256": "f939c80eab3ba8a36ea4e822afa6c2b2c2b5830b450b6afae093e3d49511d5eb",
+      "centers": {
+        "labeled_frames": 5,
+        "matched": 45,
+        "known_gt": 49,
+        "missing": 4,
+        "extra": 1
+      },
+      "lineage": "Human continuous GT not available"
+    },
+    "Pos6": {
+      "frames": 80,
+      "rows": 1950,
+      "csv_sha256": "54e488d2c148a36170ad4dec8e5b16a8ccc7ae49add5f98ea1b05074e76a06f3",
+      "centers": {
+        "labeled_frames": 8,
+        "matched": 136,
+        "known_gt": 147,
+        "missing": 11,
+        "extra": 5
+      },
+      "lineage": "Human continuous GT not available"
+    },
+    "Pos7": {
+      "frames": 80,
+      "rows": 2209,
+      "csv_sha256": "69e1a679370e5634fb0d82b02e7cea661e014ea1f725f9ae6434136022ef13f4",
+      "centers": {
+        "labeled_frames": 6,
+        "matched": 66,
+        "known_gt": 68,
+        "missing": 2,
+        "extra": 5
+      },
+      "lineage": "Human continuous GT not available"
+    },
+    "Pos8": {
+      "frames": 80,
+      "rows": 1592,
+      "csv_sha256": "8c54c42b3e5d3b5f89f7bfaa4f7058c378163dfe6fff4f1ee824384f52d47827",
+      "centers": {
+        "labeled_frames": 26,
+        "matched": 218,
+        "known_gt": 221,
+        "missing": 3,
+        "extra": 5
+      },
+      "lineage": "Human continuous GT not available"
+    }
+  },
+  "pos1_counterfactual": {
+    "frame_43_mother": "cell_00038",
+    "ground_truth_assisted_diagnostic": true,
+    "assignment": {
+      "untouched": [
+        {
+          "parent": "cell_00038",
+          "targets": [
+            "cell_00054",
+            "cell_00055"
+          ],
+          "kind": "division"
+        }
+      ],
+      "mother": [
+        {
+          "parent": "cell_00038",
+          "targets": [
+            "cell_00054"
+          ],
+          "kind": "continuation"
+        },
+        {
+          "parent": null,
+          "targets": [
+            "cell_00055"
+          ],
+          "kind": "birth"
+        }
+      ],
+      "observed_normal_child": [
+        {
+          "parent": "cell_00038",
+          "targets": [
+            "cell_00054",
+            "cell_00055"
+          ],
+          "kind": "division"
+        }
+      ],
+      "both_specific": [
+        {
+          "parent": "cell_00038",
+          "targets": [
+            "cell_00054"
+          ],
+          "kind": "continuation"
+        },
+        {
+          "parent": null,
+          "targets": [
+            "cell_00055"
+          ],
+          "kind": "birth"
+        }
+      ],
+      "whole_two_frames": [
+        {
+          "parent": "cell_00038",
+          "targets": [
+            "cell_00054"
+          ],
+          "kind": "continuation"
+        },
+        {
+          "parent": null,
+          "targets": [
+            "cell_00055"
+          ],
+          "kind": "birth"
+        }
+      ]
+    },
+    "interpretation": "Changing only this mother center switched the next decision. The separate automatic family stage uses TIFF and provisional descendants. At f48 the coarse fit with lower residual was outside the two bodies; a feasible local registration supported the single-body correction. One GT edge at f47 to f48 has a normal daughter and an explicitly abnormal sister, so the strict event-type edge score still disagrees.",
+    "normal_mixed_family_endpoint_check": {
+      "strict_edges": {
+        "tp": 1221,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9991816693944353,
+        "recall": 0.9991816693944353,
+        "f1": 0.9991816693944353
+      },
+      "same_endpoints_with_excluded_sister": [
+        {
+          "mother": [
+            47,
+            "SPIMA_t001_cell_002_1110"
+          ],
+          "detected_daughter": [
+            48,
+            "SPIMA_t001_cell_002_11101"
+          ],
+          "excluded_sisters": [
+            [
+              48,
+              "SPIMA_t001_cell_002_11100"
+            ]
+          ],
+          "predicted_kind": "continuation"
+        }
+      ],
+      "secondary_endpoints_for_mixed_families": {
+        "tp": 1222,
+        "fp": 0,
+        "fn": 0
+      },
+      "note": "Only checks association of remaining visible relatives in mixed families. Does not establish correct biological division timing."
+    },
+    "frame_48_local_registration": [
+      {
+        "frame": 48,
+        "accepted": true,
+        "registrations": [
+          {
+            "center": [
+              121.7131726012385,
+              155.45988380588835,
+              31.062941562274887
+            ],
+            "residual": 0.5915285705740347,
+            "touches_family": true
+          },
+          {
+            "center": [
+              145.15560835242104,
+              181.1341809681151,
+              38.0165012873811
+            ],
+            "residual": 0.4415321307969207,
+            "touches_family": false
+          }
+        ],
+        "valley": 0.0832900663427949,
+        "registration_uncertainty": 0.7691089458418975
+      }
+    ]
+  },
+  "pos2_counterfactual": {
+    "frame": "4 to 5",
+    "gt": "SPIMA_t001_cell_005 continues. auto_f5_cell6_1 has no incoming annotated edge.",
+    "runs": {
+      "control": {
+        "tp": 7,
+        "fp": 1,
+        "fn": 0
+      },
+      "ref_shape": {
+        "tp": 7,
+        "fp": 1,
+        "fn": 0
+      },
+      "ref_center": {
+        "tp": 7,
+        "fp": 1,
+        "fn": 0
+      },
+      "ref_both": {
+        "tp": 7,
+        "fp": 1,
+        "fn": 0
+      }
+    },
+    "interpretation": "All geometry interventions preserved the error. Child-sibling status cannot be established by detecting two centers or a 3D valley alone."
+  },
+  "pos2_abnormal_labels": {
+    "id": "SPIMA_t001_cell_003",
+    "frames": 23,
+    "rows": 223,
+    "labels_added": 13,
+    "other_csv_fields_changed": 0,
+    "completed_csv_sha256": "726a64426cceb69687dfb24eb2662064f323d902ae830a5bc5865eeb1668f9fb"
+  },
+  "limits": [
+    "Normal cells are evaluated under one-to-one center containment in oriented GT ellipsoids; IoU is the median matched ellipsoid overlap. Contacts within numerical tolerance are separate from intersecting solids.",
+    "Certain Pos0 annotations mark only some observations of a persistent abnormal identity. Unknown and explicit abnormal rows are excluded, without extrapolating unconfirmed identities.",
+    "Pos1 f42 to 57 contains not_reviewed metadata in the user-designated reference.",
+    "Pavac position-linked developmental data have informed this method. A few sparse transfer frames do not establish whole-movie lineage correctness."
+  ],
+  "raw_smoke": {
+    "profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+    "stage": "Pos2 raw frames 1 to 3",
+    "seal_sha256": "6ddae9c0fe601e2862459778ca950bbe5dc49fa7f1004139ba8a7e1b812ead15"
+  }
+}

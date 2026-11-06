@@ -1,0 +1,945 @@
+{
+  "scope": "Offline diagnostics only. The accepted experimental profile and all exported review CSVs are unchanged by these controls. Reference centers, shapes and volumes were inserted only after inference to quantify the origin of shape error. The worst decile is defined using the original matched-pair IoU.",
+  "category_controls": {
+    "artifact_windows": "Retain automatic abnormal labels only when repeated halves corroborate their appearance. Reduced sensitivity to confirmed artifacts.",
+    "fragment_identity": "Compare an independent track at a prior artifact location against a broad origin plus the other tracked sources. Five Pos0 extras disappeared but one known GT observation was lost.",
+    "artifact_states": "Infer normal and abnormal states using other automatically identified sources in the same movie. Pos1 normal detections regressed, leaving only six explicitly abnormal observations labeled."
+  },
+  "positions": {
+    "0": {
+      "source_lineage_sha256": "5dd897454d906e748d8067a1752e3a88990a80044b002ab8392242f4a5fd0f1d",
+      "profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "artifact_windows": {
+        "baseline": {
+          "normal": {
+            "known_gt": 317,
+            "matched": 283,
+            "missing": 34,
+            "extra": 5
+          },
+          "explicit_abnormal_tag_hits": 7,
+          "explicit_abnormal_rows": 7
+        },
+        "corroborated": {
+          "normal": {
+            "known_gt": 317,
+            "matched": 283,
+            "missing": 34,
+            "extra": 13
+          },
+          "explicit_abnormal_tag_hits": 4,
+          "explicit_abnormal_rows": 7
+        },
+        "contradicted": {
+          "normal": {
+            "known_gt": 317,
+            "matched": 283,
+            "missing": 34,
+            "extra": 13
+          },
+          "explicit_abnormal_tag_hits": 4,
+          "explicit_abnormal_rows": 7
+        }
+      },
+      "fragment_identity": {
+        "baseline": {
+          "normal": {
+            "known_gt": 317,
+            "matched": 283,
+            "missing": 34,
+            "extra": 5
+          },
+          "explicit_abnormal_tag_hits": 7,
+          "explicit_abnormal_rows": 7
+        },
+        "prediction": {
+          "normal": {
+            "known_gt": 317,
+            "matched": 282,
+            "missing": 35,
+            "extra": 0
+          },
+          "explicit_abnormal_tag_hits": 7,
+          "explicit_abnormal_rows": 7
+        }
+      },
+      "artifact_states": {
+        "baseline": {
+          "normal": {
+            "known_gt": 317,
+            "matched": 283,
+            "missing": 34,
+            "extra": 5
+          },
+          "explicit_abnormal_tag_hits": 7,
+          "explicit_abnormal_rows": 7
+        },
+        "prediction": {
+          "normal": {
+            "known_gt": 317,
+            "matched": 308,
+            "missing": 9,
+            "extra": 4
+          },
+          "explicit_abnormal_tag_hits": 0,
+          "explicit_abnormal_rows": 7
+        }
+      },
+      "gt_sha256": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a",
+      "fixed_pairs": 317,
+      "iou_medians": {
+        "full": {
+          "actual": 0.9687575060079314,
+          "reference_center": 0.9999999977510337,
+          "reference_volume": 0.9687575102138899,
+          "reference_center_volume": 1.0,
+          "reference_shape": 0.9739759036144578
+        },
+        "worst_decile": {
+          "actual": 0.5658089028317725,
+          "reference_center": 0.6329547416005115,
+          "reference_volume": 0.6742291190504832,
+          "reference_center_volume": 0.764758617901991,
+          "reference_shape": 0.7628676354817951
+        }
+      },
+      "older_geometry_agreement": {
+        "reference_sha256": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a",
+        "older": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/generalization_pos0_pos2_20261103/Pos0_final_decisions_replay/lineage.json",
+        "older_sha256": "a98e89646f20a41d73705f3e22fac0178cca1c900e8b65c8b2ec883b1f66566a",
+        "current_sha256": "5dd897454d906e748d8067a1752e3a88990a80044b002ab8392242f4a5fd0f1d",
+        "scope": "Agreement with this historical algorithm export indicates shared geometry; it cannot establish who edited a row. Center tolerance 0.001 calibrated XY units, tensor relative Frobenius tolerance 0.00001. Current and raw shape medians within each group use the common matches.",
+        "groups": {
+          "different_geometry": {
+            "known": 29,
+            "native_matches": 28,
+            "final_matches": 29,
+            "paired": 28,
+            "native_median": 0.45282017880638503,
+            "final_median": 0.6048690999498507
+          },
+          "same_center_and_shape": {
+            "known": 263,
+            "native_matches": 254,
+            "final_matches": 263,
+            "paired": 254,
+            "native_median": 0.5269917394606674,
+            "final_median": 0.9799396025512154
+          },
+          "same_center_only": {
+            "known": 23,
+            "native_matches": 23,
+            "final_matches": 23,
+            "paired": 23,
+            "native_median": 0.4699496434785513,
+            "final_median": 0.6892059833483213
+          },
+          "no_old_center_match": {
+            "known": 2,
+            "native_matches": 2,
+            "final_matches": 2,
+            "paired": 2,
+            "native_median": 0.5251790700808805,
+            "final_median": 0.5251790700808805
+          }
+        }
+      },
+      "same_reference_native_vs_final": {
+        "reference_sha256": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a",
+        "final_lineage_sha256": "5dd897454d906e748d8067a1752e3a88990a80044b002ab8392242f4a5fd0f1d",
+        "common": 307,
+        "native_only": [],
+        "final_only": [
+          [
+            7,
+            "pos0_prediction_cell_00011"
+          ],
+          [
+            18,
+            "pos0_prediction_cell_00007"
+          ],
+          [
+            19,
+            "pos0_prediction_cell_00007"
+          ],
+          [
+            20,
+            "pos0_prediction_cell_00007"
+          ],
+          [
+            22,
+            "pos0_prediction_cell_00007"
+          ],
+          [
+            23,
+            "pos0_prediction_cell_00007"
+          ],
+          [
+            24,
+            "pos0_prediction_cell_00007"
+          ],
+          [
+            25,
+            "pos0_prediction_cell_00007"
+          ],
+          [
+            27,
+            "pos0_prediction_cell_00002"
+          ],
+          [
+            27,
+            "pos0_prediction_cell_00007"
+          ]
+        ],
+        "paired_iou": {
+          "native_median": 0.520464624369885,
+          "final_median": 0.9668667464791373,
+          "median_difference": 0.41094571454651174,
+          "native_p10": 0.2122523809672935,
+          "final_p10": 0.6882582667220676
+        },
+        "scope": "Spatial matches against known reference bodies. Both medians use exactly the same frame and identity pairs. Unknown and explicitly abnormal reference annotations are excluded."
+      },
+      "family_surcharge_divisions": {
+        "original": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "surcharge": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10
+        }
+      }
+    },
+    "1": {
+      "source_lineage_sha256": "1e6c7fb1c80987d88a9ecd0824d2aece90dbbc7017cc671ac45f8459ff8991ab",
+      "profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "artifact_windows": {
+        "baseline": {
+          "normal": {
+            "known_gt": 1234,
+            "matched": 1234,
+            "missing": 0,
+            "extra": 1
+          },
+          "explicit_abnormal_tag_hits": 124,
+          "explicit_abnormal_rows": 168
+        },
+        "corroborated": {
+          "normal": {
+            "known_gt": 1234,
+            "matched": 1234,
+            "missing": 0,
+            "extra": 5
+          },
+          "explicit_abnormal_tag_hits": 114,
+          "explicit_abnormal_rows": 168
+        },
+        "contradicted": {
+          "normal": {
+            "known_gt": 1234,
+            "matched": 1234,
+            "missing": 0,
+            "extra": 5
+          },
+          "explicit_abnormal_tag_hits": 114,
+          "explicit_abnormal_rows": 168
+        }
+      },
+      "fragment_identity": {
+        "baseline": {
+          "normal": {
+            "known_gt": 1234,
+            "matched": 1234,
+            "missing": 0,
+            "extra": 1
+          },
+          "explicit_abnormal_tag_hits": 124,
+          "explicit_abnormal_rows": 168
+        },
+        "prediction": {
+          "normal": {
+            "known_gt": 1234,
+            "matched": 1234,
+            "missing": 0,
+            "extra": 1
+          },
+          "explicit_abnormal_tag_hits": 124,
+          "explicit_abnormal_rows": 168
+        }
+      },
+      "artifact_states": {
+        "baseline": {
+          "normal": {
+            "known_gt": 1234,
+            "matched": 1234,
+            "missing": 0,
+            "extra": 1
+          },
+          "explicit_abnormal_tag_hits": 124,
+          "explicit_abnormal_rows": 168
+        },
+        "prediction": {
+          "normal": {
+            "known_gt": 1234,
+            "matched": 1207,
+            "missing": 27,
+            "extra": 5
+          },
+          "explicit_abnormal_tag_hits": 6,
+          "explicit_abnormal_rows": 168
+        }
+      },
+      "gt_sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+      "fixed_pairs": 1234,
+      "iou_medians": {
+        "full": {
+          "actual": 0.7006379237834389,
+          "reference_center": 0.7433578862556531,
+          "reference_volume": 0.7820317598433755,
+          "reference_center_volume": 0.8546524790581842,
+          "reference_shape": 0.8433843384338433
+        },
+        "worst_decile": {
+          "actual": 0.4485630150979909,
+          "reference_center": 0.4722555640810012,
+          "reference_volume": 0.6184925575306428,
+          "reference_center_volume": 0.7420525923078658,
+          "reference_shape": 0.7368827429658115
+        }
+      },
+      "older_geometry_agreement": {
+        "reference_sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+        "older": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/Pos1_f1_40_PredictedLineage_20261025.csv",
+        "older_sha256": "9ea45e1ddef8460547742dc6c87a216a94799fe7b21f6ad7f8bcead76cd785fc",
+        "current_sha256": "1e6c7fb1c80987d88a9ecd0824d2aece90dbbc7017cc671ac45f8459ff8991ab",
+        "scope": "Agreement with this historical algorithm export indicates shared geometry; it cannot establish who edited a row. Center tolerance 0.001 calibrated XY units, tensor relative Frobenius tolerance 0.00001. Current and raw shape medians within each group use the common matches.",
+        "groups": {
+          "different_geometry": {
+            "known": 624,
+            "native_matches": 621,
+            "final_matches": 624,
+            "paired": 621,
+            "native_median": 0.5672819829016027,
+            "final_median": 0.7141079961332852
+          },
+          "same_center_only": {
+            "known": 22,
+            "native_matches": 22,
+            "final_matches": 22,
+            "paired": 22,
+            "native_median": 0.6126803300820486,
+            "final_median": 0.6812951713979986
+          },
+          "outside_prior_frames": {
+            "known": 588,
+            "native_matches": 584,
+            "final_matches": 588,
+            "paired": 584,
+            "native_median": 0.5631501143735627,
+            "final_median": 0.6842352017974964
+          }
+        }
+      },
+      "same_reference_native_vs_final": {
+        "reference_sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+        "final_lineage_sha256": "1e6c7fb1c80987d88a9ecd0824d2aece90dbbc7017cc671ac45f8459ff8991ab",
+        "common": 1227,
+        "native_only": [],
+        "final_only": [
+          [
+            4,
+            "SPIMA_t001_cell_002_10"
+          ],
+          [
+            4,
+            "SPIMA_t001_cell_002_11"
+          ],
+          [
+            27,
+            "SPIMA_t011_cell_006_101"
+          ],
+          [
+            41,
+            "SPIMA_t001_cell_004_110"
+          ],
+          [
+            46,
+            "SPIMA_t001_cell_002_1101"
+          ],
+          [
+            54,
+            "SPIMA_t001_cell_001_1100"
+          ],
+          [
+            57,
+            "SPIMA_t001_cell_007_1010"
+          ]
+        ],
+        "paired_iou": {
+          "native_median": 0.5653056576477062,
+          "final_median": 0.7010078909117317,
+          "median_difference": 0.14194496409528912,
+          "native_p10": 0.39614428040670396,
+          "final_p10": 0.5117182378599753
+        },
+        "scope": "Spatial matches against known reference bodies. Both medians use exactly the same frame and identity pairs. Unknown and explicitly abnormal reference annotations are excluded."
+      },
+      "family_surcharge_divisions": {
+        "original": {
+          "tp": 39,
+          "fp": 1,
+          "fn": 0
+        },
+        "surcharge": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 35
+        }
+      }
+    },
+    "2": {
+      "source_lineage_sha256": "3379f96ffea45e50478f6b980d7086d251d166e0e728034a1f53569d437b7eb1",
+      "profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "artifact_windows": {
+        "baseline": {
+          "normal": {
+            "known_gt": 200,
+            "matched": 200,
+            "missing": 0,
+            "extra": 0
+          },
+          "explicit_abnormal_tag_hits": 23,
+          "explicit_abnormal_rows": 23
+        },
+        "corroborated": {
+          "normal": {
+            "known_gt": 200,
+            "matched": 200,
+            "missing": 0,
+            "extra": 0
+          },
+          "explicit_abnormal_tag_hits": 23,
+          "explicit_abnormal_rows": 23
+        },
+        "contradicted": {
+          "normal": {
+            "known_gt": 200,
+            "matched": 200,
+            "missing": 0,
+            "extra": 0
+          },
+          "explicit_abnormal_tag_hits": 23,
+          "explicit_abnormal_rows": 23
+        }
+      },
+      "fragment_identity": {
+        "baseline": {
+          "normal": {
+            "known_gt": 200,
+            "matched": 200,
+            "missing": 0,
+            "extra": 0
+          },
+          "explicit_abnormal_tag_hits": 23,
+          "explicit_abnormal_rows": 23
+        },
+        "prediction": {
+          "normal": {
+            "known_gt": 200,
+            "matched": 200,
+            "missing": 0,
+            "extra": 0
+          },
+          "explicit_abnormal_tag_hits": 23,
+          "explicit_abnormal_rows": 23
+        }
+      },
+      "artifact_states": {
+        "baseline": {
+          "normal": {
+            "known_gt": 200,
+            "matched": 200,
+            "missing": 0,
+            "extra": 0
+          },
+          "explicit_abnormal_tag_hits": 23,
+          "explicit_abnormal_rows": 23
+        },
+        "prediction": {
+          "normal": {
+            "known_gt": 200,
+            "matched": 200,
+            "missing": 0,
+            "extra": 0
+          },
+          "explicit_abnormal_tag_hits": 23,
+          "explicit_abnormal_rows": 23
+        }
+      },
+      "gt_sha256": "726a64426cceb69687dfb24eb2662064f323d902ae830a5bc5865eeb1668f9fb",
+      "fixed_pairs": 200,
+      "iou_medians": {
+        "full": {
+          "actual": 0.7236123947204252,
+          "reference_center": 0.7523537072463985,
+          "reference_volume": 0.7902098757030576,
+          "reference_center_volume": 0.8413127475547653,
+          "reference_shape": 0.8701061766303018
+        },
+        "worst_decile": {
+          "actual": 0.5297578889439909,
+          "reference_center": 0.5374699181423466,
+          "reference_volume": 0.6314859953052883,
+          "reference_center_volume": 0.6861501337029794,
+          "reference_shape": 0.818026147790196
+        }
+      },
+      "older_geometry_agreement": {
+        "reference_sha256": "726a64426cceb69687dfb24eb2662064f323d902ae830a5bc5865eeb1668f9fb",
+        "older": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/generalization_pos0_pos2_20261103/Pos2_final_decisions_replay/lineage.json",
+        "older_sha256": "657f16dbe3dc999987aa1ed104ab119381dd8c0b05bfa6e675f40730f1bc72e5",
+        "current_sha256": "3379f96ffea45e50478f6b980d7086d251d166e0e728034a1f53569d437b7eb1",
+        "scope": "Agreement with this historical algorithm export indicates shared geometry; it cannot establish who edited a row. Center tolerance 0.001 calibrated XY units, tensor relative Frobenius tolerance 0.00001. Current and raw shape medians within each group use the common matches.",
+        "groups": {
+          "different_geometry": {
+            "known": 185,
+            "native_matches": 182,
+            "final_matches": 185,
+            "paired": 182,
+            "native_median": 0.5709902476434938,
+            "final_median": 0.7226433066782858
+          },
+          "same_center_only": {
+            "known": 15,
+            "native_matches": 14,
+            "final_matches": 15,
+            "paired": 14,
+            "native_median": 0.5816992465049662,
+            "final_median": 0.7499042442295731
+          }
+        }
+      },
+      "same_reference_native_vs_final": {
+        "reference_sha256": "726a64426cceb69687dfb24eb2662064f323d902ae830a5bc5865eeb1668f9fb",
+        "final_lineage_sha256": "3379f96ffea45e50478f6b980d7086d251d166e0e728034a1f53569d437b7eb1",
+        "common": 196,
+        "native_only": [],
+        "final_only": [
+          [
+            4,
+            "SPIMA_t001_cell_007"
+          ],
+          [
+            5,
+            "auto_f5_cell6_1"
+          ],
+          [
+            12,
+            "SPIMA_t001_cell_007"
+          ],
+          [
+            14,
+            "SPIMA_t001_cell_007"
+          ]
+        ],
+        "paired_iou": {
+          "native_median": 0.5712093336477314,
+          "final_median": 0.7249216804647741,
+          "median_difference": 0.18702423282815878,
+          "native_p10": 0.2653480769691068,
+          "final_p10": 0.5719728271223246
+        },
+        "scope": "Spatial matches against known reference bodies. Both medians use exactly the same frame and identity pairs. Unknown and explicitly abnormal reference annotations are excluded."
+      },
+      "family_surcharge_divisions": {
+        "original": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "surcharge": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 3
+        }
+      }
+    },
+    "3": {
+      "source_lineage_sha256": "272fcfb12acbe6befb700096a8cd090a0277585ae97695cbe55ef1685490cac7",
+      "profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "artifact_windows": {
+        "baseline": {
+          "normal": {
+            "known_gt": 102,
+            "matched": 89,
+            "missing": 13,
+            "extra": 2
+          }
+        },
+        "corroborated": {
+          "normal": {
+            "known_gt": 102,
+            "matched": 90,
+            "missing": 12,
+            "extra": 3
+          }
+        },
+        "contradicted": {
+          "normal": {
+            "known_gt": 102,
+            "matched": 89,
+            "missing": 13,
+            "extra": 2
+          }
+        }
+      },
+      "fragment_identity": {
+        "baseline": {
+          "normal": {
+            "known_gt": 102,
+            "matched": 89,
+            "missing": 13,
+            "extra": 2
+          }
+        },
+        "prediction": {
+          "normal": {
+            "known_gt": 102,
+            "matched": 89,
+            "missing": 13,
+            "extra": 2
+          }
+        }
+      },
+      "artifact_states": {
+        "baseline": {
+          "normal": {
+            "known_gt": 102,
+            "matched": 89,
+            "missing": 13,
+            "extra": 2
+          }
+        },
+        "prediction": {
+          "normal": {
+            "known_gt": 102,
+            "matched": 91,
+            "missing": 11,
+            "extra": 2
+          }
+        }
+      }
+    },
+    "4": {
+      "source_lineage_sha256": "56ebecb9073735e8dbf7044510914a14bb1c5608044fce8e32282a9b7f740883",
+      "profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "artifact_windows": {
+        "baseline": {
+          "normal": {
+            "known_gt": 96,
+            "matched": 72,
+            "missing": 24,
+            "extra": 4
+          }
+        },
+        "corroborated": {
+          "normal": {
+            "known_gt": 96,
+            "matched": 72,
+            "missing": 24,
+            "extra": 4
+          }
+        },
+        "contradicted": {
+          "normal": {
+            "known_gt": 96,
+            "matched": 72,
+            "missing": 24,
+            "extra": 4
+          }
+        }
+      },
+      "fragment_identity": {
+        "baseline": {
+          "normal": {
+            "known_gt": 96,
+            "matched": 72,
+            "missing": 24,
+            "extra": 4
+          }
+        },
+        "prediction": {
+          "normal": {
+            "known_gt": 96,
+            "matched": 72,
+            "missing": 24,
+            "extra": 4
+          }
+        }
+      },
+      "artifact_states": {
+        "baseline": {
+          "normal": {
+            "known_gt": 96,
+            "matched": 72,
+            "missing": 24,
+            "extra": 4
+          }
+        },
+        "prediction": {
+          "normal": {
+            "known_gt": 96,
+            "matched": 72,
+            "missing": 24,
+            "extra": 4
+          }
+        }
+      }
+    },
+    "5": {
+      "source_lineage_sha256": "ac57a257294503a2341eccda9df632058e31c0d1aef589867740cb1e75419890",
+      "profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "artifact_windows": {
+        "baseline": {
+          "normal": {
+            "known_gt": 49,
+            "matched": 40,
+            "missing": 9,
+            "extra": 1
+          }
+        },
+        "corroborated": {
+          "normal": {
+            "known_gt": 49,
+            "matched": 40,
+            "missing": 9,
+            "extra": 1
+          }
+        },
+        "contradicted": {
+          "normal": {
+            "known_gt": 49,
+            "matched": 40,
+            "missing": 9,
+            "extra": 1
+          }
+        }
+      },
+      "fragment_identity": {
+        "baseline": {
+          "normal": {
+            "known_gt": 49,
+            "matched": 40,
+            "missing": 9,
+            "extra": 1
+          }
+        },
+        "prediction": {
+          "normal": {
+            "known_gt": 49,
+            "matched": 40,
+            "missing": 9,
+            "extra": 1
+          }
+        }
+      },
+      "artifact_states": {
+        "baseline": {
+          "normal": {
+            "known_gt": 49,
+            "matched": 40,
+            "missing": 9,
+            "extra": 1
+          }
+        },
+        "prediction": {
+          "normal": {
+            "known_gt": 49,
+            "matched": 45,
+            "missing": 4,
+            "extra": 1
+          }
+        }
+      }
+    },
+    "6": {
+      "source_lineage_sha256": "63eb5aed81cc12aa98ba0ab8afb693cfdcce91853c1dccc4273a9d19233025d1",
+      "profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "artifact_windows": {
+        "baseline": {
+          "normal": {
+            "known_gt": 147,
+            "matched": 129,
+            "missing": 18,
+            "extra": 5
+          }
+        },
+        "corroborated": {
+          "normal": {
+            "known_gt": 147,
+            "matched": 129,
+            "missing": 18,
+            "extra": 5
+          }
+        },
+        "contradicted": {
+          "normal": {
+            "known_gt": 147,
+            "matched": 129,
+            "missing": 18,
+            "extra": 5
+          }
+        }
+      },
+      "fragment_identity": {
+        "baseline": {
+          "normal": {
+            "known_gt": 147,
+            "matched": 129,
+            "missing": 18,
+            "extra": 5
+          }
+        },
+        "prediction": {
+          "normal": {
+            "known_gt": 147,
+            "matched": 129,
+            "missing": 18,
+            "extra": 5
+          }
+        }
+      },
+      "artifact_states": {
+        "baseline": {
+          "normal": {
+            "known_gt": 147,
+            "matched": 129,
+            "missing": 18,
+            "extra": 5
+          }
+        },
+        "prediction": {
+          "normal": {
+            "known_gt": 147,
+            "matched": 129,
+            "missing": 18,
+            "extra": 5
+          }
+        }
+      }
+    }
+  },
+  "pos2_future_division_timing": {
+    "cell_00004": [
+      {
+        "prediction": "cell_00010",
+        "reference": "SPIMA_t001_cell_0010",
+        "reference_next_division": 19,
+        "source_parent": "SPIMA_t001_cell_001",
+        "local_GT_continuation": false
+      },
+      {
+        "prediction": "cell_00011",
+        "reference": "SPIMA_t001_cell_0011",
+        "reference_next_division": 19,
+        "source_parent": "SPIMA_t001_cell_001",
+        "local_GT_continuation": false
+      }
+    ],
+    "cell_00005": [
+      {
+        "prediction": "cell_00012",
+        "reference": "auto_f5_cell6_1",
+        "reference_next_division": 19,
+        "source_parent": null,
+        "local_GT_continuation": false
+      },
+      {
+        "prediction": "cell_00013",
+        "reference": "SPIMA_t001_cell_005",
+        "reference_next_division": 19,
+        "source_parent": null,
+        "local_GT_continuation": true
+      }
+    ]
+  },
+  "surcharge_scope": "One constant chosen retrospectively from the Pos2 f5 counterfactual and applied to every proposed division during family assignment. Results precede single successor correction. Diagnostic only.",
+  "Pos2_exact_weights": {
+    "parents": 6,
+    "children": 8,
+    "options": 230,
+    "parent_weights": {
+      "cell_00003": {
+        "kind_weights": {
+          "disappearance": 1.823174639097909e-09,
+          "continuation": 0.9999999981765058,
+          "division": 3.1453247237090567e-13
+        },
+        "best_kind": "continuation",
+        "best_hypothesis": "0_1_continue",
+        "weight_for_best_hypothesis": 0.9999999981765058
+      },
+      "cell_00004": {
+        "kind_weights": {
+          "disappearance": 5.4040791371364915e-09,
+          "continuation": 0.00013927669877360617,
+          "division": 0.9998607178971229
+        },
+        "best_kind": "division",
+        "best_hypothesis": "1_0_6_divide",
+        "weight_for_best_hypothesis": 0.9998607178970845
+      },
+      "cell_00005": {
+        "kind_weights": {
+          "disappearance": 2.5456291710885566e-08,
+          "continuation": 0.0008225941280286535,
+          "division": 0.9991773804156615
+        },
+        "best_kind": "division",
+        "best_hypothesis": "2_2_7_divide",
+        "weight_for_best_hypothesis": 0.9991770163569795
+      },
+      "cell_00007": {
+        "kind_weights": {
+          "disappearance": 5.541432998497393e-07,
+          "continuation": 0.9999938027704036,
+          "division": 5.6430862737952e-06
+        },
+        "best_kind": "continuation",
+        "best_hypothesis": "3_3_continue",
+        "weight_for_best_hypothesis": 0.9999935953333459
+      },
+      "cell_00008": {
+        "kind_weights": {
+          "disappearance": 1.110661202329099e-07,
+          "continuation": 0.9999998889337801,
+          "division": 8.845258699808143e-14
+        },
+        "best_kind": "continuation",
+        "best_hypothesis": "4_4_continue",
+        "weight_for_best_hypothesis": 0.9999998889337801
+      },
+      "cell_00009": {
+        "kind_weights": {
+          "disappearance": 1.321477773855515e-07,
+          "continuation": 0.9999998678521724,
+          "division": 4.6420087473403567e-14
+        },
+        "best_kind": "continuation",
+        "best_hypothesis": "5_5_continue",
+        "weight_for_best_hypothesis": 0.9999998678521724
+      }
+    },
+    "source_sha256": "e69fa7fd1d758c6d6308e42143eb8010004a9e84aa7a350661420fdb1c3c3154",
+    "scope": "Exact normalized exp(-cost) weights with all binary child assignments, origins and disappearances in this one frame. Uncalibrated model weights; prior frames fixed to sealed inference."
+  },
+  "Pos7_fragments": {
+    "known_gt": 68,
+    "matched": 63,
+    "missing": 5,
+    "extra": 2
+  }
+}

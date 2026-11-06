@@ -1,0 +1,62 @@
+{
+  "method": "Research review proposals only. Compare software outputs, not biological accuracy. Fragment review retains existing categories and links.",
+  "source_sha256": "ba6c9e70f9edf13bb9a8541f3fd9f066666a44eb15dc3d9e9c743caf0a3117a8",
+  "parity_receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261104/abnormal/packaged_parity.json",
+  "results": {
+    "0": {
+      "source": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261104/joint_v2/Pos0/lineage.json",
+      "source_sha256": "b32d358c8f6715fbeb9ef9951e31757c48a8d18c9f98f946bd0fbdb0588e686c",
+      "manifest_sha256": "b221bf0a4803154e7b6d9c589cf4821bd2795ea1884021c7f149e81ffc2e2895",
+      "lineage_equal": true,
+      "per_track_evidence_equal": true,
+      "reads_each_volume_once": true,
+      "coverage": [
+        1,
+        30
+      ],
+      "proposed_fragments": [
+        "cell_00016",
+        "cell_00031",
+        "cell_00032"
+      ],
+      "fragment_only_changes_review_evidence": true,
+      "elapsed_seconds": 14.400077583999519
+    },
+    "2": {
+      "source": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261104/joint_v2/Pos2/lineage.json",
+      "source_sha256": "0a11587e519743380a9e1acd16e1f2ac75bb5e40ae51725d7250a2de2c8c2c66",
+      "manifest_sha256": "3eee3bace7b200cb5c6bee5c3f3d34bcd53c1d0defbe007acb190c0cffd524f2",
+      "lineage_equal": true,
+      "per_track_evidence_equal": true,
+      "reads_each_volume_once": true,
+      "coverage": [
+        1,
+        23
+      ],
+      "proposed_fragments": [],
+      "fragment_only_changes_review_evidence": true,
+      "elapsed_seconds": 7.439949999999953
+    },
+    "1": {
+      "source": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos1_extension_20261025/contact_full_sequence/lineage.json",
+      "source_sha256": "44c45ec4d13713a9fef18db19453742333757bdd8654b0a0625b0eb8ad84758c",
+      "manifest_sha256": "276a6e6986102a50a0734944c54fe5654893c700cda09ea3b4090851d63a272b",
+      "lineage_equal": true,
+      "per_track_evidence_equal": true,
+      "reads_each_volume_once": true,
+      "coverage": [
+        1,
+        40
+      ],
+      "proposed_fragments": [],
+      "fragment_only_changes_review_evidence": true,
+      "elapsed_seconds": 15.314695708999352
+    }
+  },
+  "tests": {
+    "unittest": "test_joint_artifacts.py",
+    "passed": 3,
+    "test_seconds_excluding_import": 0.068,
+    "pytest_initial": "napari autouse fixture failed before test assertions; ran repository unittest cases directly"
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "posthoc_development": true,
+  "gt_used_in_inference": false,
+  "results": [
+    {
+      "position": 0,
+      "extent": [
+        1,
+        30
+      ],
+      "source_config": "6700c56f5040de5bca102a955d7a37b4a3b1c037aedf0ff4204131d01fc77b41",
+      "prediction_sha256": "46bec0f8e09b4bd4f11852e69376b73b1056c2cb69380ed5578460554382492c",
+      "gt": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos0/Human/🎞️f1~30✅pos0_Lineage_11052026.0108.csv",
+        "sha256": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a",
+        "excluded_trash": []
+      },
+      "export_sha256": "024c257f3bba9819f1f62a54cfc6a14102b5d563eef8549387c587a19f3fadf2",
+      "scope": {
+        "geometry": "Center and lineage checks before penalizing predicted abnormal labels, explicit GT abnormal/unknown rows excluded.",
+        "normal": "Only predictions without an abnormal tag vs. known GT rows.",
+        "sensitivity": "Treat all rows of GT identities ever labeled abnormal or unknown in the evaluated range as uncertain.",
+        "all_rows": "Include every non-trash GT geometry regardless of label; useful for sparse class annotation. Unlabeled areas may contain unannotated debris.",
+        "shape": "Estimated volumetric IoU on center-matched pairs, using 4096 fixed Sobol samples uniform in the smaller solid ellipsoid.",
+        "division": "Binary division requires both explicit daughters under the matched parent. Edges are scored separately by identity and kind."
+      },
+      "geometry": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 359,
+          "matched": 317,
+          "missing": 0,
+          "extra": 35,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 34,
+          "fn": 1,
+          "precision": 0.8988095238095238,
+          "recall": 0.9966996699669967,
+          "f1": 0.945226917057903
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "normal": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 288,
+          "matched": 283,
+          "missing": 34,
+          "extra": 5,
+          "ignored_prediction_count": 0,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000005465246
+        },
+        "edges": {
+          "tp": 274,
+          "fp": 4,
+          "fn": 29,
+          "precision": 0.9856115107913669,
+          "recall": 0.9042904290429042,
+          "f1": 0.9432013769363167
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "shape": {
+        "median": 0.9999999977510337,
+        "percentile10": 0.7063761745827768,
+        "count": 317
+      },
+      "intersections": 0,
+      "false_splits": []
+    },
+    {
+      "position": 1,
+      "extent": [
+        1,
+        41
+      ],
+      "source_config": "6700c56f5040de5bca102a955d7a37b4a3b1c037aedf0ff4204131d01fc77b41",
+      "prediction_sha256": "7e8bcddc932feab9ece345ec98f907b4f3a68d379ab925e923832ec16601010d",
+      "gt": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/🎞️f1~57⚠️pos1_Lineage_11042026.2245.csv",
+        "sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+        "excluded_trash": []
+      },
+      "export_sha256": "f321dcda100ef3a7fe249afb7c4e99ceae120178cb9b6634eedfff5e43fa8a0b",
+      "scope": {
+        "geometry": "Center and lineage checks before penalizing predicted abnormal labels, explicit GT abnormal/unknown rows excluded.",
+        "normal": "Only predictions without an abnormal tag vs. known GT rows.",
+        "sensitivity": "Treat all rows of GT identities ever labeled abnormal or unknown in the evaluated range as uncertain.",
+        "all_rows": "Include every non-trash GT geometry regardless of label; useful for sparse class annotation. Unlabeled areas may contain unannotated debris.",
+        "shape": "Estimated volumetric IoU on center-matched pairs, using 4096 fixed Sobol samples uniform in the smaller solid ellipsoid.",
+        "division": "Binary division requires both explicit daughters under the matched parent. Edges are scored separately by identity and kind."
+      },
+      "geometry": {
+        "centers": {
+          "known_gt": 671,
+          "unknown_gt_excluded": 103,
+          "predictions": 765,
+          "matched": 671,
+          "missing": 0,
+          "extra": 1,
+          "ignored_prediction_count": 93,
+          "median_matched_ellipsoid_volume_ratio": 1.0497752895132495
+        },
+        "edges": {
+          "tp": 660,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "divisions": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "normal": {
+        "centers": {
+          "known_gt": 671,
+          "unknown_gt_excluded": 103,
+          "predictions": 683,
+          "matched": 671,
+          "missing": 0,
+          "extra": 1,
+          "ignored_prediction_count": 11,
+          "median_matched_ellipsoid_volume_ratio": 1.0497752895132495
+        },
+        "edges": {
+          "tp": 660,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "divisions": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "shape": {
+        "median": 0.7074278980770993,
+        "percentile10": 0.5170889749045053,
+        "count": 671
+      },
+      "intersections": 0,
+      "false_splits": []
+    },
+    {
+      "position": 2,
+      "extent": [
+        1,
+        23
+      ],
+      "source_config": "6700c56f5040de5bca102a955d7a37b4a3b1c037aedf0ff4204131d01fc77b41",
+      "prediction_sha256": "ffb8388aa03da3e0953c23ca45934cbf14a40d75a5d3194b3a0e854e993f0493",
+      "gt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/GT_Review/Pos2_f1_23_Lineage_AbnormalLabelsCompleted_20261105.csv",
+        "sha256": "726a64426cceb69687dfb24eb2662064f323d902ae830a5bc5865eeb1668f9fb",
+        "excluded_trash": []
+      },
+      "export_sha256": "ee9776bd9b6938e983f198b1c10c783f17e1fabbfa96d3fee3c75cb474c685e8",
+      "scope": {
+        "geometry": "Center and lineage checks before penalizing predicted abnormal labels, explicit GT abnormal/unknown rows excluded.",
+        "normal": "Only predictions without an abnormal tag vs. known GT rows.",
+        "sensitivity": "Treat all rows of GT identities ever labeled abnormal or unknown in the evaluated range as uncertain.",
+        "all_rows": "Include every non-trash GT geometry regardless of label; useful for sparse class annotation. Unlabeled areas may contain unannotated debris.",
+        "shape": "Estimated volumetric IoU on center-matched pairs, using 4096 fixed Sobol samples uniform in the smaller solid ellipsoid.",
+        "division": "Binary division requires both explicit daughters under the matched parent. Edges are scored separately by identity and kind."
+      },
+      "geometry": {
+        "centers": {
+          "known_gt": 200,
+          "unknown_gt_excluded": 23,
+          "predictions": 223,
+          "matched": 200,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 23,
+          "median_matched_ellipsoid_volume_ratio": 1.0371814002107236
+        },
+        "edges": {
+          "tp": 193,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9897435897435898,
+          "recall": 0.9948453608247423,
+          "f1": 0.9922879177377892
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "normal": {
+        "centers": {
+          "known_gt": 200,
+          "unknown_gt_excluded": 23,
+          "predictions": 200,
+          "matched": 200,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 0,
+          "median_matched_ellipsoid_volume_ratio": 1.0371814002107236
+        },
+        "edges": {
+          "tp": 193,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9897435897435898,
+          "recall": 0.9948453608247423,
+          "f1": 0.9922879177377892
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "shape": {
+        "median": 0.7109709531492527,
+        "percentile10": 0.5633616626793149,
+        "count": 200
+      },
+      "intersections": 0,
+      "false_splits": [
+        {
+          "parent": {
+            "frame": 4,
+            "cell_id": "cell_00005"
+          },
+          "daughters": [
+            {
+              "frame": 5,
+              "cell_id": "cell_00012"
+            },
+            {
+              "frame": 5,
+              "cell_id": "cell_00013"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

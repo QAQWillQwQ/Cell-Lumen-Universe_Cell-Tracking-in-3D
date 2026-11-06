@@ -334,30 +334,22 @@ def score(X, y, xyz, spacing):
         train = X[a] @ weights + offset - y[a]
         test = X[b] @ weights + offset - y[b]
         var = max(float(np.mean(train**2)), np.finfo(float).eps)
+        block_ids, indices, counts = np.unique(
+            blocks[b], axis=0, return_inverse=True, return_counts=True
+        )
+        voxel_nll = 0.5 * (np.log(2 * np.pi * var) + test**2 / var)
+        sums = np.bincount(indices.ravel(), weights=voxel_nll, minlength=len(counts))
         rows.append(
             dict(
                 test_nll=float(0.5 * np.mean(np.log(2 * np.pi * var) + test**2 / var)),
                 test_mse=float(np.mean(test**2)),
                 blocks=[
                     dict(
-                        id=block.tolist(),
-                        weight=float(
-                            0.5
-                            * np.count_nonzero(np.all(blocks[b] == block, axis=1))
-                            / b.sum()
-                        ),
-                        nll=float(
-                            np.mean(
-                                0.5
-                                * (
-                                    np.log(2 * np.pi * var)
-                                    + test[np.all(blocks[b] == block, axis=1)] ** 2
-                                    / var
-                                )
-                            )
-                        ),
+                        id=key.tolist(),
+                        weight=float(0.5 * count / len(test)),
+                        nll=float(total / count),
                     )
-                    for block in np.unique(blocks[b], axis=0)
+                    for key, count, total in zip(block_ids, counts, sums)
                 ],
                 training_variance=var,
                 weights=weights.tolist(),

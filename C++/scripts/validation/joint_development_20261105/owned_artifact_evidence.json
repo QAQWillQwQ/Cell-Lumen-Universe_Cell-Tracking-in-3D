@@ -1,0 +1,102 @@
+{
+  "status": "promoted_measurement_verified_full_pipeline_pending",
+  "method": "Fixed 3D texture windows exclude independently recorded neighbor ellipsoid cores from target-coobserved frames. Target own core union is always retained. Constant mask avoids artificial temporal change. No GT inference, model threshold or stable YAML change.",
+  "source_files": {
+    "hayes_joint/artifacts.py": "a737e8cce2e591d55bac783263b4057c328af48773ef7b3b3bd7689a0d31aea5",
+    "tests/test_joint_artifacts.py": "992ecfcb99aea8f0fe461d02c3a7186c3734c9d041df9d34b5310b7fe9838974"
+  },
+  "api": "_measure still returns (rows, signatures); fixed=False and per-frame photometry unchanged. Optional diagnostics fills fixed_window_support on scored artifact evidence without extra TIFF reads.",
+  "tests": {
+    "command": "python -m unittest discover -s C++/scripts/tests -p test_joint_artifacts.py -v",
+    "passed": 10,
+    "scope": [
+      "neighbor fixed texture versus moving target",
+      "true fixed target preserved",
+      "no neighbor and at least two valid frames exactly match old values",
+      "one valid texture frame remains unscored",
+      "two valid frames plus constant frames match pair correlation",
+      "constant and empty windows unscored",
+      "own core and same-source candidate protection",
+      "neighbor after target disappears cannot supply mask",
+      "source immutability and one read per frame",
+      "existing overlap and fragment behavior"
+    ]
+  },
+  "real_image_parity": {
+    "report": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/shape/neighbor_exclusion/promoted_validation.json",
+    "sha256": "8116a5f6bf591888f21e57776508fd28d24761e414cc738c7eb0db4450331b4b",
+    "datasets": [
+      {
+        "pos": 0,
+        "eligible_tracks": 30,
+        "source_sha256": "e407cf0bbdeac13f04f77c204c62b547746ea45a6098a24a001b752e76608622",
+        "max_error": {
+          "static_signature": 0.0,
+          "relative_model_score": 0.0,
+          "robust_z": 0.0,
+          "robust_z_static": 0.0
+        }
+      },
+      {
+        "pos": 1,
+        "eligible_tracks": 88,
+        "source_sha256": "24144b083ecf3a05942b0649053ae484f0a40182f6a88be7c5b6a5576c1179bb",
+        "max_error": {
+          "static_signature": 0.0,
+          "relative_model_score": 0.0,
+          "robust_z": 0.0,
+          "robust_z_static": 0.0
+        }
+      },
+      {
+        "pos": 2,
+        "eligible_tracks": 22,
+        "source_sha256": "4be3149a62972986beb68daf3216d02869f90f8dfb2700f227d8cfe3dbfb681c",
+        "max_error": {
+          "static_signature": 0.0,
+          "relative_model_score": 0.0,
+          "robust_z": 0.0,
+          "robust_z_static": 0.0
+        }
+      },
+      {
+        "pos": 3,
+        "eligible_tracks": 109,
+        "source_sha256": "35a66dda7936e0f78b56bddeda14c5cad643f4b224a6517982fc8e9ee06206a4",
+        "max_error": {
+          "static_signature": 0.0,
+          "relative_model_score": 0.0,
+          "robust_z": 0.0,
+          "robust_z_static": 0.0
+        }
+      }
+    ],
+    "scope": "Frozen family shapes, Pos0 f1-30, Pos1 f1-57, Pos2 f1-23, Pos3 f1-80. 249 eligible tracks; exact agreement with sealed external all-independent-core experiment."
+  },
+  "historical_counterexample": {
+    "pos": 3,
+    "track": "cell_00002",
+    "frames": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "same_family_stage_old_score": 13.136305071627845,
+    "new_score": -1.0045851938566024,
+    "window_voxels": 14652,
+    "removed_neighbor_voxels": 265,
+    "own_core_loss": 0,
+    "formal_output_updated": false
+  },
+  "limitations": [
+    "Evidence scores are not calibrated probabilities.",
+    "Recorded independent IDs do not prove biological independence; shared candidate sources are excluded when available.",
+    "Core overlap or large own-position union can leave neighbor contamination by design.",
+    "Very few retained voxels give weak texture evidence; retained voxel and valid frame counts are reported without new arbitrary cutoff.",
+    "A single valid frame previously produced a meaningless near-zero pair correlation; it now intentionally stays unscored.",
+    "Pos0-2 classification proposals unchanged on frozen inputs. Pos3 has three proposal reversals, but two already have downstream division protection; do not count them as new accuracy gains.",
+    "Pos3 GT after f46 untrusted. Full integrated pipeline and current-source GT evaluation remain pending.",
+    "Existing labels are not removed by measurement; integration must rerun fresh upstream stages and never erase manual user labels."
+  ]
+}

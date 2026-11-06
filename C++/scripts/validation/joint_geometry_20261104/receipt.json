@@ -1,0 +1,446 @@
+{
+  "scope": "Development ablations of geometry only using stored TIFF and predictions, preceding the final unified model. Same algorithms across positions. Pos1 in this component receipt covers f1-32; full f1-41 acceptance must be scored separately.",
+  "source_sha256": {
+    "C++/scripts/hayes_tracking/final_contact.py": "1f65cad73cb17fa5fea3195b810b7942a620af59770b92759a3a9221231f435d",
+    "C++/scripts/hayes_joint/pose.py": "2eda32e92bf11a0ce75216d7178fddbc79fb56a84ae8ac95bf012b7291246e9c",
+    "C++/scripts/hayes_joint/birth_shape.py": "927590332193ebd35a84184ef6069d184ad9734044aa23b81a3abcca5159f085"
+  },
+  "gt_use": "Post-hoc one-to-one known reference center inside GT ellipsoid. Unknown/explicit abnormal reference rows excluded from this shape audit; matched sets can change when pose moves. No annotations used in inference.",
+  "shape_metric": "Approximate IoU of predicted and GT ellipsoid solids, 8192 Sobol samples in joint bounding box. Not mask accuracy. Pos0 corrected GT starts from earlier algorithm shapes; unmodified records often match exactly.",
+  "provenance_tests_passed": 2,
+  "contact_tests_passed": 3,
+  "positions": {
+    "0": {
+      "frames": 30,
+      "gt_sha256": "ac9e17944ceaf428b995c257fc92e0eb57d5c8db3b513d77470b292cf198e21f",
+      "starting_lineage_sha256": "a98e89646f20a41d73705f3e22fac0178cca1c900e8b65c8b2ec883b1f66566a",
+      "intersections_before": 15,
+      "intersections_after_final_contact": 0,
+      "original_iou": {
+        "count": 315,
+        "mean": 0.937271853255913,
+        "median": 1.0,
+        "p10": 0.712794572079274,
+        "minimum": 0.27009911894273125
+      },
+      "contact_only_iou": {
+        "count": 315,
+        "mean": 0.9350767083030506,
+        "median": 1.0,
+        "p10": 0.7061203715418005,
+        "minimum": 0.244947209653092
+      },
+      "adjacent_template_ablation": {
+        "count": 315,
+        "mean": 0.9208908319094289,
+        "median": 1.0,
+        "p10": 0.6675134702872396,
+        "minimum": 0.30999342537804075
+      },
+      "standalone_edge_ablation": {
+        "count": 315,
+        "mean": 0.8494876898705112,
+        "median": 1.0,
+        "p10": 0.5286309855811341,
+        "minimum": 0.14404960648700216
+      },
+      "native_rollback": {
+        "count": 317,
+        "mean": 0.9349360502777251,
+        "median": 1.0,
+        "p10": 0.7036420977436959,
+        "minimum": 0.27009911894273125
+      },
+      "retimed_birth_size": {
+        "count": 315,
+        "mean": 0.9390927147806902,
+        "median": 1.0,
+        "p10": 0.712794572079274,
+        "minimum": 0.27009911894273125
+      }
+    },
+    "1": {
+      "frames": 32,
+      "gt_sha256": "9c826a002ba22b58625d4e13804a8185e778d72da352b721e9b6d4b5de4a165c",
+      "starting_lineage_sha256": "751a582e9a2abdfc8793e32cf6d1ab70da9dfa0f7cd1e2958fe8d8210a3eeb13",
+      "intersections_before": 13,
+      "intersections_after_final_contact": 0,
+      "original_iou": {
+        "count": 504,
+        "mean": 0.6562705890069281,
+        "median": 0.6792359018853794,
+        "p10": 0.46789488479981634,
+        "minimum": 0.20811580446131941
+      },
+      "contact_only_iou": {
+        "count": 504,
+        "mean": 0.6563922332654799,
+        "median": 0.679873025458217,
+        "p10": 0.46712261329597926,
+        "minimum": 0.18374338212394892
+      },
+      "adjacent_template_ablation": {
+        "count": 504,
+        "mean": 0.657349213388472,
+        "median": 0.6809067249900392,
+        "p10": 0.4681908448864984,
+        "minimum": 0.20811580446131941
+      },
+      "standalone_edge_ablation": {
+        "count": 504,
+        "mean": 0.6299281806749248,
+        "median": 0.6602994036988283,
+        "p10": 0.3941114863359519,
+        "minimum": 0.087756052141527
+      },
+      "native_rollback": {
+        "count": 504,
+        "mean": 0.6562705890069281,
+        "median": 0.6792359018853794,
+        "p10": 0.46789488479981634,
+        "minimum": 0.20811580446131941
+      },
+      "retimed_birth_size": {
+        "count": 504,
+        "mean": 0.6562705890069281,
+        "median": 0.6792359018853794,
+        "p10": 0.46789488479981634,
+        "minimum": 0.20811580446131941
+      }
+    },
+    "2": {
+      "frames": 23,
+      "gt_sha256": "026c00f9fae872b7a16556c3f90f4d58798993cfbc86c274dcd526ab6524449c",
+      "starting_lineage_sha256": "657f16dbe3dc999987aa1ed104ab119381dd8c0b05bfa6e675f40730f1bc72e5",
+      "intersections_before": 8,
+      "intersections_after_final_contact": 0,
+      "original_iou": {
+        "count": 220,
+        "mean": 0.697769644367375,
+        "median": 0.7103320167147644,
+        "p10": 0.5605032061231264,
+        "minimum": 0.1763879128601546
+      },
+      "contact_only_iou": {
+        "count": 220,
+        "mean": 0.6956523121400489,
+        "median": 0.7103320167147644,
+        "p10": 0.5599140588338133,
+        "minimum": 0.14570156945420473
+      },
+      "adjacent_template_ablation": {
+        "count": 220,
+        "mean": 0.6977985031721956,
+        "median": 0.7103320167147644,
+        "p10": 0.5576615061481445,
+        "minimum": 0.16344136162275588
+      },
+      "standalone_edge_ablation": {
+        "count": 220,
+        "mean": 0.6700515532178651,
+        "median": 0.6893148763383883,
+        "p10": 0.47315630318445717,
+        "minimum": 0.1763879128601546
+      },
+      "native_rollback": {
+        "count": 220,
+        "mean": 0.697769644367375,
+        "median": 0.7103320167147644,
+        "p10": 0.5605032061231264,
+        "minimum": 0.1763879128601546
+      },
+      "retimed_birth_size": {
+        "count": 220,
+        "mean": 0.697769644367375,
+        "median": 0.7103320167147644,
+        "p10": 0.5605032061231264,
+        "minimum": 0.1763879128601546
+      }
+    }
+  },
+  "f13_pose": {
+    "source_native": "d0013_0003",
+    "starting_center_distance": 20.0776,
+    "source_center_distance": 2.1,
+    "pos0_previous_matches": 315,
+    "pos0_pose_matches": 317,
+    "previous_matches_lost": 0,
+    "common_before_mean": 0.93727185,
+    "common_after_mean": 0.93752101,
+    "common_scope": "native rollback before final contact, Pos0 historical temporal geometry",
+    "f12_recovered_iou": 0.42197,
+    "f13_recovered_iou": 0.63364,
+    "isolated_f9_regression_avoided": true
+  },
+  "f21_birth": {
+    "frame": 21,
+    "source": "positive applied temporal retiming records matched by both recorded center and tensor; current native owner supplies a volume proposal",
+    "pos0_cell_00028_iou": [
+      0.35136,
+      0.66408
+    ],
+    "pos0_cell_00029_iou": [
+      0.32863,
+      0.58948
+    ],
+    "other_baseline_pos0_cells_changed": 0,
+    "other_positions_selected_in_prefix_test": 0
+  },
+  "regression_limits": [
+    "Directional contact can reduce a valid body if an incorrect neighbor survives final assignment.",
+    "Spatial gradients can follow internal fluorescence boundaries. The standalone edge and texture models failed the three-position comparison and are excluded.",
+    "The spatial and angular blocks are not independent samples and their uncertainty penalties are modeling assumptions.",
+    "No guarantee for new acquisition types or biological tracks outside these development frames."
+  ],
+  "equivalence": [
+    {
+      "pos": 0,
+      "count": 30,
+      "pose_agreement_max": 0,
+      "birth_agreement_max": 1.4210854715202004e-14,
+      "choices": [
+        [
+          11,
+          "cell_00013"
+        ],
+        [
+          12,
+          "cell_00013"
+        ],
+        [
+          13,
+          "cell_00013"
+        ],
+        [
+          30,
+          "cell_00033"
+        ]
+      ],
+      "births": [
+        [
+          21,
+          "cell_00028"
+        ],
+        [
+          21,
+          "cell_00029"
+        ]
+      ],
+      "seconds": 8.72128677368164
+    },
+    {
+      "pos": 2,
+      "count": 23,
+      "pose_agreement_max": 0,
+      "birth_agreement_max": 0,
+      "choices": [],
+      "births": [],
+      "seconds": 0.9806411266326904
+    },
+    {
+      "pos": 1,
+      "count": 32,
+      "pose_agreement_max": 0,
+      "birth_agreement_max": 0,
+      "choices": [],
+      "births": [],
+      "seconds": 5.083984136581421
+    }
+  ],
+  "experiments": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261104",
+  "integrated_contact_validation": [
+    {
+      "pos": 0,
+      "frames": 30,
+      "pairs": 2117,
+      "intersecting": [],
+      "near_tangent": 6,
+      "pose_changes": [
+        [
+          11,
+          "cell_00013"
+        ],
+        [
+          12,
+          "cell_00013"
+        ],
+        [
+          13,
+          "cell_00013"
+        ],
+        [
+          30,
+          "cell_00034"
+        ]
+      ],
+      "birth_changes": [
+        [
+          21,
+          "cell_00028",
+          0.7196661246614274
+        ],
+        [
+          21,
+          "cell_00029",
+          0.7410291447886543
+        ]
+      ],
+      "source_sha256": "f7456747476f150673b7ff32ed4b83d0f20922987f8112edaf4b98eb271e330b"
+    },
+    {
+      "pos": 1,
+      "frames": 41,
+      "pairs": 7645,
+      "intersecting": [],
+      "near_tangent": 19,
+      "pose_changes": [
+        [
+          36,
+          "cell_00038"
+        ]
+      ],
+      "birth_changes": [],
+      "source_sha256": "0e1b6c5ad0c5a9b789cc5775d2a0e743a7d74430d72814dd15f802f1542d0841"
+    },
+    {
+      "pos": 2,
+      "frames": 23,
+      "pairs": 1050,
+      "intersecting": [],
+      "near_tangent": 2,
+      "pose_changes": [],
+      "birth_changes": [],
+      "source_sha256": "852374979bdf932c2ce6c3af63a702447f6cf010a3e76722699625c4173bbce5"
+    }
+  ],
+  "integrated_Pos0_geometry_validation": {
+    "source_sha": "f7456747476f150673b7ff32ed4b83d0f20922987f8112edaf4b98eb271e330b",
+    "reference_sha": "ac9e17944ceaf428b995c257fc92e0eb57d5c8db3b513d77470b292cf198e21f",
+    "tested_pairs": 2117,
+    "intersections": [],
+    "pose_changes": [
+      [
+        11,
+        "cell_00013"
+      ],
+      [
+        12,
+        "cell_00013"
+      ],
+      [
+        13,
+        "cell_00013"
+      ],
+      [
+        30,
+        "cell_00034"
+      ]
+    ],
+    "birth_sizes": [
+      {
+        "frame": 21,
+        "cell": "cell_00028",
+        "native": "d0021_0006",
+        "scale": 0.7196661246614274,
+        "calibrated_fraction": 0.8572966026264663,
+        "edge_gain": 0.1595382127476193,
+        "uncertainty": 0.04688181709066671,
+        "accepted": true
+      },
+      {
+        "frame": 21,
+        "cell": "cell_00029",
+        "native": "d0021_0004",
+        "scale": 0.7410291447886543,
+        "calibrated_fraction": 0.8423595641093372,
+        "edge_gain": 0.09030697122457026,
+        "uncertainty": 0.06115421291835332,
+        "accepted": true
+      }
+    ],
+    "rows": [
+      {
+        "frame": 9,
+        "gt": "pos0_prediction_cell_00001",
+        "pred": "cell_00001",
+        "center_distance": 4.3272205884590144e-07,
+        "iou": 1.0,
+        "volume_ratio": 0.9999999938374717
+      },
+      {
+        "frame": 11,
+        "gt": "pos0_prediction_cell_00013",
+        "pred": "cell_00011",
+        "center_distance": 5.483782289807614,
+        "iou": 0.3863552094920282,
+        "volume_ratio": 1.17990760739478
+      },
+      {
+        "frame": 12,
+        "gt": "pos0_prediction_cell_00013",
+        "pred": "cell_00011",
+        "center_distance": 5.88300088742536,
+        "iou": 0.42151474954203777,
+        "volume_ratio": 0.8283788577883209
+      },
+      {
+        "frame": 13,
+        "gt": "pos0_prediction_cell_00013",
+        "pred": "cell_00011",
+        "center_distance": 2.100201562159115,
+        "iou": 0.6271408863016925,
+        "volume_ratio": 1.0876220259537475
+      },
+      {
+        "frame": 21,
+        "gt": "pos0_prediction_cell_00022",
+        "pred": "cell_00019",
+        "center_distance": 1.1852827986031633,
+        "iou": 0.4191417910447761,
+        "volume_ratio": 2.2305057073959347
+      },
+      {
+        "frame": 21,
+        "gt": "pos0_prediction_cell_00023",
+        "pred": "cell_00020",
+        "center_distance": 1.4120739688585933,
+        "iou": 0.600633440898769,
+        "volume_ratio": 1.6117642482897079
+      },
+      {
+        "frame": 21,
+        "gt": "pos0_prediction_cell_00028",
+        "pred": "cell_00023",
+        "center_distance": 2.0592592049103566e-07,
+        "iou": 0.6876345739772378,
+        "volume_ratio": 0.9756395525938533
+      },
+      {
+        "frame": 21,
+        "gt": "pos0_prediction_cell_00029",
+        "pred": "cell_00024",
+        "center_distance": 1.2529924339837268,
+        "iou": 0.602346240752778,
+        "volume_ratio": 1.132351189900569
+      }
+    ]
+  },
+  "Pos1_f36_pose_control": {
+    "native": "d0036_0000",
+    "original_hierarchy_track": "cell_00036",
+    "reference": "SPIMA_t001_cell_004_110",
+    "center_error": [
+      10.472,
+      2.177
+    ],
+    "approximate_iou": [
+      0.339,
+      0.497
+    ],
+    "volume_relative_to_reference": [
+      1.97,
+      0.512
+    ],
+    "note": "Only this rollback ablation, approximate solid geometry."
+  }
+}

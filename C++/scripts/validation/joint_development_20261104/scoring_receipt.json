@@ -1,0 +1,239 @@
+{
+  "schema": "joint_development_scoring_receipt_v1",
+  "evaluator_sha256": "5c2fb7c63b93a872bd3056dd1662d84dc5aeb2f6de54d7352991cb9fb6f7e3a6",
+  "spatial_matching_sha256": "17421f8ca6d4d7cd831120f0c70511847838149fc69b5a8d333637c30a2f3f5b",
+  "shared_config_sha256": "d4e3c12f1a0abe1998bd4ac573152a922f72e261cb087578c5f4ba35db10f7bd",
+  "identical_inference_source_hashes_across_positions": true,
+  "gt_used_for_scoring_only": true,
+  "scope": "Development sequences. Pos0 GT was edited from a prediction. Median IoU near one does not show independent shape generalization. Sparse abnormal labels and incomplete GT links require manual review.",
+  "explicit_review_cases": [
+    "Pos0 f8 to f9 has only one annotated daughter edge",
+    "Pos0 f26 to f27 has a scored division mismatch and a new parentless GT identity; biological interpretation pending",
+    "Pos2 f4 to f5 and f5 to f6 predictions incorrectly divide around parentless GT auto_f5_cell6_1",
+    "Pos1 9 of 11 raw center misses were absorbed into hierarchy merge_correction choices"
+  ],
+  "results": {
+    "Pos0": {
+      "frames": [
+        1,
+        30
+      ],
+      "report": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261104/audit/shared_verified_acceptance/Pos0.json",
+      "report_sha256": "30a6a26281f57720046635f3347f8a13b63b039d56322e8abaafc35d05633bba",
+      "prediction_sha256": "f7456747476f150673b7ff32ed4b83d0f20922987f8112edaf4b98eb271e330b",
+      "gt_sha256": "ac9e17944ceaf428b995c257fc92e0eb57d5c8db3b513d77470b292cf198e21f",
+      "geometric_centers": {
+        "known_gt": 317,
+        "unknown_gt_excluded": 7,
+        "predictions": 359,
+        "matched": 317,
+        "missing": 0,
+        "extra": 35,
+        "ignored_prediction_count": 7,
+        "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+      },
+      "normal_after_class": {
+        "known_gt": 317,
+        "unknown_gt_excluded": 7,
+        "predictions": 288,
+        "matched": 283,
+        "missing": 34,
+        "extra": 5,
+        "ignored_prediction_count": 0,
+        "median_matched_ellipsoid_volume_ratio": 1.0000000005465246
+      },
+      "same_identity_sensitivity": {
+        "known_gt": 291,
+        "unknown_gt_excluded": 33,
+        "predictions": 288,
+        "matched": 283,
+        "missing": 8,
+        "extra": 5,
+        "ignored_prediction_count": 0,
+        "median_matched_ellipsoid_volume_ratio": 1.0000000005465246
+      },
+      "all_edges": {
+        "tp": 300,
+        "fp": 36,
+        "fn": 2,
+        "precision": 0.8928571428571429,
+        "recall": 0.9933774834437086,
+        "f1": 0.9404388714733543
+      },
+      "unscorable_edges": 1,
+      "complete_divisions": {
+        "tp": 9,
+        "fp": 1,
+        "fn": 0
+      },
+      "matched_iou": {
+        "median": 0.9999999977510337,
+        "percentile10": 0.7063761745827768,
+        "count": 317
+      },
+      "intersection_count": 0,
+      "known_gt_intersections": 0,
+      "abnormal_evidence": {
+        "explicit_hits": 7,
+        "explicit_rows": 7,
+        "never_tagged_identity_conflicts": 8,
+        "mitotic_rows": 237,
+        "mitotic_conflicts": 0
+      },
+      "gt_one_daughter_edges": [
+        {
+          "parent": {
+            "frame": 8,
+            "cell_id": "pos0_prediction_cell_00011"
+          },
+          "only_daughter": {
+            "frame": 9,
+            "cell_id": "pos0_prediction_cell_00013"
+          }
+        }
+      ]
+    },
+    "Pos1": {
+      "frames": [
+        1,
+        41
+      ],
+      "report": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261104/audit/shared_verified_acceptance/Pos1.json",
+      "report_sha256": "fc8b60460449b749b1309b046be64edaad6068ba53bee8b522c271efcd95dfd4",
+      "prediction_sha256": "0e1b6c5ad0c5a9b789cc5775d2a0e743a7d74430d72814dd15f802f1542d0841",
+      "gt_sha256": "9c826a002ba22b58625d4e13804a8185e778d72da352b721e9b6d4b5de4a165c",
+      "geometric_centers": {
+        "known_gt": 749,
+        "unknown_gt_excluded": 25,
+        "predictions": 765,
+        "matched": 738,
+        "missing": 11,
+        "extra": 2,
+        "ignored_prediction_count": 25,
+        "median_matched_ellipsoid_volume_ratio": 1.0094967420818834
+      },
+      "normal_after_class": {
+        "known_gt": 749,
+        "unknown_gt_excluded": 25,
+        "predictions": 683,
+        "matched": 680,
+        "missing": 69,
+        "extra": 2,
+        "ignored_prediction_count": 1,
+        "median_matched_ellipsoid_volume_ratio": 1.0438194212855514
+      },
+      "same_identity_sensitivity": {
+        "known_gt": 684,
+        "unknown_gt_excluded": 90,
+        "predictions": 683,
+        "matched": 667,
+        "missing": 17,
+        "extra": 2,
+        "ignored_prediction_count": 14,
+        "median_matched_ellipsoid_volume_ratio": 1.055682479769736
+      },
+      "all_edges": {
+        "tp": 712,
+        "fp": 5,
+        "fn": 13,
+        "precision": 0.99302649930265,
+        "recall": 0.9820689655172414,
+        "f1": 0.9875173370319001
+      },
+      "unscorable_edges": 7,
+      "complete_divisions": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "matched_iou": {
+        "median": 0.6979341907959968,
+        "percentile10": 0.4828209747788284,
+        "count": 738
+      },
+      "intersection_count": 0,
+      "known_gt_intersections": 5,
+      "abnormal_evidence": {
+        "explicit_hits": 22,
+        "explicit_rows": 22,
+        "never_tagged_identity_conflicts": 6,
+        "mitotic_rows": 621,
+        "mitotic_conflicts": 0
+      },
+      "gt_one_daughter_edges": []
+    },
+    "Pos2": {
+      "frames": [
+        1,
+        23
+      ],
+      "report": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261104/audit/shared_verified_acceptance/Pos2.json",
+      "report_sha256": "d192c9f4530aef2b5f4e8915e6045f26f8ff1d23399967bd59b1e8c4e05cfa66",
+      "prediction_sha256": "852374979bdf932c2ce6c3af63a702447f6cf010a3e76722699625c4173bbce5",
+      "gt_sha256": "026c00f9fae872b7a16556c3f90f4d58798993cfbc86c274dcd526ab6524449c",
+      "geometric_centers": {
+        "known_gt": 220,
+        "unknown_gt_excluded": 3,
+        "predictions": 223,
+        "matched": 220,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 3,
+        "median_matched_ellipsoid_volume_ratio": 1.0289126722899682
+      },
+      "normal_after_class": {
+        "known_gt": 220,
+        "unknown_gt_excluded": 3,
+        "predictions": 200,
+        "matched": 200,
+        "missing": 20,
+        "extra": 0,
+        "ignored_prediction_count": 0,
+        "median_matched_ellipsoid_volume_ratio": 1.0371814002107236
+      },
+      "same_identity_sensitivity": {
+        "known_gt": 200,
+        "unknown_gt_excluded": 23,
+        "predictions": 200,
+        "matched": 200,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 0,
+        "median_matched_ellipsoid_volume_ratio": 1.0371814002107236
+      },
+      "all_edges": {
+        "tp": 209,
+        "fp": 4,
+        "fn": 3,
+        "precision": 0.9812206572769953,
+        "recall": 0.9858490566037735,
+        "f1": 0.9835294117647059
+      },
+      "unscorable_edges": 0,
+      "complete_divisions": {
+        "tp": 7,
+        "fp": 2,
+        "fn": 0
+      },
+      "matched_iou": {
+        "median": 0.7101086436014277,
+        "percentile10": 0.5587548933179232,
+        "count": 220
+      },
+      "intersection_count": 0,
+      "known_gt_intersections": 0,
+      "abnormal_evidence": {
+        "explicit_hits": 3,
+        "explicit_rows": 3,
+        "never_tagged_identity_conflicts": 0,
+        "mitotic_rows": 177,
+        "mitotic_conflicts": 0
+      },
+      "gt_one_daughter_edges": []
+    }
+  },
+  "focused_tests": {
+    "sparse_labels_preserve_geometry_and_scoring_scope": 1,
+    "artifact_generation": 3
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "scope": "Diagnostic raw Cell Lumen intervention on the six Pos1 frames containing seven missed normal centers. Counts are matched centers and extras, scored after inference. This is not a generalization or training result.",
+  "gt_sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+  "native_sha256": "82d8c28684b0331fdfc4e12bb092e4b92d957348b1093f3cc23341b7b27f241c",
+  "source_config_sha256": "0bbedf33c19a537c0fae798f2dede0eb8391d9252785dd7d8af9dd47c23b4655",
+  "controls": {
+    "distance": {
+      "config_sha256": "884936a489e7f707269c834aaedb74d05e64d331aa1583e8806ca115743e4fe1",
+      "records": [
+        {
+          "frame": 4,
+          "baseline": [
+            7,
+            3
+          ],
+          "intervention": [
+            7,
+            3
+          ],
+          "input_sha256": "4d18cc20525d8463a0eae55442249f4a2b58a0729ad87d037f175040df83c87c",
+          "output_sha256": "8b4ad2c7fd3e7efffe61872462f8cbf15b4c62490988bffad2fad0366acf0790"
+        },
+        {
+          "frame": 27,
+          "baseline": [
+            19,
+            0
+          ],
+          "intervention": [
+            19,
+            0
+          ],
+          "input_sha256": "5c61c1fc5d648b2b6d64c71ef8d18632af5454d61a89cbf95af84ead94b00d96",
+          "output_sha256": "e23eb74e466b8f3686a5dd5fe3f7a1784ab936bf093732fe5b4ed1b4afe2a411"
+        },
+        {
+          "frame": 41,
+          "baseline": [
+            24,
+            3
+          ],
+          "intervention": [
+            24,
+            3
+          ],
+          "input_sha256": "23b7607cf59cf4f0f6660969cdb67c8a369b5f76969204aaf574491aa1b06ff5",
+          "output_sha256": "061d9df68e66991463053bdf42cece2f852d47373fc00e7af3108ad14f95485d"
+        },
+        {
+          "frame": 46,
+          "baseline": [
+            26,
+            2
+          ],
+          "intervention": [
+            26,
+            2
+          ],
+          "input_sha256": "c76faa53b2b7bc1e68df182ac4f60cc380d86b7b498a184366bab18cc66dee20",
+          "output_sha256": "fe7fd9c262fb8e36170a08adfefa16198bfe95ca091ef31eafa5b8fa2ea05738"
+        },
+        {
+          "frame": 54,
+          "baseline": [
+            43,
+            4
+          ],
+          "intervention": [
+            43,
+            4
+          ],
+          "input_sha256": "6edc3761b7298c01af2d8c4b775dee8e72740df5323dc162d82980fd0a5b69df",
+          "output_sha256": "6365626fe12b7f75e03c1eca1acd81955c797dbfd38380e393c5aab4f4771071"
+        },
+        {
+          "frame": 57,
+          "baseline": [
+            44,
+            3
+          ],
+          "intervention": [
+            44,
+            3
+          ],
+          "input_sha256": "b5e0afc2630eca3c63587c51462108b34217843cd801ee47f5a0315569b55f75",
+          "output_sha256": "5883b46d7cb8c8b3301beae9686d1c95b9bdada59b6ae7cb643b66e3994f11d5"
+        }
+      ]
+    },
+    "support": {
+      "config_sha256": "c40aa04be9665b0c4a9cccf442313df7de9a2e37a5c9ccae2eb64934da789f77",
+      "records": [
+        {
+          "frame": 4,
+          "baseline": [
+            7,
+            3
+          ],
+          "intervention": [
+            7,
+            3
+          ],
+          "input_sha256": "4d18cc20525d8463a0eae55442249f4a2b58a0729ad87d037f175040df83c87c",
+          "output_sha256": "8b4ad2c7fd3e7efffe61872462f8cbf15b4c62490988bffad2fad0366acf0790"
+        },
+        {
+          "frame": 27,
+          "baseline": [
+            19,
+            0
+          ],
+          "intervention": [
+            19,
+            0
+          ],
+          "input_sha256": "5c61c1fc5d648b2b6d64c71ef8d18632af5454d61a89cbf95af84ead94b00d96",
+          "output_sha256": "e23eb74e466b8f3686a5dd5fe3f7a1784ab936bf093732fe5b4ed1b4afe2a411"
+        },
+        {
+          "frame": 41,
+          "baseline": [
+            24,
+            3
+          ],
+          "intervention": [
+            24,
+            3
+          ],
+          "input_sha256": "23b7607cf59cf4f0f6660969cdb67c8a369b5f76969204aaf574491aa1b06ff5",
+          "output_sha256": "08c56750471fbe2211c3c59d55976fa287046824e751baec017d824d108dc743"
+        },
+        {
+          "frame": 46,
+          "baseline": [
+            26,
+            2
+          ],
+          "intervention": [
+            26,
+            2
+          ],
+          "input_sha256": "c76faa53b2b7bc1e68df182ac4f60cc380d86b7b498a184366bab18cc66dee20",
+          "output_sha256": "fe7fd9c262fb8e36170a08adfefa16198bfe95ca091ef31eafa5b8fa2ea05738"
+        },
+        {
+          "frame": 54,
+          "baseline": [
+            43,
+            4
+          ],
+          "intervention": [
+            43,
+            4
+          ],
+          "input_sha256": "6edc3761b7298c01af2d8c4b775dee8e72740df5323dc162d82980fd0a5b69df",
+          "output_sha256": "6365626fe12b7f75e03c1eca1acd81955c797dbfd38380e393c5aab4f4771071"
+        },
+        {
+          "frame": 57,
+          "baseline": [
+            44,
+            3
+          ],
+          "intervention": [
+            44,
+            3
+          ],
+          "input_sha256": "b5e0afc2630eca3c63587c51462108b34217843cd801ee47f5a0315569b55f75",
+          "output_sha256": "3e857fd16b9bb59cf069b7b33b32dfc9a402751c025ffe603469cfee735a3ed3"
+        }
+      ]
+    },
+    "distance_and_support": {
+      "config_sha256": "afbeb6df75899be1a72b24eba300c32e792073b79180ef53cfa637ab97a19ed2",
+      "records": [
+        {
+          "frame": 4,
+          "baseline": [
+            7,
+            3
+          ],
+          "intervention": [
+            9,
+            4
+          ],
+          "input_sha256": "4d18cc20525d8463a0eae55442249f4a2b58a0729ad87d037f175040df83c87c",
+          "output_sha256": "c52cecb18a2db2f70b0714665576930544bb85d81f573fa05355c3ce4bd4887c"
+        },
+        {
+          "frame": 27,
+          "baseline": [
+            19,
+            0
+          ],
+          "intervention": [
+            19,
+            4
+          ],
+          "input_sha256": "5c61c1fc5d648b2b6d64c71ef8d18632af5454d61a89cbf95af84ead94b00d96",
+          "output_sha256": "b5b14e5ad2acef7dbdaa0d08fd80391262cdd90a2f25121597c8636f9fbcf12a"
+        },
+        {
+          "frame": 41,
+          "baseline": [
+            24,
+            3
+          ],
+          "intervention": [
+            24,
+            4
+          ],
+          "input_sha256": "23b7607cf59cf4f0f6660969cdb67c8a369b5f76969204aaf574491aa1b06ff5",
+          "output_sha256": "a63cdf0243111d774ce384dc43896a68e3ac48e4c1188082f613461498bb014b"
+        },
+        {
+          "frame": 46,
+          "baseline": [
+            26,
+            2
+          ],
+          "intervention": [
+            26,
+            2
+          ],
+          "input_sha256": "c76faa53b2b7bc1e68df182ac4f60cc380d86b7b498a184366bab18cc66dee20",
+          "output_sha256": "07fd93288c9538b484ef28817962b5bc34a4045f71d0dd5334872b86bedd5709"
+        },
+        {
+          "frame": 54,
+          "baseline": [
+            43,
+            4
+          ],
+          "intervention": [
+            43,
+            5
+          ],
+          "input_sha256": "6edc3761b7298c01af2d8c4b775dee8e72740df5323dc162d82980fd0a5b69df",
+          "output_sha256": "870db365e89177eb8e180c22601baaea3acb23f8d81fb063b14e719a70b7b53b"
+        },
+        {
+          "frame": 57,
+          "baseline": [
+            44,
+            3
+          ],
+          "intervention": [
+            44,
+            6
+          ],
+          "input_sha256": "b5e0afc2630eca3c63587c51462108b34217843cd801ee47f5a0315569b55f75",
+          "output_sha256": "f308d39c6e49d3be14738045693d306d0a218efefdfbd7680a62570590d7d8f5"
+        }
+      ]
+    }
+  },
+  "confirmed": "Either independent change left counts unchanged. Together the changes recovered both f4 daughters but increased six-frame extras from 15 to 25. The two f4 native rescue peaks had 786 and 790 support voxels. The production profile was not changed.",
+  "full_tracker": {
+    "gt_sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+    "final_sha256": "1e6c7fb1c80987d88a9ecd0824d2aece90dbbc7017cc671ac45f8459ff8991ab",
+    "cases": [
+      {
+        "frame": 4,
+        "gt_id": "SPIMA_t001_cell_002_10",
+        "nearest_native_id": "d0004_0002",
+        "nearest_native_rho": 1.2361720999641077,
+        "best_native_rho": 1.2362,
+        "final_id": "cell_00013",
+        "final_rho": 0.20705518333378356
+      },
+      {
+        "frame": 4,
+        "gt_id": "SPIMA_t001_cell_002_11",
+        "nearest_native_id": "d0004_0002",
+        "nearest_native_rho": 1.6920724661561686,
+        "best_native_rho": 1.0161,
+        "final_id": "cell_00012",
+        "final_rho": 0.28618871118626377
+      },
+      {
+        "frame": 27,
+        "gt_id": "SPIMA_t011_cell_006_101",
+        "nearest_native_id": "d0027_0006",
+        "nearest_native_rho": 1.4919892129555699,
+        "best_native_rho": 1.492,
+        "final_id": "cell_00033",
+        "final_rho": 0.5442345097178611
+      },
+      {
+        "frame": 41,
+        "gt_id": "SPIMA_t001_cell_004_110",
+        "nearest_native_id": "d0041_0000",
+        "nearest_native_rho": 1.0769284105072887,
+        "best_native_rho": 1.0769,
+        "final_id": "cell_00038",
+        "final_rho": 0.5876629730790117
+      },
+      {
+        "frame": 46,
+        "gt_id": "SPIMA_t001_cell_002_1101",
+        "nearest_native_id": "d0046_0017",
+        "nearest_native_rho": 1.1708215032049774,
+        "best_native_rho": 1.1708,
+        "final_id": "cell_00053",
+        "final_rho": 0.22633037228426958
+      },
+      {
+        "frame": 54,
+        "gt_id": "SPIMA_t001_cell_001_1100",
+        "nearest_native_id": "d0054_0023",
+        "nearest_native_rho": 1.4725823489787377,
+        "best_native_rho": 1.4726,
+        "final_id": "cell_00087",
+        "final_rho": 0.2010450187876792
+      },
+      {
+        "frame": 57,
+        "gt_id": "SPIMA_t001_cell_007_1010",
+        "nearest_native_id": "d0057_0043",
+        "nearest_native_rho": 1.0114375846056098,
+        "best_native_rho": 1.0114,
+        "final_id": "cell_00081",
+        "final_rho": 0.09290357922346455
+      }
+    ]
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "scope": "Development images with repeated inspection. All label comparisons after sealing, no inference on ground truth. Pos2 uses an explicitly authorized annotation copy with missing abnormal labels propagated on the same ID. No claim of out-of-sample performance.",
+  "results": [
+    {
+      "position": 0,
+      "frames": [
+        1,
+        30
+      ],
+      "ground_truth": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos0/Human/🎞️f1~30✅pos0_Lineage_11052026.0108.csv",
+        "sha256": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a",
+        "excluded_trash": []
+      },
+      "stamp": {
+        "schema": "cell_lumen_joint_body_v1",
+        "config_sha256": "4848c1fccbbdc2727a316ea6d7ae620a75f90612766f530d42603d69fa57f38c",
+        "source_hashes": {
+          "hayes_joint_runtime.py": "13b8a23bc5409db16a745603250e727ff441cf878f94c8c8fc2f1611b79edea2",
+          "hayes_temporal_runtime.py": "5633cbe7218df43fb360ae9137097a89ce44d91fcdcac1ac5886643336adf543",
+          "hayes_joint/__init__.py": "4d65e8ed3421e0ed270ef65c0d6c54aa1eb0d25f7b30abea3eaae20807b7007b",
+          "hayes_joint/artifacts.py": "ba6c9e70f9edf13bb9a8541f3fd9f066666a44eb15dc3d9e9c743caf0a3117a8",
+          "hayes_joint/birth_shape.py": "927590332193ebd35a84184ef6069d184ad9734044aa23b81a3abcca5159f085",
+          "hayes_joint/center_anchors.py": "b940d93b2bb13137e9d9f2152d164c4dd16cf3b842d68f038ecc142a06b8e104",
+          "hayes_joint/physical_evidence.py": "3eec32df22c329b3b8db68a1c303164800b10222d0d41a218edb968d55af00de",
+          "hayes_joint/pose.py": "2eda32e92bf11a0ce75216d7178fddbc79fb56a84ae8ac95bf012b7291246e9c",
+          "hayes_tracking/__init__.py": "54d9ff0b310890721f0548eee4bdb74851a348868f5df05066fa69ce552505d3",
+          "hayes_tracking/assignment.py": "5c1c84ba852e94bf4dd16eafedd8ecf328280ad356c70f36aac2529d3c5b1aa5",
+          "hayes_tracking/contact_configurations.py": "1139d62faf398f822694dd1a101ef60579f577f7ca8485253b1e820de28fdd11",
+          "hayes_tracking/contact_refinement.py": "c6ded6d3804c7b6c2ebcbb66e872cd24f3ea8e4bf32b3bdd4ae4a2b6094bfa2e",
+          "hayes_tracking/discrete_configurations.py": "7546e14fbc78c75e72678d6d16bd5c6f00b7b332ee348cfdcee642275e0475b5",
+          "hayes_tracking/ellipsoid_contact.py": "173bf338a554512760507dba70393931d8e1a28ebf6b6aff6e450965153e8785",
+          "hayes_tracking/final_contact.py": "1f65cad73cb17fa5fea3195b810b7942a620af59770b92759a3a9221231f435d",
+          "hayes_tracking/hierarchy.py": "db9cea7afd0228cea34b309d803bb26427bcd996b34873a58a4b7d6ee06cb035",
+          "hayes_tracking/proposals.py": "1120b77971aa3f36f5454357d487debafbc0a1884fa3b60c4fc95d00b5592c50",
+          "hayes_tracking/regions.py": "27702000af3ac72c20005eb66ba89312ac82e27f63ecd31e7aa191812e1184e1",
+          "hayes_tracking/temporal_evidence.py": "cddbad7c3a98954975a6da0f0719b63e9a85a4ea7e5e25dd4e627edf4d4e432c",
+          "hayes_tracking/temporal_linkage.py": "8edc0d83bde52e7e12389916f59d226d85e6d337d6f4b9a020069a0e16de645f",
+          "hayes_tracking/temporal_registration.py": "abdfd2dd804a2eb89a9a0adacc8699542b54d07af4eece65eaaf9f27a7b5a15f",
+          "hayes_tracking/temporal_survival.py": "1c0079677130d2c5b786e26e451701fa64680056d31310bd54f539ea3eb1fdde",
+          "hayes_tracking/temporal_timing.py": "913e8e7e370a4210ae92aa7c046def35bfb8fa437ba9720e91a5ea0cb675c3bc"
+        },
+        "baseline_manifest_sha256": "b221bf0a4803154e7b6d9c589cf4821bd2795ea1884021c7f149e81ffc2e2895",
+        "temporal_seal_sha256": "0b161c1e189e3b7b48d05332820f6e37fb3fc2add3d2de03c7e0b94acaa1ce41",
+        "libraries": {
+          "numpy": "1.26.4",
+          "scipy": "1.13.1",
+          "tifffile": "2023.4.12"
+        }
+      },
+      "prediction_sha256": "309682a2f465217f388d6db8c4cf0e4f2881385526f1e2805bd5e31978cd3ae9",
+      "scores": {
+        "geometry": {
+          "centers": {
+            "known_gt": 317,
+            "unknown_gt_excluded": 7,
+            "predictions": 359,
+            "matched": 317,
+            "missing": 0,
+            "extra": 35,
+            "ignored_prediction_count": 7,
+            "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+          },
+          "edges": {
+            "tp": 302,
+            "fp": 34,
+            "fn": 1,
+            "precision": 0.8988095238095238,
+            "recall": 0.9966996699669967,
+            "f1": 0.945226917057903
+          },
+          "divisions": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "unscorable_edges": 1
+        },
+        "normal": {
+          "centers": {
+            "known_gt": 317,
+            "unknown_gt_excluded": 7,
+            "predictions": 288,
+            "matched": 283,
+            "missing": 34,
+            "extra": 5,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.0000000005465246
+          },
+          "edges": {
+            "tp": 274,
+            "fp": 4,
+            "fn": 29,
+            "precision": 0.9856115107913669,
+            "recall": 0.9042904290429042,
+            "f1": 0.9432013769363167
+          },
+          "divisions": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "unscorable_edges": 1
+        },
+        "sensitivity": {
+          "centers": {
+            "known_gt": 291,
+            "unknown_gt_excluded": 33,
+            "predictions": 288,
+            "matched": 283,
+            "missing": 8,
+            "extra": 5,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.0000000005465246
+          },
+          "edges": {
+            "tp": 274,
+            "fp": 4,
+            "fn": 6,
+            "precision": 0.9856115107913669,
+            "recall": 0.9785714285714285,
+            "f1": 0.982078853046595
+          },
+          "divisions": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "unscorable_edges": 1
+        }
+      },
+      "shape": {
+        "median": 0.9999999977510337,
+        "percentile10": 0.7063761745827768,
+        "count": 317
+      },
+      "intersections": 0
+    },
+    {
+      "position": 1,
+      "frames": [
+        1,
+        41
+      ],
+      "ground_truth": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/🎞️f1~57⚠️pos1_Lineage_11042026.2245.csv",
+        "sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+        "excluded_trash": []
+      },
+      "stamp": {
+        "schema": "cell_lumen_joint_body_v1",
+        "config_sha256": "4848c1fccbbdc2727a316ea6d7ae620a75f90612766f530d42603d69fa57f38c",
+        "source_hashes": {
+          "hayes_joint_runtime.py": "13b8a23bc5409db16a745603250e727ff441cf878f94c8c8fc2f1611b79edea2",
+          "hayes_temporal_runtime.py": "5633cbe7218df43fb360ae9137097a89ce44d91fcdcac1ac5886643336adf543",
+          "hayes_joint/__init__.py": "4d65e8ed3421e0ed270ef65c0d6c54aa1eb0d25f7b30abea3eaae20807b7007b",
+          "hayes_joint/artifacts.py": "ba6c9e70f9edf13bb9a8541f3fd9f066666a44eb15dc3d9e9c743caf0a3117a8",
+          "hayes_joint/birth_shape.py": "927590332193ebd35a84184ef6069d184ad9734044aa23b81a3abcca5159f085",
+          "hayes_joint/center_anchors.py": "b940d93b2bb13137e9d9f2152d164c4dd16cf3b842d68f038ecc142a06b8e104",
+          "hayes_joint/physical_evidence.py": "3eec32df22c329b3b8db68a1c303164800b10222d0d41a218edb968d55af00de",
+          "hayes_joint/pose.py": "2eda32e92bf11a0ce75216d7178fddbc79fb56a84ae8ac95bf012b7291246e9c",
+          "hayes_tracking/__init__.py": "54d9ff0b310890721f0548eee4bdb74851a348868f5df05066fa69ce552505d3",
+          "hayes_tracking/assignment.py": "5c1c84ba852e94bf4dd16eafedd8ecf328280ad356c70f36aac2529d3c5b1aa5",
+          "hayes_tracking/contact_configurations.py": "1139d62faf398f822694dd1a101ef60579f577f7ca8485253b1e820de28fdd11",
+          "hayes_tracking/contact_refinement.py": "c6ded6d3804c7b6c2ebcbb66e872cd24f3ea8e4bf32b3bdd4ae4a2b6094bfa2e",
+          "hayes_tracking/discrete_configurations.py": "7546e14fbc78c75e72678d6d16bd5c6f00b7b332ee348cfdcee642275e0475b5",
+          "hayes_tracking/ellipsoid_contact.py": "173bf338a554512760507dba70393931d8e1a28ebf6b6aff6e450965153e8785",
+          "hayes_tracking/final_contact.py": "1f65cad73cb17fa5fea3195b810b7942a620af59770b92759a3a9221231f435d",
+          "hayes_tracking/hierarchy.py": "db9cea7afd0228cea34b309d803bb26427bcd996b34873a58a4b7d6ee06cb035",
+          "hayes_tracking/proposals.py": "1120b77971aa3f36f5454357d487debafbc0a1884fa3b60c4fc95d00b5592c50",
+          "hayes_tracking/regions.py": "27702000af3ac72c20005eb66ba89312ac82e27f63ecd31e7aa191812e1184e1",
+          "hayes_tracking/temporal_evidence.py": "cddbad7c3a98954975a6da0f0719b63e9a85a4ea7e5e25dd4e627edf4d4e432c",
+          "hayes_tracking/temporal_linkage.py": "8edc0d83bde52e7e12389916f59d226d85e6d337d6f4b9a020069a0e16de645f",
+          "hayes_tracking/temporal_registration.py": "abdfd2dd804a2eb89a9a0adacc8699542b54d07af4eece65eaaf9f27a7b5a15f",
+          "hayes_tracking/temporal_survival.py": "1c0079677130d2c5b786e26e451701fa64680056d31310bd54f539ea3eb1fdde",
+          "hayes_tracking/temporal_timing.py": "913e8e7e370a4210ae92aa7c046def35bfb8fa437ba9720e91a5ea0cb675c3bc"
+        },
+        "baseline_manifest_sha256": "276a6e6986102a50a0734944c54fe5654893c700cda09ea3b4090851d63a272b",
+        "temporal_seal_sha256": "bef6841f942b1c169bf8b3cf0aca104dd7553eb73f074875aa48b2851d73dcec",
+        "libraries": {
+          "numpy": "1.26.4",
+          "scipy": "1.13.1",
+          "tifffile": "2023.4.12"
+        }
+      },
+      "prediction_sha256": "f106f0c00a476e13ac4453b17b3ff467d410d70fe949e286343e2e4af4e8c71c",
+      "scores": {
+        "geometry": {
+          "centers": {
+            "known_gt": 671,
+            "unknown_gt_excluded": 103,
+            "predictions": 765,
+            "matched": 671,
+            "missing": 0,
+            "extra": 1,
+            "ignored_prediction_count": 93,
+            "median_matched_ellipsoid_volume_ratio": 1.0497752895132495
+          },
+          "edges": {
+            "tp": 660,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "divisions": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "unscorable_edges": 4
+        },
+        "normal": {
+          "centers": {
+            "known_gt": 671,
+            "unknown_gt_excluded": 103,
+            "predictions": 683,
+            "matched": 671,
+            "missing": 0,
+            "extra": 1,
+            "ignored_prediction_count": 11,
+            "median_matched_ellipsoid_volume_ratio": 1.0497752895132495
+          },
+          "edges": {
+            "tp": 660,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "divisions": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "unscorable_edges": 4
+        },
+        "sensitivity": {
+          "centers": {
+            "known_gt": 657,
+            "unknown_gt_excluded": 117,
+            "predictions": 683,
+            "matched": 657,
+            "missing": 0,
+            "extra": 1,
+            "ignored_prediction_count": 25,
+            "median_matched_ellipsoid_volume_ratio": 1.063526407312063
+          },
+          "edges": {
+            "tp": 648,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "divisions": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "unscorable_edges": 2
+        }
+      },
+      "shape": {
+        "median": 0.7074278980770993,
+        "percentile10": 0.5170889749045053,
+        "count": 671
+      },
+      "intersections": 0
+    },
+    {
+      "position": 2,
+      "frames": [
+        1,
+        23
+      ],
+      "ground_truth": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/GT_Review/Pos2_f1_23_Lineage_AbnormalLabelsCompleted_20261105.csv",
+        "sha256": "726a64426cceb69687dfb24eb2662064f323d902ae830a5bc5865eeb1668f9fb",
+        "excluded_trash": []
+      },
+      "stamp": {
+        "schema": "cell_lumen_joint_body_v1",
+        "config_sha256": "4848c1fccbbdc2727a316ea6d7ae620a75f90612766f530d42603d69fa57f38c",
+        "source_hashes": {
+          "hayes_joint_runtime.py": "13b8a23bc5409db16a745603250e727ff441cf878f94c8c8fc2f1611b79edea2",
+          "hayes_temporal_runtime.py": "5633cbe7218df43fb360ae9137097a89ce44d91fcdcac1ac5886643336adf543",
+          "hayes_joint/__init__.py": "4d65e8ed3421e0ed270ef65c0d6c54aa1eb0d25f7b30abea3eaae20807b7007b",
+          "hayes_joint/artifacts.py": "ba6c9e70f9edf13bb9a8541f3fd9f066666a44eb15dc3d9e9c743caf0a3117a8",
+          "hayes_joint/birth_shape.py": "927590332193ebd35a84184ef6069d184ad9734044aa23b81a3abcca5159f085",
+          "hayes_joint/center_anchors.py": "b940d93b2bb13137e9d9f2152d164c4dd16cf3b842d68f038ecc142a06b8e104",
+          "hayes_joint/physical_evidence.py": "3eec32df22c329b3b8db68a1c303164800b10222d0d41a218edb968d55af00de",
+          "hayes_joint/pose.py": "2eda32e92bf11a0ce75216d7178fddbc79fb56a84ae8ac95bf012b7291246e9c",
+          "hayes_tracking/__init__.py": "54d9ff0b310890721f0548eee4bdb74851a348868f5df05066fa69ce552505d3",
+          "hayes_tracking/assignment.py": "5c1c84ba852e94bf4dd16eafedd8ecf328280ad356c70f36aac2529d3c5b1aa5",
+          "hayes_tracking/contact_configurations.py": "1139d62faf398f822694dd1a101ef60579f577f7ca8485253b1e820de28fdd11",
+          "hayes_tracking/contact_refinement.py": "c6ded6d3804c7b6c2ebcbb66e872cd24f3ea8e4bf32b3bdd4ae4a2b6094bfa2e",
+          "hayes_tracking/discrete_configurations.py": "7546e14fbc78c75e72678d6d16bd5c6f00b7b332ee348cfdcee642275e0475b5",
+          "hayes_tracking/ellipsoid_contact.py": "173bf338a554512760507dba70393931d8e1a28ebf6b6aff6e450965153e8785",
+          "hayes_tracking/final_contact.py": "1f65cad73cb17fa5fea3195b810b7942a620af59770b92759a3a9221231f435d",
+          "hayes_tracking/hierarchy.py": "db9cea7afd0228cea34b309d803bb26427bcd996b34873a58a4b7d6ee06cb035",
+          "hayes_tracking/proposals.py": "1120b77971aa3f36f5454357d487debafbc0a1884fa3b60c4fc95d00b5592c50",
+          "hayes_tracking/regions.py": "27702000af3ac72c20005eb66ba89312ac82e27f63ecd31e7aa191812e1184e1",
+          "hayes_tracking/temporal_evidence.py": "cddbad7c3a98954975a6da0f0719b63e9a85a4ea7e5e25dd4e627edf4d4e432c",
+          "hayes_tracking/temporal_linkage.py": "8edc0d83bde52e7e12389916f59d226d85e6d337d6f4b9a020069a0e16de645f",
+          "hayes_tracking/temporal_registration.py": "abdfd2dd804a2eb89a9a0adacc8699542b54d07af4eece65eaaf9f27a7b5a15f",
+          "hayes_tracking/temporal_survival.py": "1c0079677130d2c5b786e26e451701fa64680056d31310bd54f539ea3eb1fdde",
+          "hayes_tracking/temporal_timing.py": "913e8e7e370a4210ae92aa7c046def35bfb8fa437ba9720e91a5ea0cb675c3bc"
+        },
+        "baseline_manifest_sha256": "3eee3bace7b200cb5c6bee5c3f3d34bcd53c1d0defbe007acb190c0cffd524f2",
+        "temporal_seal_sha256": "3f95fde884bbc5ef54d55f42c2d3b307cd286fbb14db70540b8aca46ec92b82e",
+        "libraries": {
+          "numpy": "1.26.4",
+          "scipy": "1.13.1",
+          "tifffile": "2023.4.12"
+        }
+      },
+      "prediction_sha256": "91c223435da998e6cb950649e49d41e90dfd280f038e0adb3343dbf3178cc154",
+      "scores": {
+        "geometry": {
+          "centers": {
+            "known_gt": 200,
+            "unknown_gt_excluded": 23,
+            "predictions": 223,
+            "matched": 200,
+            "missing": 0,
+            "extra": 0,
+            "ignored_prediction_count": 23,
+            "median_matched_ellipsoid_volume_ratio": 1.0371814002107236
+          },
+          "edges": {
+            "tp": 191,
+            "fp": 4,
+            "fn": 3,
+            "precision": 0.9794871794871794,
+            "recall": 0.9845360824742269,
+            "f1": 0.9820051413881749
+          },
+          "divisions": {
+            "tp": 7,
+            "fp": 2,
+            "fn": 0
+          },
+          "unscorable_edges": 0
+        },
+        "normal": {
+          "centers": {
+            "known_gt": 200,
+            "unknown_gt_excluded": 23,
+            "predictions": 200,
+            "matched": 200,
+            "missing": 0,
+            "extra": 0,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.0371814002107236
+          },
+          "edges": {
+            "tp": 191,
+            "fp": 4,
+            "fn": 3,
+            "precision": 0.9794871794871794,
+            "recall": 0.9845360824742269,
+            "f1": 0.9820051413881749
+          },
+          "divisions": {
+            "tp": 7,
+            "fp": 2,
+            "fn": 0
+          },
+          "unscorable_edges": 0
+        },
+        "sensitivity": {
+          "centers": {
+            "known_gt": 200,
+            "unknown_gt_excluded": 23,
+            "predictions": 200,
+            "matched": 200,
+            "missing": 0,
+            "extra": 0,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.0371814002107236
+          },
+          "edges": {
+            "tp": 191,
+            "fp": 4,
+            "fn": 3,
+            "precision": 0.9794871794871794,
+            "recall": 0.9845360824742269,
+            "f1": 0.9820051413881749
+          },
+          "divisions": {
+            "tp": 7,
+            "fp": 2,
+            "fn": 0
+          },
+          "unscorable_edges": 0
+        }
+      },
+      "shape": {
+        "median": 0.7109709531492527,
+        "percentile10": 0.5633616626793149,
+        "count": 200
+      },
+      "intersections": 0
+    }
+  ]
+}

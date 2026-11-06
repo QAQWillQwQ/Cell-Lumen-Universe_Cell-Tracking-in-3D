@@ -1,0 +1,282 @@
+{
+  "schema": "pos3_joint_merge_guard_validation_v1",
+  "status": "development_verified_not_stable_release",
+  "source": {
+    "path": "scripts/hayes_joint/physical_evidence.py",
+    "sha256": "4eefbf9b36504f0951f231d8e20b81a454daef60e1a9d5a3fdb67603e38e367d"
+  },
+  "algorithm": "Protect a proposed backward occupancy merge when every body has a distinct incoming continuation and current smoothed 3D image has nonzero basin separation. Same-basin duplicates and groups without independent incoming continuations remain eligible for existing repair.",
+  "source_promotion": {
+    "scope": "Actual repair_geometry replay on frozen Pos0,1,2,3 provisional geometry and hashed TIFF; exact equality to experimental geometry and merge decisions except extra explanation fields. No GT used in inference.",
+    "equivalence": {
+      "status": "verified",
+      "source_sha256": "4eefbf9b36504f0951f231d8e20b81a454daef60e1a9d5a3fdb67603e38e367d",
+      "experimental_function_sha256": "75b5c2575656b6258ffe1f3254fc090f744df14a3a11f9f7cecbd3bb7cf2c2a2",
+      "driver_sha256": "fe7bc68607a89c6a8d1cefb2c4938c97ee65621d93c318d5bc62ff34d20232dc",
+      "results": [
+        {
+          "position": 0,
+          "geometry_exactly_equal": true,
+          "events_equal_except_added_explanations": true,
+          "accepted_merges": 1,
+          "protected_frames": [],
+          "seconds": 0.21861696243286133
+        },
+        {
+          "position": 1,
+          "geometry_exactly_equal": true,
+          "events_equal_except_added_explanations": true,
+          "accepted_merges": 1,
+          "protected_frames": [],
+          "seconds": 1.075139045715332
+        },
+        {
+          "position": 2,
+          "geometry_exactly_equal": true,
+          "events_equal_except_added_explanations": true,
+          "accepted_merges": 5,
+          "protected_frames": [],
+          "seconds": 0.5734009742736816
+        },
+        {
+          "position": 3,
+          "geometry_exactly_equal": true,
+          "events_equal_except_added_explanations": true,
+          "accepted_merges": 11,
+          "protected_frames": [
+            76,
+            61,
+            46,
+            4
+          ],
+          "seconds": 2.920988082885742
+        }
+      ],
+      "gt_access": false
+    }
+  },
+  "tests": {
+    "command": "python -m unittest discover -s C++/scripts/tests -p test_hayes_physical_evidence.py -v",
+    "passed": 6,
+    "seconds": 0.062,
+    "cases": [
+      "winding 3D brightness connectivity",
+      "quantized candidate bound",
+      "contact projection",
+      "distinct incoming continuation and positive 3D basin protection",
+      "same basin duplicates remain repairable",
+      "missing precursor or shared division is not protection"
+    ]
+  },
+  "full_pipeline": {
+    "position": "Pos3",
+    "frames": [
+      1,
+      80
+    ],
+    "upstream_reused": "sealed native baseline and temporal evidence from goal_20261105/generalization_retry/Pos3",
+    "recomputed": [
+      "joint timing and geometry, native poses, links, classification and contact correction",
+      "texture center selection",
+      "family pose and linkage",
+      "transient artifact review",
+      "supported centers and recurring fluorescence review"
+    ],
+    "experiment_stamp": "Injected guard and driver SHA into joint sources; downstream stage seals inherit experimental lineage provenance. This was not the unchanged released algorithm.",
+    "intersection_count_all_80": 0
+  },
+  "gt_evaluation": {
+    "trusted_range": [
+      1,
+      46
+    ],
+    "gate": "predicted center inside manually corrected GT ellipsoid; explicit abnormal or unknown GT rows excluded",
+    "metrics": {
+      "frozen_original": {
+        "geometry": {
+          "centers": {
+            "known_gt": 413,
+            "unknown_gt_excluded": 55,
+            "predictions": 486,
+            "matched": 411,
+            "missing": 2,
+            "extra": 20,
+            "ignored_prediction_count": 55,
+            "median_matched_ellipsoid_volume_ratio": 1.0000000000097184
+          },
+          "edges": {
+            "tp": 401,
+            "fp": 14,
+            "fn": 7,
+            "precision": 0.9662650602409638,
+            "recall": 0.9828431372549019,
+            "f1": 0.9744835965978129
+          },
+          "divisions": {
+            "tp": 14,
+            "fp": 1,
+            "fn": 0
+          },
+          "unscorable_edges": 0
+        },
+        "normal": {
+          "centers": {
+            "known_gt": 413,
+            "unknown_gt_excluded": 55,
+            "predictions": 410,
+            "matched": 407,
+            "missing": 6,
+            "extra": 3,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 1.0000000000097184
+          },
+          "edges": {
+            "tp": 398,
+            "fp": 2,
+            "fn": 10,
+            "precision": 0.995,
+            "recall": 0.9754901960784313,
+            "f1": 0.9851485148514851
+          },
+          "divisions": {
+            "tp": 14,
+            "fp": 1,
+            "fn": 0
+          },
+          "unscorable_edges": 0
+        }
+      },
+      "guarded_experiment": {
+        "geometry": {
+          "centers": {
+            "known_gt": 413,
+            "unknown_gt_excluded": 55,
+            "predictions": 487,
+            "matched": 412,
+            "missing": 1,
+            "extra": 20,
+            "ignored_prediction_count": 55,
+            "median_matched_ellipsoid_volume_ratio": 0.9999999999961058
+          },
+          "edges": {
+            "tp": 402,
+            "fp": 14,
+            "fn": 6,
+            "precision": 0.9663461538461539,
+            "recall": 0.9852941176470589,
+            "f1": 0.9757281553398058
+          },
+          "divisions": {
+            "tp": 14,
+            "fp": 1,
+            "fn": 0
+          },
+          "unscorable_edges": 1
+        },
+        "normal": {
+          "centers": {
+            "known_gt": 413,
+            "unknown_gt_excluded": 55,
+            "predictions": 411,
+            "matched": 408,
+            "missing": 5,
+            "extra": 3,
+            "ignored_prediction_count": 0,
+            "median_matched_ellipsoid_volume_ratio": 0.9999999999961058
+          },
+          "edges": {
+            "tp": 399,
+            "fp": 2,
+            "fn": 9,
+            "precision": 0.9950124688279302,
+            "recall": 0.9779411764705882,
+            "f1": 0.9864029666254636
+          },
+          "divisions": {
+            "tp": 14,
+            "fp": 1,
+            "fn": 0
+          },
+          "unscorable_edges": 1
+        }
+      }
+    },
+    "f46": {
+      "normal_gt": 16,
+      "matched": 16,
+      "missing": 0,
+      "extra": 0,
+      "corrected_pair_estimated_volume_iou": [
+        0.8073114375659061,
+        0.6395653703653216
+      ]
+    },
+    "unscorable_edge": "f45 pos3_prediction_cell_0001100 to f46 pos3_prediction_cell_00049_1 is unresolved GT identity gap; not silently counted as wrong or correct."
+  },
+  "cross_dataset": {
+    "scope": "Repair geometry stage only, not independent rerun of all downstream stages for Pos0\u20132",
+    "unchanged_exactly": [
+      "Pos0 f1\u201330",
+      "Pos1 f1\u201357",
+      "Pos2 f1\u201323"
+    ],
+    "accepted_merges": [
+      1,
+      1,
+      5
+    ]
+  },
+  "limitations": [
+    "Basin existence depends on smoothing scale; not calibrated merge probability or proven cross-dataset generalization. At 0.5x smoothing weak positive basins can appear in Pos2 oversegmentation controls; at 2x smoothing real f46/f61 basins disappear. Existing scale unchanged.",
+    "Guard repairs joint overmerge at Pos3 f46 and f61 and some upstream propagation. Earlier baseline source merging at f47\u201358 is a separate remaining fault; this patch does not fix the entire giant pink track.",
+    "One spatial miss at f40, four early normal cells classified abnormal, and three normal extras remain in f1\u201346 in this isolated variant. Pos3 f47\u201380 has no trusted lineage GT.",
+    "GT is manually corrected prior algorithm output; nearly exact shapes retained from that source do not constitute independent measurement of near-perfect segmentation accuracy.",
+    "Stable YAML was not changed."
+  ],
+  "evidence": [
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/shape/guarded_repair_source.py",
+      "sha256": "75b5c2575656b6258ffe1f3254fc090f744df14a3a11f9f7cecbd3bb7cf2c2a2"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/shape/run_full_guarded.py",
+      "sha256": "d2cd14f87bcf7178ab860384ed0cd9ffd5c5569869e36ff497686c860e0be075"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/shape/promoted_guard_equivalence.json",
+      "sha256": "7c59373e990068b7acf861291309ea5a56830ef977e35accbd90f600154e5d1f"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/shape/guarded_summary.json",
+      "sha256": "72898165ba51d737d029b380363c24981332dfb3da7199239038bdae10cfebf1"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/shape/valley_scale_audit.json",
+      "sha256": "abb1bc37c98d8224e72c04ed4a0cb5aab6d074edc3156ad6e211d914f87039e6"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/shape/native_overlap_trace.json",
+      "sha256": "f510856e0b64105b5b4a60744328943664f17fbef4035467ed5c1f2541787893"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/shape/full_guarded/Pos3/experiment_manifest.json",
+      "sha256": "7b08aeaa1f3603a305f97da92004eb8fb7acf1c76ca980b5e70d49bad4e2d66a"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/shape/full_guarded/Pos3/prediction/lineage.json",
+      "sha256": "a5dea5325a4f094d10ac7c451d7ece9620c2e1b9bdc50155f92bd0c9969a9692"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/shape/full_guarded/all80_contacts.json",
+      "sha256": "c0c48939f7acb38553bf35182c0ce39f0f7902bdbdf98a010b8c8e9a4b2d417e"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/shape/full_guarded/evaluation/frozen_original_evaluation.json",
+      "sha256": "082f1cb36b2c71778b114119ef3c922f201301ab993600c9caf2123c6b12b2bd"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/shape/full_guarded/evaluation/guarded_experiment_evaluation.json",
+      "sha256": "809be938a020fa2c1219030fbd09921c9fd0572a833a14e5fecd6f888c6c453e"
+    }
+  ]
+}

@@ -1,0 +1,1039 @@
+{
+  "scope": "Shared development profile, zero GT reads during inference. For each position the verified original full native, hierarchy and family result was reused before the new final stage. Additional fresh Pos2 f1-3 TIFF smoke verifies the normal raw sequence entry point; no claim of a new all-position end-to-end-from-raw run. Real Studio importer verified the review CSV files on disk, not a GPU screen.",
+  "source": "b16b10cdbcabfadd0ee9dc843d4240de79b7a4b1cd09922116191e3ce74086c5",
+  "profile_sha256": "32ae49b4335090de50863a60f6ea061222494e5822c537f27bfbab77ca5dec78",
+  "fresh_smoke": {
+    "frames": 3,
+    "seal": "70f4269c1766fc38514296c1416516b358e71e4cbd01d6b69ff808a5a8039c89",
+    "raw_images": [
+      "aafd21667454c7dddebe47df1a1d4d7aa05b5c3f6f6a564292f7ba5e9a55c32e",
+      "a179c23e4fac739ce7df51bd166b09844f6b8ad5ada9eb4d1f0940f62cfb4745",
+      "04af9c295a432c6ac8158d5838dff25bdbb0f6b01bdd6d8e154d935da7270f13"
+    ]
+  },
+  "discrepancy_csv_sha256": "c104a38f4cecc5032df33e98befe882f51c7e2d2de173c304a6a0a64f59aaa36",
+  "runs": {
+    "Pos0": {
+      "frames": 30,
+      "observations": 359,
+      "edges_preserved": true,
+      "scores": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 288,
+          "matched": 283,
+          "missing": 34,
+          "extra": 5,
+          "ignored_prediction_count": 0,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000005465246
+        },
+        "edges": {
+          "tp": 274,
+          "fp": 4,
+          "fn": 29,
+          "precision": 0.9856115107913669,
+          "recall": 0.9042904290429042,
+          "f1": 0.9432013769363167
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "shape": {
+        "median": 0.9673390961367712,
+        "percentile10": 0.6889155188147638,
+        "count": 317
+      },
+      "changed_frames": [
+        {
+          "frame": 11,
+          "ids": [
+            "cell_00013"
+          ]
+        },
+        {
+          "frame": 17,
+          "ids": [
+            "cell_00011"
+          ]
+        },
+        {
+          "frame": 27,
+          "ids": [
+            "cell_00015"
+          ]
+        },
+        {
+          "frame": 28,
+          "ids": [
+            "cell_00029"
+          ]
+        }
+      ],
+      "csv_sha256": "b7f4ac719cd33a251b937e8c5a3c489f3d58869390e2d3cd9077cd144ac61af1",
+      "lineage_sha256": "dc28ee97729739947dbad73a508a1de063290e3c6f446d9cf2672331ee70e565",
+      "upstream_profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "review_relative_path": "Pos0_f1_30_SupportedCenters_PredictedLineage_NeedsReview_20261105.csv"
+    },
+    "Pos1": {
+      "frames": 57,
+      "observations": 1383,
+      "edges_preserved": true,
+      "scores": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1255,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 21,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9991816693944353,
+          "recall": 0.9991816693944353,
+          "f1": 0.9991816693944353
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "shape": {
+        "median": 0.7006379237834389,
+        "percentile10": 0.5107659897775239,
+        "count": 1234
+      },
+      "changed_frames": [
+        {
+          "frame": 2,
+          "ids": [
+            "cell_00003"
+          ]
+        },
+        {
+          "frame": 8,
+          "ids": [
+            "cell_00010"
+          ]
+        },
+        {
+          "frame": 10,
+          "ids": [
+            "cell_00003"
+          ]
+        },
+        {
+          "frame": 36,
+          "ids": [
+            "cell_00003"
+          ]
+        },
+        {
+          "frame": 41,
+          "ids": [
+            "cell_00038"
+          ]
+        },
+        {
+          "frame": 48,
+          "ids": [
+            "cell_00036"
+          ]
+        }
+      ],
+      "csv_sha256": "07770f254b9249bcdc16987885006fe67e22c476f956de911873e25801097427",
+      "lineage_sha256": "7397e5ee3d52342adbe29d99d9990375775d860f1203bf19bd786376ba8c14d2",
+      "upstream_profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "review_relative_path": "Pos1_f1_57_SupportedCenters_PredictedLineage_NeedsReview_20261105.csv"
+    },
+    "Pos2": {
+      "frames": 23,
+      "observations": 223,
+      "edges_preserved": true,
+      "scores": {
+        "centers": {
+          "known_gt": 200,
+          "unknown_gt_excluded": 23,
+          "predictions": 200,
+          "matched": 200,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 0,
+          "median_matched_ellipsoid_volume_ratio": 1.0371814002107236
+        },
+        "edges": {
+          "tp": 193,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9897435897435898,
+          "recall": 0.9948453608247423,
+          "f1": 0.9922879177377892
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "shape": {
+        "median": 0.7226433066782858,
+        "percentile10": 0.5703330166884328,
+        "count": 200
+      },
+      "changed_frames": [
+        {
+          "frame": 11,
+          "ids": [
+            "cell_00003",
+            "cell_00007"
+          ]
+        },
+        {
+          "frame": 12,
+          "ids": [
+            "cell_00007"
+          ]
+        },
+        {
+          "frame": 13,
+          "ids": [
+            "cell_00007"
+          ]
+        },
+        {
+          "frame": 14,
+          "ids": [
+            "cell_00007"
+          ]
+        },
+        {
+          "frame": 18,
+          "ids": [
+            "cell_00003"
+          ]
+        },
+        {
+          "frame": 19,
+          "ids": [
+            "cell_00023"
+          ]
+        },
+        {
+          "frame": 23,
+          "ids": [
+            "cell_00017"
+          ]
+        }
+      ],
+      "csv_sha256": "c24f3a13fec03ff9501085d2ca857973d7a003faf4b3c713d9c951887146eafa",
+      "lineage_sha256": "356ee5e0ad62c825ab5cad88c098524f6486b6c5e5031cadc7f022aaba443b6b",
+      "upstream_profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "review_relative_path": "Pos2_f1_23_SupportedCenters_PredictedLineage_NeedsReview_20261105.csv"
+    },
+    "Pos3": {
+      "frames": 80,
+      "observations": 1568,
+      "edges_preserved": true,
+      "scores": {
+        "known_gt": 102,
+        "matched": 98,
+        "missing": 4,
+        "extra": 5
+      },
+      "shape": {
+        "median": 0.6756314189150034,
+        "percentile10": 0.4484311775447707,
+        "count": 98
+      },
+      "changed_frames": [
+        {
+          "frame": 14,
+          "ids": [
+            "cell_00014"
+          ]
+        },
+        {
+          "frame": 16,
+          "ids": [
+            "cell_00004"
+          ]
+        },
+        {
+          "frame": 18,
+          "ids": [
+            "cell_00004",
+            "cell_00023"
+          ]
+        },
+        {
+          "frame": 20,
+          "ids": [
+            "cell_00004"
+          ]
+        },
+        {
+          "frame": 21,
+          "ids": [
+            "cell_00004"
+          ]
+        },
+        {
+          "frame": 26,
+          "ids": [
+            "cell_00004"
+          ]
+        },
+        {
+          "frame": 27,
+          "ids": [
+            "cell_00018"
+          ]
+        },
+        {
+          "frame": 30,
+          "ids": [
+            "cell_00018"
+          ]
+        },
+        {
+          "frame": 40,
+          "ids": [
+            "cell_00042"
+          ]
+        },
+        {
+          "frame": 46,
+          "ids": [
+            "cell_00039"
+          ]
+        },
+        {
+          "frame": 49,
+          "ids": [
+            "cell_00058"
+          ]
+        },
+        {
+          "frame": 51,
+          "ids": [
+            "cell_00049"
+          ]
+        },
+        {
+          "frame": 55,
+          "ids": [
+            "cell_00057"
+          ]
+        },
+        {
+          "frame": 56,
+          "ids": [
+            "cell_00049"
+          ]
+        },
+        {
+          "frame": 61,
+          "ids": [
+            "cell_00004"
+          ]
+        },
+        {
+          "frame": 78,
+          "ids": [
+            "cell_00121"
+          ]
+        },
+        {
+          "frame": 79,
+          "ids": [
+            "cell_00101",
+            "cell_00123"
+          ]
+        },
+        {
+          "frame": 80,
+          "ids": [
+            "cell_00118"
+          ]
+        }
+      ],
+      "csv_sha256": "84b4f2ef345c252d0f33ffa14ec8aba2b5c68ab456d126277a3b25828fa92eae",
+      "lineage_sha256": "48e15f113de0948031da0c0623720a313760ad8c84a7b867309faa042199a48b",
+      "upstream_profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "review_relative_path": "Pos3_f1_80_SupportedCenters_PredictedLineage_NeedsReview_20261105.csv"
+    },
+    "Pos4": {
+      "frames": 23,
+      "observations": 274,
+      "edges_preserved": true,
+      "scores": {
+        "known_gt": 96,
+        "matched": 81,
+        "missing": 15,
+        "extra": 5
+      },
+      "shape": {
+        "median": 0.6562424717800173,
+        "percentile10": 0.37490529930396166,
+        "count": 81
+      },
+      "changed_frames": [
+        {
+          "frame": 3,
+          "ids": [
+            "cell_00011"
+          ]
+        },
+        {
+          "frame": 5,
+          "ids": [
+            "cell_00011"
+          ]
+        },
+        {
+          "frame": 8,
+          "ids": [
+            "cell_00002"
+          ]
+        },
+        {
+          "frame": 9,
+          "ids": [
+            "cell_00002"
+          ]
+        },
+        {
+          "frame": 11,
+          "ids": [
+            "cell_00002"
+          ]
+        },
+        {
+          "frame": 12,
+          "ids": [
+            "cell_00002"
+          ]
+        },
+        {
+          "frame": 13,
+          "ids": [
+            "cell_00002"
+          ]
+        },
+        {
+          "frame": 14,
+          "ids": [
+            "cell_00002"
+          ]
+        },
+        {
+          "frame": 15,
+          "ids": [
+            "cell_00002"
+          ]
+        },
+        {
+          "frame": 16,
+          "ids": [
+            "cell_00002"
+          ]
+        },
+        {
+          "frame": 17,
+          "ids": [
+            "cell_00002"
+          ]
+        },
+        {
+          "frame": 19,
+          "ids": [
+            "cell_00002"
+          ]
+        }
+      ],
+      "csv_sha256": "26787927ba14a58d963370df9456be507e76909ba496e2f0378c9d4c7f1e09f4",
+      "lineage_sha256": "09c772961efcfb2ec4c2057c4bc132b21e34206bb70d520f90a6ae898a3f8c4b",
+      "upstream_profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "review_relative_path": "Pos4_f1_23_SupportedCenters_PredictedLineage_NeedsReview_20261105.csv"
+    },
+    "Pos5": {
+      "frames": 80,
+      "observations": 1669,
+      "edges_preserved": true,
+      "scores": {
+        "known_gt": 49,
+        "matched": 45,
+        "missing": 4,
+        "extra": 1
+      },
+      "shape": {
+        "median": 0.5731642749769776,
+        "percentile10": 0.4043129817302288,
+        "count": 45
+      },
+      "changed_frames": [
+        {
+          "frame": 1,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 2,
+          "ids": [
+            "cell_00001",
+            "cell_00005"
+          ]
+        },
+        {
+          "frame": 3,
+          "ids": [
+            "cell_00006"
+          ]
+        },
+        {
+          "frame": 9,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 10,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 13,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 16,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 17,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 25,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 28,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 31,
+          "ids": [
+            "cell_00029"
+          ]
+        },
+        {
+          "frame": 36,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 37,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 38,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 44,
+          "ids": [
+            "cell_00035"
+          ]
+        },
+        {
+          "frame": 45,
+          "ids": [
+            "cell_00036"
+          ]
+        },
+        {
+          "frame": 46,
+          "ids": [
+            "cell_00032"
+          ]
+        },
+        {
+          "frame": 48,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 49,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 50,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 51,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 52,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 54,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 55,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 56,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 57,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 69,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 73,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 74,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 75,
+          "ids": [
+            "cell_00001"
+          ]
+        },
+        {
+          "frame": 80,
+          "ids": [
+            "cell_00070"
+          ]
+        }
+      ],
+      "csv_sha256": "201d1e0636febda45a145e1ff405d3eade07a7fff3812d9b476d0687919f14d1",
+      "lineage_sha256": "46261002c93813fb97727d9214f59a01a52cada6db3542feff09c068491303a4",
+      "upstream_profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "review_relative_path": "Pos5_f1_80_SupportedCenters_PredictedLineage_NeedsReview_20261105.csv"
+    },
+    "Pos6": {
+      "frames": 80,
+      "observations": 1950,
+      "edges_preserved": true,
+      "scores": {
+        "known_gt": 147,
+        "matched": 136,
+        "missing": 11,
+        "extra": 5
+      },
+      "shape": {
+        "median": 0.7014887819949958,
+        "percentile10": 0.47421584527806493,
+        "count": 136
+      },
+      "changed_frames": [
+        {
+          "frame": 11,
+          "ids": [
+            "cell_00013"
+          ]
+        },
+        {
+          "frame": 21,
+          "ids": [
+            "cell_00026"
+          ]
+        },
+        {
+          "frame": 22,
+          "ids": [
+            "cell_00017"
+          ]
+        },
+        {
+          "frame": 39,
+          "ids": [
+            "cell_00051"
+          ]
+        },
+        {
+          "frame": 41,
+          "ids": [
+            "cell_00051"
+          ]
+        },
+        {
+          "frame": 42,
+          "ids": [
+            "cell_00051"
+          ]
+        },
+        {
+          "frame": 44,
+          "ids": [
+            "cell_00054"
+          ]
+        },
+        {
+          "frame": 55,
+          "ids": [
+            "cell_00067"
+          ]
+        },
+        {
+          "frame": 57,
+          "ids": [
+            "cell_00067"
+          ]
+        },
+        {
+          "frame": 61,
+          "ids": [
+            "cell_00043"
+          ]
+        },
+        {
+          "frame": 67,
+          "ids": [
+            "cell_00044"
+          ]
+        },
+        {
+          "frame": 70,
+          "ids": [
+            "cell_00057"
+          ]
+        },
+        {
+          "frame": 72,
+          "ids": [
+            "cell_00104"
+          ]
+        },
+        {
+          "frame": 73,
+          "ids": [
+            "cell_00059",
+            "cell_00104"
+          ]
+        },
+        {
+          "frame": 76,
+          "ids": [
+            "cell_00059"
+          ]
+        },
+        {
+          "frame": 77,
+          "ids": [
+            "cell_00059"
+          ]
+        }
+      ],
+      "csv_sha256": "81d8066508e5258216c8ea546abbcd03f22e556d41f4a43a8a7559bb25428f21",
+      "lineage_sha256": "df0b8b67d4a0541ea282c5da76dda35b89cb5c4af34d6cfa0871d23c7477b0ca",
+      "upstream_profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "review_relative_path": "Pos6_f1_80_SupportedCenters_PredictedLineage_NeedsReview_20261105.csv"
+    },
+    "Pos7": {
+      "frames": 80,
+      "observations": 2209,
+      "edges_preserved": true,
+      "scores": {
+        "known_gt": 68,
+        "matched": 66,
+        "missing": 2,
+        "extra": 5
+      },
+      "shape": {
+        "median": 0.6295943195684988,
+        "percentile10": 0.3293091552297749,
+        "count": 66
+      },
+      "changed_frames": [
+        {
+          "frame": 2,
+          "ids": [
+            "cell_00006"
+          ]
+        },
+        {
+          "frame": 7,
+          "ids": [
+            "cell_00009"
+          ]
+        },
+        {
+          "frame": 20,
+          "ids": [
+            "cell_00015"
+          ]
+        },
+        {
+          "frame": 51,
+          "ids": [
+            "cell_00059"
+          ]
+        },
+        {
+          "frame": 62,
+          "ids": [
+            "cell_00071"
+          ]
+        },
+        {
+          "frame": 65,
+          "ids": [
+            "cell_00068",
+            "cell_00071"
+          ]
+        },
+        {
+          "frame": 67,
+          "ids": [
+            "cell_00071"
+          ]
+        },
+        {
+          "frame": 68,
+          "ids": [
+            "cell_00043",
+            "cell_00093"
+          ]
+        },
+        {
+          "frame": 69,
+          "ids": [
+            "cell_00091"
+          ]
+        },
+        {
+          "frame": 72,
+          "ids": [
+            "cell_00097"
+          ]
+        },
+        {
+          "frame": 73,
+          "ids": [
+            "cell_00097"
+          ]
+        },
+        {
+          "frame": 74,
+          "ids": [
+            "cell_00097"
+          ]
+        },
+        {
+          "frame": 75,
+          "ids": [
+            "cell_00097"
+          ]
+        },
+        {
+          "frame": 76,
+          "ids": [
+            "cell_00097"
+          ]
+        },
+        {
+          "frame": 77,
+          "ids": [
+            "cell_00081",
+            "cell_00111"
+          ]
+        }
+      ],
+      "csv_sha256": "a7fc6b3119678e33d7232c84b02627ca66114535a00fdf7dfc89a2715ee5cde5",
+      "lineage_sha256": "1a81362bf99618429cae4ed7ad661624754031a51343c02d9b6651df45ae03e6",
+      "upstream_profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "review_relative_path": "Pos7_f1_80_SupportedCenters_PredictedLineage_NeedsReview_20261105.csv"
+    },
+    "Pos8": {
+      "frames": 80,
+      "observations": 1592,
+      "edges_preserved": true,
+      "scores": {
+        "known_gt": 221,
+        "matched": 218,
+        "missing": 3,
+        "extra": 5
+      },
+      "shape": {
+        "median": 0.6253524157691701,
+        "percentile10": 0.32452616689512814,
+        "count": 218
+      },
+      "changed_frames": [
+        {
+          "frame": 11,
+          "ids": [
+            "cell_00016"
+          ]
+        },
+        {
+          "frame": 25,
+          "ids": [
+            "cell_00024"
+          ]
+        },
+        {
+          "frame": 48,
+          "ids": [
+            "cell_00040"
+          ]
+        },
+        {
+          "frame": 50,
+          "ids": [
+            "cell_00037"
+          ]
+        }
+      ],
+      "csv_sha256": "dbe41434b73e8ee8f856aff82b562d2ea11b6b304da22948e3163d9a11b75035",
+      "lineage_sha256": "da3f8e59428fa50561055baa89ee28599ed9449d82ac917dda59baf123baaa65",
+      "upstream_profile_sha256": "8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92",
+      "review_relative_path": "Pos8_f1_80_SupportedCenters_PredictedLineage_NeedsReview_20261105.csv"
+    }
+  },
+  "unresolved": "Pos0 partial artifact labels and incomplete f8-9 GT split; Pos1 mixed normal/abnormal sister edge type f47-48; Pos2 f4-5 still one extra division against the current GT, retained at the owner request. No reference relabeled from inference.",
+  "contacts": {
+    "Pos0": {
+      "frames": 30,
+      "cells": 359,
+      "tested_pairs": 2117,
+      "intersections": 0,
+      "sha256": "dc28ee97729739947dbad73a508a1de063290e3c6f446d9cf2672331ee70e565"
+    },
+    "Pos1": {
+      "frames": 57,
+      "cells": 1383,
+      "tested_pairs": 19784,
+      "intersections": 0,
+      "sha256": "7397e5ee3d52342adbe29d99d9990375775d860f1203bf19bd786376ba8c14d2"
+    },
+    "Pos2": {
+      "frames": 23,
+      "cells": 223,
+      "tested_pairs": 1050,
+      "intersections": 0,
+      "sha256": "356ee5e0ad62c825ab5cad88c098524f6486b6c5e5031cadc7f022aaba443b6b"
+    },
+    "Pos3": {
+      "frames": 80,
+      "cells": 1568,
+      "tested_pairs": 20484,
+      "intersections": 0,
+      "sha256": "48e15f113de0948031da0c0623720a313760ad8c84a7b867309faa042199a48b"
+    },
+    "Pos4": {
+      "frames": 23,
+      "cells": 274,
+      "tested_pairs": 1639,
+      "intersections": 0,
+      "sha256": "09c772961efcfb2ec4c2057c4bc132b21e34206bb70d520f90a6ae898a3f8c4b"
+    },
+    "Pos5": {
+      "frames": 80,
+      "cells": 1669,
+      "tested_pairs": 23435,
+      "intersections": 0,
+      "sha256": "46261002c93813fb97727d9214f59a01a52cada6db3542feff09c068491303a4"
+    },
+    "Pos6": {
+      "frames": 80,
+      "cells": 1950,
+      "tested_pairs": 31077,
+      "intersections": 0,
+      "sha256": "df0b8b67d4a0541ea282c5da76dda35b89cb5c4af34d6cfa0871d23c7477b0ca"
+    },
+    "Pos7": {
+      "frames": 80,
+      "cells": 2209,
+      "tested_pairs": 38457,
+      "intersections": 0,
+      "sha256": "1a81362bf99618429cae4ed7ad661624754031a51343c02d9b6651df45ae03e6"
+    },
+    "Pos8": {
+      "frames": 80,
+      "cells": 1592,
+      "tested_pairs": 21505,
+      "intersections": 0,
+      "sha256": "da3f8e59428fa50561055baa89ee28599ed9449d82ac917dda59baf123baaa65"
+    }
+  },
+  "tests": "130 passed in 1.29s",
+  "current_resources": {
+    "radial_center_detector": "ab35655b74b46ef611ed71f9adaad163d704ae18b59e8d27aab7df6e04a2e59f",
+    "competing_sources_runtime": "b16b10cdbcabfadd0ee9dc843d4240de79b7a4b1cd09922116191e3ce74086c5"
+  },
+  "diagnostic_sources": {
+    "audit/Pos1_f36_two_native_peaks.json": "da7695ae2408ca41b56e97b003484480ab6b822fddd3599bf1680e62887da829",
+    "audit/Pos1_f48_mixed_sister_sources.json": "6d2ae4b19f575220b0c1e27f6079e0a854d251e8d65986abdc97dc16069eacc7",
+    "sibling_peak_audit/Pos1_results.json": "ca50af8cf4f7f47cea5e571803e28462c5e28e5238d8238557530d7406927db2",
+    "ancestral_valley/f5_audit.json": "ed64e6b5d968183619a8e8859625849a910d2f6e48237707d025d0298f8efb80",
+    "studio_link_control/Pos2_f5_localized.json": "9ef582790ad79fb6e9598b9772400285b6e8e146856ee2c677b57b286f4c5cc4"
+  }
+}

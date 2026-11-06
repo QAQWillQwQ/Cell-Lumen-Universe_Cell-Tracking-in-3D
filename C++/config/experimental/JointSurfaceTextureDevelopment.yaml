@@ -1,0 +1,7 @@
+schema: celluniverse_texture_center_v1
+upstream:
+  path: celluniverse://config/experimental/JointSurfaceBodyDevelopment.yaml
+  sha256: 4397d7f4d18f762197dad7499c9ff06984d1b3ff6ddfb7a5bed7da10b47ce70b
+compatible_primary:
+  path: celluniverse://config/experimental/JointSurfaceBodyDevelopment.yaml
+  sha256: 4397d7f4d18f762197dad7499c9ff06984d1b3ff6ddfb7a5bed7da10b47ce70b

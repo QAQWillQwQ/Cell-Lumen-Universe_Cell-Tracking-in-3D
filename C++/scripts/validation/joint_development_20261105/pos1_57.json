@@ -1,0 +1,687 @@
+{
+  "scope": "Development reevaluation after sealed inference; the first 41 native detector results reused a verified cache, and frames 42 through 57 ran fresh. No GT used to construct predictions.",
+  "prediction_sha256": "f66d1ff9be6fe01abc1d4e4521a0adfe07129b44fbc08a6b0d339df0eb502c1e",
+  "profile_sha256": "6700c56f5040de5bca102a955d7a37b4a3b1c037aedf0ff4204131d01fc77b41",
+  "csv_sha256": "3fc58eabb3e858bb8cdaa16438123b5d04249804337c2b8fa734285804622c49",
+  "reference": {
+    "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/🎞️f1~57⚠️pos1_Lineage_11042026.2245.csv",
+    "sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+    "excluded_trash": []
+  },
+  "scores": {
+    "gt_ellipsoid": {
+      "centers": {
+        "known_gt": 1234,
+        "unknown_gt_excluded": 169,
+        "predictions": 1270,
+        "matched": 1230,
+        "missing": 4,
+        "extra": 10,
+        "ignored_prediction_count": 30,
+        "median_matched_ellipsoid_volume_ratio": 1.0354387149297615
+      },
+      "edges": {
+        "tp": 1212,
+        "fp": 12,
+        "fn": 10,
+        "precision": 0.9901960784313726,
+        "recall": 0.9918166939443536,
+        "f1": 0.9910057236304171
+      },
+      "divisions": {
+        "tp": 39,
+        "fp": 2,
+        "fn": 0
+      },
+      "unscorable_edges": 4
+    },
+    "fixed18": {
+      "centers": {
+        "known_gt": 1234,
+        "unknown_gt_excluded": 169,
+        "predictions": 1270,
+        "matched": 1234,
+        "missing": 0,
+        "extra": 6,
+        "ignored_prediction_count": 30,
+        "median_matched_ellipsoid_volume_ratio": 1.0402416575617377
+      },
+      "edges": {
+        "tp": 1218,
+        "fp": 6,
+        "fn": 4,
+        "precision": 0.9950980392156863,
+        "recall": 0.9967266775777414,
+        "f1": 0.9959116925592805
+      },
+      "divisions": {
+        "tp": 39,
+        "fp": 2,
+        "fn": 0
+      },
+      "unscorable_edges": 4
+    },
+    "neighbor": {
+      "centers": {
+        "known_gt": 1234,
+        "unknown_gt_excluded": 169,
+        "predictions": 1270,
+        "matched": 1233,
+        "missing": 1,
+        "extra": 7,
+        "ignored_prediction_count": 30,
+        "median_matched_ellipsoid_volume_ratio": 1.0401807626929787
+      },
+      "edges": {
+        "tp": 1216,
+        "fp": 8,
+        "fn": 6,
+        "precision": 0.9934640522875817,
+        "recall": 0.9950900163666121,
+        "f1": 0.9942763695829926
+      },
+      "divisions": {
+        "tp": 39,
+        "fp": 2,
+        "fn": 0
+      },
+      "unscorable_edges": 4
+    }
+  },
+  "shape_iou": {
+    "median": 0.6935555062120933,
+    "percentile10": 0.5091848809067417,
+    "count": 1230
+  },
+  "contact_count": 0,
+  "prefix": {
+    "centers": {
+      "known_gt": 671,
+      "unknown_gt_excluded": 103,
+      "predictions": 765,
+      "matched": 671,
+      "missing": 0,
+      "extra": 1,
+      "ignored_prediction_count": 93,
+      "median_matched_ellipsoid_volume_ratio": 1.0497752895132468
+    },
+    "edges": {
+      "tp": 660,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "divisions": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0
+    },
+    "unscorable_edges": 4
+  },
+  "native": {
+    "known_gt": 1234,
+    "unknown_gt_excluded": 169,
+    "predictions": 1485,
+    "matched": 1227,
+    "missing": 7,
+    "extra": 97,
+    "ignored_prediction_count": 161,
+    "median_matched_ellipsoid_volume_ratio": 0.7369257257018668
+  },
+  "native_misses": [
+    {
+      "frame": 4,
+      "identity": "SPIMA_t001_cell_002_10",
+      "nearest": [
+        {
+          "cid": "d0004_0002",
+          "distance": 6.918,
+          "rho": 1.2362,
+          "owner": null,
+          "offset_xyz_raw": [
+            0.67,
+            6.84,
+            -0.19
+          ]
+        },
+        {
+          "cid": "d0004_0003",
+          "distance": 18.238,
+          "rho": 2.6542,
+          "owner": null,
+          "offset_xyz_raw": [
+            0.72,
+            13.85,
+            -2.96
+          ]
+        }
+      ],
+      "smallest_rho": 1.2362,
+      "hierarchy_recovered": true
+    },
+    {
+      "frame": 4,
+      "identity": "SPIMA_t001_cell_002_11",
+      "nearest": [
+        {
+          "cid": "d0004_0002",
+          "distance": 9.456,
+          "rho": 1.6921,
+          "owner": null,
+          "offset_xyz_raw": [
+            -0.76,
+            -9.37,
+            -0.25
+          ]
+        },
+        {
+          "cid": "d0004_0003",
+          "distance": 12.356,
+          "rho": 1.0161,
+          "owner": null,
+          "offset_xyz_raw": [
+            -0.7,
+            -2.37,
+            -3.03
+          ]
+        }
+      ],
+      "smallest_rho": 1.0161,
+      "hierarchy_recovered": true
+    },
+    {
+      "frame": 27,
+      "identity": "SPIMA_t011_cell_006_101",
+      "nearest": [
+        {
+          "cid": "d0027_0006",
+          "distance": 9.415,
+          "rho": 1.492,
+          "owner": "SPIMA_t011_cell_006_100",
+          "offset_xyz_raw": [
+            6.18,
+            -2.0,
+            -1.7
+          ]
+        },
+        {
+          "cid": "d0027_0007",
+          "distance": 50.343,
+          "rho": 7.6355,
+          "owner": "SPIMA_t011_cell_006_110",
+          "offset_xyz_raw": [
+            23.15,
+            12.96,
+            -10.7
+          ]
+        }
+      ],
+      "smallest_rho": 1.492,
+      "hierarchy_recovered": false
+    },
+    {
+      "frame": 41,
+      "identity": "SPIMA_t001_cell_004_110",
+      "nearest": [
+        {
+          "cid": "d0041_0000",
+          "distance": 16.217,
+          "rho": 1.0769,
+          "owner": null,
+          "offset_xyz_raw": [
+            -0.23,
+            -9.44,
+            -3.3
+          ]
+        },
+        {
+          "cid": "d0041_0003",
+          "distance": 24.267,
+          "rho": 1.5098,
+          "owner": null,
+          "offset_xyz_raw": [
+            -1.01,
+            11.74,
+            -5.3
+          ]
+        }
+      ],
+      "smallest_rho": 1.0769,
+      "hierarchy_recovered": true
+    },
+    {
+      "frame": 46,
+      "identity": "SPIMA_t001_cell_002_1101",
+      "nearest": [
+        {
+          "cid": "d0046_0017",
+          "distance": 9.58,
+          "rho": 1.1708,
+          "owner": null,
+          "offset_xyz_raw": [
+            0.42,
+            -1.97,
+            2.34
+          ]
+        },
+        {
+          "cid": "d0046_0013",
+          "distance": 40.14,
+          "rho": 4.1193,
+          "owner": "SPIMA_t001_cell_001_111",
+          "offset_xyz_raw": [
+            2.86,
+            -28.29,
+            7.08
+          ]
+        }
+      ],
+      "smallest_rho": 1.1708,
+      "hierarchy_recovered": true
+    },
+    {
+      "frame": 54,
+      "identity": "SPIMA_t001_cell_001_1100",
+      "nearest": [
+        {
+          "cid": "d0054_0023",
+          "distance": 7.884,
+          "rho": 1.4726,
+          "owner": null,
+          "offset_xyz_raw": [
+            0.68,
+            7.82,
+            0.18
+          ]
+        },
+        {
+          "cid": "d0054_0027",
+          "distance": 16.859,
+          "rho": 3.1924,
+          "owner": "SPIMA_t001_cell_001_1101",
+          "offset_xyz_raw": [
+            -0.58,
+            16.81,
+            0.27
+          ]
+        }
+      ],
+      "smallest_rho": 1.4726,
+      "hierarchy_recovered": false
+    },
+    {
+      "frame": 57,
+      "identity": "SPIMA_t001_cell_007_1010",
+      "nearest": [
+        {
+          "cid": "d0057_0043",
+          "distance": 8.178,
+          "rho": 1.0114,
+          "owner": null,
+          "offset_xyz_raw": [
+            -1.25,
+            -0.28,
+            2.02
+          ]
+        },
+        {
+          "cid": "d0057_0042",
+          "distance": 27.612,
+          "rho": 3.3332,
+          "owner": "SPIMA_t001_cell_007_1001",
+          "offset_xyz_raw": [
+            0.37,
+            -7.91,
+            6.61
+          ]
+        }
+      ],
+      "smallest_rho": 1.0114,
+      "hierarchy_recovered": true
+    }
+  ],
+  "final_misses": [
+    {
+      "frame": 42,
+      "gt": "SPIMA_t001_cell_004_110",
+      "native_match": {
+        "prediction": {
+          "frame": 42,
+          "cell_id": "d0042_0001"
+        },
+        "gt": {
+          "frame": 42,
+          "cell_id": "SPIMA_t001_cell_004_110"
+        },
+        "gt_row_1based": 802,
+        "center_distance": 7.373281610364297,
+        "ellipsoid_rho": 0.5048572104868927,
+        "neighbor_gate": 17.26645231073899,
+        "ellipsoid_volume_ratio": 0.5886672467485652,
+        "estimated_shape_iou": 0.36468728169317594
+      },
+      "nearest_native": {
+        "distance": 7.373281610364297,
+        "rho": 0.5048572104868927,
+        "id": "d0042_0001",
+        "sources": [
+          "d0042_0001"
+        ],
+        "center": [
+          257.0,
+          88.0,
+          32.0
+        ],
+        "offset": [
+          -6.787994000000026,
+          0.2805019999999985,
+          -0.7163159999999991
+        ],
+        "native_name": "SPIMA_t042_cell_002"
+      },
+      "nearest_hierarchy": {
+        "distance": 17.91391609630565,
+        "rho": 1.300027741539529,
+        "id": "cell_00036",
+        "sources": [
+          "d0042_0003",
+          "d0042_0004"
+        ],
+        "center": [
+          265.15091915499704,
+          93.15091915499706,
+          28.462270211250736
+        ],
+        "offset": [
+          1.362925154997015,
+          5.431421154997054,
+          -4.254045788749263
+        ],
+        "native_name": null
+      },
+      "nearest_final": {
+        "distance": 17.91391609630565,
+        "rho": 1.300027741539529,
+        "id": "cell_00038",
+        "sources": null,
+        "center": [
+          265.15091915499704,
+          93.15091915499706,
+          28.462270211250736
+        ],
+        "offset": [
+          1.362925154997015,
+          5.431421154997054,
+          -4.254045788749263
+        ],
+        "native_name": null
+      }
+    },
+    {
+      "frame": 54,
+      "gt": "SPIMA_t001_cell_002_11101",
+      "native_match": {
+        "prediction": {
+          "frame": 54,
+          "cell_id": "d0054_0013"
+        },
+        "gt": {
+          "frame": 54,
+          "cell_id": "SPIMA_t001_cell_002_11101"
+        },
+        "gt_row_1based": 1248,
+        "center_distance": 3.8449030322290128,
+        "ellipsoid_rho": 0.4106903306501284,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.806441454178884,
+        "estimated_shape_iou": 0.44281642209690864
+      },
+      "nearest_native": {
+        "distance": 3.8449030322290128,
+        "rho": 0.4106903306501284,
+        "id": "d0054_0013",
+        "sources": [
+          "d0054_0013"
+        ],
+        "center": [
+          290.535675048828,
+          130.738693237305,
+          18.0052394866943
+        ],
+        "offset": [
+          -1.5704959511720062,
+          0.5050812373050064,
+          0.8682494866942996
+        ],
+        "native_name": "SPIMA_t054_cell_014"
+      },
+      "nearest_hierarchy": {
+        "distance": 12.735555674235629,
+        "rho": 1.4692231461012943,
+        "id": "cell_00050",
+        "sources": [
+          "d0054_0013",
+          "d0054_0015"
+        ],
+        "center": [
+          292.9470983378804,
+          129.7607963542065,
+          20.311730785767534
+        ],
+        "offset": [
+          0.8409273378803732,
+          -0.4728156457935029,
+          3.1747407857675327
+        ],
+        "native_name": null
+      },
+      "nearest_final": {
+        "distance": 12.735555674235629,
+        "rho": 1.4692231461012943,
+        "id": "cell_00050",
+        "sources": null,
+        "center": [
+          292.9470983378804,
+          129.7607963542065,
+          20.311730785767534
+        ],
+        "offset": [
+          0.8409273378803732,
+          -0.4728156457935029,
+          3.1747407857675327
+        ],
+        "native_name": null
+      }
+    },
+    {
+      "frame": 55,
+      "gt": "SPIMA_t001_cell_002_11101",
+      "native_match": {
+        "prediction": {
+          "frame": 55,
+          "cell_id": "d0055_0011"
+        },
+        "gt": {
+          "frame": 55,
+          "cell_id": "SPIMA_t001_cell_002_11101"
+        },
+        "gt_row_1based": 1266,
+        "center_distance": 4.860309267035167,
+        "ellipsoid_rho": 0.4799291672248325,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.1823114970982096,
+        "estimated_shape_iou": 0.3848330006869347
+      },
+      "nearest_native": {
+        "distance": 4.860309267035168,
+        "rho": 0.4799291672248325,
+        "id": "d0055_0011",
+        "sources": [
+          "d0055_0011"
+        ],
+        "center": [
+          288.045776367188,
+          125.525199890137,
+          18.4822788238525
+        ],
+        "offset": [
+          -1.235107632812003,
+          -0.3887561098629959,
+          1.171163523852499
+        ],
+        "native_name": "SPIMA_t055_cell_012"
+      },
+      "nearest_hierarchy": {
+        "distance": 10.547486139056693,
+        "rho": 1.058485324728605,
+        "id": "cell_00050",
+        "sources": [
+          "d0055_0011"
+        ],
+        "center": [
+          288.045776367188,
+          125.525199890137,
+          19.928041474875865
+        ],
+        "offset": [
+          -1.235107632812003,
+          -0.3887561098629959,
+          2.6169261748758643
+        ],
+        "native_name": null
+      },
+      "nearest_final": {
+        "distance": 10.547486139056693,
+        "rho": 1.058485324728605,
+        "id": "cell_00050",
+        "sources": null,
+        "center": [
+          288.045776367188,
+          125.525199890137,
+          19.928041474875865
+        ],
+        "offset": [
+          -1.235107632812003,
+          -0.3887561098629959,
+          2.6169261748758643
+        ],
+        "native_name": null
+      }
+    },
+    {
+      "frame": 57,
+      "gt": "SPIMA_t001_cell_004_1110",
+      "native_match": {
+        "prediction": {
+          "frame": 57,
+          "cell_id": "d0057_0001"
+        },
+        "gt": {
+          "frame": 57,
+          "cell_id": "SPIMA_t001_cell_004_1110"
+        },
+        "gt_row_1based": 1356,
+        "center_distance": 2.1331050781827345,
+        "ellipsoid_rho": 0.1409914224132374,
+        "neighbor_gate": 18.0,
+        "ellipsoid_volume_ratio": 1.0839851747170883,
+        "estimated_shape_iou": 0.7075410446788173
+      },
+      "nearest_native": {
+        "distance": 2.1331050781827345,
+        "rho": 0.1409914224132374,
+        "id": "d0057_0001",
+        "sources": [
+          "d0057_0001"
+        ],
+        "center": [
+          319.0,
+          78.0,
+          27.0
+        ],
+        "offset": [
+          0.6689759999999865,
+          1.9954529999999977,
+          0.08688199999999924
+        ],
+        "native_name": "SPIMA_t057_cell_002"
+      },
+      "nearest_hierarchy": {
+        "distance": 13.321487789191883,
+        "rho": 1.167025335558265,
+        "id": "cell_00072",
+        "sources": [
+          "d0057_0001",
+          "d0057_0003"
+        ],
+        "center": [
+          308.50779980426347,
+          82.89751368254085,
+          25.467147010680314
+        ],
+        "offset": [
+          -9.823224195736543,
+          6.892966682540845,
+          -1.4459709893196866
+        ],
+        "native_name": null
+      },
+      "nearest_final": {
+        "distance": 13.321487789191883,
+        "rho": 1.167025335558265,
+        "id": "cell_00068",
+        "sources": null,
+        "center": [
+          308.50779980426347,
+          82.89751368254085,
+          25.467147010680314
+        ],
+        "offset": [
+          -9.823224195736543,
+          6.892966682540845,
+          -1.4459709893196866
+        ],
+        "native_name": null
+      }
+    }
+  ],
+  "compression_optimization_controls": [
+    {
+      "position": 0,
+      "frames": 30,
+      "identical_cells_and_edges": true,
+      "maximum_objective_difference": 7.105427357601002e-14,
+      "seconds": 3.5659003330001724
+    },
+    {
+      "position": 1,
+      "frames": 41,
+      "identical_cells_and_edges": true,
+      "maximum_objective_difference": 6.821210263296962e-13,
+      "seconds": 17.984722999999576
+    },
+    {
+      "position": 2,
+      "frames": 23,
+      "identical_cells_and_edges": true,
+      "maximum_objective_difference": 1.5631940186722204e-13,
+      "seconds": 1.6403053750000254
+    }
+  ],
+  "route_smoke": [
+    {
+      "frame": 1,
+      "attempts": 1,
+      "csv_sha256": "2c3ac2e06f457580596e300bf8a10112e093db17587d326cc833c78e6fb34dc6",
+      "same_as_direct": true
+    },
+    {
+      "frame": 2,
+      "attempts": 2,
+      "csv_sha256": "1773a9bcfc1d704ac50cb098b0e4d98cc9963fd317b2a744b294acc3cf6a3b63",
+      "same_as_direct": true
+    }
+  ]
+}

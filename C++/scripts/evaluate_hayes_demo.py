@@ -200,10 +200,10 @@ def gt_identity_scope(rows, edges, frames):
     )
 
 
-def match_frame(predictions, gt, mode, zscale=4.):
+def match_frame(predictions, gt, mode, zscale=4., *, spacing_xyz=None):
     pkeys, gkeys = sorted(predictions), sorted(key for key, row in gt.items() if not row["unknown"])
     unknown = [(key, row) for key, row in gt.items() if row["unknown"]]
-    scale = np.diag([1., 1., zscale])
+    scale = np.diag(spacing_xyz if spacing_xyz is not None else [1., 1., zscale])
     pc = np.asarray([predictions[key]["center"] @ scale for key in pkeys]).reshape(-1, 3)
     gc = np.asarray([gt[key]["center"] @ scale for key in gkeys]).reshape(-1, 3)
     distance = np.linalg.norm(pc[:, None, :] - gc[None, :, :], axis=2)
@@ -311,12 +311,12 @@ def evaluate_graph(pred_edges, gt_edges, gt_rows, mapping, ignored):
     )
 
 
-def evaluate(predictions, gt, frames, pred_edges, gt_edges):
+def evaluate(predictions, gt, frames, pred_edges, gt_edges, *, spacing_xyz=None):
     results = {}
     for mode in MODES:
         frame_results, mapping, ignored = [], {}, set()
         for frame in frames:
-            result, one_map, one_ignored = match_frame({k: v for k, v in predictions.items() if k[0] == frame}, {k: v for k, v in gt.items() if k[0] == frame}, mode)
+            result, one_map, one_ignored = match_frame({k: v for k, v in predictions.items() if k[0] == frame}, {k: v for k, v in gt.items() if k[0] == frame}, mode, spacing_xyz=spacing_xyz)
             frame_results.append(dict(frame=frame, **result))
             mapping.update(one_map)
             ignored.update(one_ignored)

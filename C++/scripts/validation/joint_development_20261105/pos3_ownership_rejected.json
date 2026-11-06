@@ -1,0 +1,153 @@
+{
+  "status": "rejected_not_promoted",
+  "method": "Hard locking distinct 3D candidate basins to historical geometric owners",
+  "conclusion": "Reject hard ownership guard as general inference method; retained only as experimental evidence. No stable YAML or main source changed by this experiment.",
+  "complete_experiment": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/motion/upstream_ownership/continuous/final_summary.json",
+    "sha256": "7f1697634daeded61206f67bae4b7a9b707a905ef5ccdd0fbe3b41025ccc5483"
+  },
+  "verified_reference_count": 14,
+  "input_scope": "Unchanged prefixes verified and hashed; every changed suffix parent is the actual previous newly predicted state. All temporal and downstream stages then recomputed over the full sequence using frozen source.",
+  "datasets": {
+    "Pos1": {
+      "summary": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/motion/upstream_ownership/continuous/Pos1_evaluation/summary.json",
+        "sha256": "b6dbadb12d4e1ab8d202e289ee5df1f190101c97d2e0c754341c934047d46058"
+      },
+      "trusted_gt_scope": "f1-57",
+      "original": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1255,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 21,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9991816693944353,
+          "recall": 0.9991816693944353,
+          "f1": 0.9991816693944353
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "experimental": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1249,
+          "matched": 1209,
+          "missing": 25,
+          "extra": 13,
+          "ignored_prediction_count": 27,
+          "median_matched_ellipsoid_volume_ratio": 1.036453249595512
+        },
+        "edges": {
+          "tp": 1192,
+          "fp": 6,
+          "fn": 30,
+          "precision": 0.994991652754591,
+          "recall": 0.9754500818330606,
+          "f1": 0.9851239669421488
+        },
+        "divisions": {
+          "tp": 38,
+          "fp": 1,
+          "fn": 1
+        },
+        "unscorable_edges": 4
+      },
+      "original_contacts": 0,
+      "experimental_contacts": 0
+    },
+    "Pos3": {
+      "summary": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/motion/upstream_ownership/continuous/Pos3_evaluation/summary.json",
+        "sha256": "d124698690709057c01c8e99066217553f8d9cae0baa2378bcaa06401274581b"
+      },
+      "trusted_gt_scope": "f1-46; no accuracy claim after f46",
+      "original": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 409,
+          "matched": 408,
+          "missing": 5,
+          "extra": 1,
+          "ignored_prediction_count": 0,
+          "median_matched_ellipsoid_volume_ratio": 0.9999999999961058
+        },
+        "edges": {
+          "tp": 399,
+          "fp": 2,
+          "fn": 9,
+          "precision": 0.9950124688279302,
+          "recall": 0.9779411764705882,
+          "f1": 0.9864029666254636
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "experimental": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 409,
+          "matched": 409,
+          "missing": 4,
+          "extra": 0,
+          "ignored_prediction_count": 0,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000001166605
+        },
+        "edges": {
+          "tp": 401,
+          "fp": 1,
+          "fn": 7,
+          "precision": 0.9975124378109452,
+          "recall": 0.9828431372549019,
+          "f1": 0.9901234567901235
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "original_contacts": 0,
+      "experimental_contacts": 0
+    }
+  },
+  "limitations": [
+    "Ownership is inferred from geometric agreement and local 3D intensity basins, not physical truth.",
+    "A previously independent neighbor may leave while a true daughter occupies its old position; hard locks can then reject a real division or make assignment infeasible.",
+    "Single-step reassignment of frozen previous parents was misleadingly favorable. Continuous propagation and final postprocessing expose major Pos1 regression.",
+    "GT is used only after inference. Center containment, 3D ellipsoid IoU and explicit lineage correctness are different metrics.",
+    "No reliable Pos3 accuracy claim after f46. Later geometry statistics are diagnostics only."
+  ],
+  "future_direction": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/motion/upstream_ownership/joint_roi/f40_common_roi_result.json",
+    "sha256": "3119c0daa96b62fb19b89b3bdb3d3d632835d9d3b3a867eb920796311b279314"
+  },
+  "future_direction_scope": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/motion/upstream_ownership/joint_roi/f40_scope_receipt.json",
+    "sha256": "3d2b0984e3c8e0a46e694a4ec5fa45bbb93374adf47d7596ab920c11f23c226b"
+  },
+  "frozen_source_not_main_owned_texture_fix": "This negative experiment uses its frozen preexisting classifier snapshot. Do not compare its Pos3 abnormal-label count directly with the later owned texture result without this distinction.",
+  "no_new_training": true,
+  "no_stable_yaml_change": true
+}

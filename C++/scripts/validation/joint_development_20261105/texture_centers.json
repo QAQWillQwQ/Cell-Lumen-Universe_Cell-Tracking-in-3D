@@ -1,0 +1,243 @@
+{
+  "scope": "Development comparison on Pos0 to 2. GT read after sealed inference. The texture stage reuses verified upstream complete predictions. Pos4 has only single-frame references on frames 1 to 10. Its whole available sequence ends at frame 23. Sparse references cannot measure lineage.",
+  "yaml_sha256": "cf2bdb9e154a7b8ee2531c342474af2f2d0d8767eb02539be3a8185c4d78e587",
+  "source_hashes": {
+    "hayes_texture_runtime.py": "cf79fc9f97e3219f9a4a0f57e0f1b4bafbb5b50f4c08a677ed4bc07263c713e4",
+    "pose.py": "2eda32e92bf11a0ce75216d7178fddbc79fb56a84ae8ac95bf012b7291246e9c",
+    "hayes_temporal_runtime.py": "5633cbe7218df43fb360ae9137097a89ce44d91fcdcac1ac5886643336adf543",
+    "hayes_hierarchy_runtime.py": "32c656844259c9fd9f5cea0730230fa26fc095cb1cd7b23affee407035c63eae",
+    "assignment.py": "5c1c84ba852e94bf4dd16eafedd8ecf328280ad356c70f36aac2529d3c5b1aa5",
+    "final_contact.py": "1f65cad73cb17fa5fea3195b810b7942a620af59770b92759a3a9221231f435d",
+    "ellipsoid_contact.py": "173bf338a554512760507dba70393931d8e1a28ebf6b6aff6e450965153e8785"
+  },
+  "development": [
+    {
+      "pos": 0,
+      "end": 30,
+      "gt_sha256": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a",
+      "lineage_sha256": "c6f85a7500064717c3016b6abe696f476c67f5a765a4951c57c12602d5e443d6",
+      "upstream_profile": "6700c56f5040de5bca102a955d7a37b4a3b1c037aedf0ff4204131d01fc77b41",
+      "center_comparison": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 359,
+          "matched": 317,
+          "missing": 0,
+          "extra": 35,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 34,
+          "fn": 1,
+          "precision": 0.8988095238095238,
+          "recall": 0.9966996699669967,
+          "f1": 0.945226917057903
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "normal_class_comparison": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 288,
+          "matched": 283,
+          "missing": 34,
+          "extra": 5,
+          "ignored_prediction_count": 0,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000005465246
+        },
+        "edges": {
+          "tp": 274,
+          "fp": 4,
+          "fn": 29,
+          "precision": 0.9856115107913669,
+          "recall": 0.9042904290429042,
+          "f1": 0.9432013769363167
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "shape_iou": {
+        "median": 0.9697042544714257,
+        "percentile10": 0.6890530375592389,
+        "count": 317
+      },
+      "interior_intersections": 0,
+      "studio_csv_sha256": "5b8d222e35135f4b3263851167975e13c1ee00d00e3f4203c3fa6b85f785fd0e"
+    },
+    {
+      "pos": 1,
+      "end": 57,
+      "gt_sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+      "lineage_sha256": "1948424fe4b4d250d74c089908891c5bfece45d29526369466803320a55bdec1",
+      "upstream_profile": "6700c56f5040de5bca102a955d7a37b4a3b1c037aedf0ff4204131d01fc77b41",
+      "center_comparison": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1384,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 6,
+          "ignored_prediction_count": 144,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617377
+        },
+        "edges": {
+          "tp": 1218,
+          "fp": 6,
+          "fn": 4,
+          "precision": 0.9950980392156863,
+          "recall": 0.9967266775777414,
+          "f1": 0.9959116925592805
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 2,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "normal_class_comparison": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1270,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 6,
+          "ignored_prediction_count": 30,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617377
+        },
+        "edges": {
+          "tp": 1218,
+          "fp": 6,
+          "fn": 4,
+          "precision": 0.9950980392156863,
+          "recall": 0.9967266775777414,
+          "f1": 0.9959116925592805
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 2,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "shape_iou": {
+        "median": 0.7006379238610535,
+        "percentile10": 0.5099795454421727,
+        "count": 1234
+      },
+      "interior_intersections": 0,
+      "studio_csv_sha256": "2f5dd6a311c948fe6a4ad758dd14b7de48ebc55df5a031d6251a0a5cbc4d5ac8"
+    },
+    {
+      "pos": 2,
+      "end": 23,
+      "gt_sha256": "726a64426cceb69687dfb24eb2662064f323d902ae830a5bc5865eeb1668f9fb",
+      "lineage_sha256": "af29d2ade3620413a4a1d436937ddfc312c7acb27fd683ca4e282446cb194deb",
+      "upstream_profile": "6700c56f5040de5bca102a955d7a37b4a3b1c037aedf0ff4204131d01fc77b41",
+      "center_comparison": {
+        "centers": {
+          "known_gt": 200,
+          "unknown_gt_excluded": 23,
+          "predictions": 223,
+          "matched": 200,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 23,
+          "median_matched_ellipsoid_volume_ratio": 1.0371814002107236
+        },
+        "edges": {
+          "tp": 193,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9897435897435898,
+          "recall": 0.9948453608247423,
+          "f1": 0.9922879177377892
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "normal_class_comparison": {
+        "centers": {
+          "known_gt": 200,
+          "unknown_gt_excluded": 23,
+          "predictions": 200,
+          "matched": 200,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 0,
+          "median_matched_ellipsoid_volume_ratio": 1.0371814002107236
+        },
+        "edges": {
+          "tp": 193,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9897435897435898,
+          "recall": 0.9948453608247423,
+          "f1": 0.9922879177377892
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "shape_iou": {
+        "median": 0.7236801542058011,
+        "percentile10": 0.5703927374166767,
+        "count": 200
+      },
+      "interior_intersections": 0,
+      "studio_csv_sha256": "de92472c792ef14eb8c4b5c5823360fbaf6212dd130b05cadb725ff40cafb8c6"
+    }
+  ],
+  "transfer_pos4": {
+    "native": {
+      "known_gt": 96,
+      "matched": 85,
+      "missing": 11,
+      "extra": 31
+    },
+    "hierarchy": {
+      "known_gt": 96,
+      "matched": 81,
+      "missing": 15,
+      "extra": 7
+    },
+    "final": {
+      "known_gt": 96,
+      "matched": 81,
+      "missing": 15,
+      "extra": 5
+    },
+    "texture": {
+      "known_gt": 96,
+      "matched": 81,
+      "missing": 15,
+      "extra": 5
+    },
+    "same_gt_missing_in_both": 6,
+    "missing_introduced_after_native": 9,
+    "native_missing_recovered": 5
+  },
+  "limits": "Pos1 reference f42 to 57 retains not_reviewed status in source. Pos0 explicit abnormal labels cover only some observations. Pos1 geometric matching does not establish correct ancestry or shape. No G2 inference result is included."
+}

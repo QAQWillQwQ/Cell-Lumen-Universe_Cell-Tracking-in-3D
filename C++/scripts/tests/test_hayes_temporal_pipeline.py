@@ -10,10 +10,28 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import hayes_temporal_runtime as runtime
 from hayes_tracking.temporal_registration import Patch
-from hayes_tracking.temporal_timing import evidence, propose_pairs, retime
+from hayes_tracking.temporal_timing import evidence, propose_pairs, retime, score
 
 
 class TemporalPipelineTests(unittest.TestCase):
+    def test_block_scores_match_direct_means_on_unequal_blocks(self):
+        xyz = np.column_stack((np.arange(13), np.zeros((13, 2))))
+        X = xyz[:, :1]
+        y = np.sqrt(1 + X[:, 0])
+        groups = np.floor(xyz / 2).astype(int)
+        result = score(X, y, xyz, np.ones(3))
+        for parity, fold in enumerate(result['folds']):
+            held_out = groups.sum(axis=1) % 2 != parity
+            residual = X[held_out] @ fold['weights'] + fold['offset'] - y[held_out]
+            variance = fold['training_variance']
+            loss = .5 * (np.log(2 * np.pi * variance) + residual**2 / variance)
+            keys = np.unique(groups[held_out], axis=0)
+            self.assertEqual([b['id'] for b in fold['blocks']], keys.tolist())
+            for block, key in zip(fold['blocks'], keys):
+                members = np.all(groups[held_out] == key, axis=1)
+                self.assertAlmostEqual(block['weight'], .5 * np.mean(members))
+                self.assertAlmostEqual(block['nll'], np.mean(loss[members]))
+
     def test_integer_registration_and_full_region_cost(self):
         rng = np.random.default_rng(912)
         source = rng.normal(size=(21, 23, 25))
