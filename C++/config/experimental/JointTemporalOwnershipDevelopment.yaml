@@ -1,0 +1,6 @@
+# Experimental final body review; all four datasets have not passed yet.
+# Same method for every sequence. Never supply GT during inference.
+schema: cell_lumen_temporal_ownership_review_v1
+upstream:
+  path: celluniverse://config/experimental/JointRetainObjectsDevelopment.yaml
+  sha256: a076d3f03ec16089ce7eb77d8d0cce4cc1b5d3fe19f3b7135137879508553bdd

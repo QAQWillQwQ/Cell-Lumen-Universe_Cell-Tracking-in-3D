@@ -108,17 +108,26 @@ def absent_review_policy(document):
     return policy
 
 
+def classification_policy(document):
+    """Retaining provisional labels is explicit; historical profiles keep theirs."""
+    policy = document.get('classification_policy')
+    if policy not in (None, 'retain_unconfirmed_artifact_proposals'):
+        raise ValueError('Unknown classification policy')
+    return policy
+
+
 def refine(profile, tracked, baseline, output):
     parent = upstream_profile(profile)
     document = yaml.safe_load(profile.read_text())
     policy = document.get('artifact_review')
     absent_policy = absent_review_policy(document)
+    category_policy = classification_policy(document)
     if policy is not None:
         artifact_source = SCRIPTS/'hayes_joint/fragment_texture.py'
         if (not isinstance(policy, dict) or policy.get('method') not in ('fixed_fluorescence', 'corroborated_fixed_fluorescence')
                 or sha(artifact_source) != policy.get('source_sha256')):
             raise ValueError('Unknown or modified stationary fluorescence classifier')
-    manifest, _, base = validate_baseline(baseline)
+    manifest, baseline_lineage, base = validate_baseline(baseline)
     tracked_seal = tracked / 'prediction_seal.json'
     seal = read_json(tracked_seal)
     if (seal.get('status') != 'complete' or seal.get('gt_access') is not False
@@ -134,6 +143,8 @@ def refine(profile, tracked, baseline, output):
                     ('hayes_supported_center_runtime.py','cell_lumen_radial_center_detector.py',
                      'cell_lumen_surface_detector.py','hayes_joint/birth_shape.py','hayes_tracking/candidate_contact.py','hayes_tracking/final_contact.py',
                      'hayes_tracking/ellipsoid_contact.py','hayes_temporal_runtime.py')})
+        if category_policy is not None:
+            inputs['sources']['hayes_joint/classification_review.py'] = sha(SCRIPTS/'hayes_joint/classification_review.py')
         if policy is not None:
             inputs['sources']['hayes_joint/fragment_texture.py'] = sha(artifact_source)
             inputs['sources']['hayes_tracking/contact_refinement.py'] = sha(SCRIPTS/'hayes_tracking/contact_refinement.py')
@@ -182,6 +193,16 @@ def refine(profile, tracked, baseline, output):
         lineage['background_review_mode'] = (
             'Experimental fixed image explanation; abnormal labels need human review. '
             'All detected objects, shapes and lineage edges are retained.')
+    if category_policy is not None:
+        from hayes_joint.classification_review import retain_uncertain_objects
+
+        def review_categories():
+            reviewed, report = retain_uncertain_objects(lineage, baseline_lineage)
+            return dict(frames=reviewed['frames'], evidence=report)
+
+        category_result = store.get('classification_review.json', review_categories)
+        lineage['frames'] = category_result['frames']
+        lineage['classification_policy'] = category_result['evidence']['policy']
     if inputs != stamp():
         raise ValueError('Inputs changed during center refinement')
     write_json(output/'lineage.json', lineage)

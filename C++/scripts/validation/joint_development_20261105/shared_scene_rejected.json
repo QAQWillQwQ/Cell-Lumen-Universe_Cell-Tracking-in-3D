@@ -1,0 +1,285 @@
+{
+  "schema": "celluniverse.validation.shared_scene_20261105.v1",
+  "status": "rejected_as_production_fix",
+  "experiment": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/shared_scene_1105/summary.json",
+    "sha256": "dcb0bac002d1492cc56dd33cd3ffda827ceaddb3fb025ede5730d2bf481e0a54"
+  },
+  "verified_evidence_references": 14,
+  "source_commit_at_review": "b0c009f",
+  "inference_reads_gt": false,
+  "new_full_sequence_runs": 0,
+  "runtime_changed": false,
+  "stable_yaml_changed": false,
+  "existing_review_csv_replaced": false,
+  "scope": "For every pair of original selected non-birth parents, enumerate recorded feasible ownership exchanges preserving native candidate union and total output body count. At most one best exchange per frozen upstream frame. No new geometry, no iterative search, no full sequence propagation.",
+  "model": "Whole original TIFF frame. One shared free constant background and one nonnegative brightness contrast per recorded ellipsoid body; every amplitude refitted for every plan. All other cells retain geometry, not amplitudes. Exact mask sufficient statistics and NNLS.",
+  "physical_constraint_scope": "The inherited center-containment exclusion is not solid-volume nonoverlap. These are pre-contact candidate plans; no final physical refinement was run.",
+  "cases": {
+    "Pos1_f0027": {
+      "feasible_exchanges": 37,
+      "changed": false,
+      "residual_original": 0.5341697204856077,
+      "residual_selected": 0.5341697204856077,
+      "gt_after_seal": {
+        "original": {
+          "current_frame_centers": {
+            "known_gt": 20,
+            "matched": 19,
+            "missing": 1,
+            "extra": 0,
+            "ignored_prediction_count": 2
+          },
+          "incoming_edges": {
+            "tp": 15,
+            "fp": 4,
+            "fn": 5,
+            "precision": 0.7894736842105263,
+            "recall": 0.75,
+            "f1": 0.7692307692307693
+          },
+          "complete_divisions": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 2
+          }
+        },
+        "selected": {
+          "current_frame_centers": {
+            "known_gt": 20,
+            "matched": 19,
+            "missing": 1,
+            "extra": 0,
+            "ignored_prediction_count": 2
+          },
+          "incoming_edges": {
+            "tp": 15,
+            "fp": 4,
+            "fn": 5,
+            "precision": 0.7894736842105263,
+            "recall": 0.75,
+            "f1": 0.7692307692307693
+          },
+          "complete_divisions": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 2
+          }
+        }
+      },
+      "selected_overlapping_pairs": 1,
+      "selected_max_raster_overlap_fraction": 0.022448979591836733
+    },
+    "Pos1_f0041": {
+      "feasible_exchanges": 36,
+      "changed": false,
+      "residual_original": 0.407833352992919,
+      "residual_selected": 0.407833352992919,
+      "gt_after_seal": {
+        "original": {
+          "current_frame_centers": {
+            "known_gt": 25,
+            "matched": 25,
+            "missing": 0,
+            "extra": 0,
+            "ignored_prediction_count": 3
+          },
+          "incoming_edges": {
+            "tp": 24,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.96,
+            "recall": 0.96,
+            "f1": 0.96
+          },
+          "complete_divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "selected": {
+          "current_frame_centers": {
+            "known_gt": 25,
+            "matched": 25,
+            "missing": 0,
+            "extra": 0,
+            "ignored_prediction_count": 3
+          },
+          "incoming_edges": {
+            "tp": 24,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.96,
+            "recall": 0.96,
+            "f1": 0.96
+          },
+          "complete_divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "selected_overlapping_pairs": 1,
+      "selected_max_raster_overlap_fraction": 0.28228734439834025
+    },
+    "Pos3_f0040": {
+      "feasible_exchanges": 42,
+      "changed": false,
+      "residual_original": 0.5237483224052373,
+      "residual_selected": 0.5237483224052373,
+      "gt_after_seal": {
+        "original": {
+          "current_frame_centers": {
+            "known_gt": 15,
+            "matched": 14,
+            "missing": 1,
+            "extra": 2,
+            "ignored_prediction_count": 1
+          },
+          "incoming_edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.875,
+            "recall": 0.9333333333333333,
+            "f1": 0.9032258064516129
+          },
+          "complete_divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "selected": {
+          "current_frame_centers": {
+            "known_gt": 15,
+            "matched": 14,
+            "missing": 1,
+            "extra": 2,
+            "ignored_prediction_count": 1
+          },
+          "incoming_edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.875,
+            "recall": 0.9333333333333333,
+            "f1": 0.9032258064516129
+          },
+          "complete_divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "selected_overlapping_pairs": 1,
+      "selected_max_raster_overlap_fraction": 0.28818407960199005
+    },
+    "Pos3_f0046": {
+      "feasible_exchanges": 56,
+      "changed": true,
+      "residual_original": 0.5467572363873758,
+      "residual_selected": 0.5426942153850846,
+      "gt_after_seal": {
+        "original": {
+          "current_frame_centers": {
+            "known_gt": 16,
+            "matched": 16,
+            "missing": 0,
+            "extra": 0,
+            "ignored_prediction_count": 1
+          },
+          "incoming_edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.875,
+            "recall": 0.9333333333333333,
+            "f1": 0.9032258064516129
+          },
+          "complete_divisions": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "selected": {
+          "current_frame_centers": {
+            "known_gt": 16,
+            "matched": 16,
+            "missing": 0,
+            "extra": 0,
+            "ignored_prediction_count": 1
+          },
+          "incoming_edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.875,
+            "recall": 0.9333333333333333,
+            "f1": 0.9032258064516129
+          },
+          "complete_divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "selected_overlapping_pairs": 1,
+      "selected_max_raster_overlap_fraction": 0.018717277486910995
+    }
+  },
+  "conclusions": [
+    "No current-frame center or incoming lineage-edge metric improved in these four cases.",
+    "Pos3 f46 removed one complete false division but replaced its two wrong edges with two wrong continuations. The pixel winner also introduces 143 overlapping voxels, 1.8717 percent of the smaller raster body. It is not an acceptable final repair.",
+    "Pos3 f40 still selects the original wrong merged-body assignment. Its prior local-ROI favored alternative is worse when every candidate uses a whole-frame constant-background fit.",
+    "A geometric scene residual cannot identify parent identities when output masks are unchanged. Temporal and lineage evidence remain necessary.",
+    "No result was promoted to a stable YAML, main source, or a replacement CSV. Existing full-pipeline output metrics must not be substituted with these one-step upstream numbers."
+  ],
+  "f40_attribution": {
+    "normalized_mse_original": 0.5237483224052373,
+    "normalized_mse_previously_local_favored_alternative": 0.5259280162348032,
+    "full_frame_background_original": 5.590632213315999,
+    "full_frame_background_alternative": 5.6044187055931785,
+    "old_local_background_original": 30.8455535741,
+    "old_local_background_alternative": 31.574605022,
+    "old_local_ROI_delta_SSE_when_local_refit": -1939734.73177964,
+    "same_old_local_ROI_delta_SSE_when_full_frame_refit": 6877437.29220462,
+    "full_frame_delta_by_partition": {
+      "changed_bodies_union": {
+        "delta_raw_sse": 6990832.869124934,
+        "delta_normalized_full_frame": 0.002177641749242812
+      },
+      "other_selected_bodies_excluding_changed_union": {
+        "delta_raw_sse": -2.9802322387695312e-8,
+        "delta_normalized_full_frame": -9.283411958318298e-18
+      },
+      "remaining_background": {
+        "delta_raw_sse": 6587.745931625366,
+        "delta_normalized_full_frame": 0.0000020520803232859415
+      }
+    },
+    "fraction_positive_delta_in_changed_union": 0.9990585465282135,
+    "interpretation": "The sign reversal already happens inside the same old local ROI when fitted nuisance parameters change. Almost all full-frame SSE deterioration occurs in the changed-body union. Scope-sensitive brightness/background fit and constant interior intensity remain unresolved; this does not isolate background as the sole causal defect."
+  },
+  "independent_verification": {
+    "synthetic_cases": 9,
+    "synthetic_passed": true,
+    "synthetic_max_mse_error": 1.4779844015322396e-15,
+    "synthetic_max_prediction_error": 4.432454403513475e-12,
+    "real_original_and_selected_checks": 8,
+    "real_passed": true,
+    "real_max_mse_error": 5.834221994405198e-14,
+    "case_invariants_passed": true
+  },
+  "limitations": [
+    "These are frozen upstream single transitions before final physical refinement, not the complete pipeline results.",
+    "Whole-frame constant background remains a modeling assumption. Outside all proposed masks is not guaranteed true background.",
+    "Observed zero-padding and spatial brightness differences do not establish illumination as the sole cause.",
+    "No conclusions about held-out generalization from four cases selected after error review."
+  ]
+}

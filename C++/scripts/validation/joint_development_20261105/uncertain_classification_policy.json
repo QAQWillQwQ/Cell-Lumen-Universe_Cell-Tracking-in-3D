@@ -1,0 +1,220 @@
+{
+  "status": "partial_fix_verified_not_new_best_algorithm",
+  "policy": "Provisional anomaly labels retained as independent review evidence, not biological exclusion; existing input annotations preserved per observation.",
+  "code": {
+    "/Users/wangyiding/CellUniverse/C++/scripts/hayes_joint/classification_review.py": "c8e26329451401e9ae2f079bbbdb45db2543b9674e4d03a0bfb31baa08020c55",
+    "/Users/wangyiding/CellUniverse/C++/scripts/hayes_supported_center_runtime.py": "ea39de962d76471b2cb5d59f8714624fd767c166a5970a65603f0ebe6f98699e",
+    "/Users/wangyiding/CellUniverse/C++/scripts/export_hayes_studio_review.py": "a34ebd8fb6590c5c49176048a95041a4ca382db33a59a7d3debda70ad0d01f13",
+    "/Users/wangyiding/CellUniverse/C++/scripts/tests/test_classification_review.py": "042bad1cc2de207dd104472d81d633bf48339a157fd4427be8d3e027795c1380"
+  },
+  "tests": {
+    "unit_tests_passed": 24,
+    "scope": "4 classification policy, 5 supported centers, 10 artifact ownership and review, 5 CSV export guards; no Studio GUI validation"
+  },
+  "runtime_smoke": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/temporal_source_1106/runtime_smoke",
+    "frames": 2,
+    "seal_sha256": "680ccc7ecfffa3a08315e552c8c859cf22d49ade94840cddfbc19459ea2a995d",
+    "verified_stage_files": 5
+  },
+  "evaluation": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/temporal_source_1106/review_policy/summary.json",
+    "sha256": "330ad660699e7bd051bc8d80e5830cf0fb9ee5e71e0128c360eedb1022551f1e",
+    "scope": "Frozen completed predictions; category output policy only. No new tracking or shape fit in this comparison.",
+    "positions": {
+      "0": {
+        "changes": 76,
+        "results": [
+          {
+            "gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos0/Human/🎞️f1~30✅pos0_Lineage_11052026.0108.csv",
+            "normal": {
+              "centers": {
+                "known_gt": 317,
+                "unknown_gt_excluded": 7,
+                "predictions": 359,
+                "matched": 317,
+                "missing": 0,
+                "extra": 35,
+                "ignored_prediction_count": 7,
+                "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+              },
+              "edges": {
+                "tp": 302,
+                "fp": 34,
+                "fn": 1,
+                "precision": 0.8988095238095238,
+                "recall": 0.9966996699669967,
+                "f1": 0.945226917057903
+              },
+              "divisions": {
+                "tp": 10,
+                "fp": 0,
+                "fn": 0
+              },
+              "unscorable_edges": 1
+            }
+          }
+        ]
+      },
+      "1": {
+        "changes": 128,
+        "results": [
+          {
+            "gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/🎞️f1~57⚠️pos1_Lineage_11042026.2245.csv",
+            "normal": {
+              "centers": {
+                "known_gt": 1234,
+                "unknown_gt_excluded": 169,
+                "predictions": 1383,
+                "matched": 1234,
+                "missing": 0,
+                "extra": 4,
+                "ignored_prediction_count": 145,
+                "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+              },
+              "edges": {
+                "tp": 1221,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.9983646770237122,
+                "recall": 0.9991816693944353,
+                "f1": 0.9987730061349693
+              },
+              "divisions": {
+                "tp": 39,
+                "fp": 0,
+                "fn": 0
+              },
+              "unscorable_edges": 4
+            }
+          }
+        ]
+      },
+      "2": {
+        "changes": 23,
+        "results": [
+          {
+            "gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos2/🎞️f1~23✅pos2_Lineage_11052026.0122.csv",
+            "normal": {
+              "centers": {
+                "known_gt": 213,
+                "unknown_gt_excluded": 10,
+                "predictions": 223,
+                "matched": 213,
+                "missing": 0,
+                "extra": 0,
+                "ignored_prediction_count": 10,
+                "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+              },
+              "edges": {
+                "tp": 201,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.9901477832512315,
+                "recall": 0.995049504950495,
+                "f1": 0.9925925925925926
+              },
+              "divisions": {
+                "tp": 7,
+                "fp": 1,
+                "fn": 0
+              },
+              "unscorable_edges": 0
+            }
+          },
+          {
+            "gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos2/Pos2_f1_23_Lineage_11052026.0122_AbnormalLabelsCompleted.csv",
+            "normal": {
+              "centers": {
+                "known_gt": 200,
+                "unknown_gt_excluded": 23,
+                "predictions": 223,
+                "matched": 200,
+                "missing": 0,
+                "extra": 0,
+                "ignored_prediction_count": 23,
+                "median_matched_ellipsoid_volume_ratio": 1.0371814002107236
+              },
+              "edges": {
+                "tp": 193,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.9897435897435898,
+                "recall": 0.9948453608247423,
+                "f1": 0.9922879177377892
+              },
+              "divisions": {
+                "tp": 7,
+                "fp": 1,
+                "fn": 0
+              },
+              "unscorable_edges": 0
+            }
+          }
+        ]
+      },
+      "3": {
+        "changes": 146,
+        "results": [
+          {
+            "gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/🎞️f1~46✅47~86⚠️pos3_Lineage_11052026.1408.csv",
+            "normal": {
+              "centers": {
+                "known_gt": 413,
+                "unknown_gt_excluded": 55,
+                "predictions": 487,
+                "matched": 412,
+                "missing": 1,
+                "extra": 20,
+                "ignored_prediction_count": 55,
+                "median_matched_ellipsoid_volume_ratio": 0.9999999999961058
+              },
+              "edges": {
+                "tp": 402,
+                "fp": 14,
+                "fn": 6,
+                "precision": 0.9663461538461539,
+                "recall": 0.9852941176470589,
+                "f1": 0.9757281553398058
+              },
+              "divisions": {
+                "tp": 14,
+                "fp": 1,
+                "fn": 0
+              },
+              "unscorable_edges": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "temporal_experiment": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/temporal_source_1106/Pos0_evidence.json",
+    "sha256": "a47801f3db6a4070f3bf7a8a3d9c4ff9e7113d97826332212bb70a0e02801169",
+    "source_sha256": "c40a720896ad136e47e816d8aac2ae587f88082a5df5d5d26dfde4bc7dee4f34",
+    "gt_used": false,
+    "all_tracks": 32,
+    "selected_examples": {
+      "cell_00005": {
+        "fixed": 0.11991381771694691,
+        "translated": 0.04237015640393607,
+        "deformed": 0.06656396379201521
+      },
+      "cell_00007": {
+        "fixed": 0.19501001641971225,
+        "translated": 0.1436347649353692,
+        "deformed": 0.16058321970446174
+      }
+    },
+    "synthetic_tests": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/temporal_source_1106/synthetic_verification.json",
+    "interpretation": "Translation improves fit for both disputed normal and explicitly abnormal identity; motion evidence alone does not establish biology. No new classifier accepted."
+  },
+  "limitations": [
+    "Pos0 has 0 missing but 35 extra against literal GT with this review policy; not a passing replacement.",
+    "Pos1 has 4 extra and Pos3 has 20 extra with uncertain objects retained.",
+    "Class labels can only be made biologically reliable with additional discriminating evidence.",
+    "No stable YAML, installed Studio or prior review CSV replaced.",
+    "Continuous contact experiment still uses frozen previous code and is a separate control."
+  ]
+}

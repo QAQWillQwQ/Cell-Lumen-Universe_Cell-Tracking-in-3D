@@ -1,0 +1,7 @@
+# Experimental control: keep automatic abnormal proposals as review evidence.
+# This has not passed all four datasets and is not a stable release.
+schema: cell_lumen_supported_final_center_v1
+upstream:
+  path: celluniverse://config/experimental/JointFamilyArtifactDevelopment.yaml
+  sha256: 8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92
+classification_policy: retain_unconfirmed_artifact_proposals

@@ -1,0 +1,729 @@
+{
+  "status": "Experimental component verified; not a stable release or an all-four passing result",
+  "accepted_default_change": false,
+  "stable_yaml_unchanged": true,
+  "original_predictions_unchanged": true,
+  "source_archive": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/tested_source_20261106.zip",
+    "sha256": "bbf89c812f9e09af26dc88d8e4f4f5a1c2ce0815eb91340b3fc3daa06c418eb9",
+    "entries_verified": 11,
+    "restore": "ZIP contains main/ repository paths and experiment/ paths relative to goal_20261106. Extract into a separate directory; compare hashes before replacement."
+  },
+  "implementation": {
+    "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/endpoint_completion.py",
+    "sha256": "0528c157843b9211372f325b2b0e0e1723b778224b62b71f3aae1c5e8c5948a1",
+    "enabled_in_stable_profiles": false,
+    "scope": "Pure component, callers must bind exact body descriptors. No fresh full pipeline acceptance claimed."
+  },
+  "attempts": {
+    "new_method_designs": 2,
+    "unchanged_method_controls": 2,
+    "parameter_sweeps": 0,
+    "neural_training": 0,
+    "implementation_restart": 1,
+    "restart_reason": "Original density utility also scores daughter separation; preserve that separate model unchanged. No GT evaluation occurred before restart."
+  },
+  "findings": {
+    "global_mixture": "Rejected: recovers three old Pos3 gaps but loses two true division edges and worsens Pos0.",
+    "endpoint_completion": "Three correct Pos3 continuations recovered, existing edges and all bodies unchanged. Pos0 adds one edge between two already extra detections.",
+    "remaining_pos3": "f6 to f7 wrong parent is already assigned, so completion cannot reopen it.",
+    "classification": "Automatic abnormal exclusion remains disabled. This experiment neither filters background nor changes labels.",
+    "scope": "All predictions sealed before unchanged GT evaluation. Exact cached raw TIFF appearance used, upstream detections reused; not a fresh end to end run."
+  },
+  "assumptions": [
+    "One prior pseudo-observation mixture weight 1/(n+1). No fixed distance cutoff.",
+    "Original links frozen, including wrong ones. New proposals not fed back into calibration.",
+    "Appearance likelihood is learned from imperfect past predictions; larger benefit does not establish normal-cell identity.",
+    "Pos3 f4 to f5 and f5 to f6 benefits only 0.202 and 0.249; no calibrated confidence claim."
+  ],
+  "results": [
+    {
+      "position": 0,
+      "range": [
+        1,
+        30
+      ],
+      "gt_sha256": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a",
+      "previous_shared": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 359,
+          "matched": 317,
+          "missing": 0,
+          "extra": 35,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 34,
+          "fn": 1,
+          "precision": 0.8988095238095238,
+          "recall": 0.9966996699669967,
+          "f1": 0.945226917057903
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "global_motion_control": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 359,
+          "matched": 317,
+          "missing": 0,
+          "extra": 35,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 301,
+          "fp": 37,
+          "fn": 2,
+          "precision": 0.8905325443786982,
+          "recall": 0.9933993399339934,
+          "f1": 0.9391575663026521
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "global_motion_mixture": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 359,
+          "matched": 317,
+          "missing": 0,
+          "extra": 35,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 299,
+          "fp": 39,
+          "fn": 4,
+          "precision": 0.8846153846153846,
+          "recall": 0.9867986798679867,
+          "f1": 0.9329173166926678
+        },
+        "divisions": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 1
+        },
+        "unscorable_edges": 1
+      },
+      "endpoint_control": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 359,
+          "matched": 317,
+          "missing": 0,
+          "extra": 35,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 35,
+          "fn": 1,
+          "precision": 0.8961424332344213,
+          "recall": 0.9966996699669967,
+          "f1": 0.94375
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "endpoint_mixture": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 359,
+          "matched": 317,
+          "missing": 0,
+          "extra": 35,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 35,
+          "fn": 1,
+          "precision": 0.8961424332344213,
+          "recall": 0.9966996699669967,
+          "f1": 0.94375
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "selected_endpoint_costs": [
+        {
+          "frame": 30,
+          "absence_and_birth": 23.96385354211689,
+          "appearance": 0.9860139107574124,
+          "benefit": 12.772768982353242,
+          "child": "cell_00032",
+          "continuation": 11.191084559763649,
+          "motion": 10.157966179818763,
+          "parent": "cell_00031"
+        }
+      ]
+    },
+    {
+      "position": 1,
+      "range": [
+        1,
+        57
+      ],
+      "gt_sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+      "previous_shared": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 4,
+          "ignored_prediction_count": 145,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "global_motion_control": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 4,
+          "ignored_prediction_count": 145,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "global_motion_mixture": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 4,
+          "ignored_prediction_count": 145,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "endpoint_control": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 4,
+          "ignored_prediction_count": 145,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "endpoint_mixture": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 4,
+          "ignored_prediction_count": 145,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "selected_endpoint_costs": []
+    },
+    {
+      "position": 2,
+      "range": [
+        1,
+        23
+      ],
+      "gt_sha256": "4dd53f6073b82e99630de936a52e0977c2f66d177dd8afb511b27c861a8bd3b6",
+      "previous_shared": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "global_motion_control": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "global_motion_mixture": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "endpoint_control": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "endpoint_mixture": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "selected_endpoint_costs": []
+    },
+    {
+      "position": 3,
+      "range": [
+        1,
+        46
+      ],
+      "gt_sha256": "82f47ad6d3ba131330ec78bb78ab382fb9275a4ef3a65a72223ecfa3c7b5829a",
+      "previous_shared": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 487,
+          "matched": 413,
+          "missing": 0,
+          "extra": 19,
+          "ignored_prediction_count": 55,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000000026246
+        },
+        "edges": {
+          "tp": 404,
+          "fp": 13,
+          "fn": 4,
+          "precision": 0.9688249400479616,
+          "recall": 0.9901960784313726,
+          "f1": 0.9793939393939394
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "global_motion_control": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 487,
+          "matched": 413,
+          "missing": 0,
+          "extra": 19,
+          "ignored_prediction_count": 55,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000000026246
+        },
+        "edges": {
+          "tp": 404,
+          "fp": 13,
+          "fn": 4,
+          "precision": 0.9688249400479616,
+          "recall": 0.9901960784313726,
+          "f1": 0.9793939393939394
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "global_motion_mixture": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 487,
+          "matched": 413,
+          "missing": 0,
+          "extra": 19,
+          "ignored_prediction_count": 55,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000000026246
+        },
+        "edges": {
+          "tp": 405,
+          "fp": 15,
+          "fn": 3,
+          "precision": 0.9642857142857143,
+          "recall": 0.9926470588235294,
+          "f1": 0.9782608695652174
+        },
+        "divisions": {
+          "tp": 13,
+          "fp": 1,
+          "fn": 1
+        },
+        "unscorable_edges": 1
+      },
+      "endpoint_control": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 487,
+          "matched": 413,
+          "missing": 0,
+          "extra": 19,
+          "ignored_prediction_count": 55,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000000026246
+        },
+        "edges": {
+          "tp": 404,
+          "fp": 13,
+          "fn": 4,
+          "precision": 0.9688249400479616,
+          "recall": 0.9901960784313726,
+          "f1": 0.9793939393939394
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "endpoint_mixture": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 487,
+          "matched": 413,
+          "missing": 0,
+          "extra": 19,
+          "ignored_prediction_count": 55,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000000026246
+        },
+        "edges": {
+          "tp": 407,
+          "fp": 13,
+          "fn": 1,
+          "precision": 0.969047619047619,
+          "recall": 0.9975490196078431,
+          "f1": 0.9830917874396136
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "selected_endpoint_costs": [
+        {
+          "frame": 5,
+          "absence_and_birth": 21.639543554246313,
+          "appearance": 1.0992159875039498,
+          "benefit": 0.2019292079236159,
+          "child": "cell_00010",
+          "continuation": 21.437614346322697,
+          "motion": 20.1307589940405,
+          "parent": "cell_00002"
+        },
+        {
+          "frame": 6,
+          "absence_and_birth": 20.812496970674353,
+          "appearance": -0.6257636849409725,
+          "benefit": 0.2488381622085747,
+          "child": "cell_00013",
+          "continuation": 20.56365880846578,
+          "motion": 20.901740420954976,
+          "parent": "cell_00010"
+        },
+        {
+          "frame": 18,
+          "absence_and_birth": 22.57523490602757,
+          "appearance": -1.918822266963517,
+          "benefit": 5.223944428424062,
+          "child": "cell_00024",
+          "continuation": 17.35129047760351,
+          "motion": 19.130850677233518,
+          "parent": "cell_00011"
+        }
+      ]
+    }
+  ],
+  "tests": {
+    "repository_total": 44,
+    "external_density_checks": 5,
+    "main_reproduction": "Exact candidate costs, frames, metadata and edges in all four sequences"
+  },
+  "artifacts": {
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/protocol.json": "3caa07adc4f0679a630e0447664480a501d0eac1390eb88f73a344115bf7ddf1",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/all_predictions_sealed.json": "40c669ed459e31add39b53be8a3170054332d94690afd82092456ec2dce73fdd",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/summary.json": "f994d31d6fbe5b328ba61dd2856006022a5aefc622f5123b6372517980ea9c56",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos0/lineage.json": "c0cf4c6aa52eac3a01bb0170eb217301a1aa988a54860c502c9d13fa39fce5a6",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos0/decisions.json.gz": "d6d8f8639b9fa7ca1c6e3f9d84ad30390338a57f99ab6ea455f0cf270989282b",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos0/prediction_seal.json": "5071db651a6555b7dd01dee8bc21399dc7f42c09650337c304e8271de3783b3e",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos0/evaluation.json": "fcf3e7da4fe59664108c1c9e01e2018972d34f26b2ce0fbe8087007f6be02f9c",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos1/lineage.json": "80d5363a74c924dc46c3a7e095fe0df67124a84a8a321d83e08cdca270794843",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos1/decisions.json.gz": "51cd540bb77646c7c9499e065feaf83e0d970f86c81eea8380b4bf7dea67cec3",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos1/prediction_seal.json": "d07454e6ef9893878dbc7ad538eff0b63733135f275fc17583bf21805df41b98",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos1/evaluation.json": "690b037d02ee00164fedf44f7215f3ed78ef252d6aaa54ff7739df8e32690aa8",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos2/lineage.json": "8a9403f624c02a80aa26c98204b0e9014593640936b595d2638b4b5f55a8d60f",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos2/decisions.json.gz": "bf3297c766e5fea5122b04e19cab35b4f07e8e20949e8ed73b6225c8ae9bb434",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos2/prediction_seal.json": "c7d3a915aec82771805245b468cf2553d02944b1965bae5f79c3b049ddc317ae",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos2/evaluation.json": "068d91b9c7ef221bfd627b3944181e2fa01a2bba7d93022ad3da500cd998db0c",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos3/lineage.json": "41c2146649293cbc3cee997b9ddbc5d98002c4b3366d5ac7b31b78ea720677c4",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos3/decisions.json.gz": "82d118037fe00000cb1d7e3f6167721b353f34179cb0c4e520d55b9e4fbf08d8",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos3/prediction_seal.json": "0df6e072083c87b35b2681942389250ad4a88dcfee4784f316e9cfc0723d16a4",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/unchanged_control/Pos3/evaluation.json": "ee2b06f7c59fc7e083588ae76039f98fd1f652d0ff513e9fb6ee7fa944661003",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos0/lineage.json": "ffcc906013df4d4139b8a91ad09f98d842d5b64d2b15fb9462db2541191d2e2a",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos0/decisions.json.gz": "ca5388c4190d7c73c88b305a05a413ed3d985eaccf7fe8b026689c9b141dad1c",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos0/prediction_seal.json": "4fd43daaac522cf39902d326bf4c32142d5d0c3e7f26cf410c3152c5aef2e1d7",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos0/evaluation.json": "2152655bd514bb2af4a3af8527b57f73d0cb3b97c33c52261feb5f464e82fbbb",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos1/lineage.json": "37954de9773d0cdabde2e7a19b0ed4e15839de58c54e73e03cb274c404ddd333",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos1/decisions.json.gz": "8af52df8a17052b48cd00b78b1bea3d73ed193881019cb9b72c349f65d4c205e",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos1/prediction_seal.json": "597b6a6a47ec13009b32822a063dcbb18e55e24219edb6a0d4c09ce834cbb8a7",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos1/evaluation.json": "179c536d89e044ae01fae70a22cfaa1782e1388e8a48aaa651ac6841118e76b4",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos2/lineage.json": "5b356fc6cdbc43dd0d00ca996a2721108fce6f5818ddaba8f83baf996a97d04c",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos2/decisions.json.gz": "7c00ac21a62dfbaa22c22047da019d5ac6556558b247cfd4273ab14a19f3825b",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos2/prediction_seal.json": "4ff5ede281862d12cd0904c9fdbd9f1aa94e95e8120814f31db1cf00651dd5f9",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos2/evaluation.json": "60261d553fedb68e9bc6ae7f97eecf4940828ee4f2b65f4d4e1cd28a23642c06",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos3/lineage.json": "6e3d3c003765c32d4383b4d2919d1da700cfa4bbe9d84118daf5ec7974cdba88",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos3/decisions.json.gz": "538baf6f98dde1a77cf957f4f40dfa06cb9eb34e28c7a60780ec268ba397ec70",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos3/prediction_seal.json": "77b3963b889feacac05d285a7cdb383417340e7521b500368abf3bfd6ac19302",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_prior_mixture_1106/prior_mixture/Pos3/evaluation.json": "249609bd35bdcc7fa3c3f12215e3dbd47451114f8a630b15e40e92e4df49495a",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/protocol.json": "c090a2da027433b1ba66cd73a22328499fe7e06b014773ddf367121bb5578228",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/all_predictions_sealed.json": "d857142455ce831ffe339bc62977881c556ec1b743eddac3723ff4c7e44d9b8f",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/summary.json": "e2c0c3579a0b083245f4ab112a6d50926fe0704f85139ec820218bb43e06f5af",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos0/lineage.json": "67e0cb94197f9e66ca91c5ef88d9d89b816a755bee4687f20ebeca9017dd9c5e",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos0/decisions.json.gz": "357c1f78592c5a1faa718a9531ef48a2c43eb9f2b7dbbd48f1ed36296c3996a2",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos0/prediction_seal.json": "986f366db618c280e7ba70642fc4baf05a31c9944da50be600c1513c81a1992b",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos0/evaluation.json": "e95c5817d65a25833ac9c5268dcf0864ac2e5ea82ad12374bed77faa1ffdbcfa",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos1/lineage.json": "494308b8b1b172b6a3b370aa7564a2d7ad12b5022c9f0fb7956342f83a689794",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos1/decisions.json.gz": "6d637ecf739a00a4027ca2136b3f434c92cb00b8428e8dae11e2e497dc268697",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos1/prediction_seal.json": "458bf25735d1f1ab596cd5fd0bfbd8f12bce25657f0919fd45a8b870baa1ef21",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos1/evaluation.json": "c167ad181ce128bf68eb51d6d7b2bb788015a63e8615d452c7c67e77ea67ae79",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos2/lineage.json": "c8497f7c115c01ec7b65ceb8119687cb5a5c1a1a02cabe8175617d90e293a357",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos2/decisions.json.gz": "6d637ecf739a00a4027ca2136b3f434c92cb00b8428e8dae11e2e497dc268697",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos2/prediction_seal.json": "de61435a8bd8b6ed06eac7487537faf87945faaa425ce9d4c29a8097fac27af9",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos2/evaluation.json": "807f646986f17229c8df9f94caf5772844f38e229d377322395f3652f989e474",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos3/lineage.json": "3b4e4762b1a279c6a6afbca7f4ba82c37b58fb952de1413790efa3cefff0ee5f",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos3/decisions.json.gz": "e4ef1cccb5d19e10890215e9aeeeff74f5a79cdc5f32854e029f408a7b5bb0c5",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos3/prediction_seal.json": "c6dd7c0886303d54c0b54bb2c0396647fc29e09709478566601788e7d40d4cee",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/unchanged_control/Pos3/evaluation.json": "8a173f40a625186e698ce4f9276cd2faf1517d6e88c63262775bcda3c434ac4e",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos0/lineage.json": "95a0b18a1b5a68b87d2f66f7214d6613af0a58d2573b4b4116be8871f1e69470",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos0/decisions.json.gz": "00521d9bc35ac17e7fa6b87baf914d2bf25dc8061c049586a3f3a82c8f6ad5c6",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos0/prediction_seal.json": "93636c099d9c9ee82b9ccebc10df5b44e0bd4cc191dbfde81002dc3c31463943",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos0/evaluation.json": "312c661c61346b091f26e9d428646f8d3fd191a664f73075528c67a5dac75790",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos1/lineage.json": "3448bf73d8e2a25fc1a5d55537decabc7b22c86436ce7e2696748853bb32c9e3",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos1/decisions.json.gz": "6d637ecf739a00a4027ca2136b3f434c92cb00b8428e8dae11e2e497dc268697",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos1/prediction_seal.json": "8f426912d664c3b8c93de4141c2bc9cff8f1c6e4482ecadb954c96dd34ee21ca",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos1/evaluation.json": "ccb9881fe74231c7d2fda6bbcf1e4838d8d4411bd206e1f51c3969276e83709a",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos2/lineage.json": "c8532fe1df0843727fe95956c332fc2a65fd3649f74b08708f2d27a45df63ff4",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos2/decisions.json.gz": "6d637ecf739a00a4027ca2136b3f434c92cb00b8428e8dae11e2e497dc268697",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos2/prediction_seal.json": "24219d92b67c1fd38b3d056eb4f46058e674582d4eebae4e974e940d4d902e19",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos2/evaluation.json": "78bfc5dc0a586a5d6d7f61bb5664d433f2730b4bb8ecad2a865b62e177adf8f7",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos3/lineage.json": "ce366583aa48738ab0c2b716f5f930f9bdcda4f973f7d470237ab6b79ae44947",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos3/decisions.json.gz": "753e569781972b02542b72a9ace6fe071c17cf04b5735f0dce59768c80b4f15e",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos3/prediction_seal.json": "b559a52f1e1e4cdd0ad43eea078a3f76f4b5e7043035ce00fb3ca71b2b3a9e78",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/prior_mixture/Pos3/evaluation.json": "d6f9b4cba35cb0306ac78248b50c2ea8370dcf78e9b958fbd3b6339f4be5c136",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/promoted_tests.log": "3ad08402689ea90a3e2ee6b182ba24ceb547bb496b6ca0ac949d34755ca7a638",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/promoted_verification.json": "ea4759d892cebd1a771dec607af50edc186c1d8fcd11ce7fd3589ed3b90cd799",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/export_review.log": "72273475c8ac4cdb8eb68daebbb6ffdfdd0f777e34ba12838b3c2c52f6e72abc",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/review_csv/index.json": "d21461d68fa6f7cada514d1fa82282b66103cd9dbcbeb94a59591ce992eb5cb7",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/tested_source_20261106.zip": "bbf89c812f9e09af26dc88d8e4f4f5a1c2ce0815eb91340b3fc3daa06c418eb9",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/review_csv/Pos0_f1_30_EndpointCompletion_NeedsReview_20261106.csv": "03622af8d82bfc630fa1a5b3b10eb51c0ec4207facfcaf708aa0d00b85821c4e",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/review_csv/Pos0_f1_30_EndpointCompletion_NeedsReview_20261106.review.json": "071c2f982484acfdd8b89f6977ea5fa80855453629ee1ce6d81c6aa09715bf14",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/review_csv/Pos1_f1_57_EndpointCompletion_NeedsReview_20261106.csv": "ca438a6cd542831e28bc320656d588adaee01ed988c3b45a93ccf09ae4680756",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/review_csv/Pos1_f1_57_EndpointCompletion_NeedsReview_20261106.review.json": "ddbfe811777a92ae9bee52814d542bbc3e4539d1542a66772d8203c5a70be598",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/review_csv/Pos2_f1_23_EndpointCompletion_NeedsReview_20261106.csv": "a5aaa13a33876ec89ecc8d6394f8e095bb12d374505b0132974ea40ba9aae256",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/review_csv/Pos2_f1_23_EndpointCompletion_NeedsReview_20261106.review.json": "78a36e07ffe94c6f27b65d97a84785d1b94253211e4c11023f22038fd653c5cc",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/review_csv/Pos3_f1_46_EndpointCompletion_NeedsReview_20261106.csv": "f78cc0096d47e220c0a5ebfc6f0bc285f38a2f2f971b96916bd7e3f42f28773d",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/motion_endpoint_completion_1106/review_csv/Pos3_f1_46_EndpointCompletion_NeedsReview_20261106.review.json": "7ba8278ffc1ebdb97d8962ba1d11a3cb832f86e245498ddefc1aa4c9d34cf802"
+  }
+}

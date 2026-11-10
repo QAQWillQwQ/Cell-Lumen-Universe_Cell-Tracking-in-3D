@@ -1,0 +1,67 @@
+{
+  "schema": "celluniverse.validation.pos0_classification_20261105.v1",
+  "status": "audited_no_inference_change",
+  "evidence": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/pos0_classification_1105/receipt.json",
+    "sha256": "1a4d1526a35c01d11f3fef8cf23d69d11ce3fc182ed87b50220ff7cd463b26bc"
+  },
+  "source_commit_at_review": "b0c009f",
+  "runtime_changed": false,
+  "gt_changed": false,
+  "predictions_changed": false,
+  "normal_centers": {
+    "matched": 283,
+    "known_gt": 317,
+    "missing": 34,
+    "extra": 0
+  },
+  "geometric_centers_before_predicted_abnormal_filter": {
+    "matched": 317,
+    "known_gt": 317,
+    "missing": 0,
+    "extra": 35
+  },
+  "classification_difference": {
+    "pos0_prediction_cell_00005": {
+      "normal_gt_records": 26,
+      "explicit_abnormal_gt_frames": [
+        1,
+        4,
+        11,
+        12
+      ],
+      "note": "Same identity has sparse abnormal labels. Keep raw GT evaluation; identity propagation is a sensitivity analysis only."
+    },
+    "pos0_prediction_cell_00007": {
+      "normal_gt_records": 8,
+      "frames": [
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        27
+      ],
+      "explicit_abnormal_gt_frames": [],
+      "note": "Actual 3D signal, small and nearly stationary. Cannot confirm biological abnormality from these features alone."
+    }
+  },
+  "score_replay": {
+    "tracks": 30,
+    "maximum_score_difference": 0,
+    "cell_00005": 76.9567,
+    "cell_00007": 13.9292,
+    "rounded": true
+  },
+  "independent_evidence_needed": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/pos0_classification_1105/independent_evidence_needed.json",
+    "sha256": "c5de9a72800be5829e5ca0f1c3a63caf215ea8753e78d0d7a92ea694a9e0446f"
+  },
+  "limitations": [
+    "Neither target has an independently observed target-absent reference within the available 30 frames.",
+    "No manual annotation or original prediction was modified to improve metrics.",
+    "Abnormal classification is separate from a geometric failure to detect a body."
+  ]
+}

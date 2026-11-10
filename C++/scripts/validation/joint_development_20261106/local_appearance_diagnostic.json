@@ -1,0 +1,892 @@
+{
+  "created_at": "2026-11-06T02:38:48.607426-08:00",
+  "status": "diagnostic_only_not_accepted_for_runtime",
+  "external_experiment_root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106",
+  "inference_scope": "Four frozen upstream transitions. Six brightness and background conditions. All candidate outputs sealed before GT evaluation. No continuous sequence rerun and no training.",
+  "method": {
+    "appearance": [
+      "uniform",
+      "radial",
+      "previous_texture"
+    ],
+    "background": [
+      "constant",
+      "affine"
+    ],
+    "selection": "Lowest summed raw held-out voxel SSE change among original and all feasible one-pair ownership exchanges. No GT selection.",
+    "total_feasible_one_pair_exchanges": 171,
+    "shared_region": "Per parent pair, union of all competing geometry envelopes and recorded ROIs; same voxels for each alternative within pair.",
+    "amplitude_fit": "Nonnegative body amplitudes and free constant or affine background, fitted on alternating physical blocks and scored on held out blocks.",
+    "candidate_constraints": "Same body count and candidate coverage, one option per parent, original center containment feasibility. Full solid contact correction is not applied in this diagnostic."
+  },
+  "cases": [
+    {
+      "case": "Pos1_f0027",
+      "alternative_counts": {
+        "resource_valid": 42,
+        "feasible": 37,
+        "geometry_rejected": 5
+      },
+      "input": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/shared_scene_1105/Pos1_f0027/input.json",
+        "sha256": "5e57b781d2025d7076e8e35fe40fb714d7e389ed63e1a3158d3437911a69cfd3"
+      },
+      "previous_tiff_sha256": "dc97c42548e685f0597968ff8445b9f71732656af7137b0126b9829975df8127",
+      "current_tiff_sha256": "5c61c1fc5d648b2b6d64c71ef8d18632af5454d61a89cbf95af84ead94b00d96",
+      "result": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/Pos1_f0027/result.json",
+        "sha256": "4bc5c99078b80287fae4ab0239df6350f415541861a4b9430314f1aa5d3b3295"
+      },
+      "prediction_seal": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/Pos1_f0027/seal.json",
+        "sha256": "d706ce70eb3becff15ce5b096ac884b42c6d5a8ec03455249320f45c7980d512"
+      },
+      "metrics": {
+        "original": {
+          "centers": {
+            "known_gt": 20,
+            "matched": 19,
+            "missing": 1,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 15,
+            "fp": 4,
+            "fn": 5
+          },
+          "divisions": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 2
+          },
+          "solid_intersection_pairs": 1
+        },
+        "uniform_constant": {
+          "centers": {
+            "known_gt": 20,
+            "matched": 19,
+            "missing": 1,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 15,
+            "fp": 4,
+            "fn": 5
+          },
+          "divisions": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 2
+          },
+          "solid_intersection_pairs": 1
+        },
+        "uniform_affine": {
+          "centers": {
+            "known_gt": 20,
+            "matched": 19,
+            "missing": 1,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 15,
+            "fp": 4,
+            "fn": 5
+          },
+          "divisions": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 2
+          },
+          "solid_intersection_pairs": 1
+        },
+        "radial_constant": {
+          "centers": {
+            "known_gt": 20,
+            "matched": 19,
+            "missing": 1,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 18,
+            "fp": 1,
+            "fn": 2
+          },
+          "divisions": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 1
+          },
+          "solid_intersection_pairs": 1
+        },
+        "radial_affine": {
+          "centers": {
+            "known_gt": 20,
+            "matched": 19,
+            "missing": 1,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 18,
+            "fp": 1,
+            "fn": 2
+          },
+          "divisions": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 1
+          },
+          "solid_intersection_pairs": 1
+        },
+        "previous_texture_constant": {
+          "centers": {
+            "known_gt": 20,
+            "matched": 19,
+            "missing": 1,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 18,
+            "fp": 1,
+            "fn": 2
+          },
+          "divisions": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 1
+          },
+          "solid_intersection_pairs": 1
+        },
+        "previous_texture_affine": {
+          "centers": {
+            "known_gt": 20,
+            "matched": 19,
+            "missing": 1,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 18,
+            "fp": 1,
+            "fn": 2
+          },
+          "divisions": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 1
+          },
+          "solid_intersection_pairs": 1
+        }
+      },
+      "gt": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/🎞️f1~57⚠️pos1_Lineage_11042026.2245.csv",
+        "sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016"
+      }
+    },
+    {
+      "case": "Pos1_f0041",
+      "alternative_counts": {
+        "resource_valid": 62,
+        "feasible": 36,
+        "geometry_rejected": 26
+      },
+      "input": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/shared_scene_1105/Pos1_f0041/input.json",
+        "sha256": "7eb5669199b7ce6343440e2d4237879b8b9f0d69d9efd424f6be7c9ee97760b8"
+      },
+      "previous_tiff_sha256": "24969af3f0994ceab433a68d380823b0938b3bd5de6814b3966fdf485de11818",
+      "current_tiff_sha256": "23b7607cf59cf4f0f6660969cdb67c8a369b5f76969204aaf574491aa1b06ff5",
+      "result": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/Pos1_f0041/result.json",
+        "sha256": "a8deb04ec2ccb2d67b38dfe35c6712826ba910d040b69a131f584c47ffbac771"
+      },
+      "prediction_seal": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/Pos1_f0041/seal.json",
+        "sha256": "7e8b0347735056ebfca61a563b01a65373dc2069b7847b77f3b6f0aefc380b99"
+      },
+      "metrics": {
+        "original": {
+          "centers": {
+            "known_gt": 25,
+            "matched": 25,
+            "missing": 0,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 24,
+            "fp": 1,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 1
+        },
+        "uniform_constant": {
+          "centers": {
+            "known_gt": 25,
+            "matched": 25,
+            "missing": 0,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 24,
+            "fp": 1,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 1
+        },
+        "uniform_affine": {
+          "centers": {
+            "known_gt": 25,
+            "matched": 25,
+            "missing": 0,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 22,
+            "fp": 3,
+            "fn": 3
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 1
+        },
+        "radial_constant": {
+          "centers": {
+            "known_gt": 25,
+            "matched": 25,
+            "missing": 0,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 24,
+            "fp": 1,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 1
+        },
+        "radial_affine": {
+          "centers": {
+            "known_gt": 25,
+            "matched": 25,
+            "missing": 0,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 22,
+            "fp": 3,
+            "fn": 3
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 1
+        },
+        "previous_texture_constant": {
+          "centers": {
+            "known_gt": 25,
+            "matched": 25,
+            "missing": 0,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 24,
+            "fp": 1,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 1
+        },
+        "previous_texture_affine": {
+          "centers": {
+            "known_gt": 25,
+            "matched": 25,
+            "missing": 0,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 24,
+            "fp": 1,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 1
+        }
+      },
+      "gt": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/🎞️f1~57⚠️pos1_Lineage_11042026.2245.csv",
+        "sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016"
+      }
+    },
+    {
+      "case": "Pos3_f0040",
+      "alternative_counts": {
+        "resource_valid": 46,
+        "feasible": 42,
+        "geometry_rejected": 4
+      },
+      "input": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/shared_scene_1105/Pos3_f0040/input.json",
+        "sha256": "ea73c70762e1b163fb18de320c14ade2d6f84818995a440102ab74a37824b44b"
+      },
+      "previous_tiff_sha256": "5c1d6c570e02ae49b86c6e76bdf017ad87343ab45d56d1cd38cdfe200f6544f3",
+      "current_tiff_sha256": "13e63e51bab101e18a2d441d1a9943a34e6431f2ea06f83eed07d31c51879198",
+      "result": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/Pos3_f0040/result.json",
+        "sha256": "6590023be93ceb43e0b2d33fa3855b9af3fafddfed8bdd491b8edc8ebf5bdaa7"
+      },
+      "prediction_seal": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/Pos3_f0040/seal.json",
+        "sha256": "6d9fd3ea3433bee212cafac25b83503d4ef039f0c2bf260ab4c8146464390130"
+      },
+      "metrics": {
+        "original": {
+          "centers": {
+            "known_gt": 15,
+            "matched": 14,
+            "missing": 1,
+            "extra": 2
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 1
+        },
+        "uniform_constant": {
+          "centers": {
+            "known_gt": 15,
+            "matched": 14,
+            "missing": 1,
+            "extra": 2
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 1
+        },
+        "uniform_affine": {
+          "centers": {
+            "known_gt": 15,
+            "matched": 14,
+            "missing": 1,
+            "extra": 2
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 1
+        },
+        "radial_constant": {
+          "centers": {
+            "known_gt": 15,
+            "matched": 14,
+            "missing": 1,
+            "extra": 2
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 1
+        },
+        "radial_affine": {
+          "centers": {
+            "known_gt": 15,
+            "matched": 14,
+            "missing": 1,
+            "extra": 2
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 1
+        },
+        "previous_texture_constant": {
+          "centers": {
+            "known_gt": 15,
+            "matched": 14,
+            "missing": 1,
+            "extra": 2
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 1
+        },
+        "previous_texture_affine": {
+          "centers": {
+            "known_gt": 15,
+            "matched": 14,
+            "missing": 1,
+            "extra": 2
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 1
+        }
+      },
+      "gt": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/🎞️f1~46✅47~86⚠️pos3_Lineage_11052026.1408.csv",
+        "sha256": "82f47ad6d3ba131330ec78bb78ab382fb9275a4ef3a65a72223ecfa3c7b5829a"
+      }
+    },
+    {
+      "case": "Pos3_f0046",
+      "alternative_counts": {
+        "resource_valid": 58,
+        "feasible": 56,
+        "geometry_rejected": 2
+      },
+      "input": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/shared_scene_1105/Pos3_f0046/input.json",
+        "sha256": "890b1a93888ea0478982217b17b8598786f83b0e3896ab5389314b5338a037c7"
+      },
+      "previous_tiff_sha256": "e4b1f5a6808f76dfd384804756ac7a9a816d8d917b7423353ec0a5621e0ba3d0",
+      "current_tiff_sha256": "3fa9577280199cf5a34fd0673c9852feb370c91525cbd0d95ca9330921da470b",
+      "result": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/Pos3_f0046/result.json",
+        "sha256": "c2a69c5c61808cd7c26bf28e5cf31a4d2eab3dda971c2220f90f8c8575d1a1fe"
+      },
+      "prediction_seal": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/Pos3_f0046/seal.json",
+        "sha256": "6c44a3d09b193c166b910195aa7ca0b1770686476b92b8aa1e29ff69441f216f"
+      },
+      "metrics": {
+        "original": {
+          "centers": {
+            "known_gt": 16,
+            "matched": 16,
+            "missing": 0,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 0
+        },
+        "uniform_constant": {
+          "centers": {
+            "known_gt": 16,
+            "matched": 16,
+            "missing": 0,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 1
+        },
+        "uniform_affine": {
+          "centers": {
+            "known_gt": 16,
+            "matched": 16,
+            "missing": 0,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 0
+        },
+        "radial_constant": {
+          "centers": {
+            "known_gt": 16,
+            "matched": 16,
+            "missing": 0,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 0
+        },
+        "radial_affine": {
+          "centers": {
+            "known_gt": 16,
+            "matched": 16,
+            "missing": 0,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 0
+        },
+        "previous_texture_constant": {
+          "centers": {
+            "known_gt": 16,
+            "matched": 16,
+            "missing": 0,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 0
+        },
+        "previous_texture_affine": {
+          "centers": {
+            "known_gt": 16,
+            "matched": 16,
+            "missing": 0,
+            "extra": 0
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "solid_intersection_pairs": 0
+        }
+      },
+      "gt": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/🎞️f1~46✅47~86⚠️pos3_Lineage_11052026.1408.csv",
+        "sha256": "82f47ad6d3ba131330ec78bb78ab382fb9275a4ef3a65a72223ecfa3c7b5829a"
+      }
+    }
+  ],
+  "findings": [
+    "Pos3 f40 remains wrong under all six candidate scoring conditions.",
+    "Radial and transported texture conditions improve Pos1 f27 local lineage, but all retain its missed center.",
+    "Affine background worsens Pos1 f41 links for uniform and radial body models.",
+    "Pos3 f46 false full division disappears, but wrong links remain. This does not repair lineage.",
+    "Poisson count loss also prefers original wrong f40 plan over the recorded alternative.",
+    "All nine f40 scoring combinations prefer the wrong recorded geometry over a posthoc substitution of two manual GT shapes."
+  ],
+  "poisson_probe": {
+    "scope": "Two preexisting plans only; no new winner or threshold selected.",
+    "gt_access": false,
+    "alternative_minus_original": {
+      "uniform": 308214.1670796089,
+      "radial": 355639.4664540831,
+      "previous_texture": 345866.5666536428
+    },
+    "all_amplitude_optimizations_report_success": true
+  },
+  "gt_counterfactual": {
+    "inference_result": false,
+    "gt_access": true,
+    "region": {
+      "lo_xyz": [
+        244,
+        42,
+        11
+      ],
+      "hi_xyz_exclusive": [
+        370,
+        205,
+        50
+      ],
+      "voxels": 800982,
+      "spatial_block_width": 8.0,
+      "block_rule": "Fixed physical checkerboard blocks; two folds"
+    },
+    "gt_path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/🎞️f1~46✅47~86⚠️pos3_Lineage_11052026.1408.csv",
+    "gt_sha256": "82f47ad6d3ba131330ec78bb78ab382fb9275a4ef3a65a72223ecfa3c7b5829a",
+    "shape_comparison": [
+      {
+        "hypothesis_id": "f0040_cell_00038_0019_merge_correction",
+        "gt_id": "pos3_prediction_cell_00032",
+        "reference_center": [
+          305.21167,
+          119.110954,
+          34.1155663
+        ],
+        "recorded_center": [
+          306.05474344786035,
+          119.8490501972974,
+          33.9018845346839
+        ],
+        "volume_ratio": 0.9226405127528651,
+        "ellipsoid_iou": 0.7001389244966859
+      },
+      {
+        "hypothesis_id": "f0040_cell_00047_0009_continuation",
+        "gt_id": "pos3_prediction_cell_0001101",
+        "reference_center": [
+          281.53894,
+          110.257599,
+          23.162241
+        ],
+        "recorded_center": [
+          281.3321100911728,
+          113.04796854537919,
+          24.65498034086199
+        ],
+        "volume_ratio": 1.328258836421373,
+        "ellipsoid_iou": 0.40832611993477796
+      }
+    ],
+    "scores": {
+      "Gaussian_uniform_constant": {
+        "recorded_wrong": 342716683.72252774,
+        "recorded_alternative": 345104514.73219687,
+        "reference_shape_oracle": 347742050.9209598,
+        "reference_percent_worse": 1.4663328157378697
+      },
+      "Gaussian_uniform_affine": {
+        "recorded_wrong": 301459679.1880761,
+        "recorded_alternative": 304345078.6520605,
+        "reference_shape_oracle": 306703253.6293248,
+        "reference_percent_worse": 1.73939495171338
+      },
+      "Poisson_uniform": {
+        "recorded_wrong": 15562021.96546108,
+        "recorded_alternative": 15870236.13254069,
+        "reference_shape_oracle": 15911954.245024605,
+        "reference_percent_worse": 2.248629903878663
+      },
+      "Gaussian_radial_constant": {
+        "recorded_wrong": 308221795.5384582,
+        "recorded_alternative": 315298924.99140793,
+        "reference_shape_oracle": 318557164.04516983,
+        "reference_percent_worse": 3.3532244170649594
+      },
+      "Gaussian_radial_affine": {
+        "recorded_wrong": 267027013.55849284,
+        "recorded_alternative": 274582551.0735068,
+        "reference_shape_oracle": 277558981.57906926,
+        "reference_percent_worse": 3.944158263324682
+      },
+      "Poisson_radial": {
+        "recorded_wrong": 15351862.207574025,
+        "recorded_alternative": 15707501.674028108,
+        "reference_shape_oracle": 15753783.422321774,
+        "reference_percent_worse": 2.6180616352161845
+      },
+      "Gaussian_previous_texture_constant": {
+        "recorded_wrong": 329246381.78293926,
+        "recorded_alternative": 338501598.03052944,
+        "reference_shape_oracle": 341762296.29230255,
+        "reference_percent_worse": 3.8013825517495325
+      },
+      "Gaussian_previous_texture_affine": {
+        "recorded_wrong": 285930809.4967012,
+        "recorded_alternative": 295687969.1217898,
+        "reference_shape_oracle": 298679903.2216073,
+        "reference_percent_worse": 4.4588037740134645
+      },
+      "Poisson_previous_texture": {
+        "recorded_wrong": 15563799.095600653,
+        "recorded_alternative": 15909665.662254296,
+        "reference_shape_oracle": 15960016.48357185,
+        "reference_percent_worse": 2.545762673608354
+      }
+    },
+    "interpretation": "For this case these image scoring models disagree with the annotated separation, so searching more of the same geometry alone is not sufficient.",
+    "limitations": [
+      "Manual shape is an approximate reference, not an exact fluorescent boundary.",
+      "Other scene bodies remain fixed predictions. This tests neither globally optimal shape nor a calibrated noise model.",
+      "Reference shapes are not used to select, repair or export algorithm outputs."
+    ]
+  },
+  "numerical_verification": {
+    "synthetic_gram_vs_dense_checks": 6,
+    "maximum_heldout_sse_absolute_difference": 5.630163002479094e-12,
+    "synthetic_poisson_analytic_checks": 4
+  },
+  "limitations": [
+    "Selected difficult development cases, not a held out dataset benchmark.",
+    "Only body amplitudes and background have held out voxel evaluation; the candidate geometry already used target image evidence.",
+    "Candidate choice uses raw SSE differences across different parent pair regions. This is not a calibrated likelihood model.",
+    "Frozen upstream states are not the latest postprocessed four dataset control; their metrics must not be substituted for that control.",
+    "Poisson is a working noise model; TIFF intensities were not calibrated to photon counts.",
+    "GT shapes were substituted only after prediction sealing for mechanism diagnosis; never written into exported algorithm predictions.",
+    "Contact violations remain in some frozen trial outputs. These are not stable release outputs.",
+    "No new score, heuristic weight or frame specific exception promoted to production."
+  ],
+  "evidence": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/protocol.json",
+      "sha256": "95c634cfaf6c35cfa0218b2b5e96bb29d55682a42804818b478fab28fcf2094f"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/all_cases_sealed_before_gt.json",
+      "sha256": "7893217c9accdf406687c48d53ae36b6c295b2b8a63faad45c54687c3b3d8700"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/gt_summary.json",
+      "sha256": "48e9521d566ab2c515e2d030c68cfd1026a27a32511e309e0fb974c576ce3374"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/numeric_validation.json",
+      "sha256": "95d81fe4e153174e43ad40245f2d0e2515b0bc7b9e03bfe6261890857a4461b5"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/poisson_numeric_validation.json",
+      "sha256": "57b8962c33ab3099f8de295a5aa92b9050f8b70594effaa6e09456319f350a45"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/poisson_probe.json",
+      "sha256": "4ab3511b870bea18cbecaf800010b327d94cc4631802b85c3252633f7db4b39e"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/gt_shape_counterfactual.json",
+      "sha256": "9bb2778d1bfc739c7e2f5ec57a69d2af0fea9cde5ae42a700f729a29e365754e"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/figure_receipt.json",
+      "sha256": "a46e97261105c4a53aab9bf776b0775ed869538dab63edf0be27ec28a0f24bc7"
+    }
+  ],
+  "experiment_sources": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/archive_receipt.py",
+      "sha256": "32f736443d758d45f45cb4893a90a8f3abfb4d6545e620e62eb979fbf774b8db"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/check_numerics.py",
+      "sha256": "e1d3f123e376493e3729d18d51c7cdcad01f362236eaab6f35927aed842ae348"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/check_poisson.py",
+      "sha256": "78c16d5b43fd0c85fa4c516cf48d614d575f96e5b94bdc75212d4de3a206922d"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/compare.py",
+      "sha256": "b9d7263dd09006d22d4f9702e60e41c2388875955cf0caa38e8054f52ef8d043"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/evaluate.py",
+      "sha256": "8fbfe99150d460b8f4615f01fba1f43f374f0a05f981e946cdd56ea35cdebd11"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/gt_shape_counterfactual.py",
+      "sha256": "b03db81604be7a4eb87f3c823162ea5a8405d714c173b52c9735277206ccce73"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/plot_diagnosis.py",
+      "sha256": "c12df076ed805e911414be66f93f979783ee26fb56c9274e3c8a24c6a207a93f"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/poisson_probe.py",
+      "sha256": "098800571b87eb619ef8d1781aab2db423720aa246dca039082a8c02a4a6012a"
+    }
+  ],
+  "figure": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/local_appearance_1106/Pos3_f40_objective_mismatch.png",
+    "sha256": "527618a71b4782f385ed423c82bd5469dd4a310ef117be843d8c2fafaf2cb520"
+  },
+  "stable_yaml_changed": false,
+  "four_dataset_acceptance_achieved": false
+}

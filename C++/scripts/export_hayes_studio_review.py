@@ -145,7 +145,7 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
                    autoLineageEvidence=json.dumps({'event':cell['event'],'track_id':cid,
                                                   'incoming_edge':incoming.get((f,cid)),
                                                   **{k:cell[k] for k in ('abnormal_review','abnormal_fragment_review',
-                                                                        'spatial_background_review')
+                                                                        'spatial_background_review','classification_review')
                                                      if k in cell}},separators=(',',':')),
                    notes='Algorithm prediction, not human GT. Cell type is generic; biological stage not inferred.',
                    description=f'{dataset} predicted geometry and lineage; manual review required.')
@@ -182,7 +182,7 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
                 if set(cell.cell_labels) != set(original.get('cellLabels', [])):
                     raise AssertionError('Studio importer changed the predicted labels')
                 evidence = json.loads(row['autoLineageEvidence'])
-                for key in ('abnormal_review', 'abnormal_fragment_review', 'spatial_background_review'):
+                for key in ('abnormal_review', 'abnormal_fragment_review', 'spatial_background_review', 'classification_review'):
                     if evidence.get(key) != original.get(key):
                         raise AssertionError('Studio import lost the provisional classification evidence')
                 center_error = max(center_error, float(np.max(np.abs(np.asarray([cell.x,cell.y,cell.z])-original['center_xyz']))))

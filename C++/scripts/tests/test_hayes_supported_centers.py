@@ -7,7 +7,7 @@ from unittest.mock import patch
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from hayes_supported_center_runtime import absent_review_policy, competing_sources, correct_frame
+from hayes_supported_center_runtime import absent_review_policy, classification_policy, competing_sources, correct_frame
 
 
 def cell(key, x, radius):
@@ -15,6 +15,14 @@ def cell(key, x, radius):
 
 
 class SupportedCentersTests(unittest.TestCase):
+    def test_classification_retention_is_explicit_and_rejects_typo(self):
+        self.assertIsNone(classification_policy({}))
+        expected = 'retain_unconfirmed_artifact_proposals'
+        self.assertEqual(classification_policy({'classification_policy': expected}), expected)
+        for value in (False, 'retain_uncertain', {}, []):
+            with self.assertRaises(ValueError):
+                classification_policy({'classification_policy': value})
+
     def test_optional_background_review_keeps_existing_profiles_unchanged(self):
         with patch('hayes_supported_center_runtime.sha', side_effect=AssertionError('Unexpected resource read')):
             self.assertIsNone(absent_review_policy({}))

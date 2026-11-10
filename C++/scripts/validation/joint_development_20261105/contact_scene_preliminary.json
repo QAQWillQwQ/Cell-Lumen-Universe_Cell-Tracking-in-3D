@@ -1,0 +1,396 @@
+{
+  "schema": "celluniverse.validation.contact_scene_20261106.v1",
+  "status": "single_frame_improvement_requires_continuous_validation",
+  "gt_used_in_inference": false,
+  "runtime_changed": false,
+  "stable_yaml_changed": false,
+  "existing_review_csv_replaced": false,
+  "cases": {
+    "Pos1_f0027": {
+      "feasible_exchanges": 37,
+      "changed": false,
+      "original_residual": 0.5351260497937482,
+      "selected_residual": 0.5351260497937482,
+      "continuous_overlap_pairs_all_plans": 0,
+      "gt_after_seal": {
+        "original": {
+          "current_frame": {
+            "frame": 27,
+            "known_gt": 20,
+            "unknown_gt_excluded": 2,
+            "predictions": 21,
+            "matched": 19,
+            "missing": 1,
+            "extra": 0,
+            "ignored_prediction_count": 2,
+            "missing_gt": [
+              {
+                "frame": 27,
+                "cell_id": "SPIMA_t011_cell_006_101"
+              }
+            ],
+            "extra_predictions": [],
+            "ignored_predictions": [
+              {
+                "frame": 27,
+                "cell_id": "cell_00008"
+              },
+              {
+                "frame": 27,
+                "cell_id": "cell_00009"
+              }
+            ]
+          },
+          "edges": {
+            "tp": 15,
+            "fp": 4,
+            "fn": 5,
+            "precision": 0.7894736842105263,
+            "recall": 0.75,
+            "f1": 0.7692307692307693
+          },
+          "divisions": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 2
+          }
+        },
+        "selected": {
+          "current_frame": {
+            "frame": 27,
+            "known_gt": 20,
+            "unknown_gt_excluded": 2,
+            "predictions": 21,
+            "matched": 19,
+            "missing": 1,
+            "extra": 0,
+            "ignored_prediction_count": 2,
+            "missing_gt": [
+              {
+                "frame": 27,
+                "cell_id": "SPIMA_t011_cell_006_101"
+              }
+            ],
+            "extra_predictions": [],
+            "ignored_predictions": [
+              {
+                "frame": 27,
+                "cell_id": "cell_00008"
+              },
+              {
+                "frame": 27,
+                "cell_id": "cell_00009"
+              }
+            ]
+          },
+          "edges": {
+            "tp": 15,
+            "fp": 4,
+            "fn": 5,
+            "precision": 0.7894736842105263,
+            "recall": 0.75,
+            "f1": 0.7692307692307693
+          },
+          "divisions": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 2
+          }
+        }
+      },
+      "result": {
+        "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/contact_scene_1106/Pos1_f0027/result.json",
+        "sha256": "a7fda09a8a90443f44ff9ccbebb01e9726487f3ec67d4e9e2a5f428080ec7e51"
+      }
+    },
+    "Pos1_f0041": {
+      "feasible_exchanges": 36,
+      "changed": false,
+      "original_residual": 0.41519629050461404,
+      "selected_residual": 0.41519629050461404,
+      "continuous_overlap_pairs_all_plans": 0,
+      "gt_after_seal": {
+        "original": {
+          "current_frame": {
+            "frame": 41,
+            "known_gt": 25,
+            "unknown_gt_excluded": 4,
+            "predictions": 28,
+            "matched": 25,
+            "missing": 0,
+            "extra": 0,
+            "ignored_prediction_count": 3,
+            "missing_gt": [],
+            "extra_predictions": [],
+            "ignored_predictions": [
+              {
+                "frame": 41,
+                "cell_id": "cell_00008"
+              },
+              {
+                "frame": 41,
+                "cell_id": "cell_00009"
+              },
+              {
+                "frame": 41,
+                "cell_id": "cell_00029"
+              }
+            ]
+          },
+          "edges": {
+            "tp": 24,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.96,
+            "recall": 0.96,
+            "f1": 0.96
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "selected": {
+          "current_frame": {
+            "frame": 41,
+            "known_gt": 25,
+            "unknown_gt_excluded": 4,
+            "predictions": 28,
+            "matched": 25,
+            "missing": 0,
+            "extra": 0,
+            "ignored_prediction_count": 3,
+            "missing_gt": [],
+            "extra_predictions": [],
+            "ignored_predictions": [
+              {
+                "frame": 41,
+                "cell_id": "cell_00008"
+              },
+              {
+                "frame": 41,
+                "cell_id": "cell_00009"
+              },
+              {
+                "frame": 41,
+                "cell_id": "cell_00029"
+              }
+            ]
+          },
+          "edges": {
+            "tp": 24,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.96,
+            "recall": 0.96,
+            "f1": 0.96
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "result": {
+        "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/contact_scene_1106/Pos1_f0041/result.json",
+        "sha256": "c7e189cda60f5d3849cf2d87dacb26229535d4ffffcbdda7108dd8549c3f850d"
+      }
+    },
+    "Pos3_f0040": {
+      "feasible_exchanges": 42,
+      "changed": true,
+      "original_residual": 0.5324271246558241,
+      "selected_residual": 0.5248535127307257,
+      "continuous_overlap_pairs_all_plans": 0,
+      "gt_after_seal": {
+        "original": {
+          "current_frame": {
+            "frame": 40,
+            "known_gt": 15,
+            "unknown_gt_excluded": 1,
+            "predictions": 17,
+            "matched": 14,
+            "missing": 1,
+            "extra": 2,
+            "ignored_prediction_count": 1,
+            "missing_gt": [
+              {
+                "frame": 40,
+                "cell_id": "pos3_prediction_cell_0001101"
+              }
+            ],
+            "extra_predictions": [
+              {
+                "frame": 40,
+                "cell_id": "cell_00044"
+              },
+              {
+                "frame": 40,
+                "cell_id": "cell_00047"
+              }
+            ],
+            "ignored_predictions": [
+              {
+                "frame": 40,
+                "cell_id": "cell_00029"
+              }
+            ]
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.875,
+            "recall": 0.9333333333333333,
+            "f1": 0.9032258064516129
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "selected": {
+          "current_frame": {
+            "frame": 40,
+            "known_gt": 15,
+            "unknown_gt_excluded": 1,
+            "predictions": 17,
+            "matched": 15,
+            "missing": 0,
+            "extra": 1,
+            "ignored_prediction_count": 1,
+            "missing_gt": [],
+            "extra_predictions": [
+              {
+                "frame": 40,
+                "cell_id": "cell_00044"
+              }
+            ],
+            "ignored_predictions": [
+              {
+                "frame": 40,
+                "cell_id": "cell_00029"
+              }
+            ]
+          },
+          "edges": {
+            "tp": 15,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.967741935483871
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "result": {
+        "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/contact_scene_1106/Pos3_f0040/result.json",
+        "sha256": "7c992a732eaa8c277483e89da7e04f5ac9fecab04f5ca451adebe3a7b08d643e"
+      }
+    },
+    "Pos3_f0046": {
+      "feasible_exchanges": 56,
+      "changed": true,
+      "original_residual": 0.5467572363873758,
+      "selected_residual": 0.5431815509466823,
+      "continuous_overlap_pairs_all_plans": 0,
+      "gt_after_seal": {
+        "original": {
+          "current_frame": {
+            "frame": 46,
+            "known_gt": 16,
+            "unknown_gt_excluded": 1,
+            "predictions": 17,
+            "matched": 16,
+            "missing": 0,
+            "extra": 0,
+            "ignored_prediction_count": 1,
+            "missing_gt": [],
+            "extra_predictions": [],
+            "ignored_predictions": [
+              {
+                "frame": 46,
+                "cell_id": "cell_00029"
+              }
+            ]
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.875,
+            "recall": 0.9333333333333333,
+            "f1": 0.9032258064516129
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        "selected": {
+          "current_frame": {
+            "frame": 46,
+            "known_gt": 16,
+            "unknown_gt_excluded": 1,
+            "predictions": 17,
+            "matched": 16,
+            "missing": 0,
+            "extra": 0,
+            "ignored_prediction_count": 1,
+            "missing_gt": [],
+            "extra_predictions": [],
+            "ignored_predictions": [
+              {
+                "frame": 46,
+                "cell_id": "cell_00029"
+              }
+            ]
+          },
+          "edges": {
+            "tp": 14,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.875,
+            "recall": 0.9333333333333333,
+            "f1": 0.9032258064516129
+          },
+          "divisions": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "result": {
+        "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/contact_scene_1106/Pos3_f0046/result.json",
+        "sha256": "3b4971631a9cfb716e169a50db88025873fcb7931e998aea15a83f03b02907c0"
+      }
+    }
+  },
+  "method": "Same 171 feasible two parent ownership exchanges as shared_scene_1105. Apply existing solid contact contraction to every plan before exact whole TIFF constant brightness NNLS score. Every compared output has disjoint ellipsoid interiors.",
+  "limitations": [
+    "Single steps with frozen parents, not continuous tracking.",
+    "Pos3 f40 recovers one normal center and edge, but an extra prediction remains.",
+    "Pos3 f46 false division removed but wrong incoming edges remain.",
+    "Pos1 f27 and f41 choices unchanged; this does not establish absence of full sequence regression.",
+    "Same count and candidate coverage per frame; no new detection or expansion of feasible hypothesis set."
+  ],
+  "evaluation": {
+    "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/contact_scene_1106/gt_summary.json",
+    "sha256": "71f3f4e39d5860550619dd1c6a10cf23f2f66e8547c664d96ec382826676d139"
+  },
+  "sources": {
+    "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/contact_scene_1106/run.py": "342545d8f53288da0630319f51583def9b68e66c3c4f8d09f940a486facf9eb9",
+    "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/contact_scene_1106/contact_snapshot/final_contact.py": "1f65cad73cb17fa5fea3195b810b7942a620af59770b92759a3a9221231f435d",
+    "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261105/pos3_review_1105/contact_scene_1106/contact_snapshot/ellipsoid_contact.py": "173bf338a554512760507dba70393931d8e1a28ebf6b6aff6e450965153e8785"
+  }
+}

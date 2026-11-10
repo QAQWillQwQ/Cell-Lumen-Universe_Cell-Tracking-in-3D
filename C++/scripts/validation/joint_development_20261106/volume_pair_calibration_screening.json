@@ -1,0 +1,699 @@
+{
+  "created": "2026-11-06T04:52:12.836872-08:00",
+  "status": "rejected_additive_integration_current_shared_control_preserved",
+  "external_root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106",
+  "method": "Whole 3D watershed, widest path and curved graph cut; five features in regularized logistic regression. One complete position excluded per fit. Pair scores enter recorded configuration costs at unit coefficient.",
+  "counts": {
+    "methods": 1,
+    "statistical_fits": 4,
+    "neural_training_runs": 0,
+    "measured_candidate_pairs": 1354,
+    "labeled_candidate_pairs": 902,
+    "ambiguous_or_abnormal_pairs_excluded": 452,
+    "adjacent_frozen_transitions": 152,
+    "numerical_checks": 19
+  },
+  "definition": "A pair is two native candidate peaks within a frame, not two biological cells, not a division, not two independent samples.",
+  "validation": "Held position labels excluded from its feature normalization and fitting. Four different held-position fitted coefficient sets, not one shared deployable checkpoint. Measurements sealed before GT; selected predictions sealed before their evaluation.",
+  "settings": "ROI two candidate extents; smoothing 0.25 equivalent physical radius inherited from prior audit; fixed unit Gaussian slope prior; unit cost coefficient. These are shared numerical choices, not parameter-free or proven universal.",
+  "pair_metrics": {
+    "0": {
+      "pairs": 126,
+      "one_body": 91,
+      "two_bodies": 35,
+      "auc": 0.9877551020408163,
+      "brier": 0.04091963747167744,
+      "log_loss": 0.1283273307920713,
+      "at_half": {
+        "correct_one_body": 86,
+        "wrong_separate_one_body": 5,
+        "correct_two_bodies": 32,
+        "wrong_merge_two_bodies": 3
+      },
+      "excluded": 45,
+      "gt_path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos0/Human/🎞️f1~30✅pos0_Lineage_11052026.0108.csv",
+      "gt_sha256": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a",
+      "at_half_scope": "Descriptive pair confusion, not a chosen inference gate and not cell detection counts."
+    },
+    "1": {
+      "pairs": 454,
+      "one_body": 72,
+      "two_bodies": 382,
+      "auc": 0.9985820244328097,
+      "brier": 0.02011297208908843,
+      "log_loss": 0.08280749897701399,
+      "at_half": {
+        "correct_one_body": 71,
+        "wrong_separate_one_body": 1,
+        "correct_two_bodies": 374,
+        "wrong_merge_two_bodies": 8
+      },
+      "excluded": 226,
+      "gt_path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/🎞️f1~57⚠️pos1_Lineage_11042026.2245.csv",
+      "gt_sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+      "at_half_scope": "Descriptive pair confusion, not a chosen inference gate and not cell detection counts."
+    },
+    "2": {
+      "pairs": 77,
+      "one_body": 45,
+      "two_bodies": 32,
+      "auc": 1.0,
+      "brier": 0.015855679891000847,
+      "log_loss": 0.05926896521351417,
+      "at_half": {
+        "correct_one_body": 44,
+        "wrong_separate_one_body": 1,
+        "correct_two_bodies": 32,
+        "wrong_merge_two_bodies": 0
+      },
+      "excluded": 45,
+      "gt_path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos2/🎞️f1~23✅pos2_Lineage_11052026.0122.csv",
+      "gt_sha256": "4dd53f6073b82e99630de936a52e0977c2f66d177dd8afb511b27c861a8bd3b6",
+      "at_half_scope": "Descriptive pair confusion, not a chosen inference gate and not cell detection counts."
+    },
+    "3": {
+      "pairs": 245,
+      "one_body": 118,
+      "two_bodies": 127,
+      "auc": 0.9979981315894835,
+      "brier": 0.016581129367182545,
+      "log_loss": 0.05954017562254988,
+      "at_half": {
+        "correct_one_body": 116,
+        "wrong_separate_one_body": 2,
+        "correct_two_bodies": 125,
+        "wrong_merge_two_bodies": 2
+      },
+      "excluded": 136,
+      "gt_path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/🎞️f1~46✅47~86⚠️pos3_Lineage_11052026.1408.csv",
+      "gt_sha256": "82f47ad6d3ba131330ec78bb78ab382fb9275a4ef3a65a72223ecfa3c7b5829a",
+      "at_half_scope": "Descriptive pair confusion, not a chosen inference gate and not cell detection counts."
+    }
+  },
+  "selection_metrics": {
+    "0": {
+      "totals": {
+        "original": {
+          "centers": {
+            "known_gt": 312,
+            "matched": 308,
+            "missing": 4,
+            "extra": 37
+          },
+          "edges": {
+            "tp": 290,
+            "fp": 51,
+            "fn": 13
+          },
+          "divisions": {
+            "tp": 9,
+            "fp": 6,
+            "fn": 1
+          },
+          "intersections": 9
+        },
+        "selected": {
+          "centers": {
+            "known_gt": 312,
+            "matched": 308,
+            "missing": 4,
+            "extra": 37
+          },
+          "edges": {
+            "tp": 290,
+            "fp": 51,
+            "fn": 13
+          },
+          "divisions": {
+            "tp": 9,
+            "fp": 6,
+            "fn": 1
+          },
+          "intersections": 7
+        }
+      },
+      "changed_frames": [
+        10
+      ],
+      "spatial_regressions": [],
+      "edge_regressions": []
+    },
+    "1": {
+      "totals": {
+        "original": {
+          "centers": {
+            "known_gt": 1228,
+            "matched": 1218,
+            "missing": 10,
+            "extra": 15
+          },
+          "edges": {
+            "tp": 1186,
+            "fp": 36,
+            "fn": 36
+          },
+          "divisions": {
+            "tp": 36,
+            "fp": 7,
+            "fn": 3
+          },
+          "intersections": 48
+        },
+        "selected": {
+          "centers": {
+            "known_gt": 1228,
+            "matched": 1217,
+            "missing": 11,
+            "extra": 16
+          },
+          "edges": {
+            "tp": 1183,
+            "fp": 40,
+            "fn": 39
+          },
+          "divisions": {
+            "tp": 36,
+            "fp": 8,
+            "fn": 3
+          },
+          "intersections": 44
+        }
+      },
+      "changed_frames": [
+        9,
+        19,
+        31,
+        35,
+        36,
+        39,
+        40,
+        42,
+        43,
+        54,
+        56
+      ],
+      "spatial_regressions": [
+        19,
+        35,
+        36
+      ],
+      "edge_regressions": [
+        19,
+        35,
+        36,
+        39,
+        43
+      ]
+    },
+    "2": {
+      "totals": {
+        "original": {
+          "centers": {
+            "known_gt": 208,
+            "matched": 208,
+            "missing": 0,
+            "extra": 3
+          },
+          "edges": {
+            "tp": 197,
+            "fp": 9,
+            "fn": 5
+          },
+          "divisions": {
+            "tp": 7,
+            "fp": 2,
+            "fn": 0
+          },
+          "intersections": 6
+        },
+        "selected": {
+          "centers": {
+            "known_gt": 208,
+            "matched": 208,
+            "missing": 0,
+            "extra": 3
+          },
+          "edges": {
+            "tp": 197,
+            "fp": 9,
+            "fn": 5
+          },
+          "divisions": {
+            "tp": 7,
+            "fp": 2,
+            "fn": 0
+          },
+          "intersections": 6
+        }
+      },
+      "changed_frames": [
+        2
+      ],
+      "spatial_regressions": [],
+      "edge_regressions": []
+    },
+    "3": {
+      "totals": {
+        "original": {
+          "centers": {
+            "known_gt": 410,
+            "matched": 408,
+            "missing": 2,
+            "extra": 19
+          },
+          "edges": {
+            "tp": 385,
+            "fp": 39,
+            "fn": 23
+          },
+          "divisions": {
+            "tp": 12,
+            "fp": 10,
+            "fn": 2
+          },
+          "intersections": 20
+        },
+        "selected": {
+          "centers": {
+            "known_gt": 410,
+            "matched": 409,
+            "missing": 1,
+            "extra": 19
+          },
+          "edges": {
+            "tp": 386,
+            "fp": 39,
+            "fn": 22
+          },
+          "divisions": {
+            "tp": 12,
+            "fp": 10,
+            "fn": 2
+          },
+          "intersections": 18
+        }
+      },
+      "changed_frames": [
+        2,
+        29,
+        35,
+        38,
+        40
+      ],
+      "spatial_regressions": [
+        38
+      ],
+      "edge_regressions": [
+        38
+      ]
+    }
+  },
+  "limits": [
+    "Center containment labels use approximate GT ellipsoids, not voxel masks. Development data in one imaging family.",
+    "Original upstream transitions frozen independently. Body count and candidate coverage preserved; not recursive inference, not final center or solid-contact repair.",
+    "These frozen-window totals must not replace the separate complete shared control table.",
+    "Normal-only conditional pair labels do not train background recognition, abnormal classification or parent choice.",
+    "Strong pair ranking did not prevent final-output regressions. No stable YAML or model released."
+  ],
+  "next_evidence_needed": "Object-level image support and hypothesis-level event likelihood must be validated together; avoid using native pair grouping alone as final geometry or lineage decision.",
+  "current_control": "/Users/wangyiding/CellUniverse/C++/scripts/validation/joint_development_20261106/classification_retention_control.json",
+  "current_control_sha256": "320632a2ceaf1c07a913c6a1fe6a6e5ad655a38ebe0fe430a5db521dd91edcaa",
+  "artifact_bindings": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/Pos0/measurements.jsonl.gz",
+      "sha256": "36a0684a401386f88047bc3c2ec507c8a7f3f4b0f7370dade8b9a801a9f4b386"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/Pos0/seal.json",
+      "sha256": "0012e6f69c69586454e21b77cc3f8a3dd2cedcd397ff6f90f6c032d0e03a44d1"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/Pos0/source.json",
+      "sha256": "d3d26a3fbacfe6ca2c37ca0e02ed23a7dd4891026c571d1518ff82e5cd7e9eb4"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/Pos1/measurements.jsonl.gz",
+      "sha256": "023620894417bf3e8b08e16df47f4df5c2867b2ef94f111d501882864b1603f7"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/Pos1/seal.json",
+      "sha256": "974734fa744ce192b971ae92d5edfa333950c3ad165050ce6424f1999339e58c"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/Pos1/source.json",
+      "sha256": "78ccc0c19111228c76afde57df2bbb88138bb332707ebf3bb0b854b35b156042"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/Pos2/measurements.jsonl.gz",
+      "sha256": "b62712c4f9635252eb369edd92fe8503825fd1f40b0880cf45cde6b67f6b1383"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/Pos2/seal.json",
+      "sha256": "b8c3f508671960a3e40fa74eb74332334f09715a68556dd8983b9b68b4125650"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/Pos2/source.json",
+      "sha256": "efc0e7df3201259413d9c012db7e6170d15328e6ebe762213472976adde02c29"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/Pos3/measurements.jsonl.gz",
+      "sha256": "fed4c842d1cb02c13dc81e395ec79887ba23cf12daa8995dafe75090aa70afa3"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/Pos3/seal.json",
+      "sha256": "e0a1d86eb3ab22e882223cdfdb2e7c47bf7b2ab505cf04e189a51bbfeafb9cb8"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/Pos3/source.json",
+      "sha256": "0780d87e2757b6fe869a046e236e05f532d70cba2e7b97d7998f982bb9dca994"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/all_folds_sealed.json",
+      "sha256": "690640b1aabaa96ab4826636a446c454493acd1507f80daa2adfb717d47f582a"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/all_measured_before_gt.json",
+      "sha256": "e8168a532f977b6b4a3912c81f61818da54949b7e06cdb9dffcfac6b17388f16"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/calibrate.py",
+      "sha256": "bfbce35556528fc7026153edd8c1cf1462a0d3897006628a98157cd315a56810"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/calibration_protocol.json",
+      "sha256": "772fc770ce406087156840c792a3996e95846141d7c6cb00762038a84b8a7f91"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/check_numerics.py",
+      "sha256": "c88faafe81f3df7d3e35afcd8893f2331e0c1833e046545d20f44a2536a8ef80"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/decision_diagnosis.json",
+      "sha256": "cb128a431adbba1cf500cba0dd85cd200a874ec35e27f7c19a2bd289154bff6a"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/evaluate.py",
+      "sha256": "dc90fbf2846809982140a301bf49d6a6ff596d155f3d45f8213bc4b6c068c7e7"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/evaluate_selection.py",
+      "sha256": "853a89da90c9850ee226034b5f4afea02ceb45286dddfe64b4b9a24aaf79ec3b"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/finish.py",
+      "sha256": "4f65c6d1d3a20c744ddbfe093a1d8f68cdde8f9fa50500b3b9edbcd3d7678341"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos0/evaluation.json",
+      "sha256": "3401609850cd997222e3f0d5c136f8ac423c226e110a08988ccf70ca80328466"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos0/labeled_pairs.json",
+      "sha256": "927dbb74f217b5bea3c1db6f01233d9be2916495212d200c2a5fcbf29bd8fdbd"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos0/model.json",
+      "sha256": "7ec8dfca91899af5027ea389ca8f07daee106ee2cc407ab089c25f4c24b3440e"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos0/predictions.json",
+      "sha256": "ced0ab1bfd42a350f65985ba67e1c48708a701df96dae056ad91e01bc6ea4e3c"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos0/seal.json",
+      "sha256": "2a29d5fbcba22a054e32b020a8a2dffb6258d0acffab30eaed70800f76185c60"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos1/evaluation.json",
+      "sha256": "347fff1e5dcf87dffd20685497004ff8e62d9ee6f5945286589213829ea4ba8b"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos1/labeled_pairs.json",
+      "sha256": "65ddd68618ca8b4e4ebaab97a510811b43c4c94d62d00c87b340196fa633fa0f"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos1/model.json",
+      "sha256": "c0c24d54963d30ec287883262a72b52f95aaf3ebe811a1088168c0e59f6ad93f"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos1/predictions.json",
+      "sha256": "9e594bec5613b36515cc1d6d31dd6d399046df62267915262cfdb34337760679"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos1/seal.json",
+      "sha256": "627b26b54cafce7add515b0275b7dae150bc7d3e44b6225d2f3a34d26f075e20"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos2/evaluation.json",
+      "sha256": "dc365dc6d04a49cbcc15f034e819db52dbace54dda21fcdc683a17ea2e29f933"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos2/labeled_pairs.json",
+      "sha256": "8361830d4c82dfbd9555bbe9c41508776f4692addc66560b40ccab6020333b44"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos2/model.json",
+      "sha256": "9edc17d90fde5770da6b73a61e78f9594ca8f6655c26e5c05d091208d0e56ad3"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos2/predictions.json",
+      "sha256": "1123cb591dca09a72b55087222f51fe378c56f6bd7b09276a4984b54ba0e5cf6"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos2/seal.json",
+      "sha256": "d85a85105b78c1dd42d32bf71f355067eff0ec172314335ee4c731eaace27abd"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos3/evaluation.json",
+      "sha256": "e4da58cff9f3c5fdb2d351c15f1e1a334a514d40063216769d48145592a29d19"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos3/labeled_pairs.json",
+      "sha256": "4f34423ce9997197fcb727c296c15a0fb77de940c5e5afa0a54031120783d4e4"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos3/model.json",
+      "sha256": "2ee37b4b06c2eb101db29e6871bdfd64f05d1dbe71b0d9c8a2f7747d288fc973"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos3/predictions.json",
+      "sha256": "194ce5ba285ab8cc8021d6a2c3b675f75c56056293a4263a7a081a03b995d92a"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/held_out_Pos3/seal.json",
+      "sha256": "5c84bf1d2326df8fcc6fea94a0e9823ba51ec9d5199d4ee6c616f2e1d7fef177"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/measure.log",
+      "sha256": "cd67236ac0cc504806e496fd037e674ca306cdf867efa8c7414231906cb453aa"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/measure.py",
+      "sha256": "4fc7dbc82f08358989cc63551dc45b2db8b810a89be981e63819a55324f6c859"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/numerical_checks.json",
+      "sha256": "76a2b16db4b697819afe3e8d083d5e722f3bfb8b2afa16bd6d544c61b014c572"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/protocol.json",
+      "sha256": "9d2f5d1131111c95e5300356c37fe9a27db65c7824060c38f7d10319015f9294"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/select_pairs.py",
+      "sha256": "fb86ce5dfc429dbdd6129a03e8988dce54f4971003a317e7362f2082d3d52bd8"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos0/evaluations.jsonl.gz",
+      "sha256": "57594781f8a2e7f145c75d0018bae4451c22d4ded64509e50129c72b7d0ede34"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos0/seal.json",
+      "sha256": "c48269b7aec5ad412315b16423b1cc4e7e85aeafbd60e2a72b752a2d153b0fe2"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos0/source.json",
+      "sha256": "6db683a8bdeff29b880f2e7c4e09849b179aea0073ab7b14c2bc72ad1789c2ca"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos0/summary.json",
+      "sha256": "d01beb58505e252495c44c66a21d8ac01be99159117e713f67bd45374dc81699"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos0/windows.jsonl.gz",
+      "sha256": "2c231ff5427554c6477f0969bba3b5c1bdf775f7005e9046a61dbb0885d3eabb"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos1/evaluations.jsonl.gz",
+      "sha256": "fd311162c717d098224aa8f4dbe34ccb064714c5f72877bd309ea2b91429b3ed"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos1/seal.json",
+      "sha256": "d8b86a301fa27258f530dc81c5603e71f45e8c12975fbbc4ba4c9018af1a8289"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos1/source.json",
+      "sha256": "90a74925ccba86c4ce3e99778e81ac568990fe386d6dc3501ad3863db7a7e948"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos1/summary.json",
+      "sha256": "898c40187cd9c0067e6fe24643c2a6a37a977b73cff21e5a2480a9f1d76b5133"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos1/windows.jsonl.gz",
+      "sha256": "68f585bb7e4972accac680275300c9240a131e7eb6257ad3333f6de8ffe42fbf"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos2/evaluations.jsonl.gz",
+      "sha256": "d5b3dea36ec4e91084c8d6d8d33201674ccd8d6cae5032036a53e0016282ed65"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos2/seal.json",
+      "sha256": "df25eb0b90adc9a93c9a66c6f9524ec34a317f4d4fcb956f2b2e1201715eb465"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos2/source.json",
+      "sha256": "7649d66783b5f5a7120f38cf5b98a2edc581f32a11a9664bb536342a3d1bfad2"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos2/summary.json",
+      "sha256": "a8677fc0722d4b285630de0a86feb585038eeb0a072ab8f7a264a096eb747942"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos2/windows.jsonl.gz",
+      "sha256": "834b29105ce70d9063c4ce6c99427a1d3c0abfafdb085fa14ceaf0bc7e7f0b72"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos3/evaluations.jsonl.gz",
+      "sha256": "189aed733d61ec01530d4f156862597adeb3df36f6d8edba9b8191514dd26d4b"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos3/seal.json",
+      "sha256": "af577a5f659aef6db7b97e5265c2fb719ec59712bbfc027e787fa993f3c180a5"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos3/source.json",
+      "sha256": "04a937fe203ab21a787e4203ab765c2e5e13d90edcacdd80395c824525e08544"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos3/summary.json",
+      "sha256": "897356706b388154a454e7e021e97fe8618bec6491a9681312a2ad55ab6b53d5"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/Pos3/windows.jsonl.gz",
+      "sha256": "a8de7268660f7b8baf361d78b7a5fd3c92b1da415b05b414d1e1ce1eddf54a24"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/all_checked_before_gt.json",
+      "sha256": "e968494ec06bdc40e3846b8f24850b834acf93bfb1148ea2de6fcd5ce027303d"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/all_sealed_before_gt.json",
+      "sha256": "e2fd305ebfdd6441b6480598b1785b7d077b6252b9413e5b0649efb9225656b4"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/protocol.json",
+      "sha256": "c7143c20e805df602b7c70b4a0c11d4a994448829871a986621e7abd7845d3a1"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection/summary.json",
+      "sha256": "a6362e77a5641eedee4c928b501d917f7f5e36da76e3cfcccc3235a06d9b15ef"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection.log",
+      "sha256": "9bc9658b16b509051f366e6618e44ebfcbd29691fafc5eaed64dce4ecc2a550b"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/selection_evaluation.log",
+      "sha256": "692f248070a3ea8a87fcd81d4fc8f35234f6b490206ab97f56becdc03438aa57"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/storage_review.json",
+      "sha256": "19922ec895d984dba3952b510884a041783e4f2c5130bf46a7285762609e1c8b"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/summary.json",
+      "sha256": "a5e506b804b301839e8474f2db3ae45b547032fa3bb42ba762a43d21647e514f"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/volume_pair_calibration_1106/verification.json",
+      "sha256": "241708fab125db1df9409be69d3b5f76d54126e3f319a48b44de57f5775c6354"
+    }
+  ],
+  "dependency_bindings": [
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/evaluate_hayes_demo.py",
+      "sha256": "17421f8ca6d4d7cd831120f0c70511847838149fc69b5a8d333637c30a2f3f5b"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/evaluate_joint_lineage.py",
+      "sha256": "5c2fb7c63b93a872bd3056dd1662d84dc5aeb2f6de54d7352991cb9fb6f7e3a6"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_temporal_runtime.py",
+      "sha256": "5633cbe7218df43fb360ae9137097a89ce44d91fcdcac1ac5886643336adf543"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/__init__.py",
+      "sha256": "54d9ff0b310890721f0548eee4bdb74851a348868f5df05066fa69ce552505d3"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/assignment.py",
+      "sha256": "5c1c84ba852e94bf4dd16eafedd8ecf328280ad356c70f36aac2529d3c5b1aa5"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/ellipsoid_contact.py",
+      "sha256": "173bf338a554512760507dba70393931d8e1a28ebf6b6aff6e450965153e8785"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/proposals.py",
+      "sha256": "1120b77971aa3f36f5454357d487debafbc0a1884fa3b60c4fc95d00b5592c50"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/regions.py",
+      "sha256": "27702000af3ac72c20005eb66ba89312ac82e27f63ecd31e7aa191812e1184e1"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/temporal_evidence.py",
+      "sha256": "cddbad7c3a98954975a6da0f0719b63e9a85a4ea7e5e25dd4e627edf4d4e432c"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/temporal_linkage.py",
+      "sha256": "cdde458727c29c6e4fb92569b01ad92048ff18e29c7af494872f0204d2310e6c"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/temporal_registration.py",
+      "sha256": "abdfd2dd804a2eb89a9a0adacc8699542b54d07af4eece65eaaf9f27a7b5a15f"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/temporal_timing.py",
+      "sha256": "bc1924bf1126382f2005e14fcf1badd0d5fc45fff8645be4ee34db44bc592147"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/compare.py",
+      "sha256": "6a332d611d51256c5ad893a0a16e7259c02d55307ca59181448ca27cd393c6c9"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/native_support.py",
+      "sha256": "2d2ae091bb200afb994bd7c327352973b3ef1a26f721fe328f6c0b514ae71f02"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/per_child.py",
+      "sha256": "0137bc8200e82cad875caec7019e04d160ff6ff376916425e247e3a14e249a03"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/physical_density.py",
+      "sha256": "e0f83e2df3942985ee64a658d302f14dfa9e332e79891dc67014d5fbb94b601f"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/three_frame_1106/run.py",
+      "sha256": "9b5e5c9ce4c72a11031b29350ece06a82178bb01d10aa918167782aadef041b5"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/three_frame_1106/screen.py",
+      "sha256": "33271dad2671a85a34d54d8dbf4051bcf99c737d7e51e86b6eaa00e942343c2f"
+    }
+  ],
+  "new_other_position_f80_batch_started": false,
+  "stable_release_frozen": false
+}

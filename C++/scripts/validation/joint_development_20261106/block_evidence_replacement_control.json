@@ -1,0 +1,924 @@
+{
+  "schema": "block_evidence_replacement_development_v1",
+  "status": "verified_development_not_stable",
+  "method": "Replace quadratic spatial cross validation body score with conditional Gaussian block mean BIC; trim only unsupported unbranched endpoints, then recompute raw TIFF texture and free endpoint connections.",
+  "same_profile": "/Users/wangyiding/CellUniverse/C++/config/experimental/JointBlockEvidenceDevelopment.yaml",
+  "profile_sha256": "0ebaa1cd8a7d3698c9a86d188ea15d6dcce4f88ceeb602ae1099efc3bc498b07",
+  "scope": "Fresh body evidence and endpoint completion from sealed automatic upstream; not new native Cell Lumen run",
+  "gt_only_after_all_predictions_sealed": true,
+  "neural_training": false,
+  "studio_updated": false,
+  "normal_matching": "One to one predicted center inside a known GT ellipsoid; not full shape correctness.",
+  "tolerance": "Only unmatched extras intersecting explicitly annotated Abnormal Spheroid 3D volumes anywhere in evaluated frame window are ignored. No expansion or GT changes. Existing Unknown exemption remains.",
+  "limitations": [
+    "Conditional BIC is approximate, assumes fixed geometry and independent Gaussian block means; fitted geometry used these same TIFFs.",
+    "Two body templates, quadratic background and two coarse voxel block size are modeling assumptions; no generalization guarantee.",
+    "Pos0 and Pos3 human GT were edited from earlier predictions; high shape agreement is not independent generalization evidence.",
+    "Existing divisions are not reopened; remaining lineage errors are not fixed. Full native pipeline was not rerun in this verification."
+  ],
+  "results": [
+    {
+      "position": 0,
+      "frames": [
+        1,
+        30
+      ],
+      "raw": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 357,
+          "matched": 317,
+          "missing": 0,
+          "extra": 33,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 33,
+          "fn": 1,
+          "precision": 0.9014925373134328,
+          "recall": 0.9966996699669967,
+          "f1": 0.9467084639498433
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "after_abnormal_tolerance": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 357,
+          "matched": 317,
+          "missing": 0,
+          "extra": 23,
+          "ignored_prediction_count": 17,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 25,
+          "fn": 1,
+          "precision": 0.9235474006116208,
+          "recall": 0.9966996699669967,
+          "f1": 0.9587301587301588
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "ignored_edges": 18,
+        "unscorable_edges": 1
+      },
+      "predicted_intersections": 0,
+      "shape_iou": {
+        "median": 0.9673390961367712,
+        "percentile10": 0.6889155188147638,
+        "count": 317
+      }
+    },
+    {
+      "position": 1,
+      "frames": [
+        1,
+        57
+      ],
+      "raw": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 4,
+          "ignored_prediction_count": 145,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "after_abnormal_tolerance": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 149,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9991816693944353,
+          "recall": 0.9991816693944353,
+          "f1": 0.9991816693944353
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "ignored_edges": 147,
+        "unscorable_edges": 4
+      },
+      "predicted_intersections": 0,
+      "shape_iou": {
+        "median": 0.7006379237834389,
+        "percentile10": 0.5107659897775239,
+        "count": 1234
+      }
+    },
+    {
+      "position": 2,
+      "frames": [
+        1,
+        23
+      ],
+      "raw": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "after_abnormal_tolerance": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "ignored_edges": 14,
+        "unscorable_edges": 0
+      },
+      "predicted_intersections": 0,
+      "shape_iou": {
+        "median": 0.7225352403875843,
+        "percentile10": 0.5706496386411261,
+        "count": 213
+      }
+    },
+    {
+      "position": 3,
+      "frames": [
+        1,
+        46
+      ],
+      "raw": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 480,
+          "matched": 413,
+          "missing": 0,
+          "extra": 13,
+          "ignored_prediction_count": 54,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000000026246
+        },
+        "edges": {
+          "tp": 407,
+          "fp": 11,
+          "fn": 1,
+          "precision": 0.9736842105263158,
+          "recall": 0.9975490196078431,
+          "f1": 0.9854721549636803
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "after_abnormal_tolerance": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 480,
+          "matched": 413,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 67,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000000026246
+        },
+        "edges": {
+          "tp": 407,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9975490196078431,
+          "recall": 0.9975490196078431,
+          "f1": 0.9975490196078431
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "ignored_edges": 62,
+        "unscorable_edges": 1
+      },
+      "predicted_intersections": 0,
+      "shape_iou": {
+        "median": 0.9999999979054213,
+        "percentile10": 0.8120119281351253,
+        "count": 413
+      }
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "gt_access": false,
+    "stable_release": false,
+    "scope": "Fresh body evidence and endpoint completion from sealed automatic upstream; not new native Cell Lumen run",
+    "profile": "/Users/wangyiding/CellUniverse/C++/config/experimental/JointBlockEvidenceDevelopment.yaml",
+    "profile_sha256": "0ebaa1cd8a7d3698c9a86d188ea15d6dcce4f88ceeb602ae1099efc3bc498b07",
+    "results": [
+      {
+        "position": 0,
+        "end": 30,
+        "exact_body_scores": 359,
+        "exact_geometry_labels_graph": true,
+        "source_lineage": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/Pos0/lineage.json",
+        "source_lineage_sha256": "254492383516726dc12f13e38499b3cda43db2f745c4b3160f1e533b219a1dc8",
+        "verified_lineage": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/promoted_verification/Pos0/lineage.json",
+        "verified_lineage_sha256": "00196040a9f7acde60d65a0ed4a1ea17218cff811ef3c2b38298f1a5ae85e0b9",
+        "prediction_seal": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/promoted_verification/Pos0/prediction_seal.json",
+        "prediction_seal_sha256": "13c91805294ab1d1b5a7babfa3ab20f689d7660f4fb11d7db0aef6e3b3f5a21b"
+      },
+      {
+        "position": 1,
+        "end": 57,
+        "exact_body_scores": 1383,
+        "exact_geometry_labels_graph": true,
+        "source_lineage": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/Pos1/lineage.json",
+        "source_lineage_sha256": "f777db35a0834acdb72e949bb2bc1bf1a73b2bc7dd20c811441558b2e6ce9eea",
+        "verified_lineage": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/promoted_verification/Pos1/lineage.json",
+        "verified_lineage_sha256": "7e541ec40ad671624c685ac278d3295f3acd96a3515fe5fbabdcac7e84734e65",
+        "prediction_seal": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/promoted_verification/Pos1/prediction_seal.json",
+        "prediction_seal_sha256": "d0513a8bfd61ef19cb38e91c12e7169c527bf91a86ec6fd290a236dcbe2a1082"
+      },
+      {
+        "position": 2,
+        "end": 23,
+        "exact_body_scores": 223,
+        "exact_geometry_labels_graph": true,
+        "source_lineage": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/Pos2/lineage.json",
+        "source_lineage_sha256": "88eea90a7b3c295d7c1bc59002261a1d3733e90bd1ff762d3f56a07ce92b1539",
+        "verified_lineage": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/promoted_verification/Pos2/lineage.json",
+        "verified_lineage_sha256": "e5380c94974ffd1788a26a5bc8a51ac63ef42c2f1bab0e03aa7a4cf6b7d3869b",
+        "prediction_seal": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/promoted_verification/Pos2/prediction_seal.json",
+        "prediction_seal_sha256": "f4d9736834bd254e56d79cf20eb16ce649e3fac079487e55fca9d1eb5958bcc9"
+      },
+      {
+        "position": 3,
+        "end": 46,
+        "exact_body_scores": 487,
+        "exact_geometry_labels_graph": true,
+        "source_lineage": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/Pos3/lineage.json",
+        "source_lineage_sha256": "238911857af706365bdb3e7f1a1dc671217a3fd30866603daae9e7f0f1cfebb2",
+        "verified_lineage": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/promoted_verification/Pos3/lineage.json",
+        "verified_lineage_sha256": "bc2cceb4dd5ce5f1dd829ac99af3247dc66865fddc324195afe5136ec8feb55b",
+        "prediction_seal": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/promoted_verification/Pos3/prediction_seal.json",
+        "prediction_seal_sha256": "b1ef6a8fcb83e1ca653287e9c64fb622ba085842199299117c93b85ec11f58ab"
+      }
+    ]
+  },
+  "normal_shape_regression": {
+    "normal_shapes_unchanged": true,
+    "results": [
+      {
+        "position": 0,
+        "normal_matched_shapes_identical": true,
+        "remaining_extras": {
+          "cell_00007": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            21,
+            26,
+            28,
+            29,
+            30
+          ],
+          "cell_00008": [
+            10
+          ]
+        },
+        "remaining_false_edges": [
+          {
+            "from": {
+              "frame": 1,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 2,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 2,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 3,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 3,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 4,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 5,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 6,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 6,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 7,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 7,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 8,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "cell_00011"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "cell_00011"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 8,
+              "cell_id": "pos0_prediction_cell_00011"
+            },
+            "mapped_to": {
+              "frame": 9,
+              "cell_id": "pos0_prediction_cell_00013"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 9,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 10,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 10,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 11,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 11,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 12,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 12,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 13,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 13,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 14,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 14,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 15,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 15,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 16,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 16,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 17,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 17,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 18,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 20,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 21,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 21,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 22,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 25,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 26,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 26,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 27,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 27,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 28,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 28,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 29,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          },
+          {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00007"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00007"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          }
+        ],
+        "remaining_missing_edges": [
+          {
+            "from": {
+              "frame": 8,
+              "cell_id": "pos0_prediction_cell_00011"
+            },
+            "to": {
+              "frame": 9,
+              "cell_id": "pos0_prediction_cell_00013"
+            },
+            "kind": "division"
+          }
+        ]
+      },
+      {
+        "position": 1,
+        "normal_matched_shapes_identical": true,
+        "remaining_extras": {},
+        "remaining_false_edges": [
+          {
+            "from": {
+              "frame": 47,
+              "cell_id": "cell_00050"
+            },
+            "to": {
+              "frame": 48,
+              "cell_id": "cell_00050"
+            },
+            "kind": "continuation",
+            "mapped_from": {
+              "frame": 47,
+              "cell_id": "SPIMA_t001_cell_002_1110"
+            },
+            "mapped_to": {
+              "frame": 48,
+              "cell_id": "SPIMA_t001_cell_002_11101"
+            },
+            "reason": "false_identity_or_event_kind"
+          }
+        ],
+        "remaining_missing_edges": [
+          {
+            "from": {
+              "frame": 47,
+              "cell_id": "SPIMA_t001_cell_002_1110"
+            },
+            "to": {
+              "frame": 48,
+              "cell_id": "SPIMA_t001_cell_002_11101"
+            },
+            "kind": "division"
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "normal_matched_shapes_identical": true,
+        "remaining_extras": {},
+        "remaining_false_edges": [
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "cell_00009"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_005"
+            },
+            "mapped_to": {
+              "frame": 5,
+              "cell_id": "auto_f5_cell6_1"
+            },
+            "reason": "false_identity_or_event_kind"
+          },
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "cell_00003"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "cell_00010"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_005"
+            },
+            "mapped_to": {
+              "frame": 5,
+              "cell_id": "SPIMA_t001_cell_005"
+            },
+            "reason": "false_identity_or_event_kind"
+          }
+        ],
+        "remaining_missing_edges": [
+          {
+            "from": {
+              "frame": 4,
+              "cell_id": "SPIMA_t001_cell_005"
+            },
+            "to": {
+              "frame": 5,
+              "cell_id": "SPIMA_t001_cell_005"
+            },
+            "kind": "continuation"
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "normal_matched_shapes_identical": true,
+        "remaining_extras": {},
+        "remaining_false_edges": [
+          {
+            "from": {
+              "frame": 6,
+              "cell_id": "cell_00005"
+            },
+            "to": {
+              "frame": 7,
+              "cell_id": "cell_00010"
+            },
+            "kind": "division",
+            "mapped_from": {
+              "frame": 6,
+              "cell_id": "pos3_prediction_cell_00008"
+            },
+            "mapped_to": {
+              "frame": 7,
+              "cell_id": "pos3_prediction_cell_00002"
+            },
+            "reason": "false_identity_or_event_kind"
+          }
+        ],
+        "remaining_missing_edges": [
+          {
+            "from": {
+              "frame": 6,
+              "cell_id": "pos3_prediction_cell_00002"
+            },
+            "to": {
+              "frame": 7,
+              "cell_id": "pos3_prediction_cell_00002"
+            },
+            "kind": "continuation"
+          }
+        ]
+      }
+    ],
+    "raw_pos3_new_false_edge": [
+      {
+        "from": {
+          "frame": 43,
+          "cell_id": "cell_00039"
+        },
+        "to": {
+          "frame": 44,
+          "cell_id": "cell_00039"
+        },
+        "kind": "continuation",
+        "reason": "false_unmatched_endpoint"
+      }
+    ],
+    "raw_pos3_tradeoff": "Retained f43 observation yields one more edge in raw scoring; incident observations overlap explicitly annotated abnormal volume under observed_space rule. Normal graph discrepancy unchanged."
+  },
+  "tests": {
+    "unittest_passed": 60,
+    "evaluator_checks_passed": 7,
+    "total_checks": 67,
+    "unit_modules": [
+      "test_block_presence",
+      "test_body_presence",
+      "test_hayes_evidence_runtime",
+      "test_body_rejection",
+      "test_endpoint_completion",
+      "test_classification_review",
+      "test_temporal_ownership",
+      "test_hayes_supported_centers"
+    ]
+  },
+  "exports": {
+    "status": "exported_and_import_checked",
+    "gt_correction": false,
+    "results": [
+      {
+        "position": 0,
+        "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/review_csv/Pos0_f1_30_PredictedLineage_BlockEvidence_NeedsReview_20261106.csv",
+        "sha256": "e90ef69642a85410aa22cdffafbff0bf524719242447458500434478b2dbe871",
+        "rows": 357,
+        "review_receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/review_csv/Pos0_f1_30_PredictedLineage_BlockEvidence_NeedsReview_20261106.review.json"
+      },
+      {
+        "position": 1,
+        "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/review_csv/Pos1_f1_57_PredictedLineage_BlockEvidence_NeedsReview_20261106.csv",
+        "sha256": "32bafe1134677bc9a55f1026045b9ef77a6a87bebdfc84556a8c6950245db742",
+        "rows": 1383,
+        "review_receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/review_csv/Pos1_f1_57_PredictedLineage_BlockEvidence_NeedsReview_20261106.review.json"
+      },
+      {
+        "position": 2,
+        "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/review_csv/Pos2_f1_23_PredictedLineage_BlockEvidence_NeedsReview_20261106.csv",
+        "sha256": "0383a643c068248a15d061bd5a950ba0e3a067bf73e482941009323064f26645",
+        "rows": 223,
+        "review_receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/review_csv/Pos2_f1_23_PredictedLineage_BlockEvidence_NeedsReview_20261106.review.json"
+      },
+      {
+        "position": 3,
+        "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/review_csv/Pos3_f1_46_PredictedLineage_BlockEvidence_NeedsReview_20261106.csv",
+        "sha256": "5c285ad55dee51edea168170a40610dcedf381802d6d56eeb3b26de0fae8e45f",
+        "rows": 480,
+        "review_receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/review_csv/Pos3_f1_46_PredictedLineage_BlockEvidence_NeedsReview_20261106.review.json"
+      }
+    ]
+  },
+  "archive": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/verified_replacement_sources_and_receipts.zip",
+    "sha256": "29ffe92af6a6b45a99746ef0be2ef294dfdd3e1b7bc307f3782d845735ee12af",
+    "all_decompressed_hashes_verified": true
+  },
+  "sources": {
+    "C++/scripts/hayes_evidence_runtime.py": "654ef6fb891124f5b68516e6ed829ab717bca4f653ccf90fbb03441276e997c3",
+    "C++/scripts/hayes_tracking/block_presence.py": "0dbf1c5555e607ce11c45033adb3f9bf79ee569f3f720eb09f7987537fd4e39c",
+    "C++/scripts/tests/test_block_presence.py": "45e8e6364f7e9ac187bd7e9dc6281b12a90a6ec48eab17d753d7336fe12f8ce4",
+    "C++/scripts/tests/test_hayes_evidence_runtime.py": "8d8ebc69914f90dcc86459c472aa3d2e20a32683ef98ca90fcb813a7c079c1b8",
+    "C++/config/experimental/JointBlockEvidenceDevelopment.yaml": "0ebaa1cd8a7d3698c9a86d188ea15d6dcce4f88ceeb602ae1099efc3bc498b07"
+  },
+  "summary": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/block_replacement_1106/summary.json",
+    "sha256": "f633cb87e8b1cc53d706dd4eaaa1fe1f0f1f6581d2b1046ad062951d8cf27968"
+  }
+}

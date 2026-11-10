@@ -1,0 +1,533 @@
+{
+  "created_at": "2026-11-06T07:13:30.494618-08:00",
+  "status": "Diagnostic component verified; one isolated extra removed in shared control, not a passing stable release",
+  "git_base": "b0c009fed637efc0454343547d4baf957c24fa16",
+  "method": {
+    "method": "Held out body presence vs affine background and neighboring body templates",
+    "scope": "All sealed final bodies in four GT ranges; geometry unchanged; GT not accessed",
+    "selection": "Diagnostic rejection proposed only when held out squared error is no smaller with the target (cv_gain <= 0)",
+    "assumptions": [
+      "Two templates per body: compact quadratic and Gaussian exp(-2 rho squared) truncated at rho=2",
+      "Same existing ROI extent and two coarsest voxel physical blocks",
+      "Affine background can explain gradient, not arbitrary fluorescence",
+      "Proposal geometry already used target image; not independent detection validation",
+      "Positive signal is not proof of normal biological identity"
+    ],
+    "method_sha256": "1bd9356cefb3f3b140064fee6aaa4838b33cb7405aee4421cac063e210cc4f4b",
+    "runner_sha256": "05035bf4371bd5cc88fa3aed18f368613b99a060d3f270533267d0bf68fa15b0",
+    "gt_access": false
+  },
+  "sources": {
+    "C++/scripts/hayes_tracking/body_presence.py": "4abc9f15e2992d308800f2aa1c62f2d341f6c87ae05d47213906d4d9b2708f27",
+    "C++/scripts/tests/test_body_presence.py": "2ca24fc5667cf256bc79bd5bf98e4f1c5e4eb7852ed682e1a2d398625a5cc1cc",
+    "C++/scripts/hayes_tracking/endpoint_completion.py": "0528c157843b9211372f325b2b0e0e1723b778224b62b71f3aae1c5e8c5948a1",
+    "C++/scripts/hayes_joint/classification_review.py": "c8e26329451401e9ae2f079bbbdb45db2543b9674e4d03a0bfb31baa08020c55",
+    "C++/scripts/hayes_joint/temporal_ownership.py": "4c4301909d19e0dd18d5911fdbdab4143d215e822a9522e4e0e3bfdcc7abbfd6",
+    "C++/scripts/hayes_ownership_runtime.py": "ab99dc69ae06e28cb5f6a3d29c1f68da32e915500e5feaa90e058e1272aad65a",
+    "C++/scripts/export_hayes_studio_review.py": "a34ebd8fb6590c5c49176048a95041a4ca382db33a59a7d3debda70ad0d01f13",
+    "C++/scripts/evaluate_joint_lineage.py": "5c2fb7c63b93a872bd3056dd1662d84dc5aeb2f6de54d7352991cb9fb6f7e3a6",
+    "C++/scripts/evaluate_hayes_demo.py": "17421f8ca6d4d7cd831120f0c70511847838149fc69b5a8d333637c30a2f3f5b",
+    "C++/scripts/hayes_temporal_runtime.py": "5633cbe7218df43fb360ae9137097a89ce44d91fcdcac1ac5886643336adf543"
+  },
+  "source_language": "Python numerical component in the main C++ repository; native Cell Lumen unchanged",
+  "implementation": "No runtime or stable YAML automatically invokes the new body presence diagnostic. Experimental decisions are sealed separately.",
+  "verification": {
+    "observations": 2452,
+    "all_promoted_scores_exactly_equal": true,
+    "raw_tiff": "Every input TIFF read and SHA256 checked against the sealed source manifest",
+    "tests_passed": 52,
+    "test_log": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_tests.log",
+    "test_modules": [
+      "test_body_presence",
+      "test_classification_review",
+      "test_hayes_supported_centers",
+      "test_joint_artifacts",
+      "test_export_hayes_studio_review",
+      "test_temporal_ownership",
+      "test_endpoint_completion"
+    ]
+  },
+  "results": [
+    {
+      "position": 0,
+      "frame_range": [
+        1,
+        30
+      ],
+      "ground_truth": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos0/Human/🎞️f1~30✅pos0_Lineage_11052026.0108.csv",
+        "sha256": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a",
+        "excluded_trash": []
+      },
+      "before": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 359,
+          "matched": 317,
+          "missing": 0,
+          "extra": 35,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 34,
+          "fn": 1,
+          "precision": 0.8988095238095238,
+          "recall": 0.9966996699669967,
+          "f1": 0.945226917057903
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "after": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 359,
+          "matched": 317,
+          "missing": 0,
+          "extra": 35,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 34,
+          "fn": 1,
+          "precision": 0.8988095238095238,
+          "recall": 0.9966996699669967,
+          "f1": 0.945226917057903
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "intersections": 0,
+      "shape_iou": {
+        "median": 0.9673390961367712,
+        "percentile10": 0.6889155188147638,
+        "count": 317
+      },
+      "evaluation": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos0/evaluation.json",
+      "evaluation_sha256": "dde5729c6bdef16765c20df1226d57319eeb89b9549043602d0c1fc48a107537"
+    },
+    {
+      "position": 1,
+      "frame_range": [
+        1,
+        57
+      ],
+      "ground_truth": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/🎞️f1~57⚠️pos1_Lineage_11042026.2245.csv",
+        "sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+        "excluded_trash": []
+      },
+      "before": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 4,
+          "ignored_prediction_count": 145,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "after": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 4,
+          "ignored_prediction_count": 145,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "intersections": 0,
+      "shape_iou": {
+        "median": 0.7006379237834389,
+        "percentile10": 0.5107659897775239,
+        "count": 1234
+      },
+      "evaluation": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos1/evaluation.json",
+      "evaluation_sha256": "ddbf1a679a9d0d93236816c26d7d3b807e06c5a7583bf3051b0dfff520cb29db"
+    },
+    {
+      "position": 2,
+      "frame_range": [
+        1,
+        23
+      ],
+      "ground_truth": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos2/🎞️f1~23✅pos2_Lineage_11052026.0122.csv",
+        "sha256": "4dd53f6073b82e99630de936a52e0977c2f66d177dd8afb511b27c861a8bd3b6",
+        "excluded_trash": []
+      },
+      "before": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "after": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "intersections": 0,
+      "shape_iou": {
+        "median": 0.7225352403875843,
+        "percentile10": 0.5706496386411261,
+        "count": 213
+      },
+      "evaluation": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos2/evaluation.json",
+      "evaluation_sha256": "c9c6411afddc60c4da6dedcd3c98cfa573873fea55e682f6777b1a063546a127"
+    },
+    {
+      "position": 3,
+      "frame_range": [
+        1,
+        46
+      ],
+      "ground_truth": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/🎞️f1~46✅47~86⚠️pos3_Lineage_11052026.1408.csv",
+        "sha256": "82f47ad6d3ba131330ec78bb78ab382fb9275a4ef3a65a72223ecfa3c7b5829a",
+        "excluded_trash": []
+      },
+      "before": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 487,
+          "matched": 413,
+          "missing": 0,
+          "extra": 19,
+          "ignored_prediction_count": 55,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000000026246
+        },
+        "edges": {
+          "tp": 404,
+          "fp": 13,
+          "fn": 4,
+          "precision": 0.9688249400479616,
+          "recall": 0.9901960784313726,
+          "f1": 0.9793939393939394
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "after": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 486,
+          "matched": 413,
+          "missing": 0,
+          "extra": 18,
+          "ignored_prediction_count": 55,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000000026246
+        },
+        "edges": {
+          "tp": 404,
+          "fp": 13,
+          "fn": 4,
+          "precision": 0.9688249400479616,
+          "recall": 0.9901960784313726,
+          "f1": 0.9793939393939394
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "intersections": 0,
+      "shape_iou": {
+        "median": 0.9999999979054213,
+        "percentile10": 0.8120119281351253,
+        "count": 413
+      },
+      "evaluation": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos3/evaluation.json",
+      "evaluation_sha256": "527eade6bc055f1e48890f798354f0a60d5d8ce566d8cfa039f1d89e494ab1a3",
+      "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/review_csv/Pos3_f1_46_BodyPresence_NeedsReview_20261106.csv",
+      "csv_sha256": "19656e14061b81bbc6ce0775550b1da940aefeb58b6293cbf4aba01a1b668c28",
+      "import_validation": [
+        {
+          "display_z_scale": 4.0,
+          "rows": 486,
+          "edges": 472,
+          "maximum_center_error": 0.0,
+          "maximum_relative_tensor_error": 1.2752072834951723e-15,
+          "families": 14,
+          "distinct_colors": 14,
+          "center_shell_and_synced_colors_verified": true,
+          "unreviewed": 486,
+          "manual_linked": 0
+        }
+      ]
+    }
+  ],
+  "distributions": [
+    {
+      "position": 0,
+      "score_distributions": {
+        "matched_normal": {
+          "records": 317,
+          "minimum": 0.02256790422072713,
+          "median": 0.6795459469797688,
+          "maximum": 0.9281162967967467,
+          "nonpositive": []
+        },
+        "extra": {
+          "records": 35,
+          "minimum": 0.02775633942368007,
+          "median": 0.44815784890645183,
+          "maximum": 0.6183333705283219,
+          "nonpositive": []
+        }
+      }
+    },
+    {
+      "position": 1,
+      "score_distributions": {
+        "matched_normal": {
+          "records": 1234,
+          "minimum": 0.07297221227755493,
+          "median": 0.6923202188532775,
+          "maximum": 2.062073086299128,
+          "nonpositive": []
+        },
+        "extra": {
+          "records": 4,
+          "minimum": 0.20749157300199036,
+          "median": 0.3845478822337976,
+          "maximum": 0.5699037830776021,
+          "nonpositive": []
+        }
+      }
+    },
+    {
+      "position": 2,
+      "score_distributions": {
+        "matched_normal": {
+          "records": 213,
+          "minimum": 0.1091543807304,
+          "median": 0.710439813998389,
+          "maximum": 0.9070764985496468,
+          "nonpositive": []
+        },
+        "extra": {
+          "records": 0,
+          "minimum": null,
+          "median": null,
+          "maximum": null,
+          "nonpositive": []
+        }
+      }
+    },
+    {
+      "position": 3,
+      "score_distributions": {
+        "matched_normal": {
+          "records": 413,
+          "minimum": 0.00943518960943172,
+          "median": 0.6638085793576336,
+          "maximum": 0.9217202198515224,
+          "nonpositive": []
+        },
+        "extra": {
+          "records": 19,
+          "minimum": 0.0,
+          "median": 0.07449684530246271,
+          "maximum": 0.21373800677258858,
+          "nonpositive": [
+            {
+              "frame": 20,
+              "cell_id": "cell_00026"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "removed": {
+    "position": 3,
+    "frame": 20,
+    "cell_id": "cell_00026",
+    "cv_gain": 0.0,
+    "null_mse": 138.8486371495613,
+    "body_mse": 138.8486371495613,
+    "target_weights": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "incoming_edges": 0,
+    "outgoing_edges": 0,
+    "explanation": "Both held out folds assign zero amplitude to this target. Affine background fits as well; no GT was used to choose removal."
+  },
+  "source_findings": [
+    {
+      "path": "C++/scripts/hayes_hierarchy_runtime.py",
+      "lines": [
+        672,
+        679
+      ],
+      "fact": "First frame accepts every native candidate with no residual comparison."
+    },
+    {
+      "path": "C++/scripts/hayes_tracking/assignment.py",
+      "function": "solve_assignment",
+      "fact": "Native options consume each candidate exactly once. Birth is available but no background rejection option is created."
+    }
+  ],
+  "limitations": [
+    "Positive pixel evidence is not proof of a normal cell: 57 extra records still have positive gain.",
+    "The smallest Pos0 extra gain exceeds the smallest matched normal gain; raising one global gain threshold cannot retain all normal records and remove all extras.",
+    "Geometry already used the image. Blocks hold out amplitude fitting only; this is not independent validation of detection geometry.",
+    "The two body templates, affine background, existing ROI extent and block scale are modeling assumptions, not universal biological laws.",
+    "Input detections and upstream tracking are reused from sealed development results; this is not a fresh end to end detection run.",
+    "Only an isolated observation was rejected. A connected rejection requires graph reoptimization, which this isolated control refuses to perform destructively.",
+    "GT comparison uses predicted center inside GT ellipsoid, excludes explicit abnormal and Unknown frame records, and checks typed edges separately.",
+    "Pos0 and Pos3 annotations were edited from earlier predictions; high ellipsoid IoU is not independent evidence of generalization.",
+    "Endpoint completion is a separate experimental component: it recovers three Pos3 links but also adds one Pos0 extra link; not silently combined with this table."
+  ],
+  "artifacts": {
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/Pos0/seal.json": "516dfc95c4abf7a1753ed4f920d66a5416e5c3fa71bac79a903361f97f3cd901",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/Pos0/scores.json.gz": "6fb2e8390ffc739f306544d96ddbfa07ca35a3af5f0906aa6df8872df8441a8c",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos0/prediction_seal.json": "a54da70191dcdae7a3bc3708ee0c72cd5f0b1d8200c99d33244cfb4d6a59a18a",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos0/lineage.json": "0a99a6e0cdc24cca568d424ec1a39bdf78ca557c9f26749538fac17242e50ced",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos0/removed_observations.json": "41a3f3065de22220b5bd4cd71605c665fae4fb69e4cfabe32fd82f8a10216560",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos0/evaluation.json": "dde5729c6bdef16765c20df1226d57319eeb89b9549043602d0c1fc48a107537",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/Pos1/seal.json": "41e7c40b316c26d4dd35b905b320259463c3c1ab8809a3c778d1b9e8f62f8580",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/Pos1/scores.json.gz": "74a3a1b303b4a47830bff365e688ec453939c11e2e0539984703557deaaace07",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos1/prediction_seal.json": "9e639c1bd06b3ac80a0eefe47afd24b8ecb20c57a8973a2c3f0d8690136651aa",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos1/lineage.json": "17ae1e9d2b69651a3f10b18a07445b13d7cfedd34715ebeb457583027cc16a9d",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos1/removed_observations.json": "41a3f3065de22220b5bd4cd71605c665fae4fb69e4cfabe32fd82f8a10216560",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos1/evaluation.json": "ddbf1a679a9d0d93236816c26d7d3b807e06c5a7583bf3051b0dfff520cb29db",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/Pos2/seal.json": "df2a8246a73f94f648be471efe93207b965d72fac0f6921968598e67f95891c6",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/Pos2/scores.json.gz": "7b66e5fbab52c9a6f670d3ccf13bb1de89d0bd409e67f20b9cee3c204375ad99",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos2/prediction_seal.json": "bfcf6709cf5fbcf300c501ac76f2e1abc7d8f9b6a4cd86dc283a4a66caee820b",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos2/lineage.json": "948ced49108fb540135739b8b8ccbd23bdc52c226ecb49e2ed17c3fd6492277c",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos2/removed_observations.json": "41a3f3065de22220b5bd4cd71605c665fae4fb69e4cfabe32fd82f8a10216560",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos2/evaluation.json": "c9c6411afddc60c4da6dedcd3c98cfa573873fea55e682f6777b1a063546a127",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/Pos3/seal.json": "8ae19a325a0f511e522063608c9745ff0df6a922b73c643129900e8c10ec308b",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/Pos3/scores.json.gz": "387ef4fdd370229da02705b93503ce2879d8f076a9c0587827c3eb7e555584bd",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos3/prediction_seal.json": "452d932278f2975d9c610dcec1d9a09d28b3773bbb410c3ecd2d9539c2c79242",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos3/lineage.json": "8e6a686829bb3b5c82c2f7806465a7a4ac5580b81a3ed09cea69e135ff602655",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos3/removed_observations.json": "f572abae93c91a7356c5f00e1ea5d69df9ac82e1a47cd192654f270b3a0dcbe5",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos3/evaluation.json": "527eade6bc055f1e48890f798354f0a60d5d8ce566d8cfa039f1d89e494ab1a3",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/protocol.json": "5b215812f1a4e7baa9e2add36f31f56d9a41bf9d259473d35a56c71589e7dfa0",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/all_predictions_sealed.json": "3d8e408b87814f5f4ff1a82dbaf7b4d4f91a0ee554f5cd93e2cf64533326a429",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/all_predictions_sealed.json": "ed41b7c966399efa2c71c389decfc4ff10eeeec0fd33af7107b4416c6ddca748",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/summary.json": "da4871ab9baf729f071cbd8ae6d74a7c8dfbed7f2b746a161a2537c4eda2ae6c",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_tests.log": "95c4913bb6692603e3be6e0acfac43a4e25ddd51fcd3e93d846e9b85a7e0cb10",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verification.log": "998d246a8d05fd35527938ca838a8d16f89b28f5666856d30a18f0b30b2912b7",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/evaluation_export.log": "1dd6b4ca78bc3080a463f93ffeacb66238db879283aeadc5a6de816604ea5bd7",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/temporary_storage_review.json": "31f64ce538d72b8a6bc8e7703e640528c13f8d2a5c13462cd9b4e9c3040e087c",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/review_csv/Pos3_f1_46_BodyPresence_NeedsReview_20261106.csv": "19656e14061b81bbc6ce0775550b1da940aefeb58b6293cbf4aba01a1b668c28",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/review_csv/Pos3_f1_46_BodyPresence_NeedsReview_20261106.review.json": "395404a9f620834971b13a866b739326e6d1667731695a15b60005905604cf4a"
+  },
+  "source_archive": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/tested_source_20261106.zip",
+    "sha256": "4020dfc9b0f96b7bd637efada46b8f540c3b63e330f96935603fe10f972f4c80",
+    "entries": 16,
+    "decompressed_hashes_verified": true,
+    "restore": "Extract into a separate checkout; source paths are relative to repository root, experiment scripts under experiment/. Verify hashes before reuse."
+  },
+  "neural_training_started": false,
+  "stable_yaml_replaced": false,
+  "other_position_f80_batch_started": false,
+  "goal_complete": false
+}

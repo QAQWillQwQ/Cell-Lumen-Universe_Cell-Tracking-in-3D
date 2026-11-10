@@ -1,0 +1,317 @@
+{
+  "schema": "abnormal_overlap_review_receipt_v1",
+  "scope": "Posthoc evaluation only. Original predictions, GT geometry, labels and lineage unchanged.",
+  "primary_rule": "After fixed normal GT center matching, exempt only extra predictions whose 3D interiors intersect an explicit Abnormal Spheroid GT volume. Scope is either same frame or union of actually annotated abnormal volumes across evaluated frames. No distance dilation, interpolation, or label propagation. Original Unknown center exemption unchanged.",
+  "primary_scope": "observed_space",
+  "source": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/abnormal_overlap_review_1106/observed_space/summary.json",
+  "source_sha256": "caaaec19cd1dab46e191ac3fa3e4f02d9b4d6653eb145bf6ac99610b5e85bb7a",
+  "strict_same_frame_summary": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/abnormal_overlap_review_1106/summary.json",
+  "strict_sha256": "adefacfd04dc098690ee2545908e30d63504e24bedda943d7ac09fe09aabdcbb",
+  "implementation": {
+    "path": "/Users/wangyiding/CellUniverse/C++/scripts/evaluate_abnormal_overlap.py",
+    "sha256": "aeba8b090b0aa981901c064f3b9fa495eb6cce17a198162f0c92250d814ad4f9"
+  },
+  "tests": {
+    "passed": 7,
+    "cases": [
+      "positive volume overlap",
+      "tangency not exempt",
+      "XY overlap but Z separated",
+      "different frame not exempt in strict scope",
+      "different frame allowed only in observed spatial union scope",
+      "Unknown without explicit abnormal not exempt",
+      "normal match keeps priority"
+    ]
+  },
+  "results": [
+    {
+      "position": 0,
+      "frame_range": [
+        1,
+        30
+      ],
+      "before": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 358,
+          "matched": 317,
+          "missing": 0,
+          "extra": 34,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 34,
+          "fn": 1,
+          "precision": 0.8988095238095238,
+          "recall": 0.9966996699669967,
+          "f1": 0.945226917057903
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "ignored_edges": 10,
+        "unscorable_edges": 1
+      },
+      "after": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 358,
+          "matched": 317,
+          "missing": 0,
+          "extra": 23,
+          "ignored_prediction_count": 18,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 25,
+          "fn": 1,
+          "precision": 0.9235474006116208,
+          "recall": 0.9966996699669967,
+          "f1": 0.9587301587301588
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "ignored_edges": 19,
+        "unscorable_edges": 1
+      },
+      "input_hashes": {
+        "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/unified_evidence_verified_1106/Pos0/lineage.json": "55bb699a66e344da769daf3844c818887b4b9a3ae2ac40e56d8c4b0f5e1d06ba",
+        "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos0/Human/🎞️f1~30✅pos0_Lineage_11052026.0108.csv": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a",
+        "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/unified_evidence_verified_1106/Pos0/evaluation.json": "ec3ed8d94fded3f0ac5d7844f8849d1095e21ad2265593f8022e367be745b3a0"
+      },
+      "prediction_and_gt_unchanged": true,
+      "normal_matching_unchanged": true,
+      "predicted_intersections": 0,
+      "newly_ignored_count": 11
+    },
+    {
+      "position": 1,
+      "frame_range": [
+        1,
+        57
+      ],
+      "before": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 4,
+          "ignored_prediction_count": 145,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "ignored_edges": 146,
+        "unscorable_edges": 4
+      },
+      "after": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 149,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9991816693944353,
+          "recall": 0.9991816693944353,
+          "f1": 0.9991816693944353
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "ignored_edges": 147,
+        "unscorable_edges": 4
+      },
+      "input_hashes": {
+        "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/unified_evidence_verified_1106/Pos1/lineage.json": "5b0c50d2f90adcd071ad39dc27254dc45c8c194de4113f70bed63ed651ca1e3b",
+        "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/🎞️f1~57⚠️pos1_Lineage_11042026.2245.csv": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+        "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/unified_evidence_verified_1106/Pos1/evaluation.json": "a154a7220c001fdcbaf6e0756dfbe92ae4f74f9a7be7bd83c434cb05ec021c5f"
+      },
+      "prediction_and_gt_unchanged": true,
+      "normal_matching_unchanged": true,
+      "predicted_intersections": 0,
+      "newly_ignored_count": 4
+    },
+    {
+      "position": 2,
+      "frame_range": [
+        1,
+        23
+      ],
+      "before": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "ignored_edges": 14,
+        "unscorable_edges": 0
+      },
+      "after": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "ignored_edges": 14,
+        "unscorable_edges": 0
+      },
+      "input_hashes": {
+        "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/unified_evidence_verified_1106/Pos2/lineage.json": "fad2f747f14771dc0cc834794b16f376471064d4ef256193e7082ced24b459c3",
+        "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos2/🎞️f1~23✅pos2_Lineage_11052026.0122.csv": "4dd53f6073b82e99630de936a52e0977c2f66d177dd8afb511b27c861a8bd3b6",
+        "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/unified_evidence_verified_1106/Pos2/evaluation.json": "4cb8500b0177cb717e8881bb65a9f4a1f3eda03d96c14020c7156207f614b35c"
+      },
+      "prediction_and_gt_unchanged": true,
+      "normal_matching_unchanged": true,
+      "predicted_intersections": 0,
+      "newly_ignored_count": 0
+    },
+    {
+      "position": 3,
+      "frame_range": [
+        1,
+        46
+      ],
+      "before": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 483,
+          "matched": 413,
+          "missing": 0,
+          "extra": 15,
+          "ignored_prediction_count": 55,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000000026246
+        },
+        "edges": {
+          "tp": 407,
+          "fp": 10,
+          "fn": 1,
+          "precision": 0.9760191846522782,
+          "recall": 0.9975490196078431,
+          "f1": 0.9866666666666667
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "ignored_edges": 54,
+        "unscorable_edges": 1
+      },
+      "after": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 483,
+          "matched": 413,
+          "missing": 0,
+          "extra": 1,
+          "ignored_prediction_count": 69,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000000026246
+        },
+        "edges": {
+          "tp": 407,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9975490196078431,
+          "recall": 0.9975490196078431,
+          "f1": 0.9975490196078431
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "ignored_edges": 63,
+        "unscorable_edges": 1
+      },
+      "input_hashes": {
+        "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/unified_evidence_verified_1106/Pos3/lineage.json": "d752aa589aedcba71d359f8e83ef13bffdf76e1d124f7b864abd76f317a1f9b5",
+        "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/🎞️f1~46✅47~86⚠️pos3_Lineage_11052026.1408.csv": "82f47ad6d3ba131330ec78bb78ab382fb9275a4ef3a65a72223ecfa3c7b5829a",
+        "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/unified_evidence_verified_1106/Pos3/evaluation.json": "5b2f247f35152aab86e39de5e56d4b9fa32bac4cb94284a9ea7b0892b36b3ce0"
+      },
+      "prediction_and_gt_unchanged": true,
+      "normal_matching_unchanged": true,
+      "predicted_intersections": 0,
+      "newly_ignored_count": 14
+    }
+  ],
+  "artifact_archive": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/abnormal_overlap_review_1106/evaluation_and_control_evidence.zip",
+    "sha256": "b906210472d723be6758a6cadb97971ae5c9c704db3609b1a133e2ebe7b85d41",
+    "entries": 24,
+    "decompressed_member_hashes_verified": true
+  },
+  "restore": "Unzip evaluation_and_control_evidence.zip into a separate directory. Original experiment files also remain in place.",
+  "no_gt_used_for_inference": true,
+  "not_a_stable_release": true
+}

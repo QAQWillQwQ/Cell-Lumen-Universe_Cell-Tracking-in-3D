@@ -1,0 +1,477 @@
+{
+  "schema": "celluniverse.endpoint_continuity_control.v1",
+  "created_at": "2026-11-06T11:56:43.524320+00:00",
+  "status": "rejected_for_shared_release",
+  "method": "One common endpoint experiment. Fresh 3D TIFF texture and physical shape changes scored jointly, with one prior observation and prediction labels from other transitions. Per-track predictive motion; existing disappearances and births compete. No GT read during inference.",
+  "scope": "Fixed bodies from retained_explicit outputs. No segmentation rerun and no reoptimization of existing links. Only immediate death plus independent birth endpoints can reconnect. Pos1 and Pos2 contain no eligible pairs, so their bodies and edges are unchanged.",
+  "experiment_count": {
+    "completed_shared_methods": 1,
+    "completed_position_evaluations": 4,
+    "neural_training_runs": 0,
+    "aborted_cached_prototype": 1,
+    "implementation_reruns_are_not_new_methods": true
+  },
+  "protocol": {
+    "status": "predeclared_before_evaluation",
+    "scope": "One shared endpoint reconnection control on all four retained outputs. Preserve every body and existing link. Only adjacent disappearance plus independent birth endpoints may reconnect. This cannot repair a daughter stolen by an existing division or a missing body.",
+    "source": "goal_20261106/retained_explicit/Pos0..Pos3/lineage.json",
+    "limits": [
+      30,
+      57,
+      23,
+      46
+    ],
+    "model": "Per-track Student t motion plus a five-feature likelihood ratio: three log ratios of sorted physical ellipsoid semiaxes and two freshly measured TIFF texture affinity features. Every target transition is excluded from calibration, using other predicted continuations as imperfect positive anchors and unlinked pairs as imperfect negative anchors. Pairs in predicted divisions are excluded from calibration. Existing disappearance and birth costs retained as alternatives. All features and motion measured on the same final body geometry.",
+    "assumptions": [
+      "Conditional independence of shape and existing appearance/motion is not established.",
+      "Calibration uses preceding and later predictions and can inherit their mistakes.",
+      "All TIFF descriptors are measured afresh on the current retained output geometry. Historical assignment affinity was rejected because provenance differs. Existing event and disappearance costs are retained, so this is a limited endpoint correction control, not a fully refitted tracking model.",
+      "No hard biological displacement, size, frame or position threshold; positive cost improvement is an optimization decision, not calibrated biological confidence."
+    ],
+    "evaluation": "Seal predictions before loading GT. Score complete trusted ranges with same evaluator, separately compare any new edges to known GT. Reject if normal matched objects acquire new incorrect identity links. No stable preset change."
+  },
+  "before": [
+    {
+      "position": 0,
+      "normal": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 359,
+          "matched": 317,
+          "missing": 0,
+          "extra": 35,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 34,
+          "fn": 1,
+          "precision": 0.8988095238095238,
+          "recall": 0.9966996699669967,
+          "f1": 0.945226917057903
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      }
+    },
+    {
+      "position": 1,
+      "normal": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 4,
+          "ignored_prediction_count": 145,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      }
+    },
+    {
+      "position": 2,
+      "normal": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      }
+    },
+    {
+      "position": 3,
+      "normal": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 487,
+          "matched": 412,
+          "missing": 1,
+          "extra": 20,
+          "ignored_prediction_count": 55,
+          "median_matched_ellipsoid_volume_ratio": 0.9999999999961058
+        },
+        "edges": {
+          "tp": 402,
+          "fp": 14,
+          "fn": 6,
+          "precision": 0.9663461538461539,
+          "recall": 0.9852941176470589,
+          "f1": 0.9757281553398058
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      }
+    }
+  ],
+  "after": [
+    {
+      "position": 0,
+      "all_existing_geometry_labels_and_edges_preserved": true,
+      "unique_frame_id_and_single_parent": true,
+      "added_edges": [
+        {
+          "source_parent": "cell_00031",
+          "source_child": "cell_00032",
+          "from_frame": 29,
+          "to_frame": 30,
+          "kind": "continuation",
+          "false_edge": {
+            "from": {
+              "frame": 29,
+              "cell_id": "cell_00031"
+            },
+            "to": {
+              "frame": 30,
+              "cell_id": "cell_00031"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          }
+        }
+      ],
+      "normal": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 359,
+          "matched": 317,
+          "missing": 0,
+          "extra": 35,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 35,
+          "fn": 1,
+          "precision": 0.8961424332344213,
+          "recall": 0.9966996699669967,
+          "f1": 0.94375
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "solid_intersections": 0
+    },
+    {
+      "position": 1,
+      "all_existing_geometry_labels_and_edges_preserved": true,
+      "unique_frame_id_and_single_parent": true,
+      "added_edges": [],
+      "normal": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 4,
+          "ignored_prediction_count": 145,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "solid_intersections": 0
+    },
+    {
+      "position": 2,
+      "all_existing_geometry_labels_and_edges_preserved": true,
+      "unique_frame_id_and_single_parent": true,
+      "added_edges": [],
+      "normal": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "solid_intersections": 0
+    },
+    {
+      "position": 3,
+      "all_existing_geometry_labels_and_edges_preserved": true,
+      "unique_frame_id_and_single_parent": true,
+      "added_edges": [
+        {
+          "source_parent": "cell_00010",
+          "source_child": "cell_00013",
+          "from_frame": 5,
+          "to_frame": 6,
+          "kind": "continuation",
+          "false_edge": null
+        },
+        {
+          "source_parent": "cell_00011",
+          "source_child": "cell_00024",
+          "from_frame": 17,
+          "to_frame": 18,
+          "kind": "continuation",
+          "false_edge": null
+        },
+        {
+          "source_parent": "cell_00042",
+          "source_child": "cell_00045",
+          "from_frame": 40,
+          "to_frame": 41,
+          "kind": "continuation",
+          "false_edge": {
+            "from": {
+              "frame": 40,
+              "cell_id": "cell_00038"
+            },
+            "to": {
+              "frame": 41,
+              "cell_id": "cell_00038"
+            },
+            "kind": "continuation",
+            "reason": "false_unmatched_endpoint"
+          }
+        }
+      ],
+      "normal": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 487,
+          "matched": 412,
+          "missing": 1,
+          "extra": 20,
+          "ignored_prediction_count": 55,
+          "median_matched_ellipsoid_volume_ratio": 0.9999999999961058
+        },
+        "edges": {
+          "tp": 404,
+          "fp": 15,
+          "fn": 4,
+          "precision": 0.964200477326969,
+          "recall": 0.9901960784313726,
+          "f1": 0.9770253929866989
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "solid_intersections": 0
+    }
+  ],
+  "rejection": "Pos3 restores f5 to f6 and f17 to f18, but adds a false link from an unmatched f40 body. Pos0 adds a link between two extra observations. No geometry repair; f4 to f5 and f6 to f7 still wrong.",
+  "verified_invariants": {
+    "rotation_and_common_unit_change": true,
+    "geometry_and_labels_preserved_all_positions": true,
+    "existing_edges_preserved_all_positions": true,
+    "one_parent_per_observation_all_positions": true,
+    "contiguous_identity_and_later_division_preserved": true,
+    "all_four_solid_intersections_zero": true
+  },
+  "provenance_problem": "Historical appearance cache rejected before GT evaluation because 393 Pos3 assignment geometry fields differed in f1-46. Descriptors then measured from current retained geometry on hash-verified original TIFF. An audit ID alias bug was corrected and inference rerun before complete evaluation.",
+  "limitations": [
+    "Shape, motion and appearance conditional independence is an assumption, not proven biology.",
+    "Other transitions provide imperfect positive and negative labels; existing tracking errors can bias calibration.",
+    "A false f40 merged shape cannot be repaired by stitching its later endpoint.",
+    "Pos0 added connection joins two extra detections; false by existing GT, not proof they are distinct biological objects.",
+    "Two recovered Pos3 links do not establish an overall accepted fix or an independent generalization result."
+  ],
+  "artifacts": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/protocol.json",
+      "sha256": "cde182306a338fc460c80dde5c7ab00ec54fb2e356680144cd957b2c1be596b8",
+      "bytes": 1921
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/run.py",
+      "sha256": "8cb8bba4ee390a16e3030371f946a7d43a25c9d109b8fae94eae0f195cea9c27",
+      "bytes": 8905
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/evaluate.py",
+      "sha256": "6bf0e4a6af6814a1a7cc5c59be046a4ed2bf0f9b5790827d5b547e10d3edbbde",
+      "bytes": 1272
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/verify.py",
+      "sha256": "98d3d7de6465bb8f5e2e871df643bcf351ef25e8e316c2f09c11ccd2aed7fbc1",
+      "bytes": 4392
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/summary.json",
+      "sha256": "980d8c3ebcd5b34a7dbd453adc176c1735a6751649ab163d700cbaa7b2c20a6f",
+      "bytes": 4671
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/verification.json",
+      "sha256": "51be559bc906460ac77923240ff1edb8948284feb48e87a24879ade9b0adfd09",
+      "bytes": 5482
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/rejected_cache_attempt/failure.json",
+      "sha256": "6ec7e085437e6bbdcf9ce74a44ba7c91befa072d01b5c6912ef458d7f4453df8",
+      "bytes": 246
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/rejected_cache_attempt/run.py",
+      "sha256": "a992b136a2b09b894a386917a11b460acb517b2fd45cd9a72e2144c448551d09",
+      "bytes": 9213
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/rejected_cache_attempt/protocol.json",
+      "sha256": "77b8de9ed14158c9762ae820f13b26f1cb97507ca346996a0a3b5bf82ce23970",
+      "bytes": 1804
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/Pos0/lineage.json",
+      "sha256": "a93a9a7ffa0ac91d13c99fdc7c33bc03760677e343c3770620f98bd49e2d1741",
+      "bytes": 405894
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/Pos0/seal.json",
+      "sha256": "ef7061d56168b9e7673a9e8a8a6156d0bbd36099c4764b7963d1ed08b84ee0f7",
+      "bytes": 587
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/Pos0/evaluation.json",
+      "sha256": "daa1a15ccdd7281cc6986d066e7f20893b4b9110a45af8651f9592de480a44b3",
+      "bytes": 366108
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/Pos1/lineage.json",
+      "sha256": "2c0e171bcae0a3f13f9bb1f9fcc9cd549df448135f9c6fcbabc45aebd6e44fee",
+      "bytes": 1448940
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/Pos1/seal.json",
+      "sha256": "a766e45f9faa8be15c8f2aada4af7feaa4ea03ea7895a56b0af67b2deb86df03",
+      "bytes": 427
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/Pos1/evaluation.json",
+      "sha256": "72868fb4747e401fd8183ac29247541380be3fd3d483094cf401e5f1ca061b33",
+      "bytes": 1319327
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/Pos2/lineage.json",
+      "sha256": "9cb7c19764de1b278b81bdb7ad0510575b3ce43565f2dfdf5b652f200ec5d639",
+      "bytes": 234173
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/Pos2/seal.json",
+      "sha256": "9ec3911a9cc02a7dd2a23091cbbc228685568ee1c00fc945f97e99ef764eec12",
+      "bytes": 427
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/Pos2/evaluation.json",
+      "sha256": "d6f322046eded6433779df17c8cbb09bf2c48684c65363c892c777beba49ebcc",
+      "bytes": 236506
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/Pos3/lineage.json",
+      "sha256": "f631c1ffb3304444444555349e7246c5ecb68a113a092d7615e1e8e49ac0ce76",
+      "bytes": 544911
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/Pos3/seal.json",
+      "sha256": "2faf16e2ec349a90889f744cb21288bcc77ea9ca004b8f6d3b3792590c94bdc5",
+      "bytes": 901
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/Pos3/evaluation.json",
+      "sha256": "6ab65b87865c1ddf6b55aeee253dcd11589f276aff7731fae06c722ba2f2eccc",
+      "bytes": 485916
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/Pos0_feature_source.json",
+      "sha256": "436938e5b0d77f476baaa60fd2b0a01430085ea126fc081fb32f7c23b0095f80",
+      "bytes": 403
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/endpoint_shape_1106/Pos3_feature_source.json",
+      "sha256": "406ec10d49e39b875a5be16dea54ce761f48775bc802d694199858a516bb0389",
+      "bytes": 408
+    }
+  ],
+  "stable_preset_changed": false,
+  "other_dataset_f80_batch_started": false
+}

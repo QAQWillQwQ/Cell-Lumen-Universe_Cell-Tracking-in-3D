@@ -1,0 +1,263 @@
+{
+  "status": "historical_reference_sources_preserved_in_git",
+  "git_head": "b0c009fed637efc0454343547d4baf957c24fa16",
+  "verified_distinct_source_entries": 38,
+  "sources": [
+    {
+      "recorded_key": "assignment.py",
+      "source_sha256": "5c1c84ba852e94bf4dd16eafedd8ecf328280ad356c70f36aac2529d3c5b1aa5",
+      "tracked_path": "C++/scripts/hayes_tracking/assignment.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "cell_lumen_radial_center_detector.py",
+      "source_sha256": "ab35655b74b46ef611ed71f9adaad163d704ae18b59e8d27aab7df6e04a2e59f",
+      "tracked_path": "C++/scripts/cell_lumen_radial_center_detector.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "cell_lumen_surface_detector.py",
+      "source_sha256": "73b360034ba87000d1a22370063c483cc59c8f5d221ea5db264eec0c37f2b860",
+      "tracked_path": "C++/scripts/cell_lumen_surface_detector.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "ellipsoid_contact.py",
+      "source_sha256": "173bf338a554512760507dba70393931d8e1a28ebf6b6aff6e450965153e8785",
+      "tracked_path": "C++/scripts/hayes_tracking/ellipsoid_contact.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "final_contact.py",
+      "source_sha256": "1f65cad73cb17fa5fea3195b810b7942a620af59770b92759a3a9221231f435d",
+      "tracked_path": "C++/scripts/hayes_tracking/final_contact.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_family_pose_runtime.py",
+      "source_sha256": "31de3ae733ed83e0e2150fe068f51ea0bf74bb447730a85fa6bb0a25236337f1",
+      "tracked_path": "C++/scripts/hayes_family_pose_runtime.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_hierarchy_runtime.py",
+      "source_sha256": "32c656844259c9fd9f5cea0730230fa26fc095cb1cd7b23affee407035c63eae",
+      "tracked_path": "C++/scripts/hayes_hierarchy_runtime.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_joint/__init__.py",
+      "source_sha256": "4d65e8ed3421e0ed270ef65c0d6c54aa1eb0d25f7b30abea3eaae20807b7007b",
+      "tracked_path": "C++/scripts/hayes_joint/__init__.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_joint/absent_background.py",
+      "source_sha256": "a51900d96a0a20bcba3b70ea1c02fa87fe3309325a45dd91093218b98c787693",
+      "tracked_path": "C++/scripts/hayes_joint/absent_background.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_joint/artifacts.py",
+      "source_sha256": "a737e8cce2e591d55bac783263b4057c328af48773ef7b3b3bd7689a0d31aea5",
+      "tracked_path": "C++/scripts/hayes_joint/artifacts.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_joint/birth_shape.py",
+      "source_sha256": "927590332193ebd35a84184ef6069d184ad9734044aa23b81a3abcca5159f085",
+      "tracked_path": "C++/scripts/hayes_joint/birth_shape.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_joint/center_anchors.py",
+      "source_sha256": "b940d93b2bb13137e9d9f2152d164c4dd16cf3b842d68f038ecc142a06b8e104",
+      "tracked_path": "C++/scripts/hayes_joint/center_anchors.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_joint/continuation.py",
+      "source_sha256": "cd83c999231488e37ba4d9cfed11104713fdb6e6ad6400a094065b1e75ac2c55",
+      "tracked_path": "C++/scripts/hayes_joint/continuation.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_joint/fragment_texture.py",
+      "source_sha256": "3a3c9c5580b1a00e294859e9ee20841892c7a8e1949a04c46c16efb4523183aa",
+      "tracked_path": "C++/scripts/hayes_joint/fragment_texture.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_joint/physical_evidence.py",
+      "source_sha256": "4eefbf9b36504f0951f231d8e20b81a454daef60e1a9d5a3fdb67603e38e367d",
+      "tracked_path": "C++/scripts/hayes_joint/physical_evidence.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_joint/pose.py",
+      "source_sha256": "2eda32e92bf11a0ce75216d7178fddbc79fb56a84ae8ac95bf012b7291246e9c",
+      "tracked_path": "C++/scripts/hayes_joint/pose.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_joint_runtime.py",
+      "source_sha256": "e9b2164edc7f5e2fca0e869c864cbbdc5130dc029d9f89eacf7ac274fc582bb2",
+      "tracked_path": "C++/scripts/hayes_joint_runtime.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_supported_center_runtime.py",
+      "source_sha256": "2ec4cc2458f8327d18038067f470b384497a6f77eed1826b27f70ac9a1ff1fc2",
+      "tracked_path": "C++/scripts/hayes_supported_center_runtime.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_temporal_runtime.py",
+      "source_sha256": "5633cbe7218df43fb360ae9137097a89ce44d91fcdcac1ac5886643336adf543",
+      "tracked_path": "C++/scripts/hayes_temporal_runtime.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_texture_runtime.py",
+      "source_sha256": "cf79fc9f97e3219f9a4a0f57e0f1b4bafbb5b50f4c08a677ed4bc07263c713e4",
+      "tracked_path": "C++/scripts/hayes_texture_runtime.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/__init__.py",
+      "source_sha256": "54d9ff0b310890721f0548eee4bdb74851a348868f5df05066fa69ce552505d3",
+      "tracked_path": "C++/scripts/hayes_tracking/__init__.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/assignment.py",
+      "source_sha256": "5c1c84ba852e94bf4dd16eafedd8ecf328280ad356c70f36aac2529d3c5b1aa5",
+      "tracked_path": "C++/scripts/hayes_tracking/assignment.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/candidate_contact.py",
+      "source_sha256": "4587c202910067834ad90a9a2aea89768c96a92c462a3d8043df5d2c8de030a6",
+      "tracked_path": "C++/scripts/hayes_tracking/candidate_contact.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/contact_configurations.py",
+      "source_sha256": "1139d62faf398f822694dd1a101ef60579f577f7ca8485253b1e820de28fdd11",
+      "tracked_path": "C++/scripts/hayes_tracking/contact_configurations.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/contact_refinement.py",
+      "source_sha256": "c6ded6d3804c7b6c2ebcbb66e872cd24f3ea8e4bf32b3bdd4ae4a2b6094bfa2e",
+      "tracked_path": "C++/scripts/hayes_tracking/contact_refinement.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/discrete_configurations.py",
+      "source_sha256": "7546e14fbc78c75e72678d6d16bd5c6f00b7b332ee348cfdcee642275e0475b5",
+      "tracked_path": "C++/scripts/hayes_tracking/discrete_configurations.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/ellipsoid_contact.py",
+      "source_sha256": "173bf338a554512760507dba70393931d8e1a28ebf6b6aff6e450965153e8785",
+      "tracked_path": "C++/scripts/hayes_tracking/ellipsoid_contact.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/final_contact.py",
+      "source_sha256": "1f65cad73cb17fa5fea3195b810b7942a620af59770b92759a3a9221231f435d",
+      "tracked_path": "C++/scripts/hayes_tracking/final_contact.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/hierarchy.py",
+      "source_sha256": "db9cea7afd0228cea34b309d803bb26427bcd996b34873a58a4b7d6ee06cb035",
+      "tracked_path": "C++/scripts/hayes_tracking/hierarchy.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/proposals.py",
+      "source_sha256": "1120b77971aa3f36f5454357d487debafbc0a1884fa3b60c4fc95d00b5592c50",
+      "tracked_path": "C++/scripts/hayes_tracking/proposals.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/regions.py",
+      "source_sha256": "27702000af3ac72c20005eb66ba89312ac82e27f63ecd31e7aa191812e1184e1",
+      "tracked_path": "C++/scripts/hayes_tracking/regions.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/temporal_evidence.py",
+      "source_sha256": "cddbad7c3a98954975a6da0f0719b63e9a85a4ea7e5e25dd4e627edf4d4e432c",
+      "tracked_path": "C++/scripts/hayes_tracking/temporal_evidence.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/temporal_linkage.py",
+      "source_sha256": "cdde458727c29c6e4fb92569b01ad92048ff18e29c7af494872f0204d2310e6c",
+      "tracked_path": "C++/scripts/hayes_tracking/temporal_linkage.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/temporal_registration.py",
+      "source_sha256": "abdfd2dd804a2eb89a9a0adacc8699542b54d07af4eece65eaaf9f27a7b5a15f",
+      "tracked_path": "C++/scripts/hayes_tracking/temporal_registration.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/temporal_survival.py",
+      "source_sha256": "1c0079677130d2c5b786e26e451701fa64680056d31310bd54f539ea3eb1fdde",
+      "tracked_path": "C++/scripts/hayes_tracking/temporal_survival.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_tracking/temporal_timing.py",
+      "source_sha256": "bc1924bf1126382f2005e14fcf1badd0d5fc45fff8645be4ee34db44bc592147",
+      "tracked_path": "C++/scripts/hayes_tracking/temporal_timing.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "hayes_transient_runtime.py",
+      "source_sha256": "41e4e09f7d303a6e0978fd20612f1876826d5050a65ecc930f6fcb601325fc61",
+      "tracked_path": "C++/scripts/hayes_transient_runtime.py",
+      "matches_git_head": true
+    },
+    {
+      "recorded_key": "pose.py",
+      "source_sha256": "2eda32e92bf11a0ce75216d7178fddbc79fb56a84ae8ac95bf012b7291246e9c",
+      "tracked_path": "C++/scripts/hayes_joint/pose.py",
+      "matches_git_head": true
+    }
+  ],
+  "scope": "Source hashes from the five completed stages of the shared reference pipeline. This verifies source preservation, not target accuracy or a new stable release.",
+  "stages": [
+    {
+      "name": "joint",
+      "seal_path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/owned_evidence/Pos0/joint/prediction_seal.json",
+      "seal_sha256": "9ea8da3147d0670c514e00ab7670d9949eeee8163cddffa3c250093c6246a568"
+    },
+    {
+      "name": "texture",
+      "seal_path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/owned_evidence/Pos0/texture/prediction_seal.json",
+      "seal_sha256": "5b1de69c6c77e7bf781ba3cb32227a45ac9616cfbd0013044b3680c717bf1d7a"
+    },
+    {
+      "name": "family",
+      "seal_path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/owned_evidence/Pos0/family/prediction_seal.json",
+      "seal_sha256": "6d8ca5a5a15e6ca44b2a23cc783d7e286da18ee88657d2ec97165a74a383a636"
+    },
+    {
+      "name": "transient",
+      "seal_path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/owned_evidence/Pos0/transient/prediction_seal.json",
+      "seal_sha256": "3c68c42175ed29595b33cb440b9c7387b70644f43b63518fd6b3018dc692d49d"
+    },
+    {
+      "name": "prediction",
+      "seal_path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/owned_evidence/Pos0/prediction/prediction_seal.json",
+      "seal_sha256": "bd52075d936ffbb249c6626310ba24d2e58a0853070b30120003f8283d59ce49"
+    }
+  ]
+}

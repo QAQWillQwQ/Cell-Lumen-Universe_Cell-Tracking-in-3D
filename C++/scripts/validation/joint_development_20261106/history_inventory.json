@@ -1,0 +1,39 @@
+{
+  "created_at": "2026-11-06T01:59:35.802947-08:00",
+  "status": "audited_current_accessible_experiment_tree",
+  "discovered_lineage_paths": 585,
+  "full_current_scope_unique_results": {
+    "Pos0": 80,
+    "Pos1": 57,
+    "Pos2": 70,
+    "Pos3": 41
+  },
+  "counting": "Distinct prediction byte hashes, not independent experiments or training runs. Intermediate stages included; duplicate files collapsed. Older short sequences retained but not credited as passing the current longer scope.",
+  "pos0_finding": "No evaluated historical full f1-30 prediction has both zero missing and zero extra against the current literal GT. Earlier full recall and correct division counts were narrower achievements, not a full pass.",
+  "preservation": "38 source hash bindings of the common reference pipeline are present in the existing main repository commit. This proves preservation of implementation, not biological accuracy.",
+  "rejected_branch": "The Pos3 ownership experiment found 413/413 with 18 extra, but regressed Pos1 to 1209/1234, 25 miss and 13 extra after automatic classification. Ignoring predicted abnormal labels still leaves 23 spatial misses and 14 extra. It is not a replacement for the shared pipeline.",
+  "evidence": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/history_audit/summary.json",
+      "sha256": "9e68607d11c757314515801ac0650d4734526cf9e57eb8b1291bff8fdb5ae6e3"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/history_audit/other_positions_summary.json",
+      "sha256": "c66bd2a88d863a7a2ac95b702e97aaad1a70bf9e7e9d859a96fa566441363bf0"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/history_audit/all_lineage_paths.txt",
+      "sha256": "7ffded2cdad40ba0d581c7f6d6f509762546129d92d2203a5b81461bc7b62057"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/history_audit/extended_inventory.json",
+      "sha256": "7d72f4f0fe81258d1ac44bdc6e9354a7175bba0b50e7f2bbb9a2d98271314f82"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/source_preservation.json",
+      "sha256": "3dceb1bdfb690d700a541c36c5d4ddfd6211a7ce381f03de59216397a36ca22e"
+    }
+  ],
+  "stable_release_frozen": false,
+  "new_other_position_f80_batch_started": false
+}

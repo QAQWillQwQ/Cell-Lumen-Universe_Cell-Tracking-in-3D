@@ -1,0 +1,213 @@
+{
+  "frame": 72,
+  "final_track": "cell_00014",
+  "csv_identity": "pos3_prediction_cell_0001111",
+  "csv_color": "#ff47e8",
+  "center_raw_xyz": [
+    147.69859255290953,
+    141.6050832895079,
+    24.726622684149586
+  ],
+  "volume_raw_voxels": 16297.282234037992,
+  "volume_ratio_to_frame_median": 10.476154961347676,
+  "volume_ratio_to_next_largest": 3.0832776879461736,
+  "exact_costs_reproduced": {
+    "one_body": {
+      "residual": 0.02991029416851402,
+      "normalized_residual": 0.8813317698861814,
+      "null_residual": 0.033937610319410984,
+      "absolute_difference": 0.11385522430293282,
+      "signed_difference": 1.282135680785895e-17,
+      "complexity": 0.0,
+      "motion": 3.639667752397984e-05,
+      "shape": 0.00015261607341413174,
+      "total": 0.8815207826371195,
+      "foreground_level": 0.44312202427520847,
+      "background_level": 0.039724598913351755,
+      "intensity_scale": 220.0,
+      "occupied_voxels": 16268,
+      "evaluated_voxels": 640640,
+      "exact_full_roi": true
+    },
+    "two_body": {
+      "residual": 0.029710041149727324,
+      "normalized_residual": 0.8754311476295767,
+      "null_residual": 0.033937610319410984,
+      "absolute_difference": 0.11416863480549667,
+      "signed_difference": -1.1179868220001577e-17,
+      "complexity": 0.03,
+      "motion": 0.00019332334095953298,
+      "shape": 0.003239982780376824,
+      "total": 0.9088644537509132,
+      "foreground_level": 0.6213369963369964,
+      "background_level": 0.04256919339653153,
+      "intensity_scale": 220.0,
+      "occupied_voxels": 8190,
+      "evaluated_voxels": 640640,
+      "exact_full_roi": true
+    }
+  },
+  "accepted_hypothesis": "f0072_cell_00041_0053_merge_correction",
+  "accepted_local_event_seq": 79509,
+  "rejected_two_body_hypothesis": "f0072_cell_00041_0052_division",
+  "whole_3d_interface": [
+    {
+      "region_ids": [
+        5,
+        11
+      ],
+      "peak_xyz": [
+        [
+          149.0,
+          124.0,
+          20.0
+        ],
+        [
+          148.0,
+          154.0,
+          27.0
+        ]
+      ],
+      "source_candidate_ids": [
+        "d0072_0012",
+        "d0072_0023"
+      ],
+      "interface": {
+        "left": 5,
+        "right": 11,
+        "saddle": 90.81990814208984,
+        "interface_area": 6666.0,
+        "interface_mean_intensity": 39.95009567971491,
+        "normalized_saddle_drop": 0.42216981420116945
+      }
+    }
+  ],
+  "swap_only_existing_option": {
+    "internal_center_conflicts": 0,
+    "external_center_conflicts": 0,
+    "details": [],
+    "pair_contact": [
+      {
+        "contact_value": 2.8139937898811227,
+        "lower_bound": 2.8139937895997233,
+        "upper_bound": 2.8139937904108976,
+        "relation": "separated",
+        "lambda": 0.41837310791015625,
+        "iterations": 17,
+        "tolerance": 2.8139937901294984e-10,
+        "normal_xyz": [
+          0.008301231412630483,
+          0.11751423771138766,
+          0.9930365015910269
+        ],
+        "plane_offset": 40.83864841905768,
+        "projection_gap": 4.62561025040673,
+        "left_support": 38.52584329385431,
+        "right_support": 43.15145354426104
+      }
+    ],
+    "candidate_ownership_unchanged": true,
+    "cost_increase": 0.027343671113793655,
+    "cost_change_without_extra_body_penalty": -0.0026563288862063716
+  },
+  "temporal_witness": {
+    "previous_owners": [
+      [
+        {
+          "cell_id": "cell_00014",
+          "rho2": 0.47793110155200796
+        }
+      ],
+      [
+        {
+          "cell_id": "cell_00014",
+          "rho2": 0.2878231414474134
+        }
+      ]
+    ],
+    "following_owners": [
+      [
+        {
+          "cell_id": "cell_00014",
+          "rho2": 0.42017009323698057
+        }
+      ],
+      [
+        {
+          "cell_id": "cell_00014",
+          "rho2": 0.16985636881350813
+        }
+      ]
+    ],
+    "has_distinct_owner_witness": false
+  },
+  "body_presence": {
+    "status": "scored",
+    "voxels": 156000,
+    "blocks": 1521,
+    "null_rss": 969940.9616258347,
+    "body_rss": 570307.0014567525,
+    "conditional_log_evidence": 396.5443036516091
+  },
+  "gt_used": false,
+  "predictions_modified": false,
+  "limitations": [
+    "Volume rank is a review cue, not proof of two biological cells.",
+    "This audit does not establish the first biological division frame.",
+    "Removing the penalty is only a local counterfactual, not a verified global fix."
+  ],
+  "status": "diagnosed_not_fixed",
+  "issue": "Two native candidates and a recorded two-body option were merged into one oversized final ellipsoid.",
+  "verified_findings": [
+    "All ten saved pipeline stages retain exactly the same f72 shape matrix.",
+    "Raw TIFF recomputation reproduces all six recorded score terms with rtol 1e-10 and atol 1e-12.",
+    "The two-body option has lower image residual; a configured extra-body penalty of 0.03 reverses its local ranking.",
+    "The current temporal ownership correction requires distinct predicted owners on both neighboring frames and does not change body count.",
+    "Both candidates have the same predicted owner on f71 and f73, so this protection provides no witness.",
+    "Presence against background is supported, but does not distinguish one body from two.",
+    "A large volume compared with peers is not currently an implemented trigger for a complete model-count reassessment.",
+    "This is a reviewed-boundary extension from f46, not fully automatic inference for f1 through f80."
+  ],
+  "history": [
+    {
+      "frame": 61,
+      "volume_raw_voxels": 6269.341749823513,
+      "ratio_to_frame_median": 1.522198870050374,
+      "baseline_event": "continuation"
+    },
+    {
+      "frame": 62,
+      "volume_raw_voxels": 11109.290895555378,
+      "ratio_to_frame_median": 2.667824928315538,
+      "baseline_event": "merge_correction"
+    },
+    {
+      "frame": 71,
+      "volume_raw_voxels": 14403.3451492942,
+      "ratio_to_frame_median": 6.943024144432376,
+      "baseline_event": "merge_correction"
+    },
+    {
+      "frame": 72,
+      "volume_raw_voxels": 16297.282234037992,
+      "ratio_to_frame_median": 10.476154961347676,
+      "baseline_event": "merge_correction"
+    },
+    {
+      "frame": 73,
+      "volume_raw_voxels": 16420.699330232917,
+      "ratio_to_frame_median": 12.762215642821797,
+      "baseline_event": "merge_correction"
+    }
+  ],
+  "local_counterfactual_scope": "No global rerun or delivered prediction update. No claim that removing the penalty is a general repair.",
+  "artifacts": {
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/pos3_f72_overinclusion/Pos3_f61_f62_f72_history.png": "357043f32574f0510a4c98870d27e54919535f963e933ff7aeea0302dea97518",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/pos3_f72_overinclusion/Pos3_f72_recorded_comparison.png": "ccd567d65fef38ea52727ae0604aed22bcaeda0ae9a207daf8f8922dd44a790f",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/pos3_f72_overinclusion/audit.json": "eeeb70fd66c9adccc3ab8f48039767a42ed9493ddfe518f747612254e55743f1",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/pos3_f72_overinclusion/audit.py": "8086b59151b7b7ea4f204680b2b00f19ed485522044b000e262fa73b1d37931e",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/pos3_f72_overinclusion/figure_receipt.json": "9ea2fce8c228246da96dae615de85a9b6fbca8856fc576c7c585d2a05682ddf7",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/pos3_f72_overinclusion/plot_evidence.py": "150152826427e26bbb05390dec7c0557511fab902a8e4711f8111a924212f83c",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/pos3_f72_overinclusion/recorded_choices.json": "f3ba25a72ec3c70ec928834929ab4e0f86cecad1d163152529de3780fa9ea8da"
+  }
+}

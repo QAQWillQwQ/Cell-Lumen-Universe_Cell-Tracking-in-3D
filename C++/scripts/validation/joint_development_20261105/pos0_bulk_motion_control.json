@@ -1,0 +1,155 @@
+{
+  "status": "diagnostic_complete_not_a_biological_classifier_fix",
+  "gt_access_during_image_diagnostic": false,
+  "files": {
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/temporal_source_1106/check_bulk_motion.py": "20f25485bb0f44f343ca61ff45c2daa3fde7ff33d81091b506543f06beee8ef2",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/temporal_source_1106/verify_bulk_motion.py": "04f87caae5df808f23ca184110c357c942d41fbdc039dd85f2f94549e2f5f917",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/temporal_source_1106/bulk_motion_verification.json": "b90a037c21be1cbddbfe38b46b15522669f75da1bea9b7dec7e4a4cd571bfdce",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/pos3_review_1105/temporal_source_1106/Pos0_bulk_motion.json": "77c7f7434f5d508ac9d5814bd283d278f8a3929ae28576ab25b4d52a52c9331a"
+  },
+  "controls_passed": 3,
+  "interpretation": "Image-wide translation must not be treated as microscope drift. Subtracting it increases apparent motion of both disputed tracks and cannot separate their biological categories.",
+  "tracks": [
+    {
+      "cell_id": "cell_00005",
+      "frames": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "raw": {
+        "median_step": 0.8612761164798508,
+        "max_span": 6.268776271636178
+      },
+      "bulk_corrected": {
+        "median_step": 2.83462589774421,
+        "max_span": 37.90901327935648
+      }
+    },
+    {
+      "cell_id": "cell_00007",
+      "frames": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "raw": {
+        "median_step": 0.8939032223467224,
+        "max_span": 4.996299222569402
+      },
+      "bulk_corrected": {
+        "median_step": 2.793439561834758,
+        "max_span": 37.41259919393826
+      }
+    }
+  ],
+  "retention_policy_evaluation": {
+    "scope": "Previously sealed prediction geometry; categories only, not a new end to end run",
+    "normal_gt": 317,
+    "matched": 317,
+    "missing": 0,
+    "extra_observations": 35,
+    "extra_frames_by_predicted_identity": {
+      "cell_00007": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        21,
+        26,
+        28,
+        29,
+        30
+      ],
+      "cell_00008": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "cell_00016": [
+        15,
+        16,
+        17
+      ],
+      "cell_00031": [
+        29
+      ],
+      "cell_00032": [
+        30
+      ]
+    }
+  },
+  "stable_release_changed": false
+}

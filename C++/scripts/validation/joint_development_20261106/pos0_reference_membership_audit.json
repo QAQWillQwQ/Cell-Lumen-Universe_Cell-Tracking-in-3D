@@ -1,0 +1,586 @@
+{
+  "created_at": "2026-11-06T07:37:18.124383-08:00",
+  "status": "Read only evidence audit; predictions and original GT unchanged; all four ranges still not passing",
+  "raw_tiff_count": 30,
+  "all_raw_hashes_verified": true,
+  "prediction_scope": "The same sealed temporal ownership and body presence control; no new detection or model training",
+  "conclusions": [
+    "The previous 34 Pos0 classification misses were 26 records of cell_00005 plus 8 records of cell_00007. Geometry was present.",
+    "cell_00005 has explicit abnormal labels at f1,4,11,12 and unlabeled normal GT records at the other 26 frames. Do not automatically propagate its label.",
+    "cell_00007 has normal GT records at f18,19,20,22,23,24,25,27. No corresponding row exists at the other 22 frames. isTrash does not explain this difference.",
+    "The fixed 3D raw image patch contains visible signal at f20,21,22. GT contains f20 and f22 records, not f21. This is not proof of normal biological identity and does not justify editing GT.",
+    "35 extras comprise 22 cell_00007, 8 cell_00008, 3 cell_00016 and one each cell_00031 and cell_00032 frame records. Predicted identities do not equal distinct biological objects.",
+    "The same upper spatial region is visited by several fragmented predicted IDs; its intermittent extra detections are not necessarily independent objects.",
+    "A partial binary event is a literal CSV graph fact, not automatic proof of an annotation error: out of view daughters and incomplete annotations require image review.",
+    "No current count was improved by dropping ambiguous reference frames or changing categories."
+  ],
+  "groups": [
+    {
+      "prediction_id": "cell_00005",
+      "ignored_explicit_abnormal": [
+        1,
+        4,
+        11,
+        12
+      ],
+      "matched": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "prediction_id": "cell_00007",
+      "extra": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        21,
+        26,
+        28,
+        29,
+        30
+      ],
+      "matched": [
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        27
+      ]
+    },
+    {
+      "prediction_id": "cell_00008",
+      "extra": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "ignored_explicit_abnormal": [
+        8,
+        11,
+        12
+      ]
+    },
+    {
+      "prediction_id": "cell_00016",
+      "extra": [
+        15,
+        16,
+        17
+      ],
+      "matched": [
+        18
+      ]
+    },
+    {
+      "prediction_id": "cell_00031",
+      "extra": [
+        29
+      ]
+    },
+    {
+      "prediction_id": "cell_00032",
+      "extra": [
+        30
+      ]
+    }
+  ],
+  "frame21_witness": {
+    "predicted_id": "cell_00007",
+    "gt_normal_frames": [
+      20,
+      22
+    ],
+    "gt_row_absent_frames": [
+      21
+    ],
+    "raw_box_xyz": [
+      [
+        309,
+        235,
+        21
+      ],
+      [
+        350,
+        275,
+        31
+      ]
+    ],
+    "measurements": [
+      {
+        "frame": 20,
+        "mean": 12.397865853658537,
+        "std": 14.60318818619814,
+        "quantile95": 41.0,
+        "maximum": 174.0,
+        "correlation_with_previous_fixed_3d_box": 0.6665175408394246
+      },
+      {
+        "frame": 21,
+        "mean": 12.030609756097562,
+        "std": 14.325549906234048,
+        "quantile95": 41.0,
+        "maximum": 132.0,
+        "correlation_with_previous_fixed_3d_box": 0.6831334301536025
+      },
+      {
+        "frame": 22,
+        "mean": 10.724878048780488,
+        "std": 12.89077626793693,
+        "quantile95": 36.0,
+        "maximum": 135.0,
+        "correlation_with_previous_fixed_3d_box": 0.6322271171140842
+      }
+    ],
+    "image": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/pos0_reference_audit_1106/Pos0_cell00007_f17_23.png"
+  },
+  "reference_graph_review": [
+    {
+      "position": 0,
+      "ground_truth": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos0/Human/🎞️f1~30✅pos0_Lineage_11052026.0108.csv",
+        "sha256": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a",
+        "excluded_trash": []
+      },
+      "incomplete_visible_binary_events": [
+        {
+          "parent": {
+            "frame": 8,
+            "cell_id": "pos0_prediction_cell_00011"
+          },
+          "only_daughter": {
+            "frame": 9,
+            "cell_id": "pos0_prediction_cell_00013"
+          }
+        }
+      ],
+      "unmatched_identity_edges": [
+        {
+          "from": {
+            "frame": 13,
+            "cell_id": "cell_00011"
+          },
+          "to": {
+            "frame": 14,
+            "cell_id": "cell_00011"
+          },
+          "kind": "continuation",
+          "mapped_from": {
+            "frame": 13,
+            "cell_id": "pos0_prediction_cell_00013"
+          },
+          "mapped_to": {
+            "frame": 14,
+            "cell_id": "pos0_prediction_cell_00018"
+          },
+          "reason": "unresolved_gt_identity_gap"
+        }
+      ],
+      "normal_object_edge_disagreements": [
+        {
+          "from": {
+            "frame": 8,
+            "cell_id": "cell_00011"
+          },
+          "to": {
+            "frame": 9,
+            "cell_id": "cell_00011"
+          },
+          "kind": "continuation",
+          "mapped_from": {
+            "frame": 8,
+            "cell_id": "pos0_prediction_cell_00011"
+          },
+          "mapped_to": {
+            "frame": 9,
+            "cell_id": "pos0_prediction_cell_00013"
+          },
+          "reason": "false_identity_or_event_kind"
+        }
+      ],
+      "missing_edges": [
+        {
+          "from": {
+            "frame": 8,
+            "cell_id": "pos0_prediction_cell_00011"
+          },
+          "to": {
+            "frame": 9,
+            "cell_id": "pos0_prediction_cell_00013"
+          },
+          "kind": "division"
+        }
+      ],
+      "evaluation_sha256": "dde5729c6bdef16765c20df1226d57319eeb89b9549043602d0c1fc48a107537"
+    },
+    {
+      "position": 1,
+      "ground_truth": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/🎞️f1~57⚠️pos1_Lineage_11042026.2245.csv",
+        "sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016",
+        "excluded_trash": []
+      },
+      "incomplete_visible_binary_events": [],
+      "unmatched_identity_edges": [
+        {
+          "from": {
+            "frame": 10,
+            "cell_id": "cell_00005"
+          },
+          "to": {
+            "frame": 11,
+            "cell_id": "cell_00005"
+          },
+          "kind": "continuation",
+          "mapped_from": {
+            "frame": 10,
+            "cell_id": "SPIMA_t001_cell_005_1"
+          },
+          "mapped_to": {
+            "frame": 11,
+            "cell_id": "SPIMA_t011_cell_007_1"
+          },
+          "reason": "unresolved_gt_identity_gap"
+        },
+        {
+          "from": {
+            "frame": 10,
+            "cell_id": "cell_00006"
+          },
+          "to": {
+            "frame": 11,
+            "cell_id": "cell_00006"
+          },
+          "kind": "continuation",
+          "mapped_from": {
+            "frame": 10,
+            "cell_id": "SPIMA_t001_cell_006_1"
+          },
+          "mapped_to": {
+            "frame": 11,
+            "cell_id": "SPIMA_t011_cell_006_1"
+          },
+          "reason": "unresolved_gt_identity_gap"
+        },
+        {
+          "from": {
+            "frame": 14,
+            "cell_id": "cell_00003"
+          },
+          "to": {
+            "frame": 15,
+            "cell_id": "cell_00003"
+          },
+          "kind": "continuation",
+          "mapped_from": {
+            "frame": 14,
+            "cell_id": "SPIMA_t001_cell_003_1"
+          },
+          "mapped_to": {
+            "frame": 15,
+            "cell_id": "SPIMA_t015_cell_004_1"
+          },
+          "reason": "unresolved_gt_identity_gap"
+        },
+        {
+          "from": {
+            "frame": 29,
+            "cell_id": "cell_00003"
+          },
+          "to": {
+            "frame": 30,
+            "cell_id": "cell_00003"
+          },
+          "kind": "continuation",
+          "mapped_from": {
+            "frame": 29,
+            "cell_id": "SPIMA_t015_cell_004_1"
+          },
+          "mapped_to": {
+            "frame": 30,
+            "cell_id": "auto_f30_cell4_1"
+          },
+          "reason": "unresolved_gt_identity_gap"
+        }
+      ],
+      "normal_object_edge_disagreements": [
+        {
+          "from": {
+            "frame": 47,
+            "cell_id": "cell_00050"
+          },
+          "to": {
+            "frame": 48,
+            "cell_id": "cell_00050"
+          },
+          "kind": "continuation",
+          "mapped_from": {
+            "frame": 47,
+            "cell_id": "SPIMA_t001_cell_002_1110"
+          },
+          "mapped_to": {
+            "frame": 48,
+            "cell_id": "SPIMA_t001_cell_002_11101"
+          },
+          "reason": "false_identity_or_event_kind"
+        }
+      ],
+      "missing_edges": [
+        {
+          "from": {
+            "frame": 47,
+            "cell_id": "SPIMA_t001_cell_002_1110"
+          },
+          "to": {
+            "frame": 48,
+            "cell_id": "SPIMA_t001_cell_002_11101"
+          },
+          "kind": "division"
+        }
+      ],
+      "evaluation_sha256": "ddbf1a679a9d0d93236816c26d7d3b807e06c5a7583bf3051b0dfff520cb29db"
+    },
+    {
+      "position": 2,
+      "ground_truth": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos2/🎞️f1~23✅pos2_Lineage_11052026.0122.csv",
+        "sha256": "4dd53f6073b82e99630de936a52e0977c2f66d177dd8afb511b27c861a8bd3b6",
+        "excluded_trash": []
+      },
+      "incomplete_visible_binary_events": [],
+      "unmatched_identity_edges": [],
+      "normal_object_edge_disagreements": [
+        {
+          "from": {
+            "frame": 4,
+            "cell_id": "cell_00005"
+          },
+          "to": {
+            "frame": 5,
+            "cell_id": "cell_00012"
+          },
+          "kind": "division",
+          "mapped_from": {
+            "frame": 4,
+            "cell_id": "SPIMA_t001_cell_005"
+          },
+          "mapped_to": {
+            "frame": 5,
+            "cell_id": "auto_f5_cell6_1"
+          },
+          "reason": "false_identity_or_event_kind"
+        },
+        {
+          "from": {
+            "frame": 4,
+            "cell_id": "cell_00005"
+          },
+          "to": {
+            "frame": 5,
+            "cell_id": "cell_00013"
+          },
+          "kind": "division",
+          "mapped_from": {
+            "frame": 4,
+            "cell_id": "SPIMA_t001_cell_005"
+          },
+          "mapped_to": {
+            "frame": 5,
+            "cell_id": "SPIMA_t001_cell_005"
+          },
+          "reason": "false_identity_or_event_kind"
+        }
+      ],
+      "missing_edges": [
+        {
+          "from": {
+            "frame": 4,
+            "cell_id": "SPIMA_t001_cell_005"
+          },
+          "to": {
+            "frame": 5,
+            "cell_id": "SPIMA_t001_cell_005"
+          },
+          "kind": "continuation"
+        }
+      ],
+      "evaluation_sha256": "c9c6411afddc60c4da6dedcd3c98cfa573873fea55e682f6777b1a063546a127"
+    },
+    {
+      "position": 3,
+      "ground_truth": {
+        "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/🎞️f1~46✅47~86⚠️pos3_Lineage_11052026.1408.csv",
+        "sha256": "82f47ad6d3ba131330ec78bb78ab382fb9275a4ef3a65a72223ecfa3c7b5829a",
+        "excluded_trash": []
+      },
+      "incomplete_visible_binary_events": [
+        {
+          "parent": {
+            "frame": 6,
+            "cell_id": "pos3_prediction_cell_00008"
+          },
+          "only_daughter": {
+            "frame": 7,
+            "cell_id": "pos3_prediction_cell_00014"
+          }
+        }
+      ],
+      "unmatched_identity_edges": [
+        {
+          "from": {
+            "frame": 45,
+            "cell_id": "cell_00041"
+          },
+          "to": {
+            "frame": 46,
+            "cell_id": "cell_00041"
+          },
+          "kind": "continuation",
+          "mapped_from": {
+            "frame": 45,
+            "cell_id": "pos3_prediction_cell_0001100"
+          },
+          "mapped_to": {
+            "frame": 46,
+            "cell_id": "pos3_prediction_cell_00049_1"
+          },
+          "reason": "unresolved_gt_identity_gap"
+        }
+      ],
+      "normal_object_edge_disagreements": [
+        {
+          "from": {
+            "frame": 6,
+            "cell_id": "cell_00008"
+          },
+          "to": {
+            "frame": 7,
+            "cell_id": "cell_00015"
+          },
+          "kind": "division",
+          "mapped_from": {
+            "frame": 6,
+            "cell_id": "pos3_prediction_cell_00008"
+          },
+          "mapped_to": {
+            "frame": 7,
+            "cell_id": "pos3_prediction_cell_00002"
+          },
+          "reason": "false_identity_or_event_kind"
+        }
+      ],
+      "missing_edges": [
+        {
+          "from": {
+            "frame": 4,
+            "cell_id": "pos3_prediction_cell_00002"
+          },
+          "to": {
+            "frame": 5,
+            "cell_id": "pos3_prediction_cell_00002"
+          },
+          "kind": "continuation"
+        },
+        {
+          "from": {
+            "frame": 5,
+            "cell_id": "pos3_prediction_cell_00002"
+          },
+          "to": {
+            "frame": 6,
+            "cell_id": "pos3_prediction_cell_00002"
+          },
+          "kind": "continuation"
+        },
+        {
+          "from": {
+            "frame": 6,
+            "cell_id": "pos3_prediction_cell_00002"
+          },
+          "to": {
+            "frame": 7,
+            "cell_id": "pos3_prediction_cell_00002"
+          },
+          "kind": "continuation"
+        },
+        {
+          "from": {
+            "frame": 17,
+            "cell_id": "pos3_prediction_cell_00011"
+          },
+          "to": {
+            "frame": 18,
+            "cell_id": "pos3_prediction_cell_00011"
+          },
+          "kind": "continuation"
+        }
+      ],
+      "evaluation_sha256": "527eade6bc055f1e48890f798354f0a60d5d8ce566d8cfa039f1d89e494ab1a3"
+    }
+  ],
+  "inputs": {
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos0/lineage.json": "0a99a6e0cdc24cca568d424ec1a39bdf78ca557c9f26749538fac17242e50ced",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/object_presence_1106/promoted_verified/Pos0/evaluation.json": "dde5729c6bdef16765c20df1226d57319eeb89b9549043602d0c1fc48a107537",
+    "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos0/Human/🎞️f1~30✅pos0_Lineage_11052026.0108.csv": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261105/uniform_profile/Pos0/baseline/manifest.json": "98cd142fdcb1ff90f38441c0033952e69f8b9fe713dfc55154c0ef3d4a5678ee",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/pos0_reference_audit_1106/audit.py": "4a244a0bdbc3328e5c0ce709850aadd9d70485b6a83d9041aa2924bb6dea29f0"
+  },
+  "artifacts": {
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/pos0_reference_audit_1106/audit.py": "4a244a0bdbc3328e5c0ce709850aadd9d70485b6a83d9041aa2924bb6dea29f0",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/pos0_reference_audit_1106/Pos0_cell00007_f17_23.png": "b4f9777cafa1bf1c236412a6993c61007f9b8da103b0d1a0c4c149c5d63155c6",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/pos0_reference_audit_1106/Pos0_cell00005_f1_7.png": "d69aa51219ba57fe864da91a6c466da7954d0acacde2f0157c167d3aefb7e3ec",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/pos0_reference_audit_1106/Pos0_top_source_f7_13.png": "0973031d1897494a6b532590cdc979069f3f4958d392afe26e3d172ec7cc4050",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/pos0_reference_audit_1106/audit.json": "dd4ebfa110a5b74bfeeac837c448ed9b26a5afd923f9237c4783fbfdd1db0b40",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/pos0_reference_audit_1106/audit_source.zip": "2951c113a57ab3a75744a257ba7213f91bb630b8974cb72fe4005ec69b500f92"
+  },
+  "source_archive_decompressed_hash_verified": true,
+  "original_gt_unchanged": true,
+  "inference_code_changed": false,
+  "stable_preset_replaced": false
+}

@@ -1,0 +1,825 @@
+{
+  "created_at": "2026-11-06T08:50:52.042356-08:00",
+  "git_base": "b0c009fed637efc0454343547d4baf957c24fa16",
+  "status": "rejected",
+  "method": "Local division versus two continuations, with pooled or identity motion density",
+  "scope": [
+    [
+      0,
+      30
+    ],
+    [
+      1,
+      57
+    ],
+    [
+      2,
+      23
+    ],
+    [
+      3,
+      46
+    ]
+  ],
+  "gt_access_in_inference": false,
+  "gt_changed": false,
+  "methods": 2,
+  "neural_training_runs": 0,
+  "parameter_sweeps": 0,
+  "result": "Identity diffusion recovers Pos3 f6 to f7 fast continuation, but both methods break true Pos0 f16 to f17 and Pos3 f17 to f18 divisions.",
+  "reasoning": "Lower local cost does not establish biological ancestry. Pooled history can penalize a fast cell; widening individual motion can also steal a real daughter for an unrelated terminating cell. Original predicted history and event densities remain imperfect.",
+  "not_promoted": true,
+  "no_per_event_or_position_exceptions": true,
+  "technical_retries": [
+    "Initial diagnostic accidentally included Pos3 f47 beyond fixed frame scope and stopped; preserved in incomplete_scope_attempt.",
+    "An evidence alias mutated recorded source edge IDs after reidentification; fixed by copying, rerun all eight outputs. Earlier evidence retained in audit_alias_attempt."
+  ],
+  "protocol": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/protocol.json",
+    "sha256": "64a8d803098884c10ba9a35b48a132990a589362837f24b8e6ad6dfa488655d5"
+  },
+  "all_sealed": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/all_predictions_sealed.json",
+    "sha256": "4a3238f89b43a2cd3eee4e26912d36d0ce8c9b79d40e75124a77035a9fb1d40f"
+  },
+  "results": [
+    {
+      "position": 0,
+      "mode": "pooled_mixture",
+      "before": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 358,
+          "matched": 317,
+          "missing": 0,
+          "extra": 34,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 34,
+          "fn": 1,
+          "precision": 0.8988095238095238,
+          "recall": 0.9966996699669967,
+          "f1": 0.945226917057903
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "after": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 358,
+          "matched": 317,
+          "missing": 0,
+          "extra": 34,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 300,
+          "fp": 36,
+          "fn": 3,
+          "precision": 0.8928571428571429,
+          "recall": 0.9900990099009901,
+          "f1": 0.9389671361502347
+        },
+        "divisions": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 1
+        },
+        "unscorable_edges": 1
+      },
+      "changes": [
+        {
+          "frame": 17,
+          "division_parent": "cell_00009",
+          "terminating_parent": "cell_00001",
+          "cost_change": -1.283832369717767,
+          "original_edges": [
+            {
+              "from_cell_id": "cell_00009",
+              "from_frame": 16,
+              "kind": "division",
+              "to_cell_id": "cell_00017",
+              "to_frame": 17
+            },
+            {
+              "from_cell_id": "cell_00009",
+              "from_frame": 16,
+              "kind": "division",
+              "to_cell_id": "cell_00018",
+              "to_frame": 17
+            }
+          ],
+          "replacements": [
+            {
+              "from_cell_id": "cell_00009",
+              "from_frame": 16,
+              "kind": "continuation",
+              "to_cell_id": "cell_00017",
+              "to_frame": 17
+            },
+            {
+              "from_cell_id": "cell_00001",
+              "from_frame": 16,
+              "kind": "continuation",
+              "to_cell_id": "cell_00018",
+              "to_frame": 17
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos0/evidence.json.gz",
+        "sha256": "c51df01d4ddd7eaede2592f9efc9ab38d10ed04b7a5b0064511287109f1c0112"
+      },
+      "lineage": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos0/lineage.json",
+        "sha256": "b00d5d616539c0682c1f41351a0df9deefba707cb77c21543aa3a4af2e4c78c3"
+      },
+      "evaluation": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos0/evaluation.json",
+        "sha256": "08ceb8b078c071cd88214659c013a6092200449baf39837f929e41be14c179ab"
+      },
+      "seal": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos0/prediction_seal.json",
+        "sha256": "e20b1a6677cf6c9c67dc0ed01a61a50d97188f75e062a1247ca2bbaffb0b3aaf"
+      }
+    },
+    {
+      "position": 0,
+      "mode": "identity_diffusion",
+      "before": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 358,
+          "matched": 317,
+          "missing": 0,
+          "extra": 34,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 302,
+          "fp": 34,
+          "fn": 1,
+          "precision": 0.8988095238095238,
+          "recall": 0.9966996699669967,
+          "f1": 0.945226917057903
+        },
+        "divisions": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "after": {
+        "centers": {
+          "known_gt": 317,
+          "unknown_gt_excluded": 7,
+          "predictions": 358,
+          "matched": 317,
+          "missing": 0,
+          "extra": 34,
+          "ignored_prediction_count": 7,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000003454623
+        },
+        "edges": {
+          "tp": 300,
+          "fp": 36,
+          "fn": 3,
+          "precision": 0.8928571428571429,
+          "recall": 0.9900990099009901,
+          "f1": 0.9389671361502347
+        },
+        "divisions": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 1
+        },
+        "unscorable_edges": 1
+      },
+      "changes": [
+        {
+          "frame": 17,
+          "division_parent": "cell_00009",
+          "terminating_parent": "cell_00001",
+          "cost_change": -2.996288782542517,
+          "original_edges": [
+            {
+              "from_cell_id": "cell_00009",
+              "from_frame": 16,
+              "kind": "division",
+              "to_cell_id": "cell_00017",
+              "to_frame": 17
+            },
+            {
+              "from_cell_id": "cell_00009",
+              "from_frame": 16,
+              "kind": "division",
+              "to_cell_id": "cell_00018",
+              "to_frame": 17
+            }
+          ],
+          "replacements": [
+            {
+              "from_cell_id": "cell_00009",
+              "from_frame": 16,
+              "kind": "continuation",
+              "to_cell_id": "cell_00017",
+              "to_frame": 17
+            },
+            {
+              "from_cell_id": "cell_00001",
+              "from_frame": 16,
+              "kind": "continuation",
+              "to_cell_id": "cell_00018",
+              "to_frame": 17
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos0/evidence.json.gz",
+        "sha256": "4d0e74deb195086e35ab60cdc1fa941d6acabd1a16f6162c450e53c2ec86d162"
+      },
+      "lineage": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos0/lineage.json",
+        "sha256": "47bafdb40e037a7eb2e4be60b28806c3bdef352dcc76390eeb47047e04a594e6"
+      },
+      "evaluation": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos0/evaluation.json",
+        "sha256": "12d697a113d9f3a57964233401e1e5b26fa653803d04e2dff791db7b250d2633"
+      },
+      "seal": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos0/prediction_seal.json",
+        "sha256": "0a36ecbf6148dc926b72ec8d40fa5e1da3ae527b7d240e9077b739d93fb6b24e"
+      }
+    },
+    {
+      "position": 1,
+      "mode": "pooled_mixture",
+      "before": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 4,
+          "ignored_prediction_count": 145,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "after": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 4,
+          "ignored_prediction_count": 145,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "changes": [],
+      "evidence": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos1/evidence.json.gz",
+        "sha256": "1a5ef1e05cf9170fa81d5a56409ebc46884b5eb40f787116fe39c9e5802b48ac"
+      },
+      "lineage": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos1/lineage.json",
+        "sha256": "783fc56b00596ed353729742b188b3f0304e40fcefdb8599d661c4c8e584797b"
+      },
+      "evaluation": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos1/evaluation.json",
+        "sha256": "97aabdd27c956e3cdfb6606c758f87515146f5e6e409ea02050c4fdbd7ecc6cf"
+      },
+      "seal": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos1/prediction_seal.json",
+        "sha256": "e3ecae3f9d9240637486e1deadb6308002c69b771d1f7722fc2f884a7f072c87"
+      }
+    },
+    {
+      "position": 1,
+      "mode": "identity_diffusion",
+      "before": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 4,
+          "ignored_prediction_count": 145,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "after": {
+        "centers": {
+          "known_gt": 1234,
+          "unknown_gt_excluded": 169,
+          "predictions": 1383,
+          "matched": 1234,
+          "missing": 0,
+          "extra": 4,
+          "ignored_prediction_count": 145,
+          "median_matched_ellipsoid_volume_ratio": 1.0402416575617368
+        },
+        "edges": {
+          "tp": 1221,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9983646770237122,
+          "recall": 0.9991816693944353,
+          "f1": 0.9987730061349693
+        },
+        "divisions": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 0
+        },
+        "unscorable_edges": 4
+      },
+      "changes": [],
+      "evidence": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos1/evidence.json.gz",
+        "sha256": "1a5ef1e05cf9170fa81d5a56409ebc46884b5eb40f787116fe39c9e5802b48ac"
+      },
+      "lineage": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos1/lineage.json",
+        "sha256": "0215745cab78a95a7fadf889de7293564335f4d43d0aee3f61e0ca11cb37fd7a"
+      },
+      "evaluation": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos1/evaluation.json",
+        "sha256": "b9ebd4873d4034f9a79425fb3283ab039c9140fa7fc8d70f3680c4d678f1927e"
+      },
+      "seal": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos1/prediction_seal.json",
+        "sha256": "540ff5e40aaa7f1f4105176ae3d139432aa8c2d3c354c66caf67b1525763a69d"
+      }
+    },
+    {
+      "position": 2,
+      "mode": "pooled_mixture",
+      "before": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "after": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "changes": [],
+      "evidence": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos2/evidence.json.gz",
+        "sha256": "1a5ef1e05cf9170fa81d5a56409ebc46884b5eb40f787116fe39c9e5802b48ac"
+      },
+      "lineage": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos2/lineage.json",
+        "sha256": "1e303dd03aac5381cb56ab6188d61b278f77d55000b3e8d4a0ba68cbcf511353"
+      },
+      "evaluation": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos2/evaluation.json",
+        "sha256": "4309d2897fccac17f48de98b2f0b5fe1bb83c333c9d34f8e05cf53aba5120bfb"
+      },
+      "seal": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos2/prediction_seal.json",
+        "sha256": "f469bded1e551097f4149b8e2c93d73ea9da80bd4bab68a74f4514e28c57eecc"
+      }
+    },
+    {
+      "position": 2,
+      "mode": "identity_diffusion",
+      "before": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "after": {
+        "centers": {
+          "known_gt": 213,
+          "unknown_gt_excluded": 10,
+          "predictions": 223,
+          "matched": 213,
+          "missing": 0,
+          "extra": 0,
+          "ignored_prediction_count": 10,
+          "median_matched_ellipsoid_volume_ratio": 1.0318619393378445
+        },
+        "edges": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.9901477832512315,
+          "recall": 0.995049504950495,
+          "f1": 0.9925925925925926
+        },
+        "divisions": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 0
+      },
+      "changes": [],
+      "evidence": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos2/evidence.json.gz",
+        "sha256": "1a5ef1e05cf9170fa81d5a56409ebc46884b5eb40f787116fe39c9e5802b48ac"
+      },
+      "lineage": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos2/lineage.json",
+        "sha256": "c9bef6cc36afa5488b66700a8a70afc027a2ef3118016a7cb4a0260a4a5eddb4"
+      },
+      "evaluation": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos2/evaluation.json",
+        "sha256": "d210118c78a526d964d0c715d96e6268547178b3ef346121baa0e3680957238f"
+      },
+      "seal": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos2/prediction_seal.json",
+        "sha256": "66fbebb7eef393a7045ef4516823ad45f234389e565cb5e2888be38bacf830c2"
+      }
+    },
+    {
+      "position": 3,
+      "mode": "pooled_mixture",
+      "before": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 483,
+          "matched": 413,
+          "missing": 0,
+          "extra": 15,
+          "ignored_prediction_count": 55,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000000026246
+        },
+        "edges": {
+          "tp": 407,
+          "fp": 10,
+          "fn": 1,
+          "precision": 0.9760191846522782,
+          "recall": 0.9975490196078431,
+          "f1": 0.9866666666666667
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "after": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 483,
+          "matched": 413,
+          "missing": 0,
+          "extra": 15,
+          "ignored_prediction_count": 55,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000000026246
+        },
+        "edges": {
+          "tp": 405,
+          "fp": 12,
+          "fn": 3,
+          "precision": 0.9712230215827338,
+          "recall": 0.9926470588235294,
+          "f1": 0.9818181818181818
+        },
+        "divisions": {
+          "tp": 13,
+          "fp": 1,
+          "fn": 1
+        },
+        "unscorable_edges": 1
+      },
+      "changes": [
+        {
+          "frame": 18,
+          "division_parent": "cell_00017",
+          "terminating_parent": "cell_00016",
+          "cost_change": -4.641461851690135,
+          "original_edges": [
+            {
+              "from_cell_id": "cell_00017",
+              "from_frame": 17,
+              "kind": "division",
+              "to_cell_id": "cell_00018",
+              "to_frame": 18
+            },
+            {
+              "from_cell_id": "cell_00017",
+              "from_frame": 17,
+              "kind": "division",
+              "to_cell_id": "cell_00019",
+              "to_frame": 18
+            }
+          ],
+          "replacements": [
+            {
+              "from_cell_id": "cell_00017",
+              "from_frame": 17,
+              "kind": "continuation",
+              "to_cell_id": "cell_00019",
+              "to_frame": 18
+            },
+            {
+              "from_cell_id": "cell_00016",
+              "from_frame": 17,
+              "kind": "continuation",
+              "to_cell_id": "cell_00018",
+              "to_frame": 18
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos3/evidence.json.gz",
+        "sha256": "7397fde39196158244998b98ba0f9082b04f038d5a242c808ae01f5be2a3a1a9"
+      },
+      "lineage": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos3/lineage.json",
+        "sha256": "d6a352c0199b58726d571b886f0ca0a4a3c53240ca6f3b217df3e2170365d11b"
+      },
+      "evaluation": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos3/evaluation.json",
+        "sha256": "36250592c6228c0dc3ecf23c50c83f937b07d9601a5a3585f511c38b440d985c"
+      },
+      "seal": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/pooled_mixture/Pos3/prediction_seal.json",
+        "sha256": "adaf32109cc8a78b845bbd8b754ac22347832d6100766e9f04c383e477334be4"
+      }
+    },
+    {
+      "position": 3,
+      "mode": "identity_diffusion",
+      "before": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 483,
+          "matched": 413,
+          "missing": 0,
+          "extra": 15,
+          "ignored_prediction_count": 55,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000000026246
+        },
+        "edges": {
+          "tp": 407,
+          "fp": 10,
+          "fn": 1,
+          "precision": 0.9760191846522782,
+          "recall": 0.9975490196078431,
+          "f1": 0.9866666666666667
+        },
+        "divisions": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0
+        },
+        "unscorable_edges": 1
+      },
+      "after": {
+        "centers": {
+          "known_gt": 413,
+          "unknown_gt_excluded": 55,
+          "predictions": 483,
+          "matched": 413,
+          "missing": 0,
+          "extra": 15,
+          "ignored_prediction_count": 55,
+          "median_matched_ellipsoid_volume_ratio": 1.0000000000026246
+        },
+        "edges": {
+          "tp": 405,
+          "fp": 12,
+          "fn": 3,
+          "precision": 0.9712230215827338,
+          "recall": 0.9926470588235294,
+          "f1": 0.9818181818181818
+        },
+        "divisions": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 1
+        },
+        "unscorable_edges": 1
+      },
+      "changes": [
+        {
+          "frame": 7,
+          "division_parent": "cell_00006",
+          "terminating_parent": "cell_00002",
+          "cost_change": -2.6866796046847554,
+          "original_edges": [
+            {
+              "from_cell_id": "cell_00006",
+              "from_frame": 6,
+              "kind": "division",
+              "to_cell_id": "cell_00010",
+              "to_frame": 7
+            },
+            {
+              "from_cell_id": "cell_00006",
+              "from_frame": 6,
+              "kind": "division",
+              "to_cell_id": "cell_00011",
+              "to_frame": 7
+            }
+          ],
+          "replacements": [
+            {
+              "from_cell_id": "cell_00006",
+              "from_frame": 6,
+              "kind": "continuation",
+              "to_cell_id": "cell_00010",
+              "to_frame": 7
+            },
+            {
+              "from_cell_id": "cell_00002",
+              "from_frame": 6,
+              "kind": "continuation",
+              "to_cell_id": "cell_00011",
+              "to_frame": 7
+            }
+          ]
+        },
+        {
+          "frame": 18,
+          "division_parent": "cell_00017",
+          "terminating_parent": "cell_00016",
+          "cost_change": -5.6839079836686075,
+          "original_edges": [
+            {
+              "from_cell_id": "cell_00017",
+              "from_frame": 17,
+              "kind": "division",
+              "to_cell_id": "cell_00018",
+              "to_frame": 18
+            },
+            {
+              "from_cell_id": "cell_00017",
+              "from_frame": 17,
+              "kind": "division",
+              "to_cell_id": "cell_00019",
+              "to_frame": 18
+            }
+          ],
+          "replacements": [
+            {
+              "from_cell_id": "cell_00017",
+              "from_frame": 17,
+              "kind": "continuation",
+              "to_cell_id": "cell_00019",
+              "to_frame": 18
+            },
+            {
+              "from_cell_id": "cell_00016",
+              "from_frame": 17,
+              "kind": "continuation",
+              "to_cell_id": "cell_00018",
+              "to_frame": 18
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos3/evidence.json.gz",
+        "sha256": "fc47bee027fc423921a59016fdb3ecce6e5b1271c1a4d0b62dd53128ee6d850f"
+      },
+      "lineage": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos3/lineage.json",
+        "sha256": "87a8b56c8b5df09c54e8109e1d4670cb01266d8b31a6e06861fec249e6445494"
+      },
+      "evaluation": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos3/evaluation.json",
+        "sha256": "ba101a08334e030c61bf22b5a108f3149fccb9083854fb421cccef9bd80391d5"
+      },
+      "seal": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/division_competition_1106/identity_diffusion/Pos3/prediction_seal.json",
+        "sha256": "264c6b3a30ccb37f1c4cf7314ff19eda20d0516e7ccbe2bc693f333a2bc2f615"
+      }
+    }
+  ]
+}

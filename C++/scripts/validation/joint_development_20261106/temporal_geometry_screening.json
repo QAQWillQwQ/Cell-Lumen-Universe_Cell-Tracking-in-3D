@@ -1,0 +1,1228 @@
+{
+  "created_at": "2026-11-06T03:25:48.084535-08:00",
+  "status": "diagnostic_only_all_broad_variants_rejected_current_control_preserved",
+  "external_experiment_root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106",
+  "sources": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/archive_evidence.py",
+      "sha256": "995d2dca71045230ffbf00dd177a9e41d9de281068937a1d719dff92572169b8"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/check_and_evaluate.py",
+      "sha256": "933dcbc20ebd5b229fa9df58e73723b0e10dd144015d68eb90822162e8b15337"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/check_native_support.py",
+      "sha256": "42d0d6e9fca2fb85975dfec87f41f297f4cd6960ac2ef51d2fee0e749b90d47b"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/check_per_child.py",
+      "sha256": "1702469ab4981cb7796542ede91f43b977f32b2af5353bcfd8d100a4239de25c"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/check_physical_density.py",
+      "sha256": "3ad58272a16d467759bd10675c8fdce633631453e9107a30bc0650ccc212a0d8"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/compare.py",
+      "sha256": "6a332d611d51256c5ad893a0a16e7259c02d55307ca59181448ca27cd393c6c9"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/evaluate_per_child.py",
+      "sha256": "1d289a60b88ad5b26e288e64da20e188ac51408ade4feaeea6db079a9dda61a8"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/evaluate_physical_density.py",
+      "sha256": "5acdb5f0afe77da74d0e58140dcf71d57059c8928a75fc7f2ee7a0791b2a3201"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/evaluate_screen.py",
+      "sha256": "c21815a2e020e4566a0e3ebc564930f288170dc6f578f03f6e54306d53a0a342"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/native_support.py",
+      "sha256": "2d2ae091bb200afb994bd7c327352973b3ef1a26f721fe328f6c0b514ae71f02"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/per_child.py",
+      "sha256": "0137bc8200e82cad875caec7019e04d160ff6ff376916425e247e3a14e249a03"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/physical_density.py",
+      "sha256": "e0f83e2df3942985ee64a658d302f14dfa9e332e79891dc67014d5fbb94b601f"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/screen_four_datasets.py",
+      "sha256": "cc656bca5d070d1723db43ed0121dee39ef4924cbfcbd85919f66de06318c86b"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/screen_per_child.py",
+      "sha256": "9a75836c405e28e5d22b4b1221500811a42a47927e1ad44492a80e09dd5b9925"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/screen_physical_density.py",
+      "sha256": "0fa09b6706cb6b6b9cd587e64e01e4f52a297ce2a9cf86d76dff2edf99f26fd8"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/write_receipt.py",
+      "sha256": "9abef3db87ff9da3b8d8ea0cbf2cc3272233e4788d7a867541ea1b1c3d9ebba5"
+    }
+  ],
+  "storage_review": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/storage_review.json",
+    "sha256": "4da800896425ce8daecc2bc91c1507efc48ad603fab134ffe3a587c81b91d143"
+  },
+  "retained_complete_control": {
+    "path": "/Users/wangyiding/CellUniverse/C++/scripts/validation/joint_development_20261106/classification_retention_control.json",
+    "sha256": "320632a2ceaf1c07a913c6a1fe6a6e5ad655a38ebe0fe430a5db521dd91edcaa"
+  },
+  "experiment_accounting": {
+    "neural_training_runs": 0,
+    "scoring_configurations": 4,
+    "configurations_screened_on_all_trusted_transitions": 3,
+    "unique_transitions": 152,
+    "independent_frozen_transition_evaluations_in_broad_screen": 456,
+    "explanation": "Four local configurations: aggregate temporal only; aggregate plus native support; per body plus support; per body with density Jacobian plus support. Three were each screened on all 152 transitions. Repeated frames are not independent training runs or fresh sequence runs."
+  },
+  "protocol": {
+    "inference_gt_access": false,
+    "prediction_parent_states": "Original cached upstream predicted frame, never the newly screened previous frame.",
+    "history": "Only original predicted transitions before the target frame. Wrong historical predictions may contaminate estimated distributions.",
+    "proposal_pool": "Previously recorded perturbation hypotheses; no regenerated TIFF candidates or geometry.",
+    "selection": "Single lowest-scoring feasible two-parent ownership exchange, with exactly the same candidate use and total output body count.",
+    "feasibility": "Original center containment checks. Not full solid contact enforcement. Diagnostic intersection counts are therefore not final-runtime contact results.",
+    "gt_evaluation": "One-to-one center inside GT ellipsoid and explicit lineage links, only after all predictions sealed. No inference choice made using GT.",
+    "models": "Student t posterior predictive geometry from Normal Inverse Wishart assumptions; event frequencies with symmetric Dirichlet pseudo-counts. No neural training.",
+    "shared_settings": "All four positions use identical scoring logic and coefficients. Unit priors and equal score coefficients are modeling assumptions, not learned optimal values.",
+    "scope": "Pos0 f2-30, Pos1 f2-57, Pos2 f2-23, Pos3 f2-46. First-frame detections unchanged. This is not continuous tracking or full postprocessing."
+  },
+  "mathematical_checks": [
+    {
+      "receipt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/checks_before_gt.json",
+        "sha256": "0311c36b64c47f0ed0951e10628b80e75aec8f9f255e270fb53b7617e59b10ee"
+      },
+      "checks": [
+        {
+          "name": "student_density_matches_scipy",
+          "error": 1.0658141036401503e-14
+        },
+        {
+          "name": "uniform_coordinate_scale_invariance",
+          "passed": true
+        },
+        {
+          "name": "unchanged_shape_zero_features",
+          "passed": true
+        },
+        {
+          "name": "daughter_permutation_invariance",
+          "passed": true
+        },
+        {
+          "name": "rotation_preserves_feature_norm",
+          "error": 4.996003610813204e-16
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/native_support/checks_before_gt.json",
+        "sha256": "625e79537eadcb59c9486a17317ebc4caa116e631a7b4e7e7042cb4a0f6ed552"
+      },
+      "checks": [
+        {
+          "name": "overlap_integral_matches_scipy_convolution",
+          "error": 4.440892098500626e-16
+        },
+        {
+          "name": "identical_native_and_body_zero_relative_cost",
+          "passed": true
+        },
+        {
+          "name": "uniform_unit_change_invariance",
+          "passed": true
+        },
+        {
+          "name": "duplicate_identical_body_does_not_increase_support",
+          "passed": true
+        },
+        {
+          "name": "daughter_order_invariance",
+          "passed": true
+        },
+        {
+          "name": "support_decreases_with_separation_for_fixed_bodies",
+          "costs": [
+            0.0,
+            0.1428622514661706,
+            0.5714490058646828,
+            2.2857960234587327
+          ]
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/per_child_numeric_checks.json",
+        "sha256": "4413ef1c9d19ee4cd87676c8d54f9bb24f2f3199eba005071e8bb307eb31e1a8"
+      },
+      "checks": [
+        {
+          "name": "18D_student_t_matches_scipy",
+          "error": 1.4210854715202004e-14
+        },
+        {
+          "name": "symmetric_model_invariant_to_child_order",
+          "error": 0.0
+        },
+        {
+          "name": "symmetric_augmentation_does_not_double_event_count",
+          "passed": true
+        },
+        {
+          "name": "continuation_model_matches_previous_9D_fit",
+          "passed": true
+        },
+        {
+          "name": "empty_history_has_finite_proper_prior",
+          "passed": true
+        },
+        {
+          "name": "division_uses_both_bodies_and_one_event",
+          "passed": true
+        },
+        {
+          "name": "target_and_future_frames_excluded",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/physical_density_numeric_checks.json",
+        "sha256": "2fe0cb9473572a3069d8a76df79e11172455a2ac7ef3d8d0cc34b5dae510d78a"
+      },
+      "checks": [
+        {
+          "name": "analytic_9D_jacobian_matches_finite_difference",
+          "errors": [
+            5.880540498992559e-10,
+            9.466400996416269e-10,
+            1.7851213840458513e-09,
+            2.4381119345662228e-09,
+            1.4898180467071143e-09
+          ]
+        },
+        {
+          "name": "repeated_eigenvalues_match_closed_form",
+          "passed": true
+        },
+        {
+          "name": "physical_rotation_invariance_of_jacobian",
+          "passed": true
+        },
+        {
+          "name": "unit_change_adds_same_density_constant_per_body",
+          "error": 0.0,
+          "constant_per_body": 29.1886522358297
+        },
+        {
+          "name": "equal_body_count_assignments_have_unit_invariant_rank",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "numeric_checks_passed": 23,
+  "local_evaluations": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/gt_summary.json",
+      "sha256": "6793454da3fc8b91ce48a771fbb742864f01e93dd7dae0ad8e1af154b02f535a"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/native_support/gt_summary.json",
+      "sha256": "f2501686362c923cfba9d43eb837610d013ef7e5802404187efa5ff003323cff"
+    }
+  ],
+  "findings": [
+    {
+      "problem": "Source candidate consumed by metadata while perturbed body no longer explains its position",
+      "example": "Pos1 f27: division hypothesis f0027_cell_00014_0014_division consumes native candidate 0, but its center has squared ellipsoid radii 10.1816 and 3.9001 in the two proposed bodies; both are outside.",
+      "implication": "Resource exclusivity is not geometric support. Continuous overlap support corrected this local regression, but did not generalize across the screen."
+    },
+    {
+      "problem": "Combined daughters reduce the scored observed dimension",
+      "example": "Aggregate family predictor compares division plus disappearance using 9 observed dimensions against two continuations using 18.",
+      "action": "Separate child features with symmetric 18D division predictor; one event contributes total statistical weight one.",
+      "result": "Some false divisions removed, but new center and lineage regressions remained."
+    },
+    {
+      "problem": "Parent-specific whitening changes density units",
+      "action": "Analytic change-of-variable determinant for xyz whitening, SPD congruence and SPD logarithm, independently checked by finite differences.",
+      "result": "Mathematically consistent chosen measure still did not improve all positions. A correct density transformation alone does not establish a biologically correct likelihood."
+    },
+    {
+      "problem": "Geometry-only predictive models do not substitute for image and joint sequence evidence",
+      "example": "All broad variants correct the local Pos3 f40 fusion and f46 false division in frozen tests, but introduce errors elsewhere.",
+      "limitation": "Scores are based on fitted ellipsoids, historical predictions and native candidate support, with no new raw TIFF likelihood or future-frame joint optimization."
+    }
+  ],
+  "broad_variants": [
+    {
+      "name": "frozen_four_dataset",
+      "meaning": "Nine dimensions for a combined family moment plus soft native body support",
+      "status": "rejected_for_runtime_regressions",
+      "protocol": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/frozen_four_dataset/protocol.json",
+        "sha256": "9a074f5a19318a84dad2716a0c77128cf75ea024e79e16155f6eeab7ec38d3e3"
+      },
+      "predictions_sealed_before_gt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/frozen_four_dataset/all_predictions_sealed.json",
+        "sha256": "513938bf13c769c4095c3b76d7ddacee5ee82f4c094c3a7c675038b5a8edbbe7"
+      },
+      "verification_before_gt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/frozen_four_dataset/all_checked_before_gt.json",
+        "sha256": "d1d6931bdbaaf46c5ea9180bacf5739cd8b8334e1f283490bd92f1964b022c48"
+      },
+      "evaluation": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/frozen_four_dataset/gt_summary.json",
+        "sha256": "d54f1d61d24bcbd83d369bd9e55cb09a44190216edb91203a46a35f33083a910"
+      },
+      "cases": {
+        "0": {
+          "range": [
+            2,
+            30
+          ],
+          "gt": {
+            "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos0/Human/🎞️f1~30✅pos0_Lineage_11052026.0108.csv",
+            "sha256": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a"
+          },
+          "totals": {
+            "original": {
+              "centers": {
+                "known_gt": 312,
+                "matched": 308,
+                "missing": 4,
+                "extra": 37
+              },
+              "edges": {
+                "tp": 290,
+                "fp": 51,
+                "fn": 13
+              },
+              "divisions": {
+                "tp": 9,
+                "fp": 6,
+                "fn": 1
+              },
+              "intersections": 9
+            },
+            "selected": {
+              "centers": {
+                "known_gt": 312,
+                "matched": 310,
+                "missing": 2,
+                "extra": 35
+              },
+              "edges": {
+                "tp": 288,
+                "fp": 54,
+                "fn": 15
+              },
+              "divisions": {
+                "tp": 9,
+                "fp": 10,
+                "fn": 1
+              },
+              "intersections": 6
+            }
+          },
+          "changed_frames": [
+            8,
+            10,
+            11,
+            12,
+            13
+          ],
+          "spatial_regressions": [],
+          "edge_regressions": [
+            8,
+            10,
+            13
+          ]
+        },
+        "1": {
+          "range": [
+            2,
+            57
+          ],
+          "gt": {
+            "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/🎞️f1~57⚠️pos1_Lineage_11042026.2245.csv",
+            "sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016"
+          },
+          "totals": {
+            "original": {
+              "centers": {
+                "known_gt": 1228,
+                "matched": 1218,
+                "missing": 10,
+                "extra": 15
+              },
+              "edges": {
+                "tp": 1186,
+                "fp": 36,
+                "fn": 36
+              },
+              "divisions": {
+                "tp": 36,
+                "fp": 7,
+                "fn": 3
+              },
+              "intersections": 48
+            },
+            "selected": {
+              "centers": {
+                "known_gt": 1228,
+                "matched": 1220,
+                "missing": 8,
+                "extra": 13
+              },
+              "edges": {
+                "tp": 1183,
+                "fp": 41,
+                "fn": 39
+              },
+              "divisions": {
+                "tp": 36,
+                "fp": 15,
+                "fn": 3
+              },
+              "intersections": 41
+            }
+          },
+          "changed_frames": [
+            5,
+            9,
+            16,
+            17,
+            27,
+            31,
+            33,
+            34,
+            35,
+            38,
+            42,
+            43,
+            45,
+            48,
+            49,
+            50,
+            51,
+            52,
+            54,
+            55,
+            56
+          ],
+          "spatial_regressions": [],
+          "edge_regressions": [
+            5,
+            17,
+            33,
+            34,
+            43,
+            45,
+            51,
+            52,
+            55,
+            56
+          ]
+        },
+        "2": {
+          "range": [
+            2,
+            23
+          ],
+          "gt": {
+            "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos2/🎞️f1~23✅pos2_Lineage_11052026.0122.csv",
+            "sha256": "4dd53f6073b82e99630de936a52e0977c2f66d177dd8afb511b27c861a8bd3b6"
+          },
+          "totals": {
+            "original": {
+              "centers": {
+                "known_gt": 208,
+                "matched": 208,
+                "missing": 0,
+                "extra": 3
+              },
+              "edges": {
+                "tp": 197,
+                "fp": 9,
+                "fn": 5
+              },
+              "divisions": {
+                "tp": 7,
+                "fp": 2,
+                "fn": 0
+              },
+              "intersections": 6
+            },
+            "selected": {
+              "centers": {
+                "known_gt": 208,
+                "matched": 207,
+                "missing": 1,
+                "extra": 4
+              },
+              "edges": {
+                "tp": 193,
+                "fp": 13,
+                "fn": 9
+              },
+              "divisions": {
+                "tp": 7,
+                "fp": 4,
+                "fn": 0
+              },
+              "intersections": 5
+            }
+          },
+          "changed_frames": [
+            2,
+            3,
+            6,
+            12,
+            22
+          ],
+          "spatial_regressions": [
+            12
+          ],
+          "edge_regressions": [
+            6,
+            12,
+            22
+          ]
+        },
+        "3": {
+          "range": [
+            2,
+            46
+          ],
+          "gt": {
+            "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/🎞️f1~46✅47~86⚠️pos3_Lineage_11052026.1408.csv",
+            "sha256": "82f47ad6d3ba131330ec78bb78ab382fb9275a4ef3a65a72223ecfa3c7b5829a"
+          },
+          "totals": {
+            "original": {
+              "centers": {
+                "known_gt": 410,
+                "matched": 408,
+                "missing": 2,
+                "extra": 19
+              },
+              "edges": {
+                "tp": 385,
+                "fp": 39,
+                "fn": 23
+              },
+              "divisions": {
+                "tp": 12,
+                "fp": 10,
+                "fn": 2
+              },
+              "intersections": 20
+            },
+            "selected": {
+              "centers": {
+                "known_gt": 410,
+                "matched": 408,
+                "missing": 2,
+                "extra": 20
+              },
+              "edges": {
+                "tp": 389,
+                "fp": 34,
+                "fn": 19
+              },
+              "divisions": {
+                "tp": 13,
+                "fp": 10,
+                "fn": 1
+              },
+              "intersections": 18
+            }
+          },
+          "changed_frames": [
+            2,
+            3,
+            5,
+            10,
+            18,
+            29,
+            32,
+            35,
+            38,
+            40,
+            41,
+            44,
+            46
+          ],
+          "spatial_regressions": [
+            3,
+            5
+          ],
+          "edge_regressions": [
+            3,
+            10,
+            41
+          ]
+        }
+      },
+      "archived_details": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/frozen_four_dataset/frame_evidence_archive.json",
+        "sha256": "096bd134ca09a53a82b99b24466f0a2610f60b629b14e433b3c9ac3d6b08e0e7"
+      },
+      "archive": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/frozen_four_dataset/frame_evidence.tar.gz",
+        "sha256": "1533551b0f5d2d62e376273dfb06d26355164ab485fc6f5e75eac6d8edd309e2"
+      }
+    },
+    {
+      "name": "per_child_four_dataset",
+      "meaning": "Nine dimensions per output body; symmetric joint 18D division predictor plus native support",
+      "status": "rejected_for_runtime_regressions",
+      "protocol": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/per_child_four_dataset/protocol.json",
+        "sha256": "57944340e5790ec6aed05cf94faab66ed02a927a151255524c4dbc68784d3715"
+      },
+      "predictions_sealed_before_gt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/per_child_four_dataset/all_predictions_sealed.json",
+        "sha256": "7bd4abd65e6f9db0599c59e60c7579695b718d71f3ea7543e9d75615b6a991b2"
+      },
+      "verification_before_gt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/per_child_four_dataset/all_checked_before_gt.json",
+        "sha256": "f28ba35c11f3a4cd15ad813c7fb1b7e56ab83e7bf7af698574a469120c59ffa4"
+      },
+      "evaluation": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/per_child_four_dataset/gt_summary.json",
+        "sha256": "3b343ec99373396ea5506ab4fb2cb79716244c70dbb2fd2b6a161907d0f103bc"
+      },
+      "cases": {
+        "0": {
+          "range": [
+            2,
+            30
+          ],
+          "gt": {
+            "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos0/Human/🎞️f1~30✅pos0_Lineage_11052026.0108.csv",
+            "sha256": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a"
+          },
+          "totals": {
+            "original": {
+              "centers": {
+                "known_gt": 312,
+                "matched": 308,
+                "missing": 4,
+                "extra": 37
+              },
+              "edges": {
+                "tp": 290,
+                "fp": 51,
+                "fn": 13
+              },
+              "divisions": {
+                "tp": 9,
+                "fp": 6,
+                "fn": 1
+              },
+              "intersections": 9
+            },
+            "selected": {
+              "centers": {
+                "known_gt": 312,
+                "matched": 310,
+                "missing": 2,
+                "extra": 35
+              },
+              "edges": {
+                "tp": 290,
+                "fp": 52,
+                "fn": 13
+              },
+              "divisions": {
+                "tp": 9,
+                "fp": 9,
+                "fn": 1
+              },
+              "intersections": 6
+            }
+          },
+          "changed_frames": [
+            10,
+            11,
+            12,
+            13
+          ],
+          "spatial_regressions": [],
+          "edge_regressions": [
+            10,
+            13
+          ]
+        },
+        "1": {
+          "range": [
+            2,
+            57
+          ],
+          "gt": {
+            "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/🎞️f1~57⚠️pos1_Lineage_11042026.2245.csv",
+            "sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016"
+          },
+          "totals": {
+            "original": {
+              "centers": {
+                "known_gt": 1228,
+                "matched": 1218,
+                "missing": 10,
+                "extra": 15
+              },
+              "edges": {
+                "tp": 1186,
+                "fp": 36,
+                "fn": 36
+              },
+              "divisions": {
+                "tp": 36,
+                "fp": 7,
+                "fn": 3
+              },
+              "intersections": 48
+            },
+            "selected": {
+              "centers": {
+                "known_gt": 1228,
+                "matched": 1220,
+                "missing": 8,
+                "extra": 13
+              },
+              "edges": {
+                "tp": 1188,
+                "fp": 36,
+                "fn": 34
+              },
+              "divisions": {
+                "tp": 37,
+                "fp": 12,
+                "fn": 2
+              },
+              "intersections": 42
+            }
+          },
+          "changed_frames": [
+            9,
+            16,
+            17,
+            27,
+            31,
+            34,
+            35,
+            38,
+            42,
+            43,
+            45,
+            48,
+            49,
+            50,
+            51,
+            52,
+            54,
+            55,
+            56
+          ],
+          "spatial_regressions": [],
+          "edge_regressions": [
+            17,
+            34,
+            43,
+            45,
+            51,
+            52,
+            55
+          ]
+        },
+        "2": {
+          "range": [
+            2,
+            23
+          ],
+          "gt": {
+            "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos2/🎞️f1~23✅pos2_Lineage_11052026.0122.csv",
+            "sha256": "4dd53f6073b82e99630de936a52e0977c2f66d177dd8afb511b27c861a8bd3b6"
+          },
+          "totals": {
+            "original": {
+              "centers": {
+                "known_gt": 208,
+                "matched": 208,
+                "missing": 0,
+                "extra": 3
+              },
+              "edges": {
+                "tp": 197,
+                "fp": 9,
+                "fn": 5
+              },
+              "divisions": {
+                "tp": 7,
+                "fp": 2,
+                "fn": 0
+              },
+              "intersections": 6
+            },
+            "selected": {
+              "centers": {
+                "known_gt": 208,
+                "matched": 207,
+                "missing": 1,
+                "extra": 4
+              },
+              "edges": {
+                "tp": 197,
+                "fp": 9,
+                "fn": 5
+              },
+              "divisions": {
+                "tp": 7,
+                "fp": 2,
+                "fn": 0
+              },
+              "intersections": 5
+            }
+          },
+          "changed_frames": [
+            2,
+            3,
+            12
+          ],
+          "spatial_regressions": [
+            12
+          ],
+          "edge_regressions": [
+            12
+          ]
+        },
+        "3": {
+          "range": [
+            2,
+            46
+          ],
+          "gt": {
+            "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/🎞️f1~46✅47~86⚠️pos3_Lineage_11052026.1408.csv",
+            "sha256": "82f47ad6d3ba131330ec78bb78ab382fb9275a4ef3a65a72223ecfa3c7b5829a"
+          },
+          "totals": {
+            "original": {
+              "centers": {
+                "known_gt": 410,
+                "matched": 408,
+                "missing": 2,
+                "extra": 19
+              },
+              "edges": {
+                "tp": 385,
+                "fp": 39,
+                "fn": 23
+              },
+              "divisions": {
+                "tp": 12,
+                "fp": 10,
+                "fn": 2
+              },
+              "intersections": 20
+            },
+            "selected": {
+              "centers": {
+                "known_gt": 410,
+                "matched": 407,
+                "missing": 3,
+                "extra": 22
+              },
+              "edges": {
+                "tp": 390,
+                "fp": 34,
+                "fn": 18
+              },
+              "divisions": {
+                "tp": 13,
+                "fp": 10,
+                "fn": 1
+              },
+              "intersections": 17
+            }
+          },
+          "changed_frames": [
+            2,
+            3,
+            5,
+            18,
+            29,
+            32,
+            35,
+            38,
+            40,
+            41,
+            43,
+            44,
+            46
+          ],
+          "spatial_regressions": [
+            3,
+            5,
+            38,
+            41
+          ],
+          "edge_regressions": [
+            3,
+            38,
+            41
+          ]
+        }
+      },
+      "archived_details": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/per_child_four_dataset/frame_evidence_archive.json",
+        "sha256": "55146184f68f05b37b005a2ebbf165503a0ff9e7fd2845e9c040ce327e770387"
+      },
+      "archive": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/per_child_four_dataset/frame_evidence.tar.gz",
+        "sha256": "4da1ae7587dd183f26385a9f53c2970bfa9fe4328e884807ce76b3258923d243"
+      }
+    },
+    {
+      "name": "physical_density_four_dataset",
+      "meaning": "Per body predictor converted to common physical center and symmetric shape matrix density, plus native support",
+      "status": "rejected_for_runtime_regressions",
+      "protocol": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/physical_density_four_dataset/protocol.json",
+        "sha256": "49a739aabd599cba19ba8bd7b4aaca5d11a59068b1880e39502552f284bfc377"
+      },
+      "predictions_sealed_before_gt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/physical_density_four_dataset/all_predictions_sealed.json",
+        "sha256": "b3e725b607780beb4ba79a72f256fdec7d5e1378c5df601714e237b89b7c0488"
+      },
+      "verification_before_gt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/physical_density_four_dataset/all_checked_before_gt.json",
+        "sha256": "bdccfbe1a954c503edca482bd07ea0706801b274861637302190f3278b81cadc"
+      },
+      "evaluation": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/physical_density_four_dataset/gt_summary.json",
+        "sha256": "5f2ef2fbf654c41d0facedb376a7bfd23ee79592062b83ccc940b02d7c80cbef"
+      },
+      "cases": {
+        "0": {
+          "range": [
+            2,
+            30
+          ],
+          "gt": {
+            "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos0/Human/🎞️f1~30✅pos0_Lineage_11052026.0108.csv",
+            "sha256": "4ab66972411bce6b1cb7f4241507101af637283b55a36e4b8e3210e5afd5627a"
+          },
+          "totals": {
+            "original": {
+              "centers": {
+                "known_gt": 312,
+                "matched": 308,
+                "missing": 4,
+                "extra": 37
+              },
+              "edges": {
+                "tp": 290,
+                "fp": 51,
+                "fn": 13
+              },
+              "divisions": {
+                "tp": 9,
+                "fp": 6,
+                "fn": 1
+              },
+              "intersections": 9
+            },
+            "selected": {
+              "centers": {
+                "known_gt": 312,
+                "matched": 309,
+                "missing": 3,
+                "extra": 36
+              },
+              "edges": {
+                "tp": 284,
+                "fp": 57,
+                "fn": 19
+              },
+              "divisions": {
+                "tp": 9,
+                "fp": 11,
+                "fn": 1
+              },
+              "intersections": 7
+            }
+          },
+          "changed_frames": [
+            8,
+            10,
+            11,
+            12,
+            13,
+            22
+          ],
+          "spatial_regressions": [
+            22
+          ],
+          "edge_regressions": [
+            8,
+            10,
+            11,
+            22
+          ]
+        },
+        "1": {
+          "range": [
+            2,
+            57
+          ],
+          "gt": {
+            "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos1/Human_Annotation/🎞️f1~57⚠️pos1_Lineage_11042026.2245.csv",
+            "sha256": "b609657f6b22398abcd8f966cf983608e93527ab963b2cf710ef89b7dbe7e016"
+          },
+          "totals": {
+            "original": {
+              "centers": {
+                "known_gt": 1228,
+                "matched": 1218,
+                "missing": 10,
+                "extra": 15
+              },
+              "edges": {
+                "tp": 1186,
+                "fp": 36,
+                "fn": 36
+              },
+              "divisions": {
+                "tp": 36,
+                "fp": 7,
+                "fn": 3
+              },
+              "intersections": 48
+            },
+            "selected": {
+              "centers": {
+                "known_gt": 1228,
+                "matched": 1220,
+                "missing": 8,
+                "extra": 14
+              },
+              "edges": {
+                "tp": 1188,
+                "fp": 36,
+                "fn": 34
+              },
+              "divisions": {
+                "tp": 37,
+                "fp": 12,
+                "fn": 2
+              },
+              "intersections": 42
+            }
+          },
+          "changed_frames": [
+            9,
+            16,
+            17,
+            27,
+            31,
+            34,
+            35,
+            38,
+            42,
+            43,
+            45,
+            48,
+            49,
+            50,
+            51,
+            52,
+            54,
+            55,
+            56
+          ],
+          "spatial_regressions": [
+            38
+          ],
+          "edge_regressions": [
+            17,
+            34,
+            43,
+            45,
+            51,
+            52,
+            55
+          ]
+        },
+        "2": {
+          "range": [
+            2,
+            23
+          ],
+          "gt": {
+            "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos2/🎞️f1~23✅pos2_Lineage_11052026.0122.csv",
+            "sha256": "4dd53f6073b82e99630de936a52e0977c2f66d177dd8afb511b27c861a8bd3b6"
+          },
+          "totals": {
+            "original": {
+              "centers": {
+                "known_gt": 208,
+                "matched": 208,
+                "missing": 0,
+                "extra": 3
+              },
+              "edges": {
+                "tp": 197,
+                "fp": 9,
+                "fn": 5
+              },
+              "divisions": {
+                "tp": 7,
+                "fp": 2,
+                "fn": 0
+              },
+              "intersections": 6
+            },
+            "selected": {
+              "centers": {
+                "known_gt": 208,
+                "matched": 206,
+                "missing": 2,
+                "extra": 5
+              },
+              "edges": {
+                "tp": 193,
+                "fp": 13,
+                "fn": 9
+              },
+              "divisions": {
+                "tp": 7,
+                "fp": 4,
+                "fn": 0
+              },
+              "intersections": 5
+            }
+          },
+          "changed_frames": [
+            2,
+            3,
+            6,
+            12,
+            22
+          ],
+          "spatial_regressions": [
+            6,
+            12
+          ],
+          "edge_regressions": [
+            6,
+            12,
+            22
+          ]
+        },
+        "3": {
+          "range": [
+            2,
+            46
+          ],
+          "gt": {
+            "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/🎞️f1~46✅47~86⚠️pos3_Lineage_11052026.1408.csv",
+            "sha256": "82f47ad6d3ba131330ec78bb78ab382fb9275a4ef3a65a72223ecfa3c7b5829a"
+          },
+          "totals": {
+            "original": {
+              "centers": {
+                "known_gt": 410,
+                "matched": 408,
+                "missing": 2,
+                "extra": 19
+              },
+              "edges": {
+                "tp": 385,
+                "fp": 39,
+                "fn": 23
+              },
+              "divisions": {
+                "tp": 12,
+                "fp": 10,
+                "fn": 2
+              },
+              "intersections": 20
+            },
+            "selected": {
+              "centers": {
+                "known_gt": 410,
+                "matched": 408,
+                "missing": 2,
+                "extra": 20
+              },
+              "edges": {
+                "tp": 392,
+                "fp": 31,
+                "fn": 16
+              },
+              "divisions": {
+                "tp": 13,
+                "fp": 9,
+                "fn": 1
+              },
+              "intersections": 16
+            }
+          },
+          "changed_frames": [
+            2,
+            3,
+            18,
+            29,
+            32,
+            35,
+            38,
+            40,
+            41,
+            44,
+            46
+          ],
+          "spatial_regressions": [
+            3,
+            38
+          ],
+          "edge_regressions": [
+            3,
+            41
+          ]
+        }
+      },
+      "archived_details": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/physical_density_four_dataset/frame_evidence_archive.json",
+        "sha256": "82d2dc0b7aa202d529b2e5ff683d8b2333738c3762c702a21c95bd40878d4640"
+      },
+      "archive": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261106/temporal_shape_1106/physical_density_four_dataset/frame_evidence.tar.gz",
+        "sha256": "99e00b4b34677ed5ef475df6badf5328b7695a6994ad1ec76d1acd2711c42c17"
+      }
+    }
+  ],
+  "release_decision": {
+    "stable_yaml_replaced": false,
+    "experimental_geometry_promoted": false,
+    "four_dataset_goal_passed": false,
+    "new_other_position_80_frame_batch_started": false,
+    "reason": "All three broad scoring variants have regressions. Keep the earlier complete shared control and its review CSV files unchanged."
+  },
+  "next_dependency": "Resolve coherent image and temporal evidence for ambiguous ownership, then require complete continuous four-position regression validation before freezing a release."
+}
