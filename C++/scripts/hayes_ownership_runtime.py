@@ -124,7 +124,9 @@ def recorded_options(baseline, manifest, hierarchy, targets):
         for line in stream:
             event = json.loads(line)
             f, hid = event.get('frame'), event.get('hypothesis_id')
-            if f in wanted and event.get('kind') == 'hypothesis' and hid in wanted[f]:
+            if (f in wanted and hid in wanted[f]
+                    and (event.get('kind') == 'hypothesis' or
+                         (event.get('kind') == 'contact_proposal' and event.get('decision') == 'evaluated'))):
                 events[f][hid] = event
     if sha(event_path) != manifest['events_sha256']:
         raise ValueError('Recorded hypothesis trace changed while reading')
@@ -141,6 +143,12 @@ def recorded_options(baseline, manifest, hierarchy, targets):
         for item in decision['solver']['alternatives']:
             event = events[f].get(item['hypothesis_id'])
             if event:
+                if event.get('kind') == 'contact_proposal':
+                    if (event.get('terms', {}).get('exact_full_roi') is not True
+                            or event['terms'].get('total') != item['cost']
+                            or not event.get('proposed')
+                            or event.get('accepted') != event['proposed']):
+                        raise ValueError('Recorded contact proposal score mismatch')
                 cells = event['proposed']
             elif 'recorded_proposal' in item:
                 proposal = item['recorded_proposal']
@@ -159,7 +167,11 @@ def recorded_options(baseline, manifest, hierarchy, targets):
                 cells = [native[item['source_indices'][0]]]
             else:
                 raise ValueError(f"Missing recorded hypothesis: {item['hypothesis_id']}")
-            options.append(dict(**item, cells=cells))
+            option = dict(**item, cells=cells)
+            evidence = event or item.get('recorded_proposal', {})
+            if 'shared_observation' in evidence:
+                option['shared_observation'] = deepcopy(evidence['shared_observation'])
+            options.append(option)
         result[f] = dict(frame=f, options=options, parents=frames[f-1], native_candidates=native,
                          original_choice=decision['chosen_hypotheses'])
     return result

@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "accuracy_verified": false,
+  "experiment_receipt": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261115/ownership_recovery/priority_v2_receipt.json",
+  "experiment_receipt_sha256": "34d488d37828d1bceb7a76c693cbea4fe5d873ac1e64897b01c09047bf615b21",
+  "fixes": [
+    "Read evaluated contact_proposal events with exact score and accepted geometry checks",
+    "Preserve shared observation metadata",
+    "Allocate collision-free future CSV identities without changing GT"
+  ],
+  "tests": "7 recorded identity and contact replay tests passed",
+  "reviewed_prefix_records": 1752,
+  "future_frame_records": 525,
+  "preserved_future_edges": 504,
+  "csv_sha256": "673edf1561cd10323f63a658cf5a456953f282fd9e444bffe3d019c4ad132672",
+  "maximum_center_error": 0.0,
+  "maximum_relative_shape_error": 1.505575976626108e-15,
+  "prior_failed_attempts_preserved": true,
+  "original_gt_not_modified": true
+}
