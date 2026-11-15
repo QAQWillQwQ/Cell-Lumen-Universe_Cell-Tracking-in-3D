@@ -526,7 +526,7 @@ def review_assignment(image, parents, candidates, hypotheses, chosen, solver,
             hypothesis_id=o['hypothesis_id'], parent_index=o['parent_index'],
             source_indices=o['source_indices'], kind=o['kind'],
             cost=float(o['terms']['total']), selected=False, original_selected=False,
-            introduced_by_scene_review=True) for o in identity_options)
+            introduced_by_scene_review=True, recorded_proposal=deepcopy(o)) for o in identity_options)
         report['options_after_scene_review'] = len(report['alternatives'])
     report['scene_review'] = dict(schema='cell_lumen_joint_scene_review_v1', gt_access=False,
         original_selected=[o['hypothesis_id'] for o in original],

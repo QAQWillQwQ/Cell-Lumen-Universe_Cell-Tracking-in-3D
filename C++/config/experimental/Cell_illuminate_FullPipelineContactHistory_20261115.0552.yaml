@@ -1,0 +1,38 @@
+# Full algorithm dispatch; no future GT selection. Development workflow, not a Studio stable preset.
+schema: cell_universe_full_pipeline_v1
+release_status: development_dispatch_not_certified_stable
+runner: celluniverse://scripts/run_cell_universe_pipeline.py
+baseline_runner: celluniverse://scripts/hayes_scene_review_runtime.py
+baseline_profile: celluniverse://config/experimental/BasinHierarchyEmptyRouteDevelopment.yaml
+final_profile: celluniverse://config/experimental/JointEvidenceReviewDevelopment.yaml
+python: /Volumes/T9/🦠Cell Universe/🟣Output/⎔Cell_Universe_Studio_App_Biuld/Required_Build_Resources/Python_3.12_Studio_And_Algorithms/bin/python
+output_root: /Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos7_pos8_full_pipeline
+run_tag: '20261115'
+initialization: automatic
+execution:
+  max_parallel: 1
+  wait_for:
+  - /Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_f85_95_contact_history/run_state.json
+  trace_level: decisions
+  solver_seconds: 120.0
+export:
+  schema_csv: /Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261113/Pos7_full80/export_schema.csv
+  studio_source: /Users/wangyiding/CellUniverse/Cell_Universe_Studio/Dist/Cell Universe
+    Studio.app/Contents/Resources/app/src
+jobs:
+- name: Pos7
+  input_dir: /Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos7/SPIMA
+  start: 1
+  end: 149
+  delivery_dir: /Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's
+    Datasets/Pos7
+- name: Pos8
+  input_dir: /Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos8/SPIMA
+  start: 1
+  end: 132
+  delivery_dir: /Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's
+    Datasets/Pos8
+input_audit:
+  receipt: /Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/unified_pipeline_development/pos78_inventory.json
+  pos8_excluded_frame: 133
+  reason: Truncated TIFF, not a complete 3D stack; original retained

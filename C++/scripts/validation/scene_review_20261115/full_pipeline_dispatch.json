@@ -1,0 +1,44 @@
+{
+  "schema": "full_pipeline_dispatch_validation_v1",
+  "created_utc": "2026-11-15T13:54:39.795809+00:00",
+  "scope": "Generic YAML dispatch and orchestration unit validation; not a completed Pos7 or Pos8 inference run.",
+  "tests": {
+    "new_orchestration_tests": 12,
+    "existing_decisions_trace_test": 1,
+    "passed": 13,
+    "failed": 0
+  },
+  "checks": [
+    "Portable celluniverse URI resolution",
+    "TIFF contiguous range and duplicate rejection",
+    "Failed or incomplete scoring blocks final delivery",
+    "Lack-of-evidence warnings remain visible",
+    "Incomplete timing blocks final delivery",
+    "User delivery is not overwritten",
+    "Prediction seals match actual bytes",
+    "Serial jobs continue after failure",
+    "Owned child is stopped and waited before next job",
+    "Decision trace retains perturb attempt summaries"
+  ],
+  "source_sha256": {
+    "run_cell_universe_pipeline.py": "8a5b8d1eb24cb123b2bb4dfb9d107ca8ab98b80993a0aff0555736e7c5fa5cec",
+    "tests/test_full_pipeline.py": "46caa00e598cc3f46a5c21e4d23f550529a6a533b0382f0aaf17219e92199ce8"
+  },
+  "candidate_yaml": "Cell_illuminate_FullPipelineContactHistory_20261115.0552.yaml",
+  "candidate_read_config_passed": true,
+  "stable_release": false,
+  "studio_preset_integration_verified": false,
+  "automatic_initialization": true,
+  "future_gt_reads": 0,
+  "renamed_yaml_resolves_identically": true,
+  "input_inventory": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/unified_pipeline_development/pos78_inventory.json",
+  "snapshot_receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos7_pos8_full_pipeline/source_receipt.json",
+  "launch_receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos7_pos8_full_pipeline/launch_receipt.json",
+  "launched_state": {
+    "status": "waiting",
+    "waiting_for": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_f85_95_contact_history/run_state.json",
+    "time_unix": 1794750960.7125142,
+    "pid": 24511
+  },
+  "full_dataset_accuracy_verified": false
+}

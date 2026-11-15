@@ -39,12 +39,82 @@ def profile_parent(profile):
     return parent
 
 
+def identity_records(document):
+    """Find old fixed-geometry assignments in hash-verified scene evidence."""
+    result = {}
+    def walk(node):
+        if isinstance(node, dict):
+            if node.get('schema') == 'cell_lumen_conditional_identity_review_v1':
+                selected = node['plans'].get('selected', {}).get('hypotheses', [])
+                for name, plan in node['plans'].items():
+                    if name == 'selected':
+                        continue
+                    assignments = plan.get('parent_body_assignment', [])
+                    ids = plan.get('hypotheses', [])
+                    if len(ids) != len(assignments):
+                        raise ValueError('Incomplete historical identity assignment')
+                    for hid, assignment in zip(ids, assignments):
+                        record = dict(assignment=assignment, source_hypotheses=selected)
+                        if hid in result and result[hid] != record:
+                            raise ValueError('Conflicting historical identity evidence')
+                        result[hid] = record
+            else:
+                for value in node.values(): walk(value)
+        elif isinstance(node, list):
+            for value in node: walk(value)
+    walk(document)
+    return result
+
+
+def restore_identity(item, record, events, parents, native):
+    """Recover exact saved geometry, never fit new geometry or invent a score."""
+    import hashlib
+    from hayes_tracking.scene_evidence import geometry_key
+    assignment = record['assignment']
+    for key in ('parent_index', 'source_indices'):
+        if assignment[key] != item[key]:
+            raise ValueError('Historical identity metadata mismatch')
+    if assignment['terms']['total'] != item['cost']:
+        raise ValueError('Historical identity cost mismatch')
+    source_ids = record['source_hypotheses']
+    owners = [hid for hid in source_ids if len(events.get(hid, {}).get('proposed', [])) == 2]
+    if len(source_ids) != 2 or len(owners) != 1:
+        raise ValueError('Historical identity source geometry unavailable')
+    owner = owners[0]; death = next(hid for hid in source_ids if hid != owner)
+    bodies = sorted(events[owner]['proposed'], key=lambda c: geometry_key([c]))
+    matches = [(i, body) for i, body in enumerate(bodies)
+               if body['center_xyz'] == assignment['center_xyz']]
+    if len(matches) != 1:
+        raise ValueError('Historical identity body is ambiguous or missing')
+    index, body = matches[0]
+    pi = item['parent_index']; ids = item['source_indices']
+    key = (owner, death, (pi, tuple(ids), index))
+    expected = 'fixed_identity_' + hashlib.sha256(json.dumps(key).encode()).hexdigest()[:20]
+    if expected != item['hypothesis_id']:
+        raise ValueError('Historical identity provenance hash mismatch')
+    return [dict(cell_id=parents[pi]['cell_id'], center_xyz=deepcopy(body['center_xyz']),
+                 shape_matrix=deepcopy(body['shape_matrix']),
+                 source_candidate_ids=[native[i]['cell_id'] for i in ids])]
+
+
 def recorded_options(baseline, manifest, hierarchy, targets):
     """Read actual saved proposals; do not synthesize a missing perturbation."""
     decisions = {d['frame']: d for d in hierarchy['decisions'] if d['frame'] in targets}
     if set(decisions) != set(targets):
         raise ValueError('A witnessed conflict has no recorded baseline decision')
     wanted = {f: {o['hypothesis_id'] for o in d['solver']['alternatives']} for f, d in decisions.items()}
+    legacy = {}
+    for f, decision in decisions.items():
+        review = decision['solver'].get('scene_review', {})
+        if not any(o['hypothesis_id'].startswith('fixed_identity_') and
+                   'recorded_proposal' not in o for o in decision['solver']['alternatives']):
+            continue
+        path = baseline/review['evidence_path']
+        if sha(path) != review['evidence_sha256']:
+            raise ValueError('Scene review evidence changed')
+        legacy[f] = identity_records(read_json(path))
+        for record in legacy[f].values():
+            wanted[f].update(record['source_hypotheses'])
     events = {f: {} for f in targets}
     event_path = baseline/manifest['events_file']
     if sha(event_path) != manifest['events_sha256']:
@@ -72,6 +142,17 @@ def recorded_options(baseline, manifest, hierarchy, targets):
             event = events[f].get(item['hypothesis_id'])
             if event:
                 cells = event['proposed']
+            elif 'recorded_proposal' in item:
+                proposal = item['recorded_proposal']
+                for key in ('hypothesis_id', 'parent_index', 'source_indices', 'kind'):
+                    if proposal[key] != item[key]:
+                        raise ValueError('Recorded scene proposal metadata mismatch')
+                if proposal['terms']['total'] != item['cost']:
+                    raise ValueError('Recorded scene proposal cost mismatch')
+                cells = proposal['cells']
+            elif item['hypothesis_id'] in legacy.get(f, {}):
+                cells = restore_identity(item, legacy[f][item['hypothesis_id']],
+                                         events[f], frames[f-1], native)
             elif item['kind'] == 'disappearance':
                 cells = []
             elif item['kind'] == 'birth':

@@ -1,0 +1,326 @@
+#!/usr/bin/env python3
+"""Execute the complete development algorithm from one portable dispatch YAML.
+
+Algorithm resources are rooted at an explicit/discovered C++ installation,
+never the YAML directory. prepare freezes code, backend, parameters, calibration
+and raw inputs before a detached serial run. Prediction CSV is delivered only
+after every requested stage and installed Studio import validation completes.
+"""
+from pathlib import Path
+import argparse,csv,hashlib,json,math,os,re,shutil,signal,subprocess,sys,time,traceback
+import yaml
+SCHEMA='cell_universe_full_pipeline_v1'
+STAGES=('temporal','joint','texture','family','transient','supported','ownership','evidence')
+EXPERIMENTS=Path('/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬')
+CHILD=None
+
+def sha(path):
+    h=hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for block in iter(lambda:f.read(1024*1024),b''):h.update(block)
+    return h.hexdigest()
+
+def mounted():
+    for delay in (0,1,2,4,8):
+        if delay:time.sleep(delay)
+        if Path('/Volumes/T9').is_mount():return
+    raise OSError('T9 unavailable; no system disk fallback')
+
+def write(path,value):
+    path=Path(path)
+    if path.is_relative_to('/Volumes/T9'):mounted()
+    path.parent.mkdir(parents=True,exist_ok=True)
+    tmp=path.with_name(path.name+'.partial')
+    tmp.write_text(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
+    tmp.replace(path)
+
+def resolve(value,cpp):
+    prefix='celluniverse://'
+    if not isinstance(value,str) or not value.startswith(prefix):
+        raise ValueError('Algorithm resource must use celluniverse://')
+    rel=Path(value[len(prefix):])
+    if rel.is_absolute() or '..' in rel.parts:raise ValueError('Unsafe algorithm resource')
+    path=Path(cpp)/rel
+    if not path.is_file():raise FileNotFoundError(path)
+    return path
+
+def read_config(path,cpp):
+    config=yaml.safe_load(Path(path).read_text())
+    if not isinstance(config,dict) or config.get('schema')!=SCHEMA:raise ValueError('Unsupported pipeline YAML')
+    if config.get('execution',{}).get('max_parallel')!=1:raise ValueError('This runner requires serial quality-first execution')
+    if config.get('initialization','automatic')!='automatic':raise ValueError('This dispatch currently supports automatic initialization only')
+    for key in ('runner','baseline_runner','baseline_profile','final_profile'):resolve(config[key],cpp)
+    if resolve(config['runner'],cpp).name!=Path(__file__).name:raise ValueError('YAML runner binding mismatch')
+    output=Path(config['output_root'])
+    if not output.is_absolute() or EXPERIMENTS.resolve() not in output.resolve().parents:raise ValueError('Outputs must stay under external experiment storage')
+    if not re.fullmatch(r'[A-Za-z0-9_.]+',str(config['run_tag'])):raise ValueError('Unsafe run tag')
+    names=[]
+    for job in config['jobs']:
+        name=job['name'];names.append(name)
+        if not re.fullmatch(r'[A-Za-z0-9_]+',name):raise ValueError('Unsafe job name')
+        if type(job['start']) is not int or job['start']<1:raise ValueError('Invalid start frame')
+        if job['end']!='last' and (type(job['end']) is not int or job['end']<job['start']):raise ValueError('Invalid end frame')
+        for key in ('input_dir','delivery_dir'):
+            if not Path(job[key]).is_absolute():raise ValueError('Dataset and delivery paths must be absolute')
+    if not names or len(set(names))!=len(names):raise ValueError('Missing or duplicate jobs')
+    return config
+
+def discover(job):
+    files={}
+    for p in Path(job['input_dir']).iterdir():
+        if p.suffix.lower() not in ('.tif','.tiff') or p.name.startswith('._'):continue
+        match=re.search(r'(?:_t|frame)(\d+)',p.stem,re.I)
+        if not match:raise ValueError('Unrecognized TIFF frame: '+str(p))
+        frame=int(match.group(1))
+        if frame in files:raise ValueError('Duplicate TIFF frame: '+str(frame))
+        files[frame]=p
+    end=max(files) if job['end']=='last' and files else job['end']
+    if not isinstance(end,int):raise ValueError('No TIFF frames')
+    wanted=list(range(job['start'],end+1))
+    missing=set(wanted)-set(files)
+    if missing:raise ValueError('Missing TIFF frames: '+str(sorted(missing)))
+    return [(f,files[f]) for f in wanted]
+
+def prepare(config_path,cpp):
+    mounted();cpp=Path(cpp).resolve();cfg=read_config(config_path,cpp);root=Path(cfg['output_root'])
+    if (root/'source_receipt.json').exists() or (root/'run_state.json').exists():raise FileExistsError('Already prepared or started; choose a new output root')
+    root.mkdir(parents=True,exist_ok=True);frozen=root/'source_snapshot/C++'
+    records={}
+    files=list((cpp/'scripts').rglob('*.py'))+list((cpp/'config/experimental').glob('*.yaml'))+list((cpp/'config/Yaml_Cell_Illuminate').glob('*.yaml'))+list((cpp/'runtime/cell_lumen_g2_expanded108_s300r300/native').glob('*'))
+    for src in sorted(set(files)):
+        if not src.is_file() or '__pycache__' in src.parts:continue
+        dest=frozen/src.relative_to(cpp);before=sha(src)
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        if dest.exists():raise FileExistsError(dest)
+        shutil.copy2(src,dest)
+        if sha(src)!=before or sha(dest)!=before:raise ValueError('Source changed during freeze')
+        records[str(src.relative_to(cpp))]=dict(sha256=before,bytes=dest.stat().st_size)
+    # Only header and calibration values enter the export template; no GT bodies.
+    schema=Path(cfg['export']['schema_csv']);target=root/'inputs/export_calibration.csv';target.parent.mkdir(exist_ok=True)
+    with schema.open(encoding='utf-8-sig',newline='') as f:
+        reader=csv.DictReader(f);fields=reader.fieldnames;row=next(reader)
+    calibration={k:row[k] for k in ('voxel_size_x','voxel_size_y','voxel_size_z')}
+    if any(not math.isfinite(float(v)) or float(v)<=0 for v in calibration.values()):raise ValueError('Invalid voxel calibration')
+    with target.open('w',encoding='utf-8-sig',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=fields);writer.writeheader();writer.writerow(calibration)
+    jobs=[]
+    for job in cfg['jobs']:
+        images=discover(job)
+        import tifffile
+        raw=[]
+        for frame,p in images:
+            with tifffile.TiffFile(p) as tf:
+                shape=list(tf.series[0].shape)
+                if len(shape)!=3 or min(shape)<2:raise ValueError('Invalid 3D TIFF: '+str(p))
+            raw.append(dict(frame=frame,path=str(p),bytes=p.stat().st_size,sha256=sha(p),shape_zyx=shape))
+        jobs.append(dict(job, end=images[-1][0],raw_images=raw))
+    os.environ['CELLUNIVERSE_CPP_ROOT']=str(frozen);sys.path.insert(0,str(frozen/'scripts'))
+    import hayes_hierarchy_runtime as rt
+    _,_,resources=rt.load_config(resolve(cfg['baseline_profile'],frozen),frozen)
+    import hayes_evidence_runtime as evidence,hayes_ownership_runtime as ownership,hayes_supported_center_runtime as supported
+    import hayes_transient_runtime as transient,hayes_family_pose_runtime as family,hayes_texture_runtime as texture,hayes_joint_runtime as joint
+    op=evidence.profile_parent(resolve(cfg['final_profile'],frozen));sp=ownership.profile_parent(op)
+    tr=supported.upstream_profile(sp);fp,_=transient.profile_input(tr);tp=family.read_profile(fp)
+    joint.read_profile(texture.read_profile(tp)['upstream'])
+    for rel,record in records.items():
+        if sha(cpp/rel)!=record['sha256']:raise ValueError('Source changed before freeze completed')
+    plan=dict(cfg,jobs=jobs,cpp_root=str(frozen),export=dict(cfg['export'],schema_csv=str(target)))
+    write(root/'plan.json',plan)
+    shutil.copyfile(config_path,root/'dispatch.yaml')
+    write(root/'source_receipt.json',dict(schema='full_pipeline_snapshot_v1',created_unix=time.time(),
+        files=records,config_sha256=sha(root/'dispatch.yaml'),plan_sha256=sha(root/'plan.json'),
+        export_calibration_sha256=sha(target),raw_images_verified=True,
+        resources={k:dict(path=str(v),sha256=sha(v)) for k,v in resources.items()},
+        source_cpp=str(cpp),frozen_cpp=str(frozen),stable_release=False,future_gt_reads=0))
+    return dict(status='prepared',output_root=str(root),jobs=[dict(name=j['name'],start=j['start'],end=j['end'],tiffs=len(j['raw_images'])) for j in jobs])
+
+def verify_snapshot(root,job=None):
+    receipt=json.loads((root/'source_receipt.json').read_text());cpp=root/'source_snapshot/C++'
+    for rel,item in receipt['files'].items():
+        if sha(cpp/rel)!=item['sha256']:raise ValueError('Frozen source changed: '+rel)
+    for name,key in [('dispatch.yaml','config_sha256'),('plan.json','plan_sha256'),('inputs/export_calibration.csv','export_calibration_sha256')]:
+        if sha(root/name)!=receipt[key]:raise ValueError('Frozen dispatch changed: '+name)
+    for resource in receipt['resources'].values():
+        if sha(resource['path'])!=resource['sha256']:raise ValueError('Resource changed')
+    if job:
+        for item in job['raw_images']:
+            if sha(item['path'])!=item['sha256']:raise ValueError('Raw TIFF changed: '+item['path'])
+
+def seal(folder):
+    data=json.loads((folder/'prediction_seal.json').read_text())
+    if data.get('status')!='complete' or data.get('lineage_sha256')!=sha(folder/'lineage.json'):raise ValueError('Incomplete stage '+str(folder))
+
+def walk(value,path=''):
+    if isinstance(value,dict):
+        yield path,value
+        for k,v in value.items():yield from walk(v,path+'/'+str(k))
+    elif isinstance(value,list):
+        for i,v in enumerate(value):yield from walk(v,path+'/'+str(i))
+
+def quality_gate(base):
+    failures=[];warnings=[];scored=attempted=0
+    fatal={'resource_limit','fit_failed','invalid_input'};warning={'flat_image','insufficient_blocks','outside_image'}
+    for p in sorted((base/'scene_reviews').glob('*.json')):
+        for field,node in walk(json.loads(p.read_text())):
+            status=node.get('status');item=dict(file=str(p),field=field,status=status,reason=node.get('reason'))
+            if status in fatal:failures.append(item)
+            if status in warning:warnings.append(item)
+            reports=node.get('model_reports')
+            if isinstance(reports,list):
+                attempted+=len(reports);scored+=sum(m.get('status')=='scored' for m in reports)
+                if any(m.get('status') not in fatal|warning|{'scored'} for m in reports):failures.append(dict(item,status='unknown_model_status'))
+    p=base/'timing/timing_summary.json'
+    try:
+        timing=json.loads(p.read_text())
+        if timing.get('status')!='complete' or timing.get('active_spans') or any(r.get('failures',0) for r in timing['stages']):failures.append(dict(file=str(p),status='incomplete_timing'))
+    except (OSError,ValueError,KeyError):failures.append(dict(file=str(p),status='missing_timing'))
+    report=dict(execution_failures=failures,evidence_warnings=warnings,completed_model_results=scored,attempted_model_results=attempted,
+                algorithm_execution_complete=not failures,all_requested_comparisons_scored=not failures and not warnings and scored==attempted,accuracy_verified=False)
+    write(base.parent/'baseline_quality_gate.json',report)
+    if failures:raise RuntimeError('Incomplete algorithm computation; final export blocked')
+    return report
+
+def run_downstream(base,location,profile,state):
+    import hayes_temporal_runtime as temporal,hayes_joint_runtime as joint,hayes_texture_runtime as texture
+    import hayes_family_pose_runtime as family,hayes_transient_runtime as transient
+    import hayes_supported_center_runtime as supported,hayes_ownership_runtime as ownership,hayes_evidence_runtime as evidence
+    from hayes_tracking.run_timing import span
+    op=evidence.profile_parent(profile);sp=ownership.profile_parent(op);tr=supported.upstream_profile(sp)
+    fp,_=transient.profile_input(tr);tp=family.read_profile(fp);jp=texture.read_profile(tp)['upstream']
+    paths={n:location/n for n in STAGES}
+    calls=[('temporal',lambda:temporal.run(base,paths['temporal'])),('joint',lambda:joint.refine(jp,base,paths['temporal'],paths['joint'])),
+        ('texture',lambda:texture.refine(tp,base,paths['joint'],paths['texture'])),('family',lambda:family.refine(fp,base,paths['joint'],paths['texture'],paths['family'])),
+        ('transient',lambda:transient.refine(tr,base,paths['temporal'],paths['family'],paths['transient'])),('supported',lambda:supported.refine(sp,paths['transient'],base,paths['supported'])),
+        ('ownership',lambda:ownership.refine(op,paths['supported'],base,paths['ownership'])),('evidence',lambda:evidence.refine(profile,paths['ownership'],base,paths['evidence']))]
+    for name,call in calls:
+        state(stage=name)
+        with span(name):call()
+        seal(paths[name])
+    return paths['evidence']
+
+def deliver(source,folder):
+    folder=Path(folder);folder.mkdir(parents=True,exist_ok=True)
+    dest=folder/source.name
+    for p in (dest,dest.with_suffix('.review.json')):
+        if p.exists() or p.with_name(p.name+'.partial').exists():raise FileExistsError(p)
+    for src,dst in [(source,dest),(source.with_suffix('.review.json'),dest.with_suffix('.review.json'))]:
+        tmp=dst.with_name(dst.name+'.partial');shutil.copyfile(src,tmp)
+        if sha(src)!=sha(tmp):raise ValueError('Copy validation failed')
+        tmp.replace(dst)
+    return dest
+
+def worker(root,name):
+    global CHILD
+    plan=json.loads((root/'plan.json').read_text());job=next(j for j in plan['jobs'] if j['name']==name)
+    cpp=Path(plan['cpp_root']);os.environ['CELLUNIVERSE_CPP_ROOT']=str(cpp);sys.path.insert(0,str(cpp/'scripts'))
+    from hayes_tracking.run_timing import Recorder,activate,span
+    loc=root/name;loc.mkdir(exist_ok=True);started=time.time()
+    def state(**values):write(loc/'run_state.json',dict(status='running',pid=os.getpid(),started_unix=started,time_unix=time.time(),**values))
+    try:
+        with Recorder(loc/'timing') as recorder,activate(recorder):
+            with span('whole_pipeline'):
+                state(stage='preflight')
+                with span('preflight'):verify_snapshot(root,job)
+                base=loc/'baseline'
+                cmd=[sys.executable,'-B','-u',str(resolve(plan['baseline_runner'],cpp)),'--config',str(resolve(plan['baseline_profile'],cpp)),
+                     '--input-dir',job['input_dir'],'--start',str(job['start']),'--end',str(job['end']),'--output',str(base),'--cpp-root',str(cpp),
+                     '--trace-level',plan['execution'].get('trace_level','full'),'--solver-seconds',str(plan['execution'].get('solver_seconds',120.))]
+                write(loc/'command.json',cmd);state(stage='baseline')
+                with span('baseline_process'):
+                    CHILD=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1,start_new_session=True)
+                    for line in CHILD.stdout:
+                        print(line,end='',flush=True)
+                        try:event=json.loads(line)
+                        except ValueError:continue
+                        if event.get('stage') in ('segmentation','tracking_committed','scene_review','frame_timing'):
+                            state(stage='baseline',child_pid=CHILD.pid,latest_event=event)
+                    code=CHILD.wait();CHILD=None
+                    if code:raise RuntimeError('Baseline failed with code '+str(code))
+                with span('baseline_validation'):
+                    seal(base);quality=quality_gate(base)
+                    lineage=json.loads((base/'lineage.json').read_text())
+                    if [f['frame'] for f in lineage['frames']]!=list(range(job['start'],job['end']+1)):raise ValueError('Incomplete baseline range')
+                final=run_downstream(base,loc,resolve(plan['final_profile'],cpp),state)
+                state(stage='export_and_validation')
+                with span('csv_export_validation'):
+                    from export_hayes_studio_review import export
+                    target=root/'Review_CSV'/f"{name}_f{job['start']}_{job['end']}_FullPipeline_NeedsReview_{plan['run_tag']}.csv"
+                    target.parent.mkdir(exist_ok=True)
+                    export(final/'lineage.json',base/'manifest.json',Path(plan['export']['schema_csv']),target,dataset=name,studio_source=Path(plan['export']['studio_source']))
+                    review=json.loads(target.with_suffix('.review.json').read_text())
+                    review.update(accuracy_verified=False,full_algorithm_stages_completed=True,baseline_quality=quality)
+                    write(target.with_suffix('.review.json'),review)
+                with span('final_validation'):verify_snapshot(root,job)
+                with span('delivery'):delivered=deliver(target,job['delivery_dir'])
+        write(loc/'run_state.json',dict(status='complete',stage='delivered',started_unix=started,completed_unix=time.time(),
+              delivered_csv=str(delivered),csv_sha256=sha(delivered),full_algorithm_stages_completed=True,accuracy_verified=False,
+              all_requested_comparisons_scored=quality['all_requested_comparisons_scored'],evidence_warnings=quality['evidence_warnings']))
+    except BaseException as exc:
+        stop_child()
+        write(loc/'run_state.json',dict(status='failed',stage='stopped_without_final_delivery',error=str(exc),traceback=traceback.format_exc(),time_unix=time.time()))
+        raise
+
+def queue(root):
+    global CHILD
+    plan=json.loads((root/'plan.json').read_text());verify_snapshot(root)
+    for state_path in plan['execution'].get('wait_for',[]):
+        while True:
+            p=Path(state_path)
+            value=json.loads(p.read_text()) if p.exists() else {}
+            if value.get('status') in ('complete','failed','cancelled'):break
+            write(root/'run_state.json',dict(status='waiting',waiting_for=state_path,time_unix=time.time(),pid=os.getpid()))
+            time.sleep(15)
+    results=[]
+    for job in plan['jobs']:
+        loc=root/job['name'];loc.mkdir(exist_ok=True)
+        if (loc/'run_state.json').exists():raise FileExistsError('Do not overwrite a previous job attempt')
+        write(root/'run_state.json',dict(status='running',job=job['name'],pid=os.getpid(),time_unix=time.time(),completed_jobs=results))
+        with (loc/'run.log').open('x') as log:
+            CHILD=subprocess.Popen([sys.executable,'-B','-u',str(Path(plan['cpp_root'])/'scripts'/Path(__file__).name),'--worker',job['name'],'--root',str(root)],stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+            code=CHILD.wait();CHILD=None
+        results.append(dict(name=job['name'],returncode=code,state=str(loc/'run_state.json')))
+    write(root/'run_state.json',dict(status='complete' if all(r['returncode']==0 for r in results) else 'completed_with_failures',jobs=results,time_unix=time.time(),pid=os.getpid()))
+
+def launch(root):
+    plan=json.loads((root/'plan.json').read_text());verify_snapshot(root)
+    if (root/'launch_receipt.json').exists():raise FileExistsError('Already launched')
+    env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',VECLIB_MAXIMUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1',QT_QPA_PLATFORM='offscreen',CELL_GENESIS_USE_TMP_NAPARI_DIRS='1',CELLUNIVERSE_CPP_ROOT=plan['cpp_root'])
+    for key,name in [('TMPDIR','runtime_tmp'),('XDG_CACHE_HOME','runtime_cache')]:
+        (root/name).mkdir(exist_ok=True);env[key]=str(root/name)
+    python=plan['python'];env['PATH']=str(Path(python).parent)+os.pathsep+env.get('PATH','')
+    command=['/usr/bin/caffeinate','-i','-s',python,'-B','-u',str(Path(plan['cpp_root'])/'scripts'/Path(__file__).name),'--run','--root',str(root)]
+    with (root/'queue.log').open('x') as log:
+        child=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,start_new_session=True,close_fds=True,cwd=root,env=env)
+    result=dict(pid=child.pid,started_unix=time.time(),command=command,network_required=False,parallel_jobs=1)
+    write(root/'launch_receipt.json',result);return result
+
+def stop_child():
+    global CHILD
+    if CHILD is not None and CHILD.poll() is None:
+        # Only groups created by this runner are signalled. Waiting prevents a
+        # failed dataset from continuing to consume memory beside the next job.
+        os.killpg(CHILD.pid,signal.SIGTERM)
+        try:CHILD.wait(timeout=60)
+        except subprocess.TimeoutExpired:
+            os.killpg(CHILD.pid,signal.SIGKILL);CHILD.wait()
+    CHILD=None
+
+def cancel(signum,_):
+    stop_child()
+    raise InterruptedError('Pipeline cancelled')
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config',type=Path);parser.add_argument('--cpp-root',type=Path,default=Path(__file__).resolve().parents[1]);parser.add_argument('--root',type=Path)
+    mode=parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--prepare',action='store_true');mode.add_argument('--launch',action='store_true');mode.add_argument('--run',action='store_true');mode.add_argument('--worker')
+    args=parser.parse_args();signal.signal(signal.SIGTERM,cancel);signal.signal(signal.SIGINT,cancel)
+    if args.prepare:
+        if not args.config:parser.error('--prepare requires --config')
+        result=prepare(args.config,args.cpp_root)
+    else:
+        root=args.root or (Path(read_config(args.config,args.cpp_root)['output_root']) if args.config else None)
+        if root is None:parser.error('Provide --root or --config')
+        result=launch(root) if args.launch else worker(root,args.worker) if args.worker else queue(root)
+    if result is not None:print(json.dumps(result,ensure_ascii=False),flush=True)
+if __name__=='__main__':main()
