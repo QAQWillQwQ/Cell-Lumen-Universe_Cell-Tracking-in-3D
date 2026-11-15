@@ -1,0 +1,65 @@
+{
+  "schema": "experiment_orchestration_validation_v1",
+  "scope": "Experiment runner validation only, not inference or scientific acceptance",
+  "inference_source_and_yaml_unchanged": true,
+  "baseline_restarted": false,
+  "downstream_repaired_before_start": true,
+  "fixture_checks": 15,
+  "fixture_checks_passed": 15,
+  "full_pipeline_verified": false,
+  "changes": [
+    "Avoid overwriting baseline seal path in source verification loop",
+    "Reject temporal full_local or full_coarse registration with explicit failed optimizer status",
+    "Require successful local publication before monitor exit; running earlier monitor still needs explicit final publication verification"
+  ],
+  "evidence": {
+    "applied_receipt.json": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261113/batch/urgent80_scheduler/repair_20261113/applied_receipt.json",
+      "sha256": "19a8535c8dc34bfd419961dc5d528aaa4622f70934854f40ccaefb4f830337c0"
+    },
+    "delivery_gate_regression.json": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261113/batch/urgent80_scheduler/repair_20261113/delivery_gate_regression.json",
+      "sha256": "23d3201ee2140cd4277d694c59f20447eef330ccbd7f0677a3ddd55560b9d06c"
+    },
+    "test_delivery_gate.py": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261113/batch/urgent80_scheduler/repair_20261113/test_delivery_gate.py",
+      "sha256": "0c6a84d1b49476a8e628bad6fc9325858dd8c00863866b4ac37c4e47ac746291"
+    },
+    "postprocess_fixed.py": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261113/batch/urgent80_scheduler/repair_20261113/postprocess_fixed.py",
+      "sha256": "f0dea6c29cdf4aefbeab92b597dc02e83d4ccd5a266d1f0bc22f1df737d5f09d"
+    },
+    "pipeline_audit_fixed.py": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261113/batch/urgent80_scheduler/repair_20261113/pipeline_audit_fixed.py",
+      "sha256": "2e2c441f8573c3303aabb5e449e289c10f0edc379c2d8c4ade840c26453d1192"
+    }
+  },
+  "running_publication_monitor_uses_pre_exit_fix": true,
+  "registration_semantics_correction": {
+    "explanation": "Local and coarse starts are competing candidates. Only successful registrations can enter proposed pairs. An unused iteration limited start with a successful alternate stays a warning. Both modes failing, resource failures and selected failed modes block delivery.",
+    "logical_tests_passed": 20,
+    "file_join_tests_passed": 3,
+    "historical_selected_pairs_checked": 177,
+    "historical_pairs_referencing_failed_mode": 0,
+    "historical_numerical_warnings": 82,
+    "inference_unchanged": true,
+    "evidence": {
+      "pipeline_audit.py": {
+        "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261113/batch/urgent80_scheduler/repair_20261113/registration_mode_semantics/pipeline_audit.py",
+        "sha256": "6eee14149412acc83d69de4c9a81ff45dde46d15995ca4b02e5ef0429ce3a3d4"
+      },
+      "registration_mode_regression.json": {
+        "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261113/batch/urgent80_scheduler/repair_20261113/registration_mode_semantics/registration_mode_regression.json",
+        "sha256": "9876d648e8e5997c1d0d0360d35b58989d64d5434a4dcae6d1ae5957a0f722dd"
+      },
+      "historical_registration_semantics.json": {
+        "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261113/batch/urgent80_scheduler/repair_20261113/registration_mode_semantics/historical_registration_semantics.json",
+        "sha256": "758f8a0f7e8b842eb7a8b4f0093f4e4771ce3416cce4c035198e1f400f23c348"
+      },
+      "applied_receipt.json": {
+        "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261113/batch/urgent80_scheduler/repair_20261113/registration_mode_semantics/applied_receipt.json",
+        "sha256": "092a0118bb0bbbd4293bbf6907672a48fa5818132a2ab01fd9d1cf3db810d903"
+      }
+    }
+  }
+}

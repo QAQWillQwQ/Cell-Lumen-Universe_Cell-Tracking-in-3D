@@ -14,7 +14,7 @@ import os
 from pathlib import Path
 import sys
 import time
-from types import SimpleNamespace
+from types import SimpleNamespace, MethodType
 
 REPO = Path(__file__).resolve().parents[2]
 EXPERIMENTS = Path('/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬')
@@ -43,6 +43,17 @@ def verify_unreviewed_inventory(inventory, frame_numbers):
     if inventory.frames != tuple(frame_numbers) or inventory.gaps or unexpected_trust:
         raise AssertionError('Studio selection inventory differs or wrongly trusts the proposal prefix')
 
+
+
+def installed_color_probe(builder):
+    """Minimal editor state bound to the installed application's real methods."""
+    editor = SimpleNamespace(_center_point_color_hex='#808080',
+                             _ellipsoid_shell_color_hex='#00ffff')
+    editor._rgba_for_cell = MethodType(builder._rgba_for_cell, editor)
+    branch_color = getattr(builder, '_branch_review_color', None)
+    if branch_color is not None:
+        editor._branch_review_color = MethodType(branch_color, editor)
+    return editor
 
 def export(source, manifest_path, schema_csv, target, *, seal_path=None,
            studio_source=INSTALLED_SOURCE, dataset='Pos1'):
@@ -163,8 +174,7 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
 
     inventory = inspect_csv_selection([target])
     verify_unreviewed_inventory(inventory, frame_numbers)
-    editor = SimpleNamespace(_center_point_color_hex='#808080', _ellipsoid_shell_color_hex='#00ffff')
-    editor._rgba_for_cell = lambda cell, alpha: (*annotation_color(cell), alpha)
+    editor = installed_color_probe(InitialStateBuilder)
     checks = []
     expected_edges = {(e['from_frame'],e['from_cell_id'],e['to_frame'],e['to_cell_id'],e['kind']) for e in data['edges']}
     for display_scale in sorted(set((scale, 4.))):

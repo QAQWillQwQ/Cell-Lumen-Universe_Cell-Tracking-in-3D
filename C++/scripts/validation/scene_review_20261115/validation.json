@@ -1,0 +1,26 @@
+{
+  "scope": "Development controls and fresh reviewed f80 -> predicted f81-85, using unchanged shared YAML. No cross dataset correctness claim.",
+  "checks": {
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_gt82_audit/audit.json": "a10313fdbfd7047d9b22cadcf3c6eeb78fc35765a950b2fdee8a51c401cbe324",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_gt82_audit/merge_cause_report.json": "85571e0ff581ee6108c62ec88a27bc33955b04aba68dcdf9e8788bc0350c4176",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_gt82_audit/guard_control_comparison.json": "9b8537e7377f030f1aeaff452f7ab5a1679594be39362a2aa8dc8b5ebec5f882",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_gt82_audit/forward_guard_validation.json": "e2e528f465e328270e7a6439854a7dbc9447754af7b0ff8daa03f293930ebd1d",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_gt82_audit/fresh_final_evaluation.json": "8a92f3951fa6934cece233d8bf4d3e9bc6b186de8977def2523bb7b3e129d074",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_gt82_audit/final_regression_tests.log": "e50f6af41c0853bdb754121d2812399b3f6b4f2956204219d2b1940f3bfde587",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_f80_85_fresh_history_review/completeness_audit.json": "9806157bfacc9dfa3a593953026fa152a9c1102fcb7470c9dfff100d795b3456",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_f80_85_fresh_history_review/timing_breakdown.json": "3b30625a52305f2b8b91e8a30b37629c4b53889130819f1627f5df8852398ab5"
+  },
+  "test_result": "97 tests passed",
+  "fresh_future_gt_center_matches": "103/103 across81–82",
+  "extra_prediction_frame_records": 2,
+  "all_gt_links_correct": 103,
+  "complete_divisions": "3/3",
+  "limitations": [
+    "Shape errors remain, including target D f82 IoU about0.207 and target A roughly twice GT volume.",
+    "Reviewed f80 was corrected between original and fresh runs; downstream control isolated historical propagation fix separately.",
+    "f83–85 not verified by reliable GT.",
+    "Current image model consensus is a heuristic, not proof of biological correctness.",
+    "20 scene comparisons remained ambiguous despite complete scoring."
+  ],
+  "cleanup": "cpp_tmp inspected: no files >=100MiB; no unique evidence deleted."
+}

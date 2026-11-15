@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from types import SimpleNamespace
-from export_hayes_studio_review import checked_seal, export, EXPERIMENTS, verify_unreviewed_inventory
+from export_hayes_studio_review import checked_seal, export, EXPERIMENTS, verify_unreviewed_inventory, installed_color_probe
 
 ROOT = EXPERIMENTS
 
@@ -59,6 +59,37 @@ class ExportInventoryTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             verify_unreviewed_inventory(inventory, [1,2])
 
+
+
+class ExportColorProbeTests(unittest.TestCase):
+    def test_probe_binds_real_methods_and_preserves_branch_color_behavior(self):
+        class InstalledBuilder:
+            def _branch_review_color(self, cell):
+                cache = getattr(self, '_branch_review_colors', None)
+                return cache.color(cell) if cache is not None else None
+
+            def _rgba_for_cell(self, cell, *, alpha):
+                return (*(self._branch_review_color(cell) or cell.family_color), alpha)
+
+        cell = SimpleNamespace(family_color=(.2, .4, .6), branch_color=(.9, .1, .3))
+        probe = installed_color_probe(InstalledBuilder)
+        self.assertIs(probe._rgba_for_cell.__func__, InstalledBuilder._rgba_for_cell)
+        self.assertIs(probe._branch_review_color.__func__, InstalledBuilder._branch_review_color)
+        self.assertIs(probe._rgba_for_cell.__self__, probe)
+        self.assertEqual(probe._rgba_for_cell(cell, alpha=.15), (*cell.family_color, .15))
+        probe._branch_review_colors = SimpleNamespace(color=lambda c: c.branch_color)
+        self.assertEqual(probe._rgba_for_cell(cell, alpha=.7), (*cell.branch_color, .7))
+
+    def test_earlier_installed_builder_without_branch_helper_still_uses_real_method(self):
+        class EarlierBuilder:
+            def _rgba_for_cell(self, cell, *, alpha):
+                return (*cell.family_color, alpha)
+
+        probe = installed_color_probe(EarlierBuilder)
+        self.assertIs(probe._rgba_for_cell.__func__, EarlierBuilder._rgba_for_cell)
+        self.assertFalse(hasattr(probe, '_branch_review_color'))
+        cell = SimpleNamespace(family_color=(.1, .2, .3))
+        self.assertEqual(probe._rgba_for_cell(cell, alpha=1.), (*cell.family_color, 1.))
 
 if __name__=='__main__':
     unittest.main()

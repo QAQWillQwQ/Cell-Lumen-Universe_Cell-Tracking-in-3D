@@ -1,0 +1,181 @@
+{
+  "schema": "contact_history_validation_v1",
+  "created_utc": "2026-11-15T13:20:25.574073+00:00",
+  "scope": "General development runtime changes, not a new stable YAML release. Original TIFF and original all-frame hypotheses replayed with actual previous algorithm history; no future GT is used in inference.",
+  "regression_tests": {
+    "passed": 162,
+    "failures": 0,
+    "errors": 0,
+    "log": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_gt85_contact_audit/integration_tests_final.log",
+    "sha256": "523d4a1c93bf954221ee7475acde08601e448b491bbe5448687933cc6857c870"
+  },
+  "replay_summary": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_gt85_contact_audit/shared_observation/final_real_history_v2/validation_summary.json",
+    "sha256": "c701f187e11c92c689bc49c3a858c0aea992f81502c5f5dcb991b9c23bdcada2"
+  },
+  "frames": [
+    {
+      "frame": 83,
+      "elapsed_seconds": 40.43189741700189,
+      "source": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_gt85_contact_audit/shared_observation/final_real_history_v2/f0083_replayed_review.json",
+      "source_sha256": "dbfc57fdd8f2238f833d2e7262221ffacdb2ec5d13ea0d546a52b67488e751dc",
+      "original_legacy_objective": 41.61456729488365,
+      "selected_legacy_objective": 41.699070269478405,
+      "changes_vs_original_scene_review": {
+        "removed": [
+          "cell_00042_disappearance",
+          "f0083_cell_00049_0005_merge_correction"
+        ],
+        "added": [
+          "f0083_cell_00042_0002_continuation",
+          "f0083_cell_00049_0011_continuation"
+        ]
+      },
+      "ownership": {
+        "every_parent_once": true,
+        "every_candidate_once": true,
+        "selected_centers_outside_other_ellipsoids": true
+      },
+      "all_requested_image_comparisons_complete": true,
+      "image_comparison_count": 10,
+      "max_scorer_estimated_peak_bytes": 50503240,
+      "remaining_scene_reviews": [
+        {
+          "parent_ids": [
+            "cell_00052",
+            "cell_00053"
+          ],
+          "status": "needs_review",
+          "reason": "No robust image preference for two independent continuations",
+          "image_status": "needs_review"
+        }
+      ],
+      "unresolved_volume_flag_count": 8,
+      "generated_trace_counts": {},
+      "corrections": [
+        {
+          "parent_ids": [
+            "cell_00049",
+            "cell_00042"
+          ],
+          "status": "corrected",
+          "reason": "Historical independent identities and current support preserve two touching cells despite the current image ranking",
+          "selected_name": "alternative_0005",
+          "selected_hypotheses": [
+            "f0083_cell_00049_0011_continuation",
+            "f0083_cell_00042_0002_continuation"
+          ],
+          "minimum_target_amplitude": 1.3393469911502616,
+          "structural_prior": 0.04729491864972997,
+          "model_count": 6,
+          "all_models_supported": true,
+          "image_ranking_overridden": true
+        }
+      ]
+    },
+    {
+      "frame": 85,
+      "elapsed_seconds": 30.17252920899773,
+      "source": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_gt85_contact_audit/shared_observation/final_real_history_v2/f0085_replayed_review.json",
+      "source_sha256": "5865c4ad6e65e746f603ecd4a7b433632da7923395dedae178142ea637e10b5b",
+      "original_legacy_objective": 42.52808583213912,
+      "selected_legacy_objective": 42.408232002498906,
+      "changes_vs_original_scene_review": {
+        "removed": [
+          "cell_00060_disappearance",
+          "f0085_cell_00019_0001_continuation"
+        ],
+        "added": [
+          "shared_f0085_cell_00019_cell_00060_36_0_0_continuation",
+          "shared_f0085_cell_00019_cell_00060_36_1_0_continuation_motion_seed"
+        ]
+      },
+      "ownership": {
+        "every_parent_once": true,
+        "every_candidate_once": true,
+        "selected_centers_outside_other_ellipsoids": true
+      },
+      "all_requested_image_comparisons_complete": true,
+      "image_comparison_count": 9,
+      "max_scorer_estimated_peak_bytes": 42519800,
+      "remaining_scene_reviews": [
+        {
+          "parent_ids": [
+            "cell_00062",
+            "cell_00063"
+          ],
+          "status": "needs_review",
+          "reason": "No robust image preference for two independent continuations",
+          "image_status": "needs_review"
+        }
+      ],
+      "unresolved_volume_flag_count": 14,
+      "generated_trace_counts": {
+        "hypothesis": 12,
+        "perturb": 144,
+        "contact_proposal": 4
+      },
+      "corrections": [
+        {
+          "parent_ids": [
+            "cell_00019",
+            "cell_00060"
+          ],
+          "status": "corrected",
+          "reason": "Historical independent identities and current support preserve two touching cells despite the current image ranking",
+          "selected_name": "alternative_0004",
+          "selected_hypotheses": [
+            "shared_f0085_cell_00019_cell_00060_36_0_0_continuation",
+            "shared_f0085_cell_00019_cell_00060_36_1_0_continuation_motion_seed"
+          ],
+          "minimum_target_amplitude": 0.9721819680946194,
+          "structural_prior": 0.0016372437103072935,
+          "model_count": 6,
+          "all_models_supported": true,
+          "image_ranking_overridden": true
+        }
+      ]
+    }
+  ],
+  "audit_summary": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_gt85_contact_audit/summary.json",
+  "all_record_errors": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_gt85_contact_audit/spatial_lineage_errors.csv",
+  "all_geometry_differences": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_gt85_contact_audit/geometry_differences.csv",
+  "source_sha256": {
+    "hayes_scene_review_runtime.py": "b34f1ffef3640b1169b05e0a3293423912d3b11ed4d606c05c226e1c49eff1e6",
+    "hayes_joint/physical_evidence.py": "58f5e28309676060062d06c4e455d5e38095a56aff34b8cc4ac2181dc38c72c7",
+    "hayes_reviewed_baseline_runtime.py": "50ea68f941f90f29687bf42324abec23f2473f2fe56dc5594fb2b513a2abd924",
+    "hayes_tracking/scene_assignment.py": "134e066ee04f2c2c837c3bee877b44dd41efd99a780e1fc4f49b829eb8204953",
+    "hayes_tracking/scene_contact.py": "025c932c7f319fb6b404fae2f55ec140536c806c33ce0496e883fd7a162e06e2",
+    "hayes_tracking/scene_contact_proposals.py": "b9fc8e3b1028fb604dbef187db1a92f4489f7c00b4278d7b8abe247759047ed3",
+    "hayes_tracking/scene_evidence.py": "b0003ec5b7b702994883dacfe89e3a3db6c4d6e76a438f61d85e8c119d97e685",
+    "hayes_tracking/scene_identity.py": "4c5b7f006dc905a54b76e83b92d13dd4bd2a70116f0e806c5b35e3f5edf6a9c1",
+    "hayes_tracking/scene_persistence.py": "7361b1564609ef3d286ea5f58e3463426b3c19d91730fffdfccd7bb79a8f66af",
+    "hayes_tracking/scene_tracking.py": "84ebc0932b97e2387b34fe392c4529a7e1277f81fc2af4018c6b7f939e881522"
+  },
+  "unchanged_historical_runtime_sha256": "32c656844259c9fd9f5cea0730230fa26fc095cb1cd7b23affee407035c63eae",
+  "limitations": [
+    "Decision replay is not a fresh complete f81-85 inference run.",
+    "f83 identities52/53 and f85 identities62/63 remain needs_review.",
+    "Preserved identity does not imply exact geometry. If image models disagree, a prior motion seed may remain preferred.",
+    "Latest GT used for evaluation and explicit f85 initialization only, not selecting future predictions.",
+    "Old unreviewed GT prefix changes are not attributed to automatic inference."
+  ],
+  "planned_fresh_run": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_f85_95_contact_history",
+  "cleanup": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/cpp_tmp",
+    "files_at_least_100MiB": 0,
+    "deleted": 0
+  },
+  "fresh_run_launch": {
+    "receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_f85_95_contact_history/launch_receipt.json",
+    "started_local": "2026-11-15T05:20:47.624470-08:00",
+    "pid": 21305,
+    "status_at_recording": "running baseline",
+    "auto_csv_name": "Pos3_f1_95_GTthrough85_ContactHistory_NeedsReview_20261115.csv",
+    "expected_completion_local": [
+      "2026-11-15T05:50:47.624470-08:00",
+      "2026-11-15T06:10:47.624470-08:00"
+    ],
+    "accuracy_verified": false
+  }
+}

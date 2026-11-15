@@ -1,0 +1,851 @@
+{
+  "schema": "celluniverse_scene_review_validation_v2",
+  "created_utc": "2026-11-13T00:45:42.165641+00:00",
+  "status": "full80_control_evaluated_target_not_achieved",
+  "stable_release": false,
+  "all80_target_achieved": false,
+  "gt": {
+    "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/🎞️f1~80✅pos3_Lineage_11122026.1351.csv",
+    "sha256": "18ec29bb0accd53dc7d8934d312d50efbe4c77d004f6321f8a47f3de9cfff3ba",
+    "all_frame_records": 1577,
+    "explicit_normal_frame_records": 1488,
+    "explicit_abnormal_frame_records": 89,
+    "explicit_unknown_frame_records": 0
+  },
+  "source_hashes": {
+    "C++/scripts/hayes_scene_review_runtime.py": "199b4209b034e2338efd3546b53fb2b4082a5d933902bbcd960035fe55192e5a",
+    "C++/scripts/hayes_tracking/scene_assignment.py": "5ff659d51ac8869ab966f46456d819a3fbb74bde7fbf52b7650a1107c784b1a3",
+    "C++/scripts/hayes_tracking/scene_evidence.py": "4b75f896ab122fe94cc3384427147af7be41cafd00650f5abceae9a7036e86e3",
+    "C++/scripts/tests/test_scene_assignment.py": "9a1d9589276232513999e05c2bf17b9ab566d35540f99705021896d6a250c106",
+    "C++/scripts/tests/test_scene_evidence.py": "7e8e618d0ddc7b838f5a93b8f1ea25a25e52056effd0ae2ec8253d0167042153",
+    "C++/scripts/tests/test_scene_review_runtime.py": "21d03511e97098b3dced00ee28fab35f2283f999e465fb98dab5cb10c6c209e5",
+    "C++/scripts/export_hayes_studio_review.py": "3cac5fe0ce41738a07924a761a488e76d600c8af00eeb13753f0aa7ef9015c64",
+    "C++/scripts/tests/test_export_hayes_studio_review.py": "88e92071a7b7f5efa62ad1b322e8c0007329b5a79049545ab9b686797c5e80b0"
+  },
+  "method": {
+    "purpose": "Recheck a selected body consuming multiple native sources while an existing neighboring identity disappears.",
+    "image_evidence": "Compare complete alternative scenes, including unchanged neighbors, on identical raw voxels. Six background and fluorescence template models must agree before replacing the selected plan.",
+    "identity": "Only two existing continuations may be restored. A preference for two bodies does not establish a new division. Identical geometry uses explicitly recorded structural terms, excluding legacy image residuals.",
+    "competition": "Potential merge/death competition is collected before current geometry feasibility filtering. Shared-identity components retain original choices; no traversal-order winner is accepted.",
+    "volume": "Same-frame upper Tukey fence of log volumes flags a recheck; unusual size alone never forces division.",
+    "audit": "Selected flags follow final reviewed choices and original solver choices remain explicit. Resume requires matching source/input stamps and exact per-transition review evidence. Underlying completion is provisional until outer verification; failure invalidates an old complete seal.",
+    "implementation": "Shared chunked QR and full spatial-block aggregates evaluate all original voxels, alternatives and six models. Original training-row counts control numerical rank and positive-column filtering. No runtime monkeypatch or experiment-directory dependency."
+  },
+  "fixed_assumptions": [
+    "Six declared image model families; this is model checking, not a calibrated probability.",
+    "Paired block evidence uses two naive standard errors and block BIC with nine geometry parameters per body; geometry was already proposed from the image, so this is not independent held-out validation.",
+    "Volume review uses log-volume Q3 + 1.5 IQR with at least four output bodies.",
+    "Original motion, volume, body-count and endpoint costs remain unchanged. The old extra-body penalty is a diagnostic close-score scale, not a repair gate.",
+    "Default 512 MiB guard limits estimated additional scorer arrays including a 25 percent allowance. It excludes caller image and Python result dictionaries, and is not a total process RSS bound. Resource limits retain old choices as unverified, never silently truncate pixels or alternatives."
+  ],
+  "code_tests": {
+    "passed": 53,
+    "failed": 0,
+    "command": "python -B -m unittest discover -s tests -p 'test_scene*.py' -v",
+    "working_directory": "C++/scripts",
+    "evidence": "robustness_review/final_main_tests.log",
+    "coverage": [
+      "Six-model numerical and selection equivalence, small chunks crossing anisotropic/nonaligned partitions, duplicate columns and deficient background rank.",
+      "Potential competing regions, shared identities in both directions, selected-flag consistency and unchanged original solver selection.",
+      "Source/input mismatch, missing or extra review files, modified snapshot bytes, checkpoint seed provenance and provisional/failed seals.",
+      "Exact estimated-budget semantics and independent concurrent scorer calls without global mutation."
+    ]
+  },
+  "bounded_actual_inference": {
+    "run": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261112/main_source_checkpoint_f60_64/baseline",
+    "newly_inferred_frames": [
+      61,
+      62,
+      63,
+      64
+    ],
+    "initialization": "Original algorithm f60 checkpoint, whose historical run used reviewed f46. This is not automatic f1-80 inference.",
+    "fresh_native_detections": true,
+    "future_gt_reads": 0,
+    "ml_training": false,
+    "reproduces_external_prototype": "Every identity, center, shape matrix and incoming lineage edge at f60-64 is identical; maximum numeric difference zero.",
+    "source_scope": "Actual run predates the last symmetric competition guard. Frozen replay of all four transitions verifies that this later guard preserves all selected hypotheses and scene inputs. It also predates streamed scoring and final robustness patches; those do not inherit this corrected-branch runtime claim.",
+    "counts_and_shape": {
+      "original_baseline": {
+        "counts": {
+          "known_gt": 110,
+          "predictions": 117,
+          "matched": 105,
+          "missing": 5,
+          "extra": 8,
+          "ignored_prediction_count": 4,
+          "explicit_abnormal_gt_excluded": 4,
+          "explicit_unknown_gt_excluded": 0
+        },
+        "edge_tp_fp_fn": [
+          99,
+          14,
+          11
+        ],
+        "binary_event_tp_fp_fn": [
+          2,
+          1,
+          0
+        ],
+        "shape": {
+          "matched_mean_iou": 0.916321399201896,
+          "matched_mean_dice": 0.9505216764831995,
+          "common_matched_record_count": 105,
+          "common_matched_mean_iou": 0.9163213992018961,
+          "fixed_110_gt_object_macro_iou": 0.8746704265109009,
+          "fixed_110_gt_object_macro_dice": 0.9073161457339632,
+          "interpretation": "Matched means have different matched sets. Fixed denominator assigns unmatched GT zero, is object macro overlap and is not voxel pooled Dice or an official CTC metric."
+        }
+      },
+      "main_source_scene_review": {
+        "counts": {
+          "known_gt": 110,
+          "predictions": 120,
+          "matched": 109,
+          "missing": 1,
+          "extra": 7,
+          "ignored_prediction_count": 4,
+          "explicit_abnormal_gt_excluded": 4,
+          "explicit_unknown_gt_excluded": 0
+        },
+        "edge_tp_fp_fn": [
+          105,
+          11,
+          5
+        ],
+        "binary_event_tp_fp_fn": [
+          2,
+          1,
+          0
+        ],
+        "shape": {
+          "matched_mean_iou": 0.911133428614053,
+          "matched_mean_dice": 0.9486511188984117,
+          "common_matched_record_count": 105,
+          "common_matched_mean_iou": 0.9209758730984159,
+          "fixed_110_gt_object_macro_iou": 0.9028503974448344,
+          "fixed_110_gt_object_macro_dice": 0.9400270178175172,
+          "interpretation": "Matched means have different matched sets. Fixed denominator assigns unmatched GT zero, is object macro overlap and is not voxel pooled Dice or an official CTC metric."
+        }
+      }
+    },
+    "target_identity_continuations": {
+      "ids": [
+        "cell_00041",
+        "cell_00014"
+      ],
+      "frames": [
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "matched_same_gt_identity_each_frame": true,
+      "correct_continuation_edges": 8,
+      "new_divisions": 0
+    },
+    "remaining_unmatched_gt": {
+      "frame": 64,
+      "id": "pos3_extension_20261106_cell_00036"
+    },
+    "excluded_records": "Four explicitly labeled Abnormal Spheroid frame records in f61-64; generic evaluator keys call these unknown_gt_excluded. No GT identities were relabeled.",
+    "geometry_constraint": "Initial assignment excludes centers inside another body but does not guarantee solid nonintersection. Existing downstream contact projection remains required.",
+    "category_correction": "The old unknown_gt_excluded=4 field was a generic evaluator name: all four excluded records are explicitly Abnormal Spheroid; actual Unknown count is zero.",
+    "per_frame_evidence": "pos3_gt_audit/main_source_f61_64/verified_receipt.json"
+  },
+  "contact_projection_check": {
+    "scope": "Only restored target pair in sealed f61-64 diagnostic; not full-frame correction.",
+    "f62_volume_change_each_percent": -2.323,
+    "f63_volume_change_each_percent": -6.326,
+    "centers_and_lineage_unchanged": true,
+    "target_pair_solid_intersections_after": 0,
+    "other_frame_intersections_remain": true
+  },
+  "rejected_experiment": {
+    "method": "Uniform BIC evidence averaging over the six image models",
+    "scope": "51 interpretable frozen geometry comparisons, not 51 complete biological events; three additional comparisons ambiguous.",
+    "original_consensus": {
+      "preferred_geometry_correct": 28,
+      "preferred_geometry_wrong": 1,
+      "needs_review": 22
+    },
+    "average": {
+      "preferred_geometry_correct": 45,
+      "preferred_geometry_wrong": 6,
+      "needs_review": 0
+    },
+    "new_wrong_choices": 5,
+    "integrated": false
+  },
+  "full80_control": {
+    "directory": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261112/main_source_full80",
+    "status": "complete_sealed_and_posthoc_evaluated",
+    "frames": [
+      1,
+      80
+    ],
+    "initialization": "Automatic f1, no reviewed or GT seed.",
+    "native_detection_cache_reused": true,
+    "provenance": "Raw TIFF and sealed native capture/resource hashes verified; native detector outputs reused. Tracking hypotheses, assignments and all eight downstream outputs were newly computed. This is not a raw-detector full rerun and does not reuse historical tracking or GT shapes.",
+    "gt_reads_during_inference": 0,
+    "new_ml_training": false,
+    "frozen_source_hashes": {
+      "hayes_scene_review_runtime.py": "efcc6738969edcf7c19435995d53126cb9861f2c84eab0f9f225dab7b7d67362",
+      "scene_assignment.py": "6e336ad0033a94a5cfe4e7db652b39aaa2caf11d2dacc540cf255bb95d72e5df",
+      "scene_evidence.py": "f54c57b6a6db22f344eb8ac9071e99bb61bd4212b47e037d2622d1f67e480011"
+    },
+    "frozen_version": "Before structural identity prior, symmetric competition guard, streamed scorer and final robustness patches.",
+    "source_files_verified": 166,
+    "stages": [
+      "temporal",
+      "joint JointRouteRecoveryDevelopment",
+      "texture",
+      "family_pose",
+      "transient",
+      "supported",
+      "ownership",
+      "evidence"
+    ],
+    "baseline": {
+      "lineage_sha256": "074a56db74e28725fbd277f58b9578313f34aee0b258e4300c08aa169e4945bd",
+      "counts": {
+        "known_gt": 1488,
+        "predictions": 1596,
+        "matched": 1413,
+        "missing": 75,
+        "extra": 94,
+        "ignored_prediction_count": 89,
+        "explicit_abnormal_gt_excluded": 89,
+        "explicit_unknown_gt_excluded": 0
+      },
+      "edge_tp_fp_fn": [
+        1319,
+        173,
+        166
+      ],
+      "complete_binary_division_tp_fp_fn": [
+        38,
+        29,
+        13
+      ],
+      "matched_mean_iou": 0.839941346296449,
+      "matched_mean_dice": 0.8997938154374459,
+      "fixed_1488_gt_macro_iou": 0.7976055929548941,
+      "fixed_1488_gt_macro_dice": 0.8544413045787034
+    },
+    "final": {
+      "lineage_sha256": "23f445adc0587229b0a8632bf1cc740c3a4d5f75819f5ec6c328e0f9de2adc12",
+      "counts": {
+        "known_gt": 1488,
+        "predictions": 1586,
+        "matched": 1428,
+        "missing": 60,
+        "extra": 69,
+        "ignored_prediction_count": 89,
+        "explicit_abnormal_gt_excluded": 89,
+        "explicit_unknown_gt_excluded": 0
+      },
+      "edge_tp_fp_fn": [
+        1398,
+        75,
+        87
+      ],
+      "complete_binary_division_tp_fp_fn": [
+        42,
+        2,
+        9
+      ],
+      "matched_mean_iou": 0.869293054364972,
+      "matched_mean_dice": 0.9174292844327019,
+      "fixed_1488_gt_macro_iou": 0.8342409150760618,
+      "fixed_1488_gt_macro_dice": 0.8804361681249315
+    },
+    "retained_prior_complete": {
+      "lineage_sha256": "be90b002211e155a5b91936c2f4a090b59e2f06817fd9da1da052e372366752a",
+      "counts": {
+        "known_gt": 1488,
+        "predictions": 1577,
+        "matched": 1409,
+        "missing": 79,
+        "extra": 79,
+        "ignored_prediction_count": 89,
+        "explicit_abnormal_gt_excluded": 89,
+        "explicit_unknown_gt_excluded": 0
+      },
+      "edge_tp_fp_fn": [
+        1372,
+        86,
+        113
+      ],
+      "complete_binary_division_tp_fp_fn": [
+        43,
+        3,
+        8
+      ],
+      "matched_mean_iou": 0.8709691103521562,
+      "matched_mean_dice": 0.9177740457146623,
+      "fixed_1488_gt_macro_iou": 0.8247281427998575,
+      "fixed_1488_gt_macro_dice": 0.8690481387177145
+    },
+    "primary_matching": "Maximum-cardinality one-to-one predicted center inside normal GT ellipsoid, then minimum distance. All predicted shapes retained; otherwise unmatched centers inside excluded GT are ignored.",
+    "metric_scope": "Frame records, not distinct biological cells. Normal GT=1488; explicit Abnormal=89; Unknown=0. IoU/Dice use 16384 deterministic Sobol samples in smaller ellipsoid; unmatched GT contributes zero to fixed-denominator macro overlap. Not exact shape equality or official CTC metrics.",
+    "final_all_gt_geometry": {
+      "counts": {
+        "known_gt": 1577,
+        "predictions": 1586,
+        "matched": 1517,
+        "missing": 60,
+        "extra": 69,
+        "ignored_prediction_count": 0,
+        "explicit_abnormal_gt_excluded": 0,
+        "explicit_unknown_gt_excluded": 0
+      },
+      "edge_tp_fp_fn": [
+        1484,
+        77,
+        87
+      ]
+    },
+    "remaining": {
+      "unmatched_normal_gt_records": 60,
+      "affected_gt_track_ids": 17,
+      "intersecting_output_but_no_center_match": 57,
+      "no_output_solid_intersection": 3,
+      "absent_volume_records": [
+        "f65:pos3_extension_20261106_cell_00036",
+        "f74:pos3_extension_20261106_cell_000361",
+        "f77:pos3_extension_20261106_cell_000361"
+      ],
+      "normal_gt_explicitly_predicted_abnormal": 0,
+      "abnormal_gt_without_explicit_prediction_tag": 89,
+      "classification_caveat": "Missing abnormal tag is not evidence of an explicit normal classification.",
+      "lost_division_vs_prior_complete": "GT pos3_prediction_cell_0001111 divides at f75->f76, but output retains two prior identities; one previously represented GT extension_00020 ending at f75. This is the sole lost complete division versus retained prior final."
+    },
+    "verified_legacy_trace_limit": "All 79 review evidence files and source stamps verified. Historical f62 selected flags were stale relative to final chosen IDs; preserved control is not rewritten. Current source fixes flags; source/selection integrity was separately audited.",
+    "evidence": "pos3_gt_audit/full80_complete/comparison_receipt.json"
+  },
+  "limitations": [
+    "Complete automatic control remains incorrect: 60 unmatched normal GT frame records, 69 extra predictions, edge TP/FP/FN 1398/75/87 and complete binary division TP/FP/FN 42/2/9.",
+    "Complete80 control, frozen79 policy replay, frozen scene scores, seeded f61-64 inference and current-source f1-2 smoke are different experiments and source versions.",
+    "Trigger requires selected one-body multi-source explanation plus a disappearing existing parent and feasible independent continuations. Single-source multi-body regions and wrong division+death explanations can fall outside this trigger.",
+    "Shared parent/source ambiguity is guarded; spatial conflicts between otherwise disjoint regions are not jointly optimized across the whole frame.",
+    "f47 retains merged geometry after complete six-model review. Some large-volume scenes prefer two bodies without supplying a justified lineage topology.",
+    "f76 demonstrates candidate-coverage and identity/topology failure; broader support alone did not recover the true division. Generic identity preservation is not accepted.",
+    "Six model families, 2SE, block/BIC complexity and original structural costs remain declared fixed heuristics, not calibrated probabilities or uncertainty coverage guarantees.",
+    "Development GT and historical prediction geometry can overlap; no independent held-out generalization claim. Distances use relative XY pixels, not independently validated micrometers.",
+    "Final solid nonintersection within numerical tolerance does not establish matching, lineage correctness or quantified shape retention.",
+    "Stable YAML and Studio runtime were not released or revalidated by this work."
+  ],
+  "evidence": {
+    "pos3_gt_audit/main_source_f61_64/verified_receipt.json": "a5afd74f0492afec6672515ae584c59989be978d83ad5126dc86f7d73de6e04b",
+    "regression_plan/shared_identity_patch/checkpoint_replay_verification.json": "70e2e12f76aaa2167d176b712c2166bf0941a055aacb5aea2b145f148898b13f",
+    "main_source_checkpoint_f60_64/current_source_tests.log": "e0e5d0d589b2fd937cba69c2b1fc02c3c99f93601170e32f96b70ca9d71b1adc",
+    "main_source_checkpoint_f60_64/baseline/prediction_seal.json": "c250d8c72ad895216af802f88ace8317ee35761022476fcceb114297d0886432",
+    "model_average_review/negative_result_seal.json": "f1ff9d709a312c93eaca56210cd18b3a29152758d185ffca5d6860b7c240e596",
+    "model_average_review/posthoc_evaluation.json": "780d3307f49b12441570e8ad0c95209937067c1432f9c3de2a8dd65b20f1c846",
+    "single_source_review/identity_history/readonly_report.json": "234c2b0f31613cce7114bd5ccc3476eeadc897faf86f4bc6d76af2bca035fd38",
+    "pos3_gt_audit/coordinate_units_receipt.json": "ee29002d8e71bc157fd4e4baea0d620cbd51675c2758a1f883129fabf591d022",
+    "regression_plan/contact_pair/contact_audit.json": "532b951806cce5838d17725ea43594060ce567baf93655bbf2c147b00fa60126",
+    "regression_plan/contact_pair/evaluation.json": "c101869f5bf9b08c12cf303f0ce78a3ce6198cfae330ab3716108aad365e6cd9",
+    "robustness_review/final_main_tests.log": "9669c9aa4ab2a79241f66230a1003f933ad610e5119a55dd38a5509567e27840",
+    "robustness_review/fresh_full80_provenance_scope.json": "bb868924f1be4d886744b99dc5640d8f0988401c1fb04e2798a9ac7d3462212b",
+    "robustness_review/final_bundle_verification.json": "99248a3afa07e2b99df315d1cd384d186b11a8318ea8f83624a46d1f6fe13a6e",
+    "robustness_review/result_memory.json": "f21193810fdd7eb600f0982f3e77d7cff3fb5da5e7d0a36fef7aa0d1de46b422",
+    "main_source_full80/source_seal.json": "cb9b856eaa04a8d8a9a610eba03eb85a265a21c47b7f68cb24b73ee629e5c2b8",
+    "main_source_full80/profile_seal.json": "9208a19f90545f978296cb984a007c5175db01f1819d244523399d569568879f",
+    "main_source_full80/baseline/prediction_seal.json": "fbffd34a84db9e078892952d9b03493b21af5dc433db891cccb78df8e29ab95e",
+    "main_source_full80/postprocess_seal.json": "9a206e1b91831618de57026d046d58ea9d9896ce53be591227ae5e79b360ef8b",
+    "pos3_gt_audit/full80_complete/comparison_receipt.json": "b4b068a7faf5b5ad8325b5ca2cbe1c786a1f5905a72b74b518fde8a54b8b6993",
+    "pos3_gt_audit/full80_complete/summary.json": "87456de22bc31b7b7e7951bd99d35a09fe3ca498c240320cf20c0401dc012a89",
+    "pos3_gt_audit/full80_complete/local_survival_receipt.json": "f17204223023e33761b9f404a6469ed33ca75758890601485b93bab989466c62",
+    "regression_plan/full80_current_policy_replay/summary.json": "c5ff0d8130a2a0031a5dff514543aaa3af7e33b8202f3a92957ba8e5661c3f77",
+    "regression_plan/full80_current_policy_replay/prediction_seal.json": "b818235fdd8ae3f72356f12b71f1fa30b3f94735004a95465c403b0fc0039bba",
+    "main_guarded_policy_replay/summary.json": "61c10ed9785f3e84f702b5dc3f27a324fff4d9a3577e7f21eb1df58f2d91b0f3",
+    "main_guarded_policy_replay/prediction_seal.json": "b96c1d82187f945591a464cf4a0820fc2597c5d120be632d98f7886b8fe28d01",
+    "main_guarded_policy_replay/source_seal.json": "75544c391e5af85b0194d8c2152d3f789187df94ccd8e5cb2bbd93a5487254e4",
+    "regression_plan/streamed_scene_evidence/validation_seal.json": "f2ead0101aba5fff54d898bb5f602f6ebf9cca028bcabe0a314c95a911919ff3",
+    "regression_plan/streamed_scene_evidence/blocked_prediction_seal.json": "56fe2b173e59c6260d7bbadd0c1e037ca499f48e99c979a1b9c4fcb15f214262",
+    "regression_plan/streamed_scene_evidence/blocked_summary.json": "7b2283c63b85f2f47c3dcef2b7a7c67631c47490bc397dd603c2280cda5176c2",
+    "regression_plan/streamed_scene_evidence/source_patch/integrated_f62_verification.json": "bea7898bc88f777e450ddfe97811a862629ac32734b41f4b48d863d39b09ebef",
+    "regression_plan/evaluation.json": "65c5f3eec5d87055a8b1ef559017427f64e30d17d64c7a15950645ac36b52a06",
+    "regression_plan/pair_review/prediction_seal.json": "17b8f4f77bcc587fce77bf153c0ea6f4f5f2aa8126ed092d6e8fae278d5e8fc9",
+    "solid_contact_full80/comparison_seal.json": "cc73ce8fddfaac1a478d72354c2547c846f8c4bcb0c9a07622d0d88d42bec4d6",
+    "solid_contact_full80/final/summary.json": "54a622700a96e54e28bbc84c81531d053b360bf40f9424415794b5cf01886815",
+    "regression_plan/geometry_identity_factorization/prediction_seal.json": "79e222f6089e6af38beb641e0051bc3fa6ec3951eaee4a7d7fb42e0a92f24836",
+    "regression_plan/geometry_identity_factorization/methodological_audit.json": "b7f7d436eef421878150aac1d7aeb4cf99ae66003c428a44843ff34cc9cb7086",
+    "candidate_extent_f76/prediction_seal.json": "e7d8f26d1a5cc1478a3f90ec6d7e92284e33f3674085213bd543c7552e67a18c",
+    "candidate_extent_f76/run_summary.json": "bce4b01343a9629c922f2084486db72a9e42187aca4ab586763f427f675ab089",
+    "pos3_gt_audit/extent_f76/receipt.json": "f8d3564e5cf18bf5076e9bb97a7f4468bb9ed5fd3f1ff37565d0b1f970942145",
+    "main_final_runner_smoke/smoke_result.json": "5cdd711ca5f5e6fb5b33a6156253fc00e24a137dedec61b00ad871a0baad73f5",
+    "main_final_runner_smoke/smoke_seal.json": "eb1612e341f2738d2677b35a702411a2c2a64db4673081d1c55a48b12da84520",
+    "Review_CSV/current_main_tests_receipt.json": "0fa8a810aab0d2fe4c9219d32a9ef5dba1b892e79f3563bcd72c406df48cf5b8",
+    "Review_CSV/current_main_tests.log": "d30adbbcadfe0b7b66e8f98172b846d3c642a2f246ce96219594b0de2e5a9942",
+    "Review_CSV/export_protocol.json": "fe95baaf99dbcf6016aece3758340283d1ca9f33cff4e1469131c204e3e74bb3",
+    "Review_CSV/Pos3_f1_80_SceneReview_NeedsReview_20261112.review.json": "294676eda434a9763a91048e6f2e4841b7da148c8583d97387d83203ebe258ff",
+    "Review_CSV/Pos3_f1_80_SceneReview_NeedsReview_20261112.delivery.json": "6697120983f1d390b714fd3e55f1ee882edf1b35252a2cce4474cbdb949828c0",
+    "Review_CSV/Pos3_f1_80_SceneReview_NeedsReview_20261112.csv": "1cadfaf0e5add9e08d896ed48734ff6affc28651834778d58922956ffeae48b1",
+    "pos3_gt_audit/extent_f76/compact_receipt.json": "527bbfd0d7e8ed808fac4354e2adf99213f18691d7ccdcf06af812a37adee215",
+    "pos3_gt_audit/extent_f76/audit_seal.json": "dbcc918686fd18866b3fa7caad19336fb20b91c8c02c9c3fde88a8cf8103964a",
+    "pos3_gt_audit/extent_f76/GT_origin_context_compact.json": "d0756e4122e46b469da2be69b6378db488c55c3888d55de5c3b1cad204827d7e",
+    "pos3_gt_audit/extent_f76/GT_origin_context_seal.json": "a92693f670ec267b98fc3d527f4ce7d38dc97f8654339124f84aa213b1d5a9ee",
+    "pos3_gt_audit/extent_f76/figure_receipt.json": "1f2401d4aa68629fa884743c4f90dc3e31701aa192f58ed35437fc340455689a",
+    "Review_CSV/export_completion_seal.json": "592da6cf771f0504d4bcc8ff39be60a07a5d15f826df236eb155292556f39403",
+    "pos3_gt_audit/extent_f76/user_review_decision.json": "8b7f7e0363718def5559eba76d7ba7de84cfe6556e620ea3828d7ec624765bb3"
+  },
+  "storage_review": {
+    "experiment_outputs_external": true,
+    "root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261112",
+    "cpp_tmp_review": "534 MiB existing goal_revalidation_20261022 consists of unique source and previously verified compressed evidence; retained. No new inactive reproducible cache identified for deletion. Current experiments and failed trials remain external, sealed evidence; no raw TIFF or GT removed.",
+    "studio_changed": false,
+    "stable_yaml_changed": false
+  },
+  "source_scope": "Hashes describe current submitted source. Each inference or replay below has its own frozen version; the complete 80-frame result is an earlier control, not a continuous run of current source.",
+  "frozen_policy_replay": {
+    "frames": [
+      2,
+      80
+    ],
+    "transitions": 79,
+    "frozen_source_hashes": {
+      "scene_assignment.py": "61fb52ceab6f35ddbd47680d78958feee5c5ac7295266fc9a92f7d0e8712b4dd",
+      "scene_evidence.py": "f54c57b6a6db22f344eb8ac9071e99bb61bd4212b47e037d2622d1f67e480011"
+    },
+    "changed_frames": [],
+    "unsupported_frames": [],
+    "selected_order_changes": 0,
+    "shared_identity_guard_activations": 0,
+    "image_calls": 26,
+    "prior_sets_recomputed": 26,
+    "identity_choice_changes": 0,
+    "image_call_status_counts": {
+      "selected": 13,
+      "needs_review": 3,
+      "resource_limit": 10
+    },
+    "input_hashes_verified": 181,
+    "verification": "Original chosen plans, full candidate geometry, common ROI/image/neighbors and structural priors bound before reusing sealed six-model reports. Identity resolution recomputed when old residual totals differed from structural priors.",
+    "scope": "Decision equivalence only on frozen original parents/candidates. Snapshot predates final robustness patches and streamed scoring; not current continuous f1-80 inference. Ten resource-limited scenes are completed separately below."
+  },
+  "latest_main_frozen_replay": {
+    "status": "complete_verified",
+    "frames": [
+      2,
+      80
+    ],
+    "transitions": 79,
+    "gt_reads": 0,
+    "neural_training": false,
+    "frozen_source_hashes": {
+      "scene_assignment.py": "5ff659d51ac8869ab966f46456d819a3fbb74bde7fbf52b7650a1107c784b1a3",
+      "scene_evidence.py": "4b75f896ab122fe94cc3384427147af7be41cafd00650f5abceae9a7036e86e3"
+    },
+    "assignment_and_scorer_match_current_source": true,
+    "fresh_all_voxel_six_model_calls": 26,
+    "scorer_status_counts": {
+      "selected": 17,
+      "needs_review": 9,
+      "resource_limit": 0
+    },
+    "selected_hypothesis_changes": 0,
+    "selected_order_changes": 0,
+    "selected_flags_consistent_frames": 79,
+    "all_156_model_reports_scored": true,
+    "verification": "All 79 output hashes and selected-flag sets rechecked against final reviewed hypotheses. Replay seal binds original input records, images and baseline seal; all six frozen modules match current main.",
+    "input_hashes_in_seal": 98,
+    "output_hashes_verified": 79,
+    "scope": "Latest assignment and streamed scorer execute fresh image comparisons on original control parents/proposals; no score reuse, geometry refit, native detection or new continuous propagation. The input control runner predates the final provenance patch. This does not validate the latest runner over80 frames.",
+    "difference_from_older_replay": "Older frozen_policy_replay reused dense model reports and left10 calls resource-limited. This later experiment completes all26 calls with current assignment/scorer, preserving all79 choices.",
+    "evidence": "main_guarded_policy_replay/prediction_seal.json"
+  },
+  "final_main_bundle_verification": {
+    "status": "complete_verified",
+    "tests_passed": 53,
+    "failed": 0,
+    "source_files_bound_before_and_after": 6,
+    "all26_smoke_source_hashes_match_current_main": true,
+    "scope": "Final six scene-review source/test files are bound to tests and actual two-frame smoke. Later exporter/interface changes require their own source/test scope and do not retroactively change these inference receipts.",
+    "evidence": "robustness_review/final_bundle_verification.json"
+  },
+  "streamed_six_model_validation": {
+    "same_models_all_voxels_all_plans_same_acceptance": true,
+    "chunk_voxels": 8192,
+    "original_training_rows_preserved": true,
+    "block_order": "Lexicographic XYZ, matching dense np.unique(axis=0).",
+    "declared_tolerances": {
+      "statistics": {
+        "atol": 1e-08,
+        "rtol": 1e-09
+      },
+      "bic": {
+        "atol": 1e-06,
+        "rtol": 1e-10
+      },
+      "coefficients": {
+        "atol": 1e-07,
+        "rtol": 1e-08
+      }
+    },
+    "dense_oracle_cases": [
+      {
+        "case": "synthetic",
+        "numeric_entries": 345,
+        "max_error_by_category": {
+          "statistics": 9.237055564881302e-14,
+          "bic": 1.1368683772161603e-13,
+          "coefficients": 6.998845947236987e-13
+        },
+        "exact_dominance_and_selection_match": true,
+        "status": "selected",
+        "selected_name": "two"
+      },
+      {
+        "case": "Pos3_f0062",
+        "numeric_entries": 2142,
+        "max_error_by_category": {
+          "statistics": 7.958078640513122e-13,
+          "bic": 1.8189894035458565e-12,
+          "coefficients": 6.586731160496129e-12
+        },
+        "exact_dominance_and_selection_match": true,
+        "status": "selected",
+        "selected_name": "alternative_0002"
+      }
+    ],
+    "numerical_failures": 0,
+    "integrated_f62_full_result_exactly_matches_prototype": true,
+    "previously_resource_limited_cases": 10,
+    "completed_all_six_models": 10,
+    "all_previous_completed_dense_models_also_verified": true,
+    "max_estimated_working_mib": 43.95744323730469,
+    "max_observed_process_rss_bytes": 168476672,
+    "outcomes": [
+      {
+        "case_id": "f0047_pair",
+        "status": "needs_review",
+        "selected_name": "selected"
+      },
+      {
+        "case_id": "f0049_volume",
+        "status": "needs_review",
+        "selected_name": "selected"
+      },
+      {
+        "case_id": "f0050_volume",
+        "status": "needs_review",
+        "selected_name": "selected"
+      },
+      {
+        "case_id": "f0051_volume",
+        "status": "selected",
+        "selected_name": "bodies_2"
+      },
+      {
+        "case_id": "f0052_volume",
+        "status": "needs_review",
+        "selected_name": "selected"
+      },
+      {
+        "case_id": "f0054_volume",
+        "status": "selected",
+        "selected_name": "bodies_2"
+      },
+      {
+        "case_id": "f0055_volume",
+        "status": "needs_review",
+        "selected_name": "selected"
+      },
+      {
+        "case_id": "f0056_volume",
+        "status": "needs_review",
+        "selected_name": "selected"
+      },
+      {
+        "case_id": "f0057_volume",
+        "status": "selected",
+        "selected_name": "bodies_2"
+      },
+      {
+        "case_id": "f0075_volume",
+        "status": "selected",
+        "selected_name": "selected"
+      }
+    ],
+    "tracking_changed": false,
+    "f47": "All six models now finish; independent continuations pass 41/42 opponent gates but fail the quadratic/mask paired 2SE comparison against disappearance+division. Result remains needs_review; no threshold was relaxed.",
+    "scope": "Frozen-scene scoring only. Volume preference for two bodies does not supply parent identities or authorize a division; these diagnostics were not propagated into the sealed full80 lineage.",
+    "resource_scope": "512 MiB estimated additional scorer arrays with 25 percent allowance. Caller image, Python object/result dictionaries and total RSS are outside this guard. A 63-scene 128000-byte diagnostic demonstrated unbudgeted result dictionaries; current actual cases do not establish a total-process budget breach."
+  },
+  "full80_solid_contact": {
+    "status": "complete_read_only",
+    "frames": 80,
+    "baseline": {
+      "records": 1596,
+      "total_pairs": 21300,
+      "separated_by_axis_support": 20985,
+      "contact_function_pairs": 315,
+      "resolved_intersections": 83,
+      "contact_within_numerical_tolerance": 0,
+      "contact_function_separated": 232,
+      "intersecting_neither_center_contained": 83,
+      "max_penetration_uniform_radius_fraction": 0.6094186795978535,
+      "max_contact_deficit": 0.8474462321529157
+    },
+    "final": {
+      "records": 1586,
+      "total_pairs": 21178,
+      "separated_by_axis_support": 20934,
+      "contact_function_pairs": 244,
+      "resolved_intersections": 0,
+      "contact_within_numerical_tolerance": 16,
+      "contact_function_separated": 228,
+      "intersecting_neither_center_contained": 0,
+      "max_penetration_uniform_radius_fraction": 0.0,
+      "max_contact_deficit": 0.0
+    },
+    "final_algorithm_identity_ids": 113,
+    "baseline_algorithm_identity_ids": 155,
+    "normal_subset_equal_to_all": true,
+    "normal_definition": "Both predicted records lack Abnormal Spheroid label and objectCategory does not contain abnormal, case-insensitive; same unflagged convention as evaluate_joint_lineage. This is an algorithm label subset, not GT-confirmed normal biology.",
+    "method": "Axis-support separation, then Perram-Wertheim solid ellipsoid contact with numerical bounds; relative tolerance 1e-10. Center tests alone would miss all 83 baseline intersections.",
+    "penetration_definition": "For PW F<1, max(0,1-sqrt(F)) is the fraction by which BOTH ellipsoid radii would be uniformly contracted about fixed centers to reach tangency. Affine invariant, dimensionless. It is not intersection volume or minimum Euclidean translation.",
+    "scope": "No audit geometry changes. Final has zero resolved intersections and 16 numerical contacts, not exact positive separation of every pair. Different records/identities across eight stages prevent attributing count changes solely to contact projection; shape retention ratio not measured."
+  },
+  "real_frozen_negative_controls": {
+    "difficult_archived_comparisons": 54,
+    "decisive_gt_cases": 51,
+    "ambiguous_gt_cases": 3,
+    "six_model_consensus": {
+      "correct": 28,
+      "wrong": 1,
+      "needs_review": 22,
+      "false_split": 1
+    },
+    "old_pos0_pos2_bic_false_splits": {
+      "total": 7,
+      "now_needs_review": 6,
+      "still_false_split": 1
+    },
+    "persistent_false_split": "Pos0_f0027_010: local continuing GT object 00028 is split into one extra record under generic one/two scoring; current Pos0 11052026.0108 GT verified. Actual pair restoration has no selected disappearance at f27 and is not triggered.",
+    "narrower_pair_trigger_scan": [
+      {
+        "position": 0,
+        "frames": [
+          2,
+          30
+        ],
+        "transitions": 29,
+        "trigger_frames": 0
+      },
+      {
+        "position": 1,
+        "frames": [
+          2,
+          57
+        ],
+        "transitions": 56,
+        "trigger_frames": 0
+      },
+      {
+        "position": 2,
+        "frames": [
+          2,
+          23
+        ],
+        "transitions": 22,
+        "trigger_frames": 1
+      },
+      {
+        "position": 3,
+        "frames": [
+          2,
+          80
+        ],
+        "transitions": 79,
+        "trigger_frames": 3
+      }
+    ],
+    "narrower_pair_changed_cases": [
+      "Pos3_f0062"
+    ],
+    "scope": "Historical frozen geometry and labels, including archived Pos3 11052026 GT; difficult selected controls, not an unbiased held-out benchmark or a fresh latest-source continuous Pos0/1/2 regression. No output propagation or neural training.",
+    "evidence": "regression_plan/evaluation.json"
+  },
+  "unpromoted_identity_experiments": {
+    "geometry_identity_factorization": {
+      "frames": [
+        46,
+        47,
+        62,
+        76
+      ],
+      "gt_reads": 0,
+      "tracking_changed": false,
+      "result": "Conditional structural identity minima agree across surviving recorded geometries at all four frames. f46 and f47 remain geometrically unresolved. f76 has no feasible recorded division binding, so apparent invariance cannot establish correctness.",
+      "limitation": "Candidate coverage and fixed death/division costs can bias two-old-identity survival. f46 wrong division was already repaired by the sealed temporal stage; no new end-to-end gain is claimed."
+    },
+    "f76_candidate_extent": {
+      "status": "complete_sealed_negative_single_transition",
+      "frame": 76,
+      "gt_reads": 0,
+      "original_f75_parent_state_frozen": true,
+      "full80_rerun": false,
+      "main_source_changed": false,
+      "event_count": 294783,
+      "available_45_division_13_28_hypotheses": 2,
+      "selected_parent45": "f0076_cell_00045_0315_continuation",
+      "selected_parent79": "f0076_cell_00079_0001_continuation",
+      "result": "Extent-based candidate coverage produces source 13+28 division hypotheses but still selects two old continuations. Candidate expansion also changes competing local ROI scores. No successful topology recovery or promotion is claimed.",
+      "evidence": "candidate_extent_f76/prediction_seal.json",
+      "posthoc": {
+        "control_initial": {
+          "counts": {
+            "known_gt": 46,
+            "predictions": 45,
+            "matched": 42,
+            "missing": 4,
+            "extra": 2,
+            "ignored_prediction_count": 1,
+            "explicit_abnormal_gt_excluded": 1,
+            "explicit_unknown_gt_excluded": 0
+          },
+          "edge_tp_fp_fn": [
+            36,
+            7,
+            10
+          ],
+          "complete_binary_division_tp_fp_fn": [
+            0,
+            1,
+            1
+          ],
+          "fixed_46_gt_macro_iou": 0.6141459597063464
+        },
+        "extent_single_transition": {
+          "counts": {
+            "known_gt": 46,
+            "predictions": 44,
+            "matched": 38,
+            "missing": 8,
+            "extra": 5,
+            "ignored_prediction_count": 1,
+            "explicit_abnormal_gt_excluded": 1,
+            "explicit_unknown_gt_excluded": 0
+          },
+          "edge_tp_fp_fn": [
+            32,
+            11,
+            14
+          ],
+          "complete_binary_division_tp_fp_fn": [
+            0,
+            2,
+            1
+          ],
+          "fixed_46_gt_macro_iou": 0.5539886447321473
+        }
+      },
+      "exact_source_divisions_with_both_centers_in_correct_gt": 2,
+      "feasible_best_division_plus_other_disappearance_cost_above_selected": 0.15218917334662185,
+      "interpretation": "Negative single-transition result, not promoted: matches 42->38 of46, missing4->8 and extra2->5. Original full80 lineage stays sealed and unchanged. GT ends a neighboring track at f75; this alone is not an explicit biological death label.",
+      "posthoc_evidence": "pos3_gt_audit/extent_f76/receipt.json"
+    }
+  },
+  "latest_source_actual_runner_smoke": {
+    "status": "complete_verified",
+    "frames": [
+      1,
+      2
+    ],
+    "source_snapshots_verified": 26,
+    "gt_access": false,
+    "automatic_initialization": true,
+    "native_detection_cache_reused": true,
+    "fresh_tracking": true,
+    "real_tiff_captures_verified": 2,
+    "counts": {
+      "frame_records": [
+        9,
+        6
+      ],
+      "identity_ids": 9,
+      "edges": 6,
+      "reviews": 0,
+      "corrected": 0,
+      "volume_flags": 0
+    },
+    "existing_regression_loader_passed": true,
+    "selected_flags_consistent": true,
+    "original_solver_selection_preserved": true,
+    "scope": "Current main source and final evidence seal exercised on two real TIFF frames with verified cached native captures. Zero reviews/corrections/volume flags: this smoke does not validate the correction branch or replace complete 80-frame acceptance.",
+    "evidence": "main_final_runner_smoke/smoke_seal.json"
+  },
+  "evidence_root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261112",
+  "revision": {
+    "previous_receipt_sha256": "50e74bcbdeb52ade0c6e299a2262842ccec686711161c613936daa9fc4d70c8f",
+    "bounded_aggregate_metrics_preserved": true,
+    "bounded_per_frame_tables_moved_to_cited_evidence": true,
+    "excluded_category_names_corrected": true,
+    "replaced_main_receipt_archive": "receipt_update/previous_main_receipt_50e74bcbdeb52ade0c6e299a2262842ccec686711161c613936daa9fc4d70c8f.json"
+  },
+  "studio_csv_export": {
+    "status": "exported_and_installed_reader_verified",
+    "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261112/Review_CSV/Pos3_f1_80_SceneReview_NeedsReview_20261112.csv",
+    "csv_sha256": "1cadfaf0e5add9e08d896ed48734ff6affc28651834778d58922956ffeae48b1",
+    "rows": 1586,
+    "tracks": 113,
+    "edges": 1561,
+    "predicted_binary_divisions": 44,
+    "root_families": 25,
+    "validation": [
+      {
+        "display_z_scale": 4.0,
+        "rows": 1586,
+        "edges": 1561,
+        "maximum_center_error": 0.0,
+        "maximum_relative_tensor_error": 3.1873230425834277e-15,
+        "families": 25,
+        "distinct_colors": 25,
+        "center_shell_and_synced_colors_verified": true,
+        "unreviewed": 1586,
+        "manual_linked": 0
+      }
+    ],
+    "source_unchanged": true,
+    "gt_unchanged": true,
+    "all_observations_need_review": true,
+    "scope": "Visualization of the earlier sealed complete final80 experimental predictions, not a new continuous full80 run of the latest runner. Known60 unmatched records,69 extras and42/51 correct binary divisions remain for review. This is not a stable best result.",
+    "calibration_usage": "Human CSV header and saved calibration only; no GT geometry, identities, labels or links used for correction.",
+    "source_and_test_hashes": {
+      "/Users/wangyiding/CellUniverse/C++/scripts/export_hayes_studio_review.py": "3cac5fe0ce41738a07924a761a488e76d600c8af00eeb13753f0aa7ef9015c64",
+      "/Users/wangyiding/CellUniverse/C++/scripts/tests/test_export_hayes_studio_review.py": "88e92071a7b7f5efa62ad1b322e8c0007329b5a79049545ab9b686797c5e80b0"
+    },
+    "installed_import_and_color_module_hashes": {
+      "/Users/wangyiding/CellUniverse/Cell_Universe_Studio/Dist/Cell Universe Studio.app/Contents/Resources/app/src/celluniverse_napari_app/core/geometry.py": "c04efe8829b40a7c7a88e287c2c939d1d2bdb0563fd9394a472c4da3101b06d0",
+      "/Users/wangyiding/CellUniverse/Cell_Universe_Studio/Dist/Cell Universe Studio.app/Contents/Resources/app/src/celluniverse_napari_app/tracking/lineage_selection.py": "ed38a19de2d538709a174a641196368580e48d94c52e36be73ec8278cb947df1",
+      "/Users/wangyiding/CellUniverse/Cell_Universe_Studio/Dist/Cell Universe Studio.app/Contents/Resources/app/src/celluniverse_napari_app/annotations/annotation_metadata.py": "1934dd38b522ead277e192f241a02e7302585e695d72b2a5245d9c0b0055fdd1",
+      "/Users/wangyiding/CellUniverse/Cell_Universe_Studio/Dist/Cell Universe Studio.app/Contents/Resources/app/src/celluniverse_napari_app/editor/initial_state_tool.py": "57a23ba7a5e1e9fa68864286c1e62f53c5bb63c4cdd661cf349e27287868a01b",
+      "/Users/wangyiding/CellUniverse/Cell_Universe_Studio/Dist/Cell Universe Studio.app/Contents/Resources/app/src/celluniverse_napari_app/editor/synced_review.py": "9b80ac3900a91394ae6aaf4f6be181f2089e3db69c1bccc7c6bd16df2d5be2eb"
+    },
+    "tests_passed": 7,
+    "gui_scope": "Installed actual reader and center, shell and synchronized review color functions; no GPU screen validation.",
+    "method": "Export verification binds the installed application color methods, including its branch review helper, instead of substituting expected color logic.",
+    "evidence": "Review_CSV/Pos3_f1_80_SceneReview_NeedsReview_20261112.delivery.json"
+  },
+  "gt_followup": {
+    "status": "user_confirmed_keep_current_gt_pending_review",
+    "frame_transition": [
+      75,
+      76
+    ],
+    "strict_metrics_unchanged": true,
+    "current_gt": "extension_00020 ends at f75; both f76 objects are annotated daughters of pos3_prediction_cell_0001111.",
+    "algorithm": "Two earlier identities continue independently.",
+    "history": "The previous large body at f74 and f75 was replaced by two independent GT records; the subsequent division retains its earlier lineage source. Historical provenance fields can be stale. This suggests a specific connection to recheck; it does not establish that current GT is wrong.",
+    "biological_limit": "No successor in a CSV is not an explicit death or exit annotation. Two image projections do not establish biological parenthood.",
+    "evidence": "pos3_gt_audit/extent_f76/GT_origin_context_compact.json",
+    "raw_image_figure": "pos3_gt_audit/extent_f76/f74_77_XY_raw_GT_control.png",
+    "user_answer": "暂按现有 GT，保留待复核",
+    "decision_evidence": "pos3_gt_audit/extent_f76/user_review_decision.json"
+  }
+}

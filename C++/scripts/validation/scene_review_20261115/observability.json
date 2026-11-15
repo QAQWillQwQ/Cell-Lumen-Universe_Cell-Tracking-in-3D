@@ -1,0 +1,139 @@
+{
+  "schema": "stage_timing_and_perturbation_observability_validation_v1",
+  "scope": "Reviewed Pos3 f80 initialization and fresh f81 inference, including initial scene review. No downstream temporal refinement in this logging validation run.",
+  "scientific_algorithm_changed_by_this_instrumentation": false,
+  "historical_runtime_sha256": "32c656844259c9fd9f5cea0730230fa26fc095cb1cd7b23affee407035c63eae",
+  "source_sha256": {
+    "hayes_scene_review_runtime.py": "6385a2a992f5c42545db895635dfac0b12c33979076d79e71f3fec405dabd870",
+    "hayes_reviewed_baseline_runtime.py": "50ea68f941f90f29687bf42324abec23f2473f2fe56dc5594fb2b513a2abd924",
+    "hayes_tracking/run_timing.py": "e67128773367c7c60fe0c79fa7291e6b0e694442695908d996b417d32eb6e5cc",
+    "hayes_tracking/perturb_audit.py": "eed319a3056d4d15254f4d7b5e492f70b176f8e70ab43c1fa70ab0cf70b55fac",
+    "hayes_tracking/scene_tracking.py": "373971196bba878e174c109f5ba4885397ad500dd59530484e9bd9b9ad72698e",
+    "hayes_tracking/scene_evidence.py": "b0003ec5b7b702994883dacfe89e3a3db6c4d6e76a438f61d85e8c119d97e685"
+  },
+  "tests": {
+    "passed": 122,
+    "failed": 0,
+    "log": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/observability/integrated_tests.log",
+    "log_sha256": "4d95c7fb162f4f8084a756f2df3debb1150fbc5b71a000ef004c09ae9259e7f6"
+  },
+  "audit": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/observability/audit/fresh_f80_81_observability_audit.json",
+    "sha256": "2ef4d4a068ed634a3a9f1c56630cf78343a84d5120a349e83dea5602e341304b",
+    "passed": true,
+    "inference_prefix": {
+      "same_seed": true,
+      "same_yaml": true,
+      "same_input_directory": true,
+      "same_solver_seconds": true,
+      "timing_source_fingerprinted": true,
+      "perturb_audit_source_fingerprinted": true,
+      "no_future_gt_reads": true,
+      "complete": true,
+      "frames": [
+        {
+          "frame": 80,
+          "output_cells": 49,
+          "same_tiff_hash": true,
+          "native_detection_was_fresh": true,
+          "same_detection_hash": true,
+          "exact_output_cells": true,
+          "exact_edges": true,
+          "output_cells_sha256": "41c9c12aed03e4c9e7b37d4fe27434d64f07febcb89145f9f8835314a925c811",
+          "reference_cells_sha256": "41c9c12aed03e4c9e7b37d4fe27434d64f07febcb89145f9f8835314a925c811"
+        },
+        {
+          "frame": 81,
+          "output_cells": 52,
+          "same_tiff_hash": true,
+          "native_detection_was_fresh": true,
+          "same_detection_hash": true,
+          "exact_output_cells": true,
+          "exact_edges": true,
+          "output_cells_sha256": "4a71f7b5e5aa3f41237adfa5adcf848afff36e72e79654428226cf14579bb0fa",
+          "reference_cells_sha256": "4a71f7b5e5aa3f41237adfa5adcf848afff36e72e79654428226cf14579bb0fa",
+          "exact_chosen_hypotheses": true,
+          "exact_raw_residual_winners": true,
+          "exact_assignment_objective": true,
+          "evaluated_hypotheses": 1154
+        }
+      ],
+      "passed": true
+    }
+  },
+  "timing": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/observability/fresh_f80_81/baseline/timing/timing_summary.json",
+    "sha256": "cd86784d2aefd7a2ab251850960d42ff2e6dabef77a2a0eed7ce6271e5e6da2c",
+    "recorded_run_seconds": 117.91406020800059,
+    "f81_seconds": 92.52202770800068,
+    "f81_disjoint_main_parts_seconds": {
+      "native_detection_process": 15.306554540999059,
+      "perturbation": 55.76772030090797,
+      "initial_assignment": 0.4853213329988648,
+      "scene_review": 14.578130374997272
+    },
+    "completed_exclusive_seconds": 117.91395208400354,
+    "outside_completed_spans_seconds": 0.00010812399705173448,
+    "failures": 0
+  },
+  "perturbation_effect": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/observability/fresh_f80_81/baseline/perturbation_effect/f0081.json",
+    "sha256": "eb6bcf5c2be57f3bde0b4447ee3ddcb67a32e28550fa051e01ee40c07f61ed75",
+    "all_completed_pulls": {
+      "hypotheses": 1146,
+      "attempt_counts": {
+        "attempted": 56232,
+        "scored": 21188,
+        "invalid_not_scored": 35044,
+        "accepted": 5027,
+        "rejected_after_scoring": 16161,
+        "residual_improved_but_total_rejected": 539,
+        "accepted_without_residual_improvement": 940
+      },
+      "full_roi_seed_rollbacks": 15,
+      "retained_geometry_changed": 480,
+      "retained_residual_improved": 438,
+      "retained_total_improved": 480
+    },
+    "selected_pulls": {
+      "hypotheses": 48,
+      "attempt_counts": {
+        "attempted": 1872,
+        "scored": 1872,
+        "invalid_not_scored": 0,
+        "accepted": 381,
+        "rejected_after_scoring": 1491,
+        "residual_improved_but_total_rejected": 31,
+        "accepted_without_residual_improvement": 19
+      },
+      "full_roi_seed_rollbacks": 0,
+      "retained_geometry_changed": 48,
+      "retained_residual_improved": 48,
+      "retained_total_improved": 48
+    },
+    "selected_without_complete_pull": [
+      {
+        "hypothesis_id": "cell_00027_disappearance",
+        "pull_observed": false,
+        "status": "no_complete_pull",
+        "reason": "disappearance_uses_fixed_cost_without_pull",
+        "full_roi_delta_after_minus_before": null
+      }
+    ]
+  },
+  "interpretation": [
+    "Before/after residual uses the same full ROI and normalization. Screening-sample changes are logged separately.",
+    "Accepted local edits, retained fitted proposals and initial tracking selections are distinct counts.",
+    "Different parent ROI residuals are not added as a whole-frame residual.",
+    "Reduced residual does not establish GT accuracy, nor causal benefit compared with disabling perturbation.",
+    "Native process duration includes launch and polling; high-frequency score/trace calls aggregate durations without separate timing-event writes.",
+    "Completed exclusive stages add without duplication; inclusive parent and child durations must not be added.",
+    "Historical 648.11 seconds cannot be retrospectively separated. These are measurements of a new validation run.",
+    "Pinned legacy runtime stays unchanged. Instrumentation applies to the current scene-review entry point and the reviewed-baseline entry point."
+  ],
+  "storage": {
+    "experiments_on_external_T9": true,
+    "cpp_tmp_large_inactive_files_over_100MiB": 0,
+    "cleanup_deleted_unique_evidence": false
+  }
+}

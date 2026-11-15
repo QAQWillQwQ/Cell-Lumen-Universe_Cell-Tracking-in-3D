@@ -1,0 +1,178 @@
+{
+  "schema": "celluniverse_scene_review_validation_v1",
+  "created_utc": "2026-11-13T21:17:19.683244+00:00",
+  "stable_release": false,
+  "full80_current_source_verified": false,
+  "source_hashes": {
+    "C++/scripts/hayes_scene_review_runtime.py": "e140d3020bfd2a08788652842dbc47a4739d88e98817d7815c6f83921eb4654a",
+    "C++/scripts/hayes_tracking/scene_tracking.py": "969711c12ddeab8720b679ed0dcdff2925dca7d342817083a6e18680e879f581",
+    "C++/scripts/hayes_tracking/scene_identity.py": "4c5b7f006dc905a54b76e83b92d13dd4bd2a70116f0e806c5b35e3f5edf6a9c1",
+    "C++/scripts/hayes_tracking/scene_assignment.py": "02641b620ad93dd4247995afe3b7ffebe765e872949d4cd68e43ad083adab701",
+    "C++/scripts/hayes_tracking/scene_evidence.py": "4b75f896ab122fe94cc3384427147af7be41cafd00650f5abceae9a7036e86e3"
+  },
+  "tests": {
+    "passed": 70,
+    "failed": 0,
+    "log": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261113/final_scene_tests.log",
+    "log_sha256": "c57f9fb8734bc436b31ea2ae643539bef330267b7128a9791c53a8503832c272",
+    "scope": "Scene assignment, streaming image evidence, identity, candidate coverage and runtime seals. Not full biological acceptance."
+  },
+  "old_complete_run_new_gt": {
+    "prediction": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261112/main_source_full80/stages_full80/evidence/lineage.json",
+      "sha256": "23f445adc0587229b0a8632bf1cc740c3a4d5f75819f5ec6c328e0f9de2adc12",
+      "seal_sha256": "a3792211736b9f37aafdaf8fa5e52c159c0148f9ffdb031f069e52761b04c624"
+    },
+    "gt": {
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/🎞️f1~80✅pos3_Lineage_11132026.0912.csv",
+      "sha256": "1b1aab7fe5e3c92fa004b146990855cb0532e5baa40fb611223752d91aa147f8",
+      "records": 1490,
+      "identities": 103,
+      "roots": [
+        "pos3_prediction_cell_00002",
+        "pos3_prediction_cell_00005",
+        "pos3_prediction_cell_00007"
+      ],
+      "edges": 1487,
+      "graph_issues": [],
+      "excluded": 0
+    },
+    "strict": {
+      "totals": {
+        "known_gt": 1490,
+        "unknown_gt_excluded": 0,
+        "predictions": 1586,
+        "matched": 1430,
+        "missing": 60,
+        "extra": 156,
+        "ignored_prediction_count": 0,
+        "median_matched_ellipsoid_volume_ratio": 1.00000000139628
+      },
+      "edges": {
+        "tp": 1404,
+        "fp": 157,
+        "fn": 83,
+        "precision": 0.8994234465086482,
+        "recall": 0.9441829186281103,
+        "f1": 0.9212598425196851
+      },
+      "by_kind": {
+        "continuation": {
+          "tp": 1319,
+          "fp": 154,
+          "fn": 68,
+          "precision": 0.8954514596062457,
+          "recall": 0.9509733237202596,
+          "f1": 0.9223776223776223
+        },
+        "division": {
+          "tp": 85,
+          "fp": 3,
+          "fn": 15,
+          "precision": 0.9659090909090909,
+          "recall": 0.85,
+          "f1": 0.9042553191489362
+        }
+      },
+      "divisions": {
+        "tp": 41,
+        "fp": 3,
+        "fn": 5,
+        "gt_complete_binary_events": 46,
+        "predicted_complete_binary_events": 44
+      },
+      "first_missing_frame": 47,
+      "first_extra_frame": 1,
+      "first_missing_edge": {
+        "from": {
+          "frame": 6,
+          "cell_id": "pos3_prediction_cell_00002"
+        },
+        "to": {
+          "frame": 7,
+          "cell_id": "pos3_prediction_cell_00002"
+        },
+        "kind": "continuation"
+      }
+    },
+    "shape": {
+      "matched_mean_iou": 0.8615568004816799,
+      "matched_mean_dice": 0.9124135841712961,
+      "miss_zero_mean_iou": 0.8268632380461761,
+      "miss_zero_mean_dice": 0.8756720975603715,
+      "method": "16384 deterministic Sobol ellipsoid volume samples, seed119. This is approximate solid ellipsoid IoU, not TIFF instance-mask accuracy."
+    },
+    "accepted_historical_abnormal_observations": 89,
+    "remaining_unmatched_predictions": 67,
+    "policy": "Posthoc only, per user authorization. Original 1586 predicted records unchanged. These measurements belong to the Nov12 run, not current modified code."
+  },
+  "focused_identity": {
+    "scope": "Saved real f7 hypotheses; fixed geometry identity reassignment only, no perturb rerun",
+    "gt_reads": 0,
+    "status": "corrected",
+    "evidence": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261113/focused/f7_fixed_identity_result.json",
+    "sha256": "dbe09d93ff631a7c4e423aebd783ca14f0ce8dcef9f69cdda86d7eb5a0f3eace",
+    "limitation": "Conditional identity reassignment on saved real f7 candidates, selected geometry unchanged. Not a full sequence rerun."
+  },
+  "full_rerun": {
+    "dataset": "Pos3",
+    "requested": [
+      1,
+      80
+    ],
+    "status": "interrupted_for_user_priority_change",
+    "completed_initial_tracking_through": 5,
+    "evidence": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261113/Pos3_full80/runner_status.json",
+    "not_final": true
+  },
+  "generalization": {
+    "datasets": [
+      "Pos5",
+      "Pos6",
+      "Pos7",
+      "Pos8"
+    ],
+    "requested": [
+      1,
+      80
+    ],
+    "status": "running_or_queued",
+    "same_frozen_source_and_profiles": true,
+    "source_seal_sha256": "cd874867fc8ef2b86303488f9262859f966252ec2568865f9d9337a6d88f6633",
+    "profile_seal_sha256": "afdf85b2f380d0713882c802d07edd06adb81bbd2e6c12f6d7088a359380a056",
+    "inference_gt_access": false,
+    "accuracy_verified": false
+  },
+  "limitations": [
+    "Nearest coverage in both directions does not enumerate every possible distant match.",
+    "Fixed geometry ancestry compares existing uncalibrated structural priors; it is not a new trained probabilistic model.",
+    "No frame, position or GT specific rule was added. Generic prior constants and hypothesis families still exist.",
+    "Resource or solver failures must prevent a final complete export, never silently accept an interrupted review."
+  ],
+  "proposal_expansion_audit": {
+    "scope": "Historical logs only; Pos3 f2 completed in later interrupted run. No new inference or GT driven correction.",
+    "old_lineage": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261112/main_source_full80/baseline/lineage.json",
+    "new_lineage": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261113/Pos3_full80/baseline/lineage.json",
+    "old_lineage_sha256": "074a56db74e28725fbd277f58b9578313f34aee0b258e4300c08aa169e4945bd",
+    "new_lineage_sha256": "44c9c7332ffc33ff1a1d4da384f0f340affbd5eec9a9017c591db60955674d40",
+    "fitted_hypotheses_old": 3333,
+    "fitted_hypotheses_new": 12288,
+    "same_f1_f2_output_geometry": true,
+    "newly_covered_parents": {
+      "cell_00001": {
+        "old": 1,
+        "new": 52
+      },
+      "cell_00002": {
+        "old": 1,
+        "new": 3948
+      },
+      "cell_00005": {
+        "old": 1,
+        "new": 4958
+      }
+    },
+    "cause": "New nearest candidate supplementation enabled unchanged whole ROI watershed proposals for three previously empty candidate searches. Weak smoothing for small previous bodies retains many background maxima. Every eligible adjacent basin pair yields both one body and two body hypotheses.",
+    "limitation": "Extra f2 computation did not change f2 output; no claim about other frames or complete new Pos3 run."
+  }
+}

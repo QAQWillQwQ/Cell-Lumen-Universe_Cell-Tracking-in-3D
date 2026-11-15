@@ -1,0 +1,20 @@
+{
+  "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_f80_85_fresh_history_review/Review_CSV/Pos3_f1_85_GTthrough80_FreshHistoryReview_NeedsReview_20261115.csv",
+  "csv_sha256": "41b753c716143f934b6024fcdc5ec8149f7e39696dd236ad29699942a8559b45",
+  "gt": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/🎞️f1~82✅pos3_Lineage_11152026.0300.csv",
+  "gt_sha256": "0761bc77987e996224607147a8aedcf34d7f600e19ffb39b2e6b1bab9b19e759",
+  "source": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos3_f80_85_fresh_history_review/Pos3/anchored_final/lineage.json",
+  "source_sha256": "2c3cb7fc648ca5f27bf397f32187e7fcc40c9c3f246ec0876681d4c13ab559a1",
+  "reviewed_prefix_end": 80,
+  "prefix_rows_preserved": 1490,
+  "future_rows": 263,
+  "future_edges_preserved": 262,
+  "manual_initialization": true,
+  "future_gt_reads": 0,
+  "future_status": "needs_review",
+  "family_colors_verified": true,
+  "maximum_center_error": 0.0,
+  "maximum_relative_shape_error": 9.951234712036344e-16,
+  "original_gt_not_modified": true,
+  "replay_generated": false
+}

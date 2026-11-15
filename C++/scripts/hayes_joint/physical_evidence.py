@@ -212,16 +212,23 @@ def repair_geometry(lineage, manifest, registration_loader, image_loader, *, acc
     registration_loader(frame) supplies 'full_local' and 'full_coarse' from
     the temporal pass. image_loader(frame) supplies the current raw TIFF.
     Distinct observed outgoing branches protect transiently adjacent real cells.
-    Independent incoming continuations also protect bodies when their current
-    image still contains distinct 3D basins. This is evidence at the existing
-    smoothing scale, not a calibrated division or merge probability.
+    Independent incoming continuations protect bodies whose current or earlier
+    images contain distinct 3D basins along the same unbroken continuation
+    histories. Historical geometry comes from the immutable input sequence.
+    Reviewed initialization is fixed only in the first frame; its distinct
+    identities remain evidence against later fusion along independent links.
+    Later geometry is not frozen. This is evidence
+    at the existing smoothing scale, not a calibrated merge probability.
     """
     incoming = {(e['to_frame'], e['to_cell_id']):
                 (e['from_frame'], e['from_cell_id'], e['kind'])
                 for e in lineage['edges']}
+    original_bodies = {(int(f['frame']), c['cell_id']): c
+                       for f in lineage['frames'] for c in f['cells']}
     frames = deepcopy(lineage['frames'])
     spacing = np.asarray(manifest['coordinate_system']['spacing_xyz'])
     events, aliases = [], {}
+    history_saddle_cache = {}
     for i in reversed(range(len(frames)-1)):
         current = frames[i]['cells']
         future = frames[i+1]['cells']
@@ -257,12 +264,51 @@ def repair_geometry(lineage, manifest, registration_loader, image_loader, *, acc
             # erase two independently continued, currently separated basins.
             # Same-basin observations remain eligible for duplicate repair;
             # a missing predecessor or a shared division is not protection.
-            protected = independently_continued and saddle > 0.
-            accept = saddle <= uncertainty and not protected
+            history = []
+            reviewed_identity_history = False
+            previous_keys = [(f, c['cell_id']) for c in group]
+            # Trace the same independently continued identities into the
+            # unmodified input sequence. A current blurred valley cannot undo
+            # earlier observed separation of these same bodies. One scale is
+            # deliberately retained here; scale probes remain diagnostic.
+            if independently_continued and saddle <= 0.:
+                while True:
+                    previous = [incoming.get(key) for key in previous_keys]
+                    if (any(p is None or p[2] != 'continuation' for p in previous)
+                            or len({(p[0], p[1]) for p in previous}) != len(group)
+                            or len({p[0] for p in previous}) != 1
+                            or any(p[0] >= key[0] for p, key in zip(previous, previous_keys))):
+                        break
+                    previous_keys = [(p[0], p[1]) for p in previous]
+                    if any(key not in original_bodies for key in previous_keys):
+                        break
+                    pf = previous_keys[0][0]
+                    cache_key = tuple(sorted(previous_keys))
+                    if cache_key not in history_saddle_cache:
+                        history_saddle_cache[cache_key] = _saddle(image_loader(pf),
+                            [original_bodies[key] for key in previous_keys], spacing)
+                    historical_saddle = history_saddle_cache[cache_key]
+                    historical_cells = [original_bodies[key] for key in previous_keys]
+                    distinct_geometry = len({(tuple(c['center_xyz']), tuple(np.asarray(c['shape_matrix']).ravel()))
+                                             for c in historical_cells}) == len(group)
+                    reviewed_identity_history = (pf == lineage['frames'][0]['frame']
+                        and distinct_geometry
+                        and all(c.get('initialization') == 'human_reviewed_boundary' for c in historical_cells))
+                    history.append(dict(frame=pf, source_ids=[k[1] for k in previous_keys],
+                                        saddle=historical_saddle, reviewed_independent_boundary=reviewed_identity_history))
+                    if historical_saddle > 0. or reviewed_identity_history:
+                        break
+            historical_separation = any(e['saddle'] > 0. for e in history)
+            protected_basins = independently_continued and (saddle > 0. or historical_separation)
+            protected = protected_basins or (independently_continued and reviewed_identity_history)
+            reviewed_boundary = (i == 0 and all(c.get('initialization') == 'human_reviewed_boundary' for c in group))
+            accept = saddle <= uncertainty and not protected and not reviewed_boundary
             members = [c['cell_id'] for c in group]
             events.append(dict(frame=f,source_ids=members,future_id=child['cell_id'],saddle=saddle,registration_uncertainty=uncertainty,
                                independent_predecessors=bool(independently_continued),
-                               protected_observed_basins=bool(protected),merge=bool(accept)))
+                               protected_observed_basins=bool(protected_basins), historical_basin_evidence=history,
+                               protected_reviewed_identity_history=bool(independently_continued and reviewed_identity_history),
+                               protected_reviewed_boundary=reviewed_boundary, merge=bool(accept)))
             if accept:
                 keep = min(group,key=lambda c:_rho(c['center_xyz'],child))
                 keep.update(center_xyz=_owned_center(image,group,current),shape_matrix=child['shape_matrix'])
