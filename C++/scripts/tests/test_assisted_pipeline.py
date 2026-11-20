@@ -1,0 +1,344 @@
+"""Focused protocol tests; these fixtures do not assert GT segmentation accuracy."""
+import csv
+from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch,Mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import assisted_pipeline as ap
+from assisted_pipeline_scene import with_accepted_history
+
+ROOT = Path('/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/assisted_monitor/tests')
+ROOT.mkdir(parents=True, exist_ok=True)
+FIELDS = ['file','name','nodeId','parentId','x','y','z','displayZ','aRadius','bRadius','cRadius',
+          'displayCRadius','theta_x','theta_y','theta_z','voxel_size_x','voxel_size_y','voxel_size_z',
+          'cellLabels','objectCategory','isTrash']
+
+
+def cell(frame=1, cid='A', x=12, parent='', abnormal=False, radius=3):
+    return dict(zip(FIELDS, [f'SPIMA_t{frame:03d}.tif',cid,cid,parent,str(x),'12','12','12',
+                           str(radius),str(radius),str(radius),str(radius),'0','0','0','1','1','1',
+                           '["Abnormal Spheroid"]' if abnormal else '[]','', '0']))
+
+
+class AssistedProtocol(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(dir=ROOT)
+        self.root = Path(self.temp.name)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def csv(self, name, rows):
+        path = self.root/name
+        ap.save_csv(path,FIELDS,rows)
+        return path
+
+    def test_direct_full_engine_profile(self):
+        profile=self.root/'engine.yaml';profile.write_text('schema: cell_universe_full_pipeline_v1\n')
+        engine,defaults=ap.load_engine_profile(str(profile),self.root)
+        self.assertEqual(engine['schema'],'cell_universe_full_pipeline_v1')
+        self.assertEqual(defaults,{})
+
+    def test_assisted_profile_unwraps_engine_and_review_defaults(self):
+        profile=self.root/'engine.yaml';profile.write_text('schema: cell_universe_full_pipeline_v1\n')
+        preset=self.root/'assisted.yaml'
+        preset.write_text('schema: cell_universe_assisted_v1\nengine_yaml: celluniverse://engine.yaml\nambiguity:\n  peer_large: 4\nreview_every_frame: true\n')
+        engine,defaults=ap.load_engine_profile(str(preset),self.root)
+        self.assertEqual(engine['schema'],'cell_universe_full_pipeline_v1')
+        self.assertEqual(defaults,dict(ambiguity=dict(peer_large=4),review_every_frame=True))
+        # The UI's explicit choices have precedence over the preset defaults.
+        config=dict(review_every_frame=False)
+        for key,value in defaults.items():config.setdefault(key,value)
+        self.assertFalse(config['review_every_frame'])
+
+    def test_assisted_profile_cycle_rejected(self):
+        profile=self.root/'cycle.yaml'
+        profile.write_text('schema: cell_universe_assisted_v1\nengine_yaml: celluniverse://cycle.yaml\n')
+        with self.assertRaisesRegex(ValueError,'Cyclic'):
+            ap.load_engine_profile(str(profile),self.root)
+
+    def test_native_development_profile_not_mistaken_for_full_engine(self):
+        profile=self.root/'native.yaml';profile.write_text('schema: native_pipeline_development_v1\n')
+        with self.assertRaisesRegex(ValueError,'unsupported schema'):
+            ap.load_engine_profile(str(profile),self.root)
+
+    def test_earlier_geometry_cannot_change(self):
+        draft = self.csv('draft.csv',[cell(),cell(2)])
+        edit = self.csv('edit.csv',[cell(x=13),cell(2)])
+        with self.assertRaisesRegex(ValueError,'earlier geometry'):
+            ap.validate_edit(draft,edit,2)
+
+    def test_cosmetic_prefix_rewrite_and_current_geometry(self):
+        draft = self.csv('draft.csv',[cell(),cell(2)])
+        first=cell();first['x']='12.000000000'
+        edit = self.csv('edit.csv',[first,cell(2,x=14)])
+        ap.validate_edit(draft,edit,2)
+        target=self.root/'accepted.csv'
+        ap.stitch(draft,edit,target,2)
+        _,rows=ap.csv_rows(target)
+        self.assertEqual(rows[0]['x'],'12')
+        self.assertEqual(rows[1]['x'],'14')
+
+    def test_cross_class_continuation_forbidden(self):
+        draft = self.csv('draft.csv',[cell(),cell(2)])
+        edit = self.csv('edit.csv',[cell(),cell(2,abnormal=True)])
+        with self.assertRaisesRegex(ValueError,'cannot be linked'):
+            ap.validate_edit(draft,edit,2)
+
+    def test_continuation_cannot_change_birth_parent(self):
+        draft=self.csv('draft.csv',[cell(),cell(2)])
+        edit=self.csv('edit.csv',[cell(),cell(2,parent='wrong')])
+        with self.assertRaisesRegex(ValueError,'birth parent'):
+            ap.validate_edit(draft,edit,2)
+
+    def test_division_requires_both_daughters(self):
+        draft = self.csv('draft.csv',[cell(),cell(2)])
+        edit = self.csv('edit.csv',[cell(),cell(2,'B',parent='A')])
+        with self.assertRaisesRegex(ValueError,'incomplete division'):
+            ap.validate_edit(draft,edit,2)
+
+    def test_real_two_daughters_allowed(self):
+        draft = self.csv('draft.csv',[cell(),cell(2)])
+        edit = self.csv('edit.csv',[cell(),cell(2,'B',parent='A'),cell(2,'C',x=18,parent='A')])
+        ap.validate_edit(draft,edit,2)
+
+    def test_future_rows_rejected(self):
+        draft = self.csv('draft.csv',[cell(),cell(2)])
+        edit = self.csv('edit.csv',[cell(),cell(2),cell(3)])
+        with self.assertRaisesRegex(ValueError,'requested frame'):
+            ap.validate_edit(draft,edit,2)
+
+    def test_duplicate_identity_rejected(self):
+        draft = self.csv('draft.csv',[cell()])
+        edit = self.csv('edit.csv',[cell(),cell()])
+        with self.assertRaisesRegex(ValueError,'repeated'):
+            ap.validate_edit(draft,edit,1)
+
+    def test_giant_and_missing_identity_flagged(self):
+        prefix=self.csv('prefix.csv',[cell(1,cid,x=12+i*10) for i,cid in enumerate('ABCD')])
+        draft=self.csv('draft.csv',[cell(1,cid,x=12+i*10) for i,cid in enumerate('ABCD')]
+                       +[cell(2,'A',radius=10),cell(2,'C',x=32),cell(2,'D',x=42)])
+        issues=ap.collect_issues(draft,2,prefix)
+        kinds={v['reason'] for v in issues}
+        self.assertTrue({'peer_volume','volume_change','identity_disappeared'}<=kinds)
+
+    def test_algorithm_abnormal_guess_does_not_suppress_alarm(self):
+        draft=self.csv('draft.csv',[cell(1,'A',radius=10,abnormal=True),cell(1,'B'),cell(1,'C')])
+        self.assertTrue(any(i['reason']=='peer_volume' for i in ap.collect_issues(draft,1)))
+        self.assertFalse(any(i['reason']=='peer_volume' for i in
+                            ap.collect_issues(draft,1,confirmed_categories={'A':True})))
+
+    def test_confirmed_abnormal_bodies_do_not_skew_peer_median(self):
+        rows=[cell(1,'A'),cell(1,'B'),cell(1,'C')]
+        rows += [cell(1,'noise'+str(i),radius=.1,abnormal=True) for i in range(10)]
+        draft=self.csv('draft.csv',rows)
+        known={'noise'+str(i):True for i in range(10)}
+        self.assertFalse(any(i['reason']=='peer_volume' for i in ap.collect_issues(draft,1,confirmed_categories=known)))
+
+    def test_algorithm_guess_can_be_corrected_to_normal(self):
+        draft=self.csv('draft.csv',[cell(1,abnormal=True),cell(2,abnormal=True)])
+        edit=self.csv('edit.csv',[cell(1,abnormal=True),cell(2)])
+        ap.validate_edit(draft,edit,2,confirmed_categories={})
+
+    def test_two_confirmed_opposite_classes_block_auto_link(self):
+        prefix=self.csv('prefix.csv',[cell(1,'A'),cell(1,'B',abnormal=True)])
+        draft=self.csv('draft.csv',[cell(1,'A'),cell(1,'B',abnormal=True),cell(2,'C',parent='A',abnormal=True)])
+        # C has an earlier manual classification, even though it is not in the immediately preceding frame.
+        issues=ap.collect_issues(draft,2,prefix,confirmed_categories={'A':False,'C':True})
+        self.assertTrue(any(i.get('blocking') for i in issues))
+
+    def test_actual_near_cost_log_triggers_review(self):
+        draft=self.csv('draft.csv',[cell()])
+        log=self.root/'scene.json'
+        ap.write(log,dict(status='unchanged',close_legacy_costs=True,legacy_cost_gap=.001))
+        self.assertEqual(ap.collect_issues(draft,1,evidence_paths=[log])[0]['reason'],'near_tied_topology')
+
+    def test_volume_evidence_targets_only_containing_body(self):
+        draft=self.csv('draft.csv',[cell(1,'A'),cell(1,'B',x=40)])
+        log=self.root/'scene.json'
+        ap.write(log,dict(status='completed_unresolved',body_center=[12,12,12]))
+        self.assertEqual(ap.collect_issues(draft,1,evidence_paths=[log])[0]['cell_ids'],['A'])
+
+    def test_unknown_review_does_not_mark_every_cell(self):
+        draft=self.csv('draft.csv',[cell(1,'A'),cell(1,'B',x=40)])
+        log=self.root/'scene.json'
+        ap.write(log,dict(status='needs_review'))
+        issue=ap.collect_issues(draft,1,evidence_paths=[log])[0]
+        self.assertEqual(issue['cell_ids'],[])
+        self.assertEqual(issue['scope'],'frame')
+
+    def test_ruled_out_alternatives_are_not_uncertainty(self):
+        draft=self.csv('draft.csv',[cell()]);log=self.root/'scene.json'
+        ap.write(log,dict(status='needs_review',alternatives=[dict(image_evidence=dict(status='ruled_out'))]))
+        self.assertEqual(ap.collect_issues(draft,1,evidence_paths=[log]),[])
+
+    def test_different_uncertain_objects_are_not_deduplicated(self):
+        draft=self.csv('draft.csv',[cell(1,'A'),cell(1,'B',x=40)]);log=self.root/'scene.json'
+        ap.write(log,[dict(status='needs_review',parent_id='A'),dict(status='needs_review',parent_id='B')])
+        self.assertEqual([i['cell_ids'] for i in ap.collect_issues(draft,1,evidence_paths=[log])],[['A'],['B']])
+
+    def test_stop_waits_for_owned_worker(self):
+        process=Mock(pid=12345);process.poll.return_value=None
+        with patch.object(ap.os,'killpg') as kill:
+            ap.stop_owned_process(process)
+        kill.assert_called_once_with(12345,ap.signal.SIGTERM)
+        process.wait.assert_called_once_with(timeout=70)
+
+    def test_completed_worker_is_not_signalled(self):
+        process=Mock();process.poll.return_value=0
+        with patch.object(ap.os,'killpg') as kill:
+            ap.stop_owned_process(process)
+        kill.assert_not_called()
+
+    def test_cli_forwards_to_bound_session_version(self):
+        engine=self.root/'engine';frozen=engine/'source_snapshot/C++/scripts/assisted_pipeline.py'
+        frozen.parent.mkdir(parents=True);frozen.write_text('# test fixture only\n')
+        ap.write(engine/'source_receipt.json',dict(files={'scripts/assisted_pipeline.py':dict(sha256=ap.sha(frozen))}))
+        ap.write(self.root/'session.json',dict(engine_root=str(engine),engine_source_sha256=ap.sha(engine/'source_receipt.json')))
+        with patch.object(sys,'argv',['runner','run','--session',str(self.root)]),patch.object(ap.os,'execv',side_effect=RuntimeError('forwarded')) as execute:
+            with self.assertRaisesRegex(RuntimeError,'forwarded'):
+                ap.main()
+            self.assertEqual(execute.call_args.args[1][2],str(frozen))
+
+    def test_cli_rejects_tampered_frozen_runner(self):
+        engine=self.root/'engine';frozen=engine/'source_snapshot/C++/scripts/assisted_pipeline.py'
+        frozen.parent.mkdir(parents=True);frozen.write_text('# test fixture only\n')
+        ap.write(engine/'source_receipt.json',dict(files={'scripts/assisted_pipeline.py':dict(sha256='wrong')}))
+        ap.write(self.root/'session.json',dict(engine_root=str(engine),engine_source_sha256=ap.sha(engine/'source_receipt.json')))
+        with patch.object(sys,'argv',['runner','run','--session',str(self.root)]):
+            with self.assertRaisesRegex(ValueError,'runner changed'):
+                ap.main()
+
+    def setup_session(self):
+        session=dict(run_id='r1',config=dict(start=1,end=2,dataset='Test',input_dir=str(self.root),
+                     mode='assisted',review_every_frame=True,delivery_csv=str(self.root/'final.csv')),
+                     algorithm_variant='incremental_full_mixed')
+        ap.write(self.root/'session.json',session)
+        ap.write(self.root/'ledger.json',dict(accepted_csv=None,accepted_sha256=None,accepted_frame=0,
+                                             revisions=[],initial_source='automatic'))
+        ap.write(self.root/'status.json',dict(state='ready'))
+        frames=[]
+        def transition(root,sess,ledger,frame):
+            frames.append(frame)
+            loc=root/f'transition{frame}'
+            loc.mkdir(exist_ok=True)
+            csvpath=loc/'draft.csv'
+            ap.save_csv(csvpath,FIELDS,[cell(f) for f in range(1,frame+1)])
+            ap.write(loc/'Test/run_state.json',dict(status='complete',full_algorithm_stages_completed=True,
+                       delivered_csv=str(csvpath),csv_sha256=ap.sha(csvpath)))
+            return loc
+        return session,frames,transition
+
+    def test_pause_approve_resume_never_computes_future_early(self):
+        _,frames,transition=self.setup_session()
+        with patch.object(ap,'check_storage'),patch.object(ap,'prepare_transition',side_effect=transition):
+            self.assertEqual(ap.run(self.root),42)
+            self.assertEqual(frames,[1])
+            # Invoking run again while waiting is idempotent.
+            self.assertEqual(ap.run(self.root),42)
+            self.assertEqual(frames,[1])
+            req=ap.read(self.root/'request.json')
+            ap.approve(self.root,req['request_id'],req['source_sha256'],req['draft_csv'])
+            self.assertEqual(ap.run(self.root),42)
+            self.assertEqual(frames,[1,2])
+            req=ap.read(self.root/'request.json')
+            ap.approve(self.root,req['request_id'],req['source_sha256'],req['draft_csv'])
+            self.assertEqual(ap.run(self.root),0)
+            self.assertEqual(ap.read(self.root/'status.json')['state'],'completed')
+            self.assertEqual(len(ap.csv_rows(self.root/'final.csv')[1]),2)
+
+    def test_initialization_only_receipt_does_not_claim_temporal_stages(self):
+        session,_,transition=self.setup_session();session['config']['end']=1
+        ap.write(self.root/'session.json',session)
+        with patch.object(ap,'check_storage'),patch.object(ap,'prepare_transition',side_effect=transition):
+            ap.run(self.root);req=ap.read(self.root/'request.json')
+            ap.approve(self.root,req['request_id'],req['source_sha256'],req['draft_csv'])
+            ap.run(self.root)
+        receipt=ap.read(self.root/'final.assisted.json')
+        self.assertFalse(receipt['full_algorithm_stages_completed'])
+        self.assertTrue(receipt['all_applicable_stages_completed'])
+        self.assertEqual(receipt['completed_transitions'],0)
+
+    def test_stale_approval_rejected(self):
+        _,_,transition=self.setup_session()
+        with patch.object(ap,'check_storage'),patch.object(ap,'prepare_transition',side_effect=transition):
+            ap.run(self.root)
+            req=ap.read(self.root/'request.json')
+            with self.assertRaisesRegex(ValueError,'Stale review'):
+                ap.approve(self.root,'wrong',req['source_sha256'],req['draft_csv'])
+            self.assertEqual(ap.read(self.root/'ledger.json')['accepted_frame'],0)
+
+    def test_modified_accepted_prefix_rejected(self):
+        _,_,transition=self.setup_session()
+        with patch.object(ap,'check_storage'),patch.object(ap,'prepare_transition',side_effect=transition):
+            ap.run(self.root);req=ap.read(self.root/'request.json')
+            ap.approve(self.root,req['request_id'],req['source_sha256'],req['draft_csv'])
+            ap.run(self.root);req=ap.read(self.root/'request.json')
+            accepted=Path(ap.read(self.root/'ledger.json')['accepted_csv'])
+            accepted.write_text(accepted.read_text()+'\n')
+            with self.assertRaisesRegex(ValueError,'modified outside'):
+                ap.approve(self.root,req['request_id'],req['source_sha256'],req['draft_csv'])
+
+    def test_recovers_crash_after_ledger_commit(self):
+        _,_,transition=self.setup_session()
+        with patch.object(ap,'check_storage'),patch.object(ap,'prepare_transition',side_effect=transition):
+            ap.run(self.root);req=ap.read(self.root/'request.json')
+            real_status=ap.status
+            def interrupted_status(root,state,**values):
+                if state=='ready':raise RuntimeError('injected crash after ledger')
+                return real_status(root,state,**values)
+            with patch.object(ap,'status',side_effect=interrupted_status):
+                with self.assertRaisesRegex(RuntimeError,'injected crash'):
+                    ap.approve(self.root,req['request_id'],req['source_sha256'],req['draft_csv'])
+            self.assertEqual(ap.read(self.root/'ledger.json')['accepted_frame'],1)
+            self.assertEqual(ap.read(self.root/'status.json')['state'],'needs_review')
+            ap.approve(self.root,req['request_id'],req['source_sha256'],req['draft_csv'])
+            self.assertEqual(ap.read(self.root/'status.json')['state'],'ready')
+            self.assertEqual(len(ap.read(self.root/'ledger.json')['revisions']),1)
+
+    def test_duplicate_worker_does_not_overwrite_status(self):
+        self.setup_session()
+        old=ap.read(self.root/'status.json')
+        with patch.object(ap,'check_storage'),ap.session_lock(self.root):
+            with self.assertRaisesRegex(RuntimeError,'active worker'):
+                ap.run(self.root)
+        self.assertEqual(ap.read(self.root/'status.json'),old)
+
+    def test_incomplete_pipeline_never_becomes_draft(self):
+        _,frames,transition=self.setup_session()
+        def incomplete(*args):
+            loc=transition(*args)
+            state=ap.read(loc/'Test/run_state.json');state['full_algorithm_stages_completed']=False
+            ap.write(loc/'Test/run_state.json',state)
+            return loc
+        with patch.object(ap,'check_storage'),patch.object(ap,'prepare_transition',side_effect=incomplete):
+            with self.assertRaisesRegex(RuntimeError,'Incomplete transition'):
+                ap.run(self.root)
+        self.assertFalse((self.root/'request.json').exists())
+        self.assertEqual(ap.read(self.root/'ledger.json')['accepted_frame'],0)
+
+    def test_history_keeps_birth_objects_and_lineage(self):
+        path=self.root/'history.json'
+        historical=dict(frames=[dict(frame=1,cells=[dict(cell_id='P')]),
+                                dict(frame=2,cells=[dict(cell_id='A'),dict(cell_id='B')])],
+                        edges=[dict(from_frame=1,from_cell_id='P',to_frame=2,to_cell_id='A',kind='division'),
+                               dict(from_frame=1,from_cell_id='P',to_frame=2,to_cell_id='B',kind='division')],raw_images=[])
+        ap.write(path,historical)
+        found={}
+        def original(lineage,*args,**kwargs):
+            found.update(lineage);return 'ok'
+        callback=with_accepted_history(original,dict(path=str(path),sha256=ap.sha(path)))
+        current=dict(frames=[dict(frame=3,cells=[dict(cell_id='A'),dict(cell_id='B')])],edges=[])
+        self.assertEqual(callback(current,4,[],[],[1,1,1],lambda f:None,{}),'ok')
+        self.assertEqual([f['frame'] for f in found['frames']],[1,2,3])
+        self.assertEqual(found['frames'][1]['cells'],[dict(cell_id='A'),dict(cell_id='B')])
+        self.assertEqual(len(found['edges']),2)
+
+
+if __name__ == '__main__':
+    unittest.main()
