@@ -1,0 +1,36 @@
+{
+  "session_dir": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2",
+  "csv_sha256": "13e2bf760a971512de5a8406c854b53246a07d3a3a291a14d095a41384d8698e",
+  "algorithm_variant": "incremental_full_mixed",
+  "full_algorithm_stages_completed": true,
+  "all_applicable_stages_completed": true,
+  "completed_transitions": 1,
+  "accuracy_verified": false,
+  "revisions": [
+    {
+      "frame": 1,
+      "method": "automatic",
+      "request_id": "0e18b9dc1e4a498c863167fd484a6a29",
+      "source_sha256": "8be0ae51e467b44a6cf2b91788db5418e657ab27e5ea25d164346d192137fd77",
+      "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/accepted/f0001_0001_9038f76350db.csv",
+      "csv_sha256": "7cf33dd8bdf50c34ba1a61857de59b50411d5a950999b1997342b1ff66138ac9",
+      "edited_csv_sha256": "8be0ae51e467b44a6cf2b91788db5418e657ab27e5ea25d164346d192137fd77",
+      "accepted_unix": 1795210190.751839,
+      "intent_path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/reviews/0e18b9dc1e4a498c863167fd484a6a29.9038f76350db.intent.json",
+      "full_algorithm_stages_completed": false
+    },
+    {
+      "frame": 2,
+      "method": "automatic",
+      "request_id": "f887353126124c6a8eef91369fb0c59c",
+      "source_sha256": "13e2bf760a971512de5a8406c854b53246a07d3a3a291a14d095a41384d8698e",
+      "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/accepted/f0002_0002_9ff42e2c8426.csv",
+      "csv_sha256": "13e2bf760a971512de5a8406c854b53246a07d3a3a291a14d095a41384d8698e",
+      "edited_csv_sha256": "13e2bf760a971512de5a8406c854b53246a07d3a3a291a14d095a41384d8698e",
+      "accepted_unix": 1795210761.576245,
+      "intent_path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/reviews/f887353126124c6a8eef91369fb0c59c.9ff42e2c8426.intent.json",
+      "full_algorithm_stages_completed": true
+    }
+  ],
+  "future_gt_reads": 0
+}

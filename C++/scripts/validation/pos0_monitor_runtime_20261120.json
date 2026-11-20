@@ -1,0 +1,91 @@
+{
+  "schema": "studio_full_runtime_validation_v1",
+  "dataset": "Pos0",
+  "frames": [
+    1,
+    2
+  ],
+  "mode": "automatic",
+  "gt_reads": 0,
+  "accuracy_verified": false,
+  "original_failure": "Python shebang adapter resolved outside the configured runtime and could not import yaml",
+  "launch_PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+  "python": "/Volumes/T9/🦠Cell Universe/🟣Output/⎔Cell_Universe_Studio_App_Biuld/Required_Build_Resources/Python_3.12_Studio_And_Algorithms/bin/python",
+  "engine_yaml": "/Users/wangyiding/CellUniverse/C++/config/experimental/Cell_illuminate_ReviewedBoundaryRuns_20261119.2117.yaml",
+  "engine_yaml_sha256": "843f0af9674a00e88a6eced9fe777c802f114a79a2a577afa7f77c8cd2e786d4",
+  "baseline_runner": "celluniverse://scripts/assisted_pipeline_scene.py",
+  "final_profile": "celluniverse://config/experimental/JointEvidenceReviewDevelopment_20261119.2117.yaml",
+  "pipeline_stages": {
+    "temporal": {
+      "status": "complete",
+      "seal_sha256": "59e5fdbffc93e29a979b48fc1c4ae7e6f0456bbbd983c1e107bac8ec48e38ba3"
+    },
+    "joint": {
+      "status": "complete",
+      "seal_sha256": "66ab67953b23c17305ff97801eab0837ccba50976eeaa92d30c368c14fa6962f"
+    },
+    "texture": {
+      "status": "complete",
+      "seal_sha256": "082ba49f1fb0fd831aabd8f6938aebccf9b6729eb463afc3da771bcc515675e3"
+    },
+    "family": {
+      "status": "complete",
+      "seal_sha256": "f50a5e674c49a5c653dfe396fa4d86e7d7770ae6ba15c69439ef57be999adfd0"
+    },
+    "transient": {
+      "status": "complete",
+      "seal_sha256": "f787707fac0c1e15831b01b20723af811ce3ab4801157047295ee0700b8a903a"
+    },
+    "supported": {
+      "status": "complete",
+      "seal_sha256": "8cfd4be1eaae9cfcc2ef3654859372757ff4944839cd8583a3308db5ff05d1ab"
+    },
+    "ownership": {
+      "status": "complete",
+      "seal_sha256": "0be1d705e65e2989470bdb20bf4c3a4dcf04a2d479e002a55e7d5f24b704a534"
+    },
+    "evidence": {
+      "status": "complete",
+      "seal_sha256": "08647495658dff468590c952bff9a7a3d2d541465325f66519ca4daa00fc7ed9"
+    }
+  },
+  "session_dir": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2",
+  "wall_seconds": 593.1337605830049,
+  "frame1_algorithm_seconds": 21.119813790995977,
+  "frame2_algorithm_seconds": 568.3301715830021,
+  "regression_tests": {
+    "passed": 15,
+    "seconds": 1.419
+  },
+  "csv": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos0/Pos0_f1_2_FullPipeline_NeedsReview_20261120.csv",
+  "csv_sha256": "13e2bf760a971512de5a8406c854b53246a07d3a3a291a14d095a41384d8698e",
+  "frame_record_counts": {
+    "SPIMA_t001.tif": 7,
+    "SPIMA_t002.tif": 8
+  },
+  "final_volume_review": {
+    "flagged_bodies": 4,
+    "unresolved_bodies": 4,
+    "algorithm_execution_complete": true,
+    "all_requested_comparisons_scored": false,
+    "attempted_model_results": 24,
+    "completed_model_results": 23,
+    "evidence_warnings": [
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/final_volume_review/attempt_0001/f0002.json",
+        "field": "reviews/2/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/final_volume_review/attempt_0001/f0002.json",
+        "field": "reviews/2/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      }
+    ]
+  },
+  "limitations": [
+    "No GT accuracy evaluation",
+    "First frame initializes objects; full temporal transition executed for frame 2",
+    "Image evidence warnings retained; no resource failure was treated as success"
+  ]
+}

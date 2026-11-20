@@ -1,0 +1,519 @@
+{
+  "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Review_CSV/Pos0_f1_2_FullPipeline_NeedsReview_assisted_ead87f001f_0002.csv",
+  "csv_sha256": "13e2bf760a971512de5a8406c854b53246a07d3a3a291a14d095a41384d8698e",
+  "gt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/reviewed_inputs/Pos0.csv",
+  "gt_sha256": "7cf33dd8bdf50c34ba1a61857de59b50411d5a950999b1997342b1ff66138ac9",
+  "source": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/anchored_final/lineage.json",
+  "source_sha256": "0c8734de48be681896b96f7d7607ebe2f324593313a1aa98c8e60baedab8c6e5",
+  "reviewed_prefix_end": 1,
+  "prefix_rows_preserved": 7,
+  "future_rows": 8,
+  "future_edges_preserved": 7,
+  "manual_initialization": true,
+  "future_gt_reads": 0,
+  "future_status": "needs_review",
+  "family_colors_verified": true,
+  "maximum_center_error": 0.0,
+  "maximum_relative_shape_error": 4.667306482409654e-16,
+  "original_gt_not_modified": true,
+  "replay_generated": false,
+  "final_volume_audit": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/final_volume_review/attempt_0001/receipt.json",
+    "sha256": "ca35b773f02bd0bdd0f2ef890abd954fcfb6eef4b0305058b736879f73f098e1",
+    "flagged_bodies": 4,
+    "unresolved_bodies": 4,
+    "algorithm_execution_complete": true,
+    "all_requested_comparisons_scored": false,
+    "evidence_warnings": [
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/final_volume_review/attempt_0001/f0002.json",
+        "field": "reviews/2/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/final_volume_review/attempt_0001/f0002.json",
+        "field": "reviews/2/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      }
+    ],
+    "attempted_model_results": 24,
+    "completed_model_results": 23,
+    "cached_model_results": 0,
+    "logically_rejected_comparisons": 0,
+    "logically_unneeded_model_results": 0,
+    "cached_logically_rejected_comparisons": 0,
+    "cached_logically_unneeded_model_results": 0,
+    "accuracy_verified": false,
+    "gt_access": false
+  },
+  "accuracy_verified": false,
+  "full_algorithm_stages_completed": true,
+  "baseline_quality": {
+    "execution_failures": [],
+    "evidence_warnings": [
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_reviews/f0002.json",
+        "field": "volume_sanity_review/initial/reviews/2/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_reviews/f0002.json",
+        "field": "volume_sanity_review/initial/reviews/2/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_reviews/f0002.json",
+        "field": "volume_sanity_review/final/reviews/1/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_reviews/f0002.json",
+        "field": "volume_sanity_review/final/reviews/1/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      }
+    ],
+    "completed_model_results": 234,
+    "attempted_model_results": 236,
+    "logically_rejected_comparisons": 182,
+    "logically_unneeded_model_results": 910,
+    "cached_model_results": 0,
+    "cached_logically_rejected_comparisons": 0,
+    "cached_logically_unneeded_model_results": 0,
+    "algorithm_execution_complete": true,
+    "all_requested_comparisons_scored": false,
+    "accuracy_verified": false,
+    "timing_audit": {
+      "execution_failures": [],
+      "handled_rejections": [],
+      "evidence_bindings": [
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/prediction_seal.json",
+          "sha256": "c586527de0bcbc7b78c2e776e9a248561188c055f9b5b4bcc652bd07d6c36a97",
+          "size_bytes": 1433
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/manifest.json",
+          "sha256": "fb1d077e6c191bb12f6c6e88183417deb1c54284e641125cd37077e75685df4b",
+          "size_bytes": 32644
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/lineage.json",
+          "sha256": "1a6eae9f04448e9792e13277174fb604d93b1409524342e8fbab9a13d33e5a7d",
+          "size_bytes": 12366649
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/events.jsonl",
+          "sha256": "86d1117eefa9a2e8b90ecfcd6b4c0237f97b36546ae7202f70281006870cd7a0",
+          "size_bytes": 182410564
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_review_inputs.json",
+          "sha256": "7d6083484466d6126f0d0c4bfcc3749742a905267c01b246ff05d6446f075ddd",
+          "size_bytes": 16659
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_reviews/f0002.json",
+          "sha256": "3ba2406de51b76b0ec87b861bb2a38eb34194629321e35b67e07e554470bf896",
+          "size_bytes": 4102626
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/timing/timing_summary.json",
+          "sha256": "53bc616c5cdcf57a220af8c5e979ba90111dc57777b9e3e5471d70c298dd206b",
+          "size_bytes": 17597
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/timing/timing_summary_5ba6534d52a2459e8f659858222e1359.json",
+          "sha256": "53bc616c5cdcf57a220af8c5e979ba90111dc57777b9e3e5471d70c298dd206b",
+          "size_bytes": 17597
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/timing/timing_events.jsonl",
+          "sha256": "88c87e930dc7ac5c57ef2c1cdb281d509698a5f924dbf28bb169d84c814a6660",
+          "size_bytes": 9668260
+        }
+      ],
+      "session_id": "5ba6534d52a2459e8f659858222e1359",
+      "status": "complete",
+      "original_timing_failures": 0
+    }
+  },
+  "pipeline_quality": {
+    "stages": {
+      "baseline": {
+        "execution_failures": [],
+        "evidence_warnings": [
+          {
+            "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_reviews/f0002.json",
+            "field": "volume_sanity_review/initial/reviews/2/image_evidence/status",
+            "status": "insufficient_blocks"
+          },
+          {
+            "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_reviews/f0002.json",
+            "field": "volume_sanity_review/initial/reviews/2/image_evidence/model_reports/5/status",
+            "status": "insufficient_blocks"
+          },
+          {
+            "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_reviews/f0002.json",
+            "field": "volume_sanity_review/final/reviews/1/image_evidence/status",
+            "status": "insufficient_blocks"
+          },
+          {
+            "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_reviews/f0002.json",
+            "field": "volume_sanity_review/final/reviews/1/image_evidence/model_reports/5/status",
+            "status": "insufficient_blocks"
+          }
+        ],
+        "completed_model_results": 234,
+        "attempted_model_results": 236,
+        "logically_rejected_comparisons": 182,
+        "logically_unneeded_model_results": 910,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": false,
+        "accuracy_verified": false,
+        "timing_audit": {
+          "execution_failures": [],
+          "handled_rejections": [],
+          "evidence_bindings": [
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/prediction_seal.json",
+              "sha256": "c586527de0bcbc7b78c2e776e9a248561188c055f9b5b4bcc652bd07d6c36a97",
+              "size_bytes": 1433
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/manifest.json",
+              "sha256": "fb1d077e6c191bb12f6c6e88183417deb1c54284e641125cd37077e75685df4b",
+              "size_bytes": 32644
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/lineage.json",
+              "sha256": "1a6eae9f04448e9792e13277174fb604d93b1409524342e8fbab9a13d33e5a7d",
+              "size_bytes": 12366649
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/events.jsonl",
+              "sha256": "86d1117eefa9a2e8b90ecfcd6b4c0237f97b36546ae7202f70281006870cd7a0",
+              "size_bytes": 182410564
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_review_inputs.json",
+              "sha256": "7d6083484466d6126f0d0c4bfcc3749742a905267c01b246ff05d6446f075ddd",
+              "size_bytes": 16659
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_reviews/f0002.json",
+              "sha256": "3ba2406de51b76b0ec87b861bb2a38eb34194629321e35b67e07e554470bf896",
+              "size_bytes": 4102626
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/timing/timing_summary.json",
+              "sha256": "53bc616c5cdcf57a220af8c5e979ba90111dc57777b9e3e5471d70c298dd206b",
+              "size_bytes": 17597
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/timing/timing_summary_5ba6534d52a2459e8f659858222e1359.json",
+              "sha256": "53bc616c5cdcf57a220af8c5e979ba90111dc57777b9e3e5471d70c298dd206b",
+              "size_bytes": 17597
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/timing/timing_events.jsonl",
+              "sha256": "88c87e930dc7ac5c57ef2c1cdb281d509698a5f924dbf28bb169d84c814a6660",
+              "size_bytes": 9668260
+            }
+          ],
+          "session_id": "5ba6534d52a2459e8f659858222e1359",
+          "status": "complete",
+          "original_timing_failures": 0
+        }
+      },
+      "temporal": {
+        "stage": "temporal",
+        "seal_sha256": "59e5fdbffc93e29a979b48fc1c4ae7e6f0456bbbd983c1e107bac8ec48e38ba3",
+        "files": {
+          "lineage.json": "ca03d3387973ca54f55fe0df54caa7b81fbd8a5369cdb6b84318fc07d078eb5e",
+          "protocol.json": "39b9ab5cff077d2f8663a2c86fe0c94135071b9d262583d6becf66aa7329fe56",
+          "registration/f0001.json": "acc860ab590f474dbb7add939fa858fd5148121b51e73d81c79b95664ccc37e5",
+          "pairs/f0001.json": "caab12d9d3c3b0ca29a175c9d01d989bd926c9b61158b32b1892e5ed31e30132",
+          "timing/f0001.json": "48f1a3158f90c5b6fc9a4aa8831921f5b3b104c2beaf6b632bbaeecea638b808",
+          "timed_geometry.json": "1a56510ad054bdac248c0386d6bfbc783591a15e04a8d9fe6452f0262749c0e4",
+          "affinity/f0002.json": "baad47b1299a3a2ef4b95987dddcf5e28d9712b39820f7f2febfb8298b19a633",
+          "assignment.json": "a91846946eade6ab74dde74d785de6e10093adb6db1311a12ea814bf4b56ef4a"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "joint": {
+        "stage": "joint",
+        "seal_sha256": "66ab67953b23c17305ff97801eab0837ccba50976eeaa92d30c368c14fa6962f",
+        "files": {
+          "lineage.json": "a4e3a1d4b4f6f70bcbf395e12d85497760a712ff002a38410f0226ab825e6b03",
+          "stages/timing.json": "f9c7eca5dff06caac6b80f7cdd0012395e5c1aa4db3374901d354ca3a3718ca7",
+          "stages/bodies.json": "493d77a93a5692679fb498f9a2bbf7f8286ab1f07d6da0b4dc2c4ceab3467b0e",
+          "stages/links.json": "dc873b47c40414b17f7340163c825fe266debc58a5c76fbf50e1b2369716183d",
+          "stages/final.json": "90b2dc0c9eea22211494d80b0c5789c69b4e10a78a7ab726dbb4b056d6b7f6dd",
+          "stages/center_refinement.json": "3321109144c180c16af3ab7990be0237404081330fb48564cda7566c9296ee86"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "texture": {
+        "stage": "texture",
+        "seal_sha256": "082ba49f1fb0fd831aabd8f6938aebccf9b6729eb463afc3da771bcc515675e3",
+        "files": {
+          "lineage.json": "986d62ca403e5191ae71d06ea22b0ae4e5971d6f0ebba45fd66b4d977e5f4ed3",
+          "stages/texture/f0001.json": "6dbbf443a1ee6eff51304b0e25b3b94ee6604f4a138d7a5ac5bf37229d86d6b0",
+          "stages/texture/f0002.json": "bda0533696131adc17d8b302c4049f9b25d70bbf51ef2cdbb666ab88ddd904dd"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "family": {
+        "stage": "family",
+        "seal_sha256": "f50a5e674c49a5c653dfe396fa4d86e7d7770ae6ba15c69439ef57be999adfd0",
+        "files": {
+          "lineage.json": "d9503cf5ba53d134302cb09c42efd5cd7f327b4bd6a21dd33a0146ed6f9b68dd",
+          "stages/poses.json": "fb792820d26fdf2ec9f531f3891f316d1be0efd43339e3edd91fd97fb0c94d72",
+          "stages/assignment.json": "a97c545a837e79486823886cad9fef2ff5528934a1c2baebb6d7c7223bac4454"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "transient": {
+        "stage": "transient",
+        "seal_sha256": "f787707fac0c1e15831b01b20723af811ce3ab4801157047295ee0700b8a903a",
+        "files": {
+          "lineage.json": "6303a10b9abd20a1251ea132ee7d39877258c847fcb460544dd8249749b40221",
+          "stages/single_successors.json": "5de0a6d354fb4a0beaa49f9475249f2446d31155e5752483f8c6408d552243ef",
+          "stages/correction.json": "7507fe3bcb7e0c17994ddd8e2401d32f0b9b6ff886e393ce7d7f906b2ffcdec2"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "supported": {
+        "stage": "supported",
+        "seal_sha256": "8cfd4be1eaae9cfcc2ef3654859372757ff4944839cd8583a3308db5ff05d1ab",
+        "files": {
+          "lineage.json": "d13096e622dc8dde063efed3f862d964288aa369fa8845dc7a15200c65aface0",
+          "stages/centers/f0001.json": "be1f0e4744852831502ab2296a01a4f86c58dd5f521a70d99a57dd0a97391631",
+          "stages/centers/f0002.json": "95105db86e8cc810483b08e84bd902970529fa97803e2b1769f046f6cc138859",
+          "stages/classification_review.json": "cc823ffea24de95f31fe766dafb9c7c8a7317f96ed8d392b06e562b29481151d"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "ownership": {
+        "stage": "ownership",
+        "seal_sha256": "0be1d705e65e2989470bdb20bf4c3a4dcf04a2d479e002a55e7d5f24b704a534",
+        "files": {
+          "lineage.json": "19e54f34734bc65df76ce04dd554198b8fa28349983cce85cffd13e37e95c7bd",
+          "ownership_evidence.json.gz": "e0577c10f238430a12d047be3f5dc5d3e6c01f02de5121ada853e5b62383c232"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "evidence": {
+        "stage": "evidence",
+        "seal_sha256": "08647495658dff468590c952bff9a7a3d2d541465325f66519ca4daa00fc7ed9",
+        "files": {
+          "lineage.json": "b82cad5f7217900e98dcc361fa2ef8013ec9b920534e63f820123bba068899c0",
+          "stages/protocol.json": "8460fa52ad98a20793692a336a4d0ef65a917f8c1c4695c759fae95d55feca73",
+          "stages/body/f0001.json": "ec502ceab8ed8a2946315b1cd1c7855b4149e002976779de976a510c8ac7f236",
+          "stages/body/f0002.json": "baec2f959143ed6d12e0880c92af7a641678555a748f7ab86322c4edd9cf8b31",
+          "stages/trim.json": "1ebfeadc6e1d57533a03e445182f827833438a1276cc9c69f9cfca93f49a713f",
+          "stages/texture.json": "845f989b29f3b63249413fa26d3988b1f463bcda9e2bc5cc34139366baf72a83",
+          "stages/completion.json": "4a486013df785f3e4226b893b5c9707b93bc6d245c6eb36d8eeab430b888761d"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "anchored_final": {
+        "stage": "anchored_final",
+        "seal_sha256": "5dd221d7fa870285548a1539174fa6db507c9a9fc013c11061b8602bf65e1321",
+        "files": {
+          "lineage.json": "0c8734de48be681896b96f7d7607ebe2f324593313a1aa98c8e60baedab8c6e5"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      }
+    },
+    "algorithm_execution_complete": true,
+    "all_requested_comparisons_scored": false,
+    "attempted_model_results": 260,
+    "completed_model_results": 257,
+    "logically_rejected_comparisons": 182,
+    "logically_unneeded_model_results": 910,
+    "cached_model_results": 0,
+    "cached_logically_rejected_comparisons": 0,
+    "cached_logically_unneeded_model_results": 0,
+    "comparison_count_scope": "Attempted and completed count newly computed model reports; reused complete evidence and models omitted after a proven necessary-condition failure are separate and never counted as new scored work.",
+    "evidence_warnings": [
+      {
+        "stage": "baseline",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_reviews/f0002.json",
+        "field": "volume_sanity_review/initial/reviews/2/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "baseline",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_reviews/f0002.json",
+        "field": "volume_sanity_review/initial/reviews/2/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "baseline",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_reviews/f0002.json",
+        "field": "volume_sanity_review/final/reviews/1/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "baseline",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/baseline/scene_reviews/f0002.json",
+        "field": "volume_sanity_review/final/reviews/1/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "final_volume_review",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/final_volume_review/attempt_0001/f0002.json",
+        "field": "reviews/2/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "final_volume_review",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/final_volume_review/attempt_0001/f0002.json",
+        "field": "reviews/2/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      }
+    ],
+    "accuracy_verified": false,
+    "final_volume_review": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/final_volume_review/attempt_0001/receipt.json",
+      "sha256": "ca35b773f02bd0bdd0f2ef890abd954fcfb6eef4b0305058b736879f73f098e1",
+      "flagged_bodies": 4,
+      "unresolved_bodies": 4,
+      "algorithm_execution_complete": true,
+      "all_requested_comparisons_scored": false,
+      "evidence_warnings": [
+        {
+          "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/final_volume_review/attempt_0001/f0002.json",
+          "field": "reviews/2/image_evidence/status",
+          "status": "insufficient_blocks"
+        },
+        {
+          "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos0_full_f1_f2/transitions/f0002/Pos0/final_volume_review/attempt_0001/f0002.json",
+          "field": "reviews/2/image_evidence/model_reports/5/status",
+          "status": "insufficient_blocks"
+        }
+      ],
+      "attempted_model_results": 24,
+      "completed_model_results": 23,
+      "cached_model_results": 0,
+      "logically_rejected_comparisons": 0,
+      "logically_unneeded_model_results": 0,
+      "cached_logically_rejected_comparisons": 0,
+      "cached_logically_unneeded_model_results": 0,
+      "accuracy_verified": false,
+      "gt_access": false
+    }
+  }
+}
