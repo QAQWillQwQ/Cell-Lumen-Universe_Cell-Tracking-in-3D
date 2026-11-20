@@ -22,6 +22,36 @@ class Tests(unittest.TestCase):
   with self.assertRaises(ValueError):p.discover(dict(input_dir=str(self.root),start=1,end='last'))
   (self.root/'other_t001.tiff').write_bytes(b'')
   with self.assertRaises(ValueError):p.discover(dict(input_dir=str(self.root),start=1,end=1))
+ def test_inventory_prefers_original_and_records_excluded_crop(self):
+  from tiff_sequence_inputs import discover_frames
+  original=self.root/'SPIMA_t001.tif';original.write_bytes(b'original')
+  crop=self.root/'SPIMA_t001_left_half.tif';crop.write_bytes(b'crop')
+  (self.root/'SPIMA_t002.TIFF').write_bytes(b'next')
+  audit=[];actual=p.discover(dict(input_dir=str(self.root),start=1,end='last'),audit)
+  self.assertEqual([f for f,_ in actual],[1,2])
+  self.assertEqual(actual[0][1],original.resolve())
+  self.assertEqual(discover_frames(self.root,1,2)[1],original.resolve())
+  self.assertEqual(audit[0]['excluded'],[str(crop.resolve())])
+  self.assertEqual(crop.read_bytes(),b'crop')
+ def test_crop_only_sequence_remains_usable(self):
+  crop=self.root/'SPIMA_t001_left_half.tif';crop.write_bytes(b'crop')
+  self.assertEqual(p.discover(dict(input_dir=str(self.root),start=1,end=1)),[(1,crop.resolve())])
+ def test_baseline_shebang_uses_active_python_with_dock_path(self):
+  import subprocess,sys
+  adapter=self.root/'adapter.py'
+  adapter.write_text('#!/usr/bin/env python3\nimport sys,yaml,json\nprint(json.dumps(dict(python=sys.executable,prefix=sys.prefix,yaml=yaml.__version__)))\n')
+  adapter.chmod(0o755)
+  driver=self.root/'driver.py'
+  driver.write_text('import subprocess,sys\nsubprocess.run([sys.argv[1]],check=True)\n')
+  from contextlib import redirect_stdout
+  import io
+  output=io.StringIO()
+  with patch.dict(os.environ,{'PATH':'/usr/bin:/bin'}),redirect_stdout(output):
+   p.run_baseline_process([sys.executable,str(driver),str(adapter)],lambda **kw:None)
+  report=json.loads(output.getvalue())
+  self.assertEqual(Path(report['python']).absolute().parent,Path(sys.executable).absolute().parent)
+  self.assertEqual(report['prefix'],sys.prefix)
+  self.assertTrue(report['yaml'])
  def base(self):
   base=self.root/'job/baseline';(base/'scene_reviews').mkdir(parents=True);(base/'timing').mkdir()
   from hayes_tracking.run_timing import Recorder

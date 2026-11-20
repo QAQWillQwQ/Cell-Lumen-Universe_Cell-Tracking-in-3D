@@ -1,0 +1,104 @@
+{
+  "scope": "Startup and input handling only; no full tracking accuracy claim",
+  "unit_tests": {
+    "tests": 34,
+    "failures": 0,
+    "errors": 0,
+    "wall_seconds": 1.9025106659973972
+  },
+  "real_tiff_read": {
+    "results": [
+      {
+        "dataset": "Pos1",
+        "frames": 150,
+        "first": 1,
+        "last": 150,
+        "missing_to_80": [],
+        "first_file": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos1/CleanData_pos1/SPIMA_t001.tif",
+        "shape": [
+          50,
+          328,
+          500
+        ],
+        "dtype": "uint16",
+        "read_bytes": 16400000,
+        "excluded": [
+          {
+            "frame": 1,
+            "selected": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos1/CleanData_pos1/SPIMA_t001.tif",
+            "excluded": [
+              "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos1/CleanData_pos1/SPIMA_t001_left_half.tif"
+            ],
+            "reason": "Sibling crop or preview; complete original is present"
+          }
+        ]
+      },
+      {
+        "dataset": "Pos2",
+        "frames": 150,
+        "first": 1,
+        "last": 150,
+        "missing_to_80": [],
+        "first_file": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos2/SPIMA/SPIMA_t001.tif",
+        "shape": [
+          50,
+          328,
+          1000
+        ],
+        "dtype": "uint16",
+        "read_bytes": 32800000,
+        "excluded": []
+      }
+    ],
+    "wall_seconds": 0.13914233400282683
+  },
+  "real_prepare": {
+    "results": [
+      {
+        "dataset": "Pos1",
+        "status": {
+          "schema": "cell_universe_assisted_session_v1",
+          "session_dir": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos1_prepare_verified",
+          "state": "ready",
+          "updated_unix": 1795209390.433035,
+          "stage": "prepared",
+          "frame": 1,
+          "end": 2,
+          "run_id": "ac848769e5b042d7a51f99d3e03e3989",
+          "mode": "assisted",
+          "accepted_csv": null,
+          "accepted_frame": 0,
+          "dataset": "Pos1",
+          "input_dir": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos1/CleanData_pos1",
+          "start": 1,
+          "first_prediction_frame": 1,
+          "algorithm_variant": "incremental_full_mixed"
+        }
+      },
+      {
+        "dataset": "Pos2",
+        "status": {
+          "schema": "cell_universe_assisted_session_v1",
+          "session_dir": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/startup_retry_20261120/Pos2_prepare_verified",
+          "state": "ready",
+          "updated_unix": 1795209391.1960478,
+          "stage": "prepared",
+          "frame": 1,
+          "end": 2,
+          "run_id": "b32f4a4f77cc4293aad3d3405a83c0a1",
+          "mode": "assisted",
+          "accepted_csv": null,
+          "accepted_frame": 0,
+          "dataset": "Pos2",
+          "input_dir": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos2/SPIMA",
+          "start": 1,
+          "first_prediction_frame": 1,
+          "algorithm_variant": "incremental_full_mixed"
+        }
+      }
+    ],
+    "wall_seconds": 2.933331125001132
+  },
+  "runtime_selection": "Pos1 and Pos2: preparation and pinned hierarchy runtime select identical paths for frames 1-80",
+  "historical_runtime": "Existing pinned algorithm runtime and YAML hashes preserved"
+}

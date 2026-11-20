@@ -69,15 +69,11 @@ def read_config(path,cpp):
     validate_jobs(config)
     return config
 
-def discover(job):
-    files={}
-    for p in Path(job['input_dir']).iterdir():
-        if p.suffix.lower() not in ('.tif','.tiff') or p.name.startswith('._'):continue
-        match=re.search(r'(?:_t|frame)(\d+)',p.stem,re.I)
-        if not match:raise ValueError('Unrecognized TIFF frame: '+str(p))
-        frame=int(match.group(1))
-        if frame in files:raise ValueError('Duplicate TIFF frame: '+str(frame))
-        files[frame]=p
+def discover(job, selection_audit=None):
+    from tiff_sequence_inputs import select_frames
+    files, excluded = select_frames(job['input_dir'])
+    if selection_audit is not None:
+        selection_audit.extend(excluded)
     end=max(files) if job['end']=='last' and files else job['end']
     if not isinstance(end,int):raise ValueError('No TIFF frames')
     wanted=list(range(job['start'],end+1))
@@ -118,7 +114,8 @@ def prepare(config_path,cpp):
         job,evaluation,files=prepare_job_inputs(job,root,sha,write)
         auxiliary_files.update(files)
         if evaluation:evaluation_plan[job['name']]=evaluation
-        images=discover(job)
+        selection_audit=[]
+        images=discover(job,selection_audit)
         import tifffile
         raw=[]
         for frame,p in images:
@@ -126,7 +123,7 @@ def prepare(config_path,cpp):
                 shape=list(tf.series[0].shape)
                 if len(shape)!=3 or min(shape)<2:raise ValueError('Invalid 3D TIFF: '+str(p))
             raw.append(dict(frame=frame,path=str(p),bytes=p.stat().st_size,sha256=sha(p),shape_zyx=shape))
-        jobs.append(dict(job, end=images[-1][0],raw_images=raw))
+        jobs.append(dict(job, end=images[-1][0],raw_images=raw,input_selection=selection_audit))
     os.environ['CELLUNIVERSE_CPP_ROOT']=str(frozen);sys.path.insert(0,str(frozen/'scripts'))
     import hayes_hierarchy_runtime as rt
     _,section,resources=rt.load_config(resolve(cfg['baseline_profile'],frozen),frozen)
@@ -427,16 +424,28 @@ def worker(root,name,*,resume_baseline=False):
         write(loc/'run_state.json',dict(status='failed',stage='stopped_without_final_delivery',error=str(exc),traceback=traceback.format_exc(),time_unix=time.time()))
         raise
 
+def algorithm_process_environment():
+    # Finder and Dock do not inherit a terminal's activated Python environment.
+    # Native adapters using /usr/bin/env python3 must use this same interpreter.
+    # Do not resolve symlinks: that would escape a virtual environment.
+    env = dict(os.environ)
+    runtime_bin = str(Path(sys.executable).absolute().parent)
+    env['PATH'] = runtime_bin + os.pathsep + env.get('PATH', os.defpath)
+    env['PYTHONDONTWRITEBYTECODE'] = '1'
+    return env
+
+
 def run_baseline_process(cmd,state):
     global CHILD
-    CHILD=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1,start_new_session=True)
+    CHILD=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1,start_new_session=True,
+                           env=algorithm_process_environment())
     for line in CHILD.stdout:
         print(line,end='',flush=True)
         try:event=json.loads(line)
         except ValueError:continue
         if event.get('stage') in ('segmentation','tracking_committed','scene_review','frame_timing'):
             state(stage='baseline',child_pid=CHILD.pid,latest_event=event)
-    code=CHILD.wait();CHILD=None
+    code=CHILD.wait();CHILD.stdout.close();CHILD=None
     if code:raise RuntimeError('Baseline failed with code '+str(code))
 
 def queue(root):
