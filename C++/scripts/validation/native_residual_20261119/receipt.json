@@ -1,0 +1,130 @@
+{
+  "schema": "celluniverse.native_residual_promotion.v1",
+  "status": "component_validated_not_full_pipeline",
+  "created_utc": "2026-11-20T06:54:53.623202+00:00",
+  "source_files": [
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/includes/ResidualDomain.hpp",
+      "sha256": "c3f621b40982d3e8c20e6d39ba2883cd7d1dfbd30e1d4b699fb3ed645f2971ae"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/includes/ResidualPull.hpp",
+      "sha256": "8493d4432a96f3e89a766b9be1f1ab48e95842f4711504dfa26b0c83d54dc9ac"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/src/ResidualDomain.cpp",
+      "sha256": "f929c97d3782cf6397df7532d92d92a934cc9bf2b9e4f8d36bd81e9eeff88cef"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/src/ResidualPull.cpp",
+      "sha256": "24f92a7f14fd929219e89ac100169bbda7ee77f26006b8482ab27c9b9acb748f"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/src/ResidualMain.cpp",
+      "sha256": "2f51eb4110251e0b314d639cdcaaaff4a72a2888f69ffed5bedbb5831dd4ff07"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/tests/residual_pull_contract_test.cc",
+      "sha256": "e86b20047bfed733c1227798e5014ea60d1b74b3b895a00e67e7534a25dfb169"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/tests/residual_cli_contract.py",
+      "sha256": "eb898cce48453c776c4e94a5af93be3e4227096b75a1f1db7782a05fc0163fbf"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/tests/prepare_residual_fixtures.py",
+      "sha256": "6a01b83ac3f1cb582ecdfbe3e3aa98854608e12fdd64ea205dda0a2a54a30303"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/tests/prepare_pull_fixtures.py",
+      "sha256": "931c4ac2138f2b25b42d53c992e9068235d377f47df5da24fc6f0a7987a35025"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/tests/prepare_typed_residual_fixtures.py",
+      "sha256": "fe525c6ee266797a05be403c9489de8b4837fef2380abdb6c66c02abe311dea9"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/tests/residual_parity.py",
+      "sha256": "1d7a150c097db94fe872f882606afd266cf476c16a6dba06865e7c1445fbcb46"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/third_party_notices/NOTICE_NumPy_Pairwise.txt",
+      "sha256": "ee45dd13169eebb1cf1ef923ff68879894dc45903ef4c5cf15deb833ab25b807"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/CMakeLists.txt",
+      "sha256": "3d79c11e2b6dccef10d01a6fac1ef8a9f5e549df845574db9623910d9ed4bf9c"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/config/experimental/NativeResidualPerturbDevelopment_20261119.yaml",
+      "sha256": "d2b49d2d59f9965b8a37205d7d88c5eb6ab0d4242dbd35599f24259478fdb727"
+    }
+  ],
+  "counts": {
+    "request_groups": 33,
+    "score_evaluations": 175,
+    "real_f95_scored_records": 12,
+    "perturb_evaluations": 108,
+    "pull_cases": 9,
+    "pull_attempts": 216
+  },
+  "largest_absolute_error": {
+    "absolute_error": 8.881784197001252e-16,
+    "path": "/events/16/proposed/0/shape_matrix/0/0",
+    "case": "invalid_trials_do_not_score",
+    "expected": 7.450923858827975,
+    "actual": 7.4509238588279745
+  },
+  "discrete_contract": "Integer occupancy and voxel counts, bool valid, event ordering, decision strings, metadata and threshold decision probes must match exactly.",
+  "tolerance": {
+    "absolute": 3e-12,
+    "relative": 3e-12
+  },
+  "integrated_binary": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_scene_port/integrated_build/residual_review",
+    "sha256": "c454052c478d46120f0329dec8122db8c64b0e2df4428aef385684cec8bc7635"
+  },
+  "evidence": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_residual_port/integrated_parity/receipt.json",
+      "sha256": "4a5b258f4d57906afed104ccce5f542586b28eb9e1046a3873d61052e0a642a4"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_residual_port/integrated_cli_contract/receipt.json",
+      "sha256": "f62fc9af4da1b4aef4dc0a9f37de25a8576e8bd93849a7c0044524238aad82c6"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_residual_port/sanitizer_evidence/receipt.json",
+      "sha256": "7565a54c40aaf9672be80f69a8e541169ba7d2cd75d9cd4bd36c0378807a9796"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_residual_port/residual_parity_validation.json",
+      "sha256": "f5ad1514d1cee25a2d521fd880706bcc7c028c9eb7a8c0d30de6a36e2ed7f94b"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_residual_port/integrated_build.log",
+      "sha256": "a0b36f27d17d001fd1720d6554ab63bd345601d39ec9d5064f1121af4515b38d"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_residual_port/development_yaml_result.yaml",
+      "sha256": "5d453b5699574ffbaf627dfa6f1828e313a40e01eb82e5da8c2fa0a889fcd0b9"
+    }
+  ],
+  "scene_binary_unchanged": true,
+  "checks": {
+    "native_pull_contract": "passed",
+    "cli_failure_cases": 8,
+    "asan_ubsan_native_contract": "passed",
+    "asan_ubsan_full_pull_cases": 3,
+    "development_yaml_run": "passed"
+  },
+  "scope": {
+    "uses_gt_for_inference": false,
+    "frozen_experiments_replaced": false,
+    "full_pipeline_native": false,
+    "stage_timing_integrated": false,
+    "whole_pipeline_gt_accuracy_verified": false,
+    "real_f95_subset": "12 fixed candidate score evaluations on 2 parent ROIs; complete pull tests are synthetic",
+    "missing": "Candidate generation, global assignment, temporal and lineage reviews, orchestration, native stage timing integration and final export remain Python or unconnected."
+  }
+}

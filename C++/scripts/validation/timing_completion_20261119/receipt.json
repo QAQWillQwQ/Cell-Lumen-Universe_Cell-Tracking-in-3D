@@ -1,0 +1,68 @@
+{
+  "schema": "celluniverse_timing_completion_validation_v1",
+  "status": "passed",
+  "created_at": "2026-11-20T06:25:21.546339+00:00",
+  "sources": [
+    {
+      "path": "scripts/hayes_tracking/timing_completion.py",
+      "sha256": "d8f09675ec1d999757ebb263070e01c4aef627f67f69fa4fc19b47a52231b81e"
+    },
+    {
+      "path": "tests/test_timing_completion.py",
+      "sha256": "b2684aa26cce6efe41d2f89091602d431093aa1414a2bb9750803747b11896e5"
+    }
+  ],
+  "tests": {
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "reported_seconds": 1.481,
+    "includes_real_sealed_pos3_baseline": true
+  },
+  "scope": "Read-only completion audit. Each handled HiGHS infeasible conditional alternative must have matching sealed scene receipt, complete timing session, consistent counts and completed parent spans. Unknown or incomplete evidence blocks delivery. No solver settings, lineage, geometry or original logs are modified.",
+  "real_pos3": {
+    "session_id": "c0bf92b85b514b3ca3f1d576ba5401b7",
+    "original_timing_failures_preserved": 4,
+    "handled_rejections": [
+      {
+        "frame": 92,
+        "span_id": 50864,
+        "timing_event_line": 1587,
+        "receipt_field": "component_review/proposals/0"
+      },
+      {
+        "frame": 95,
+        "span_id": 1543121,
+        "timing_event_line": 36805,
+        "receipt_field": "component_review/proposals/0"
+      },
+      {
+        "frame": 95,
+        "span_id": 1543122,
+        "timing_event_line": 36807,
+        "receipt_field": "component_review/proposals/1"
+      },
+      {
+        "frame": 95,
+        "span_id": 1543124,
+        "timing_event_line": 36811,
+        "receipt_field": "component_review/proposals/3"
+      }
+    ],
+    "execution_failures": 0
+  },
+  "external_evidence": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/timing_completion_audit/focused_tests.log",
+      "sha256": "c8b7541359f3d55f8edb2002ccba860e8aa3519b0ceb70738e48896f21067dee"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/timing_completion_audit/real_pos3_audit.json",
+      "sha256": "404fce763265658681c49cec459545903139b45ec565b450069bada7dff4eade"
+    }
+  ],
+  "limitations": [
+    "Does not certify the selected cell geometry or biological lineage accuracy.",
+    "Does not itself run downstream stages or export a final CSV."
+  ]
+}

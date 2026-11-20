@@ -149,6 +149,59 @@ if(CELLUNIVERSE_BUILD_NATIVE_VOLUME)
     add_test(NAME volume_sanity_review_test COMMAND volume_sanity_review_test)
 endif()
 
+# This development port implements image evidence only, not candidate tracking
+# or lineage decisions. Existing detector and Python runtime bindings stay fixed.
+option(CELLUNIVERSE_BUILD_NATIVE_SCENE "Build native scene evidence development targets" OFF)
+option(CELLUNIVERSE_BUILD_NATIVE_RESIDUAL "Build native residual and perturbation development targets" OFF)
+if(CELLUNIVERSE_BUILD_NATIVE_SCENE OR CELLUNIVERSE_BUILD_NATIVE_RESIDUAL)
+    find_package(Eigen3 REQUIRED NO_MODULE)
+    # 4.7 provides cumulative allocation limits for the bounded TIFF reader.
+    find_package(TIFF 4.7 REQUIRED)
+    set(CELLUNIVERSE_SCENE_OPENBLAS_LIBRARY "/opt/anaconda3/lib/libopenblas.dylib"
+            CACHE FILEPATH "OpenBLAS backend verified against the Python scene reference")
+    if(NOT EXISTS "${CELLUNIVERSE_SCENE_OPENBLAS_LIBRARY}")
+        message(FATAL_ERROR "The verified scene OpenBLAS backend was not found. Select a backend and rerun numerical parity before use.")
+    endif()
+    add_library(scene_evidence_core STATIC
+            src/SceneNumerics.cpp src/SceneEvidence.cpp src/SceneComparison.cpp src/SceneImageIO.cpp)
+    target_include_directories(scene_evidence_core PUBLIC ${cwd}/includes ${cwd}/lib/yaml-cpp/include)
+    target_link_libraries(scene_evidence_core PUBLIC
+            Eigen3::Eigen yaml-cpp TIFF::TIFF "${CELLUNIVERSE_SCENE_OPENBLAS_LIBRARY}")
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+        target_compile_options(scene_evidence_core PRIVATE -ffp-contract=off)
+    endif()
+    add_executable(scene_evidence_review src/SceneEvidenceMain.cpp)
+    target_link_libraries(scene_evidence_review PRIVATE scene_evidence_core)
+    add_executable(scene_evidence_test tests/scene_evidence_test.cc)
+    target_link_libraries(scene_evidence_test PRIVATE scene_evidence_core)
+    add_test(NAME scene_evidence_test COMMAND scene_evidence_test)
+    add_executable(scene_numerics_test tests/scene_numerics_test.cc)
+    target_link_libraries(scene_numerics_test PRIVATE scene_evidence_core)
+    add_test(NAME scene_numerics_test COMMAND scene_numerics_test)
+    add_executable(scene_math_driver tests/scene_math_driver.cpp)
+    target_link_libraries(scene_math_driver PRIVATE scene_evidence_core)
+    add_executable(scene_image_io_driver tests/scene_image_io_driver.cpp)
+    target_link_libraries(scene_image_io_driver PRIVATE scene_evidence_core)
+endif()
+
+# Component parity only: the production tracker still uses its frozen runtime.
+# Both native modules share the verified numerical and TIFF implementation.
+if(CELLUNIVERSE_BUILD_NATIVE_RESIDUAL)
+    add_library(residual_core STATIC src/ResidualDomain.cpp src/ResidualPull.cpp)
+    target_link_libraries(residual_core PUBLIC scene_evidence_core)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+        target_compile_options(residual_core PRIVATE -ffp-contract=off -fno-fast-math)
+    endif()
+    add_executable(residual_review src/ResidualMain.cpp)
+    target_link_libraries(residual_review PRIVATE residual_core)
+    add_executable(residual_pull_contract_test tests/residual_pull_contract_test.cc)
+    target_link_libraries(residual_pull_contract_test PRIVATE residual_core)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+        target_compile_options(residual_pull_contract_test PRIVATE -ffp-contract=off -fno-fast-math)
+    endif()
+    add_test(NAME residual_pull_contract_test COMMAND residual_pull_contract_test)
+endif()
+
 # The optional neural bridge must reject invalid mapping/geometry and preserve
 # legacy defaults without importing a model or starting a detector.
 add_executable(neural_controller_contract_test

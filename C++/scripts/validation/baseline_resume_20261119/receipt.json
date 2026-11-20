@@ -1,0 +1,239 @@
+{
+  "schema": "baseline_resume_validation_v1",
+  "created_local": "2026-11-19T22:32:49.895152",
+  "scope": "Orchestration recovery and timing audit; no claim of biological accuracy or full C++ pipeline completion",
+  "tests": {
+    "passed": 25,
+    "failed": 0,
+    "command": "python -B -m unittest test_full_pipeline test_pipeline_baseline_resume",
+    "cases": {
+      "scripts/tests/test_full_pipeline.py": [
+        "test_uri_resolution_does_not_depend_on_yaml_parent",
+        "test_inventory_last_frame_ignores_apple_sidecars",
+        "test_inventory_rejects_missing_or_duplicate_frames",
+        "test_model_execution_failure_blocks_delivery",
+        "test_legitimate_lack_of_evidence_is_visible_warning",
+        "test_complete_needs_review_is_not_fabricated_failure",
+        "test_missing_or_failed_timing_blocks",
+        "test_delivery_never_overwrites_user_data",
+        "test_seal_checks_actual_lineage_bytes",
+        "test_queue_is_serial_and_continues_other_dataset_after_failure",
+        "test_failed_worker_cleanup_waits_for_owned_child",
+        "test_completed_child_cleanup_does_not_signal_another_process"
+      ],
+      "scripts/tests/test_pipeline_baseline_resume.py": [
+        "test_valid_resume_archives_state_and_preserves_baseline",
+        "test_partial_or_wrong_range_is_blocked",
+        "test_mutated_baseline_seal_is_blocked",
+        "test_existing_downstream_is_blocked",
+        "test_existing_delivery_is_blocked",
+        "test_running_job_is_blocked",
+        "test_unhandled_failure_is_blocked",
+        "test_snapshot_failure_cannot_create_resume_attempt",
+        "test_profile_mismatch_is_blocked",
+        "test_raw_input_mismatch_is_blocked",
+        "test_baseline_changed_after_validation_is_blocked",
+        "test_only_explicit_resume_skips_baseline_process",
+        "test_non_frozen_import_is_rejected"
+      ]
+    },
+    "result": "Observed exit 0; Ran 25 tests; OK"
+  },
+  "source_sha256": {
+    "scripts/run_cell_universe_pipeline.py": "249f3c76d798a0b116782b7b8394d5169f058ef43252d375ae6a0f4a1c00e385",
+    "scripts/hayes_tracking/timing_completion.py": "d8f09675ec1d999757ebb263070e01c4aef627f67f69fa4fc19b47a52231b81e",
+    "scripts/tests/test_full_pipeline.py": "16268d06b5feb1ca4abb1035d124283062d7a882d2fd6341ea872bd6027d2e74",
+    "scripts/tests/test_pipeline_baseline_resume.py": "e3d685dc14ae64b981c80423871b4b214c574bb11ccf50bc46dfefffec521671"
+  },
+  "real_preflight": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/resume_attempts/attempt_0001/recovery_receipt.json",
+    "sha256": "cafa4219ebf3ac6452f55b0e5e63fdfd403196019d6e280652b0769317a5aba5",
+    "checks": "snapshot, sealed exact frame range, raw input hashes, source map, reviewed seed, stopped job, no downstream output, four matched infeasible rejections",
+    "status": "passed"
+  },
+  "actual_recovery": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/resume_attempts/attempt_0002/recovery_receipt.json",
+    "sha256": "028ebaf373402fb19f5ed291f4fc6e09f920ce81eaaf9fcd8c9e4225b1c390d5",
+    "overlay_sources": {
+      "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/pos3_baseline_resume_overlay_002/run_cell_universe_pipeline.py": "249f3c76d798a0b116782b7b8394d5169f058ef43252d375ae6a0f4a1c00e385",
+      "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/pos3_baseline_resume_overlay_002/hayes_tracking/timing_completion.py": "d8f09675ec1d999757ebb263070e01c4aef627f67f69fa4fc19b47a52231b81e"
+    },
+    "baseline_recomputed": false,
+    "original_snapshot_sha256": "8c0f3393d2b50cc5db324b5e36d1a08e9533f5b95aba8478d8d889694393678f",
+    "original_plan_sha256": "0db23b061e62fbb149111c37e53ab9fd29e36acc676b00515793caee3ac2e8d8",
+    "baseline_files": {
+      "Pos3/baseline/manifest.json": "461770724ba17a3ceb232b568308d70c6685905df300fc17e1b879d311a21d03",
+      "Pos3/baseline/lineage.json": "0616bc8a6c9379a2a68a2a497c1a7dfcdf800ca835c5e0ea3fdeaba28fb24d0c",
+      "Pos3/baseline/events.jsonl": "5a7e0a1773ba754c67e7f8a67175cc61a1f259422be5be8027eafe997bfd07eb",
+      "Pos3/baseline/prediction_seal.json": "8c1e27046bee1b9842149da80c1061475b79378e444b00cfad8f190018095390",
+      "Pos3/baseline/timing/timing_summary.json": "d9b4cb264c8e87f5cd7ee8153d698569e772594930ca3cbd58215fb68fa97483",
+      "Pos3/baseline/timing/timing_events.jsonl": "d86d59266d8c2bc918121e879e292e227edd40165540bc284f277204169b2e79"
+    },
+    "handled_rejections": [
+      {
+        "frame": 92,
+        "span_id": 50864,
+        "timing_event_line": 1587,
+        "reason": "Spatial assignment failed after 12 iterations: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+        "classification": "completed_infeasible_alternative",
+        "scope": "Conditional alternative was proved infeasible; selected geometry accuracy is not established.",
+        "receipt": {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0092.json",
+          "field": "component_review/proposals/0"
+        }
+      },
+      {
+        "frame": 95,
+        "span_id": 1543121,
+        "timing_event_line": 36805,
+        "reason": "Spatial assignment failed after 2 iterations: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+        "classification": "completed_infeasible_alternative",
+        "scope": "Conditional alternative was proved infeasible; selected geometry accuracy is not established.",
+        "receipt": {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0095.json",
+          "field": "component_review/proposals/0"
+        }
+      },
+      {
+        "frame": 95,
+        "span_id": 1543122,
+        "timing_event_line": 36807,
+        "reason": "Spatial assignment failed after 2 iterations: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+        "classification": "completed_infeasible_alternative",
+        "scope": "Conditional alternative was proved infeasible; selected geometry accuracy is not established.",
+        "receipt": {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0095.json",
+          "field": "component_review/proposals/1"
+        }
+      },
+      {
+        "frame": 95,
+        "span_id": 1543124,
+        "timing_event_line": 36811,
+        "reason": "Spatial assignment failed after 6 iterations: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+        "classification": "completed_infeasible_alternative",
+        "scope": "Conditional alternative was proved infeasible; selected geometry accuracy is not established.",
+        "receipt": {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0095.json",
+          "field": "component_review/proposals/3"
+        }
+      }
+    ],
+    "evidence_bindings_count": 12
+  },
+  "postprocessing_observation": {
+    "observed_local": "2026-11-19T22:37:03.249797",
+    "status": "running",
+    "stage": "evidence",
+    "pid": 69923,
+    "completed_stage_seals": {
+      "temporal": {
+        "status": "complete",
+        "sha256": "f9ee8aef57a10e8f00731ad9f51240dac40295b24c54529bb0bf982c7bd85fbb"
+      },
+      "joint": {
+        "status": "complete",
+        "sha256": "ab23fd57760d4d159ca4713f979fb12ac2bc756f3e3a606ed447ba3146095c14"
+      },
+      "texture": {
+        "status": "complete",
+        "sha256": "a235d3ca402c006e459ae99541488a004deca34d6f8947eb3d0f6f1380f4629b"
+      },
+      "family": {
+        "status": "complete",
+        "sha256": "920d6106a50fcf1176fb795595af99697dc52448ae9b79cb0e144f54a10e68b0"
+      }
+    },
+    "final_csv_delivery_not_yet_certified": true
+  },
+  "completed_recovery": {
+    "status": "complete",
+    "stage": "delivered",
+    "started_unix": 1795156193.631546,
+    "completed_unix": 1795156661.280108,
+    "completed_local": "2026-11-19T22:37:41.280108",
+    "elapsed_seconds": 467.6485619544983,
+    "delivered_csv": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/Pos3_f1_95_FullPipeline_NeedsReview_20261119.2117.csv",
+    "csv_sha256": "334b262797994ac9220be4d11ec083a69cdaa18dc43082cec7c99a2b98946ed7",
+    "csv_rows": 2300,
+    "frames": [
+      1,
+      95
+    ],
+    "reviewed_prefix_frames": [
+      1,
+      91
+    ],
+    "prefix_rows_preserved": 2074,
+    "predicted_frames": [
+      92,
+      95
+    ],
+    "future_rows": 226,
+    "future_gt_reads": 0,
+    "full_algorithm_stages_completed": true,
+    "accuracy_verified": false,
+    "all_requested_comparisons_scored": false,
+    "evidence_warnings": [
+      {
+        "stage": "baseline",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+        "field": "volume_sanity_review/initial/reviews/9/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "baseline",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+        "field": "volume_sanity_review/initial/reviews/9/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "baseline",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+        "field": "volume_sanity_review/final/reviews/9/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "baseline",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+        "field": "volume_sanity_review/final/reviews/9/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "final_volume_review",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0094.json",
+        "field": "reviews/8/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "final_volume_review",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0094.json",
+        "field": "reviews/8/image_evidence/model_reports/4/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "final_volume_review",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0095.json",
+        "field": "reviews/0/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "final_volume_review",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0095.json",
+        "field": "reviews/0/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      }
+    ],
+    "final_volume_flagged_bodies": 30,
+    "final_volume_unresolved_bodies": 30,
+    "review_sidecar_sha256": "1da53963c719c76e1e957e4cad19ce6e05fdb64ff16a846bf92be89b7737dfa0",
+    "run_state_sha256": "dc88006e7df123539ccab6a7461cb3fd041976f24f320a5547abb6da0b11c7b3",
+    "unchanged_evidence": {
+      "frozen_source_files_checked": 365,
+      "source_receipt_sha256": "8c0f3393d2b50cc5db324b5e36d1a08e9533f5b95aba8478d8d889694393678f",
+      "all_frozen_hashes_unchanged": true,
+      "overlay_sources_unchanged": true,
+      "baseline_original_files_unchanged": true
+    }
+  }
+}

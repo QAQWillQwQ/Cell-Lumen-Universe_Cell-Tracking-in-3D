@@ -7,7 +7,7 @@ and raw inputs before a detached serial run. Prediction CSV is delivered only
 after every requested stage and installed Studio import validation completes.
 """
 from pathlib import Path
-import argparse,csv,hashlib,json,math,os,re,shutil,signal,subprocess,sys,time,traceback
+import argparse,csv,hashlib,importlib.util,json,math,os,re,shutil,signal,subprocess,sys,time,traceback
 import yaml
 from full_pipeline_review import (validate_jobs, freeze_profile_chain, prepare_job_inputs,
     evaluate_job, dependency_gate)
@@ -187,6 +187,14 @@ def walk(value,path=''):
     elif isinstance(value,list):
         for i,v in enumerate(value):yield from walk(v,path+'/'+str(i))
 
+def audit_baseline_timing(base):
+    # An explicit recovery overlay supplies only this new validator. Scientific
+    # modules continue to import from the original frozen runtime package.
+    path=Path(__file__).parent/'hayes_tracking/timing_completion.py'
+    spec=importlib.util.spec_from_file_location('_celluniverse_timing_completion',path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module.audit_timing_completion(base)
+
 def quality_gate(base):
     failures=[];warnings=[];scored=attempted=0;rejected=unneeded=0;cached=cached_rejected=cached_unneeded=0
     for p in sorted(p for p in (base/'scene_reviews').glob('*.json') if not p.name.startswith('._')):
@@ -195,15 +203,13 @@ def quality_gate(base):
         attempted+=result['attempted_model_results'];scored+=result['completed_model_results']
         rejected+=result['logically_rejected_comparisons'];unneeded+=result['logically_unneeded_model_results']
         cached+=result['cached_model_results'];cached_rejected+=result['cached_logically_rejected_comparisons'];cached_unneeded+=result['cached_logically_unneeded_model_results']
-    p=base/'timing/timing_summary.json'
-    try:
-        timing=json.loads(p.read_text())
-        if timing.get('status')!='complete' or timing.get('active_spans') or any(r.get('failures',0) for r in timing['stages']):failures.append(dict(file=str(p),status='incomplete_timing'))
-    except (OSError,ValueError,KeyError):failures.append(dict(file=str(p),status='missing_timing'))
+    timing=audit_baseline_timing(base)
+    failures.extend(timing['execution_failures'])
     report=dict(execution_failures=failures,evidence_warnings=warnings,completed_model_results=scored,attempted_model_results=attempted,
                 logically_rejected_comparisons=rejected,logically_unneeded_model_results=unneeded,cached_model_results=cached,
                 cached_logically_rejected_comparisons=cached_rejected,cached_logically_unneeded_model_results=cached_unneeded,
-                algorithm_execution_complete=not failures,all_requested_comparisons_scored=not failures and not warnings and scored==attempted,accuracy_verified=False)
+                algorithm_execution_complete=not failures,all_requested_comparisons_scored=not failures and not warnings and scored==attempted,accuracy_verified=False,
+                timing_audit=timing)
     write(base.parent/'baseline_quality_gate.json',report)
     if failures:raise RuntimeError('Incomplete algorithm computation; final export blocked')
     return report
@@ -238,15 +244,109 @@ def deliver(source,folder):
         tmp.replace(dst)
     return dest
 
-def worker(root,name):
+def verify_frozen_imports(cpp):
+    for module_name,module in list(sys.modules.items()):
+        if module_name in ('full_pipeline_review','full_pipeline_quality') or module_name.startswith(('hayes_','hayes_tracking')):
+            path=getattr(module,'__file__',None)
+            if path and not Path(path).resolve().is_relative_to((Path(cpp)/'scripts').resolve()):
+                raise ValueError('Recovery imported a non-frozen algorithm module: '+module_name)
+
+def prepare_baseline_resume(root,job,plan):
+    """Authorize reuse of a sealed baseline; preserve the failed attempt first.
+
+    This deliberately refuses partially existing downstream output. It is not
+    a general checkpoint repair or permission to suppress a failed algorithm.
+    """
+    root=Path(root).resolve();loc=root/job['name'];base=loc/'baseline'
+    if EXPERIMENTS.resolve() not in root.parents:
+        raise ValueError('Recovery output must stay under external experiment storage')
+    mounted();verify_snapshot(root,job)
+    previous=json.loads((loc/'run_state.json').read_text())
+    if previous.get('status')!='failed':raise ValueError('Only a failed, stopped job can resume its baseline')
+    for name in (*STAGES,'anchored_final','final_volume_review','recorded_boundary_assignments','pipeline_quality_gate.json'):
+        if (loc/name).exists():raise FileExistsError('Downstream output already exists; refusing mixed recovery: '+name)
+    start=1 if job.get('initialization')=='reviewed_boundary' else job['start']
+    filename=f"{job['name']}_f{start}_{job['end']}_FullPipeline_NeedsReview_{plan['run_tag']}.csv"
+    for folder in (root/'Review_CSV',Path(job['delivery_dir'])):
+        for target in (folder/filename,(folder/filename).with_suffix('.review.json')):
+            if target.exists() or target.with_name(target.name+'.partial').exists():raise FileExistsError(target)
+    sealed=json.loads((base/'prediction_seal.json').read_text())
+    if sealed.get('status')!='complete':raise ValueError('Baseline is not sealed complete')
+    bound={}
+    for name in ('manifest','lineage','events'):
+        path=base/(name+('.jsonl' if name=='events' else '.json'))
+        bound[str(path.relative_to(root))]=sha(path)
+        if sealed.get(name+'_sha256')!=sha(path):raise ValueError('Baseline seal differs: '+name)
+    manifest=json.loads((base/'manifest.json').read_text());lineage=json.loads((base/'lineage.json').read_text())
+    wanted=list(range(job['start'],job['end']+1))
+    if (manifest.get('status')!='complete' or manifest.get('start')!=job['start'] or manifest.get('end')!=job['end']
+            or [f['frame'] for f in manifest['frames']]!=wanted or [f['frame'] for f in lineage['frames']]!=wanted):
+        raise ValueError('Baseline does not cover the exact requested range')
+    cpp=Path(plan['cpp_root']);profile=resolve(plan['baseline_profile'],cpp);driver=resolve(plan['baseline_runner'],cpp)
+    sources=manifest.get('scene_review',{}).get('sources',{})
+    if (manifest.get('config_sha256')!=sha(profile) or Path(manifest['config_path']).resolve()!=profile.resolve()
+            or sources.get(str(driver))!=sha(driver)
+            or (manifest.get('driver_sha256') is not None and manifest['driver_sha256'] not in sources.values())):
+        raise ValueError('Baseline algorithm provenance differs from frozen job')
+    # driver_sha256 belongs to the reviewed baseline wrapper, while the outer
+    # scene runner has its own entry in this sealed source map. Verify both.
+    for path,digest in sources.items():
+        if not Path(path).resolve().is_relative_to(cpp.resolve()) or sha(path)!=digest:
+            raise ValueError('Baseline scene source differs from frozen job')
+    if manifest.get('future_gt_reads')!=0:raise ValueError('Unexpected future GT access')
+    expected_images={item['frame']:item for item in job['raw_images']}
+    for item in manifest['frames']:
+        expected=expected_images[item['frame']]
+        if item.get('image_path')!=expected['path'] or item.get('image_sha256')!=expected['sha256']:
+            raise ValueError('Baseline raw image binding differs from frozen job')
+    if job.get('initialization')=='reviewed_boundary':
+        seed=json.loads(Path(job['reviewed_boundary']['seed']).read_text())
+        if seed['frame']!=job['start'] or lineage['frames'][0]['cells']!=seed['cells']:
+            raise ValueError('Baseline initialization differs from reviewed boundary')
+    timing=audit_baseline_timing(base)
+    if timing['execution_failures']:raise RuntimeError('Baseline timing audit still has unhandled failures')
+    verify_frozen_imports(cpp)
+    attempts=loc/'resume_attempts';attempts.mkdir(exist_ok=True)
+    index=1
+    while (attempts/f'attempt_{index:04d}').exists():index+=1
+    attempt=attempts/f'attempt_{index:04d}';attempt.mkdir()
+    archive={}
+    for name in ('run_state.json','baseline_quality_gate.json'):
+        src=loc/name
+        if src.exists():
+            dst=attempt/('previous_'+name);before=sha(src);shutil.copyfile(src,dst)
+            if sha(dst)!=before or sha(src)!=before:raise ValueError('Previous attempt changed during archive')
+            archive[name]=dict(path=str(dst),sha256=before)
+    for name in ('prediction_seal.json','timing/timing_summary.json','timing/timing_events.jsonl'):
+        path=base/name;bound[str(path.relative_to(root))]=sha(path)
+    overlay={str(path):sha(path) for path in (Path(__file__).resolve(),Path(__file__).parent/'hayes_tracking/timing_completion.py')}
+    receipt=dict(schema='sealed_baseline_resume_v1',status='validated',created_unix=time.time(),job=job['name'],
+        baseline=str(base),frames=wanted,baseline_files=bound,original_snapshot_sha256=sha(root/'source_receipt.json'),
+        original_plan_sha256=sha(root/'plan.json'),overlay_sources=overlay,previous_attempt=archive,timing_audit=timing,
+        baseline_recomputed=False,scientific_runtime=str(cpp),
+        scope='Only orchestration and timing completion interpretation change; frozen scientific code and baseline evidence are reused unchanged.')
+    write(attempt/'recovery_receipt.json',receipt)
+    return attempt
+
+def verify_baseline_resume(root,attempt):
+    receipt=json.loads((attempt/'recovery_receipt.json').read_text())
+    if sha(root/'source_receipt.json')!=receipt['original_snapshot_sha256'] or sha(root/'plan.json')!=receipt['original_plan_sha256']:
+        raise ValueError('Recovery source binding changed')
+    for relative,digest in receipt['baseline_files'].items():
+        if sha(root/relative)!=digest:raise ValueError('Original baseline was modified during recovery: '+relative)
+    for path,digest in receipt['overlay_sources'].items():
+        if sha(path)!=digest:raise ValueError('Recovery implementation changed during execution')
+
+def worker(root,name,*,resume_baseline=False):
     global CHILD
     plan=json.loads((root/'plan.json').read_text());job=next(j for j in plan['jobs'] if j['name']==name)
     cpp=Path(plan['cpp_root']);os.environ['CELLUNIVERSE_CPP_ROOT']=str(cpp);sys.path.insert(0,str(cpp/'scripts'))
     from hayes_tracking.run_timing import Recorder,activate,span
     loc=root/name;loc.mkdir(exist_ok=True);started=time.time()
+    attempt=prepare_baseline_resume(root,job,plan) if resume_baseline else None
     def state(**values):write(loc/'run_state.json',dict(status='running',pid=os.getpid(),started_unix=started,time_unix=time.time(),**values))
     try:
-        with Recorder(loc/'timing') as recorder,activate(recorder):
+        with Recorder((attempt if attempt is not None else loc)/'timing') as recorder,activate(recorder):
             with span('whole_pipeline'):
                 state(stage='preflight')
                 with span('preflight'):verify_snapshot(root,job)
@@ -258,17 +358,15 @@ def worker(root,name):
                     cmd += ['--seed',job['reviewed_boundary']['seed'],'--seed-kind','reviewed',
                         '--seed-provenance',f"User reviewed frame {job['start']}; predict only later TIFF frames; earlier CSV copied unchanged at export"]
                 if job.get('reuse_detections'):cmd += ['--reuse-detections',job['reuse_detections']]
-                write(loc/'command.json',cmd);state(stage='baseline')
-                with span('baseline_process'):
-                    CHILD=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1,start_new_session=True)
-                    for line in CHILD.stdout:
-                        print(line,end='',flush=True)
-                        try:event=json.loads(line)
-                        except ValueError:continue
-                        if event.get('stage') in ('segmentation','tracking_committed','scene_review','frame_timing'):
-                            state(stage='baseline',child_pid=CHILD.pid,latest_event=event)
-                    code=CHILD.wait();CHILD=None
-                    if code:raise RuntimeError('Baseline failed with code '+str(code))
+                if resume_baseline:
+                    state(stage='baseline_reused',recovery_receipt=str(attempt/'recovery_receipt.json'))
+                else:
+                    write(loc/'command.json',cmd);state(stage='baseline')
+                with span('baseline_reuse' if resume_baseline else 'baseline_process'):
+                    if resume_baseline:
+                        verify_baseline_resume(root,attempt)
+                    else:
+                        run_baseline_process(cmd,state)
                 with span('baseline_validation'):
                     seal(base);quality=quality_gate(base)
                     lineage=json.loads((base/'lineage.json').read_text())
@@ -314,17 +412,32 @@ def worker(root,name):
                     review=json.loads(target.with_suffix('.review.json').read_text())
                     review.update(accuracy_verified=False,full_algorithm_stages_completed=True,baseline_quality=quality,pipeline_quality=full_quality)
                     write(target.with_suffix('.review.json'),review)
-                with span('final_validation'):verify_snapshot(root,job)
+                with span('final_validation'):
+                    verify_snapshot(root,job)
+                    if attempt is not None:verify_baseline_resume(root,attempt)
                 with span('delivery'):delivered=deliver(target,job['delivery_dir'])
         write(loc/'run_state.json',dict(status='complete',stage='delivered',started_unix=started,completed_unix=time.time(),
               delivered_csv=str(delivered),csv_sha256=sha(delivered),full_algorithm_stages_completed=True,accuracy_verified=False,
               final_prediction=str(final/'lineage.json'),final_prediction_sha256=sha(final/'lineage.json'),
               validation_status='pending' if job.get('posthoc_evaluation') else 'not_requested',
-              all_requested_comparisons_scored=full_quality['all_requested_comparisons_scored'],evidence_warnings=full_quality['evidence_warnings']))
+              all_requested_comparisons_scored=full_quality['all_requested_comparisons_scored'],evidence_warnings=full_quality['evidence_warnings'],
+              recovery_receipt=str(attempt/'recovery_receipt.json') if attempt is not None else None))
     except BaseException as exc:
         stop_child()
         write(loc/'run_state.json',dict(status='failed',stage='stopped_without_final_delivery',error=str(exc),traceback=traceback.format_exc(),time_unix=time.time()))
         raise
+
+def run_baseline_process(cmd,state):
+    global CHILD
+    CHILD=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1,start_new_session=True)
+    for line in CHILD.stdout:
+        print(line,end='',flush=True)
+        try:event=json.loads(line)
+        except ValueError:continue
+        if event.get('stage') in ('segmentation','tracking_committed','scene_review','frame_timing'):
+            state(stage='baseline',child_pid=CHILD.pid,latest_event=event)
+    code=CHILD.wait();CHILD=None
+    if code:raise RuntimeError('Baseline failed with code '+str(code))
 
 def queue(root):
     global CHILD
@@ -389,15 +502,17 @@ def cancel(signum,_):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config',type=Path);parser.add_argument('--cpp-root',type=Path,default=Path(__file__).resolve().parents[1]);parser.add_argument('--root',type=Path)
+    parser.add_argument('--resume-baseline',action='store_true',help='Explicitly reuse a sealed complete baseline for one failed --worker; downstream output must not exist')
     mode=parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--prepare',action='store_true');mode.add_argument('--launch',action='store_true');mode.add_argument('--run',action='store_true');mode.add_argument('--worker')
     args=parser.parse_args();signal.signal(signal.SIGTERM,cancel);signal.signal(signal.SIGINT,cancel)
+    if args.resume_baseline and not args.worker:parser.error('--resume-baseline requires --worker')
     if args.prepare:
         if not args.config:parser.error('--prepare requires --config')
         result=prepare(args.config,args.cpp_root)
     else:
         root=args.root or (Path(read_config(args.config,args.cpp_root)['output_root']) if args.config else None)
         if root is None:parser.error('Provide --root or --config')
-        result=launch(root) if args.launch else worker(root,args.worker) if args.worker else queue(root)
+        result=launch(root) if args.launch else worker(root,args.worker,resume_baseline=args.resume_baseline) if args.worker else queue(root)
     if result is not None:print(json.dumps(result,ensure_ascii=False),flush=True)
 if __name__=='__main__':main()

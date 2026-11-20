@@ -1,0 +1,298 @@
+{
+  "schema": "native_scene_module_validation_v1",
+  "created_at": "2026-11-19T22:16:48.009701-08:00",
+  "scope": "Verified partial C++ migration of fixed-geometry image evidence. Not a complete native tracker and not a GT accuracy claim.",
+  "full_native_pipeline_ready": false,
+  "default_build_enabled": false,
+  "source_head": "080c9fc73d1fd140746632e4271c1225c810050e",
+  "sources": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "ebada41b4f322c3e1ffa23c775af57e179a74ebf79272c61d683997b849bc0b2"
+    },
+    {
+      "path": "config/experimental/NativeSceneEvidenceDevelopment_20261119.yaml",
+      "sha256": "ce004f76ea576faad8114799913bc5d09cedfc7b79670778a829094cdd8ccd55"
+    },
+    {
+      "path": "includes/SceneEvidence.hpp",
+      "sha256": "cd158fa41214e889d1dc443763fb1a64a21a0c542f307b71381d1dc99c90b53b"
+    },
+    {
+      "path": "includes/SceneImageIO.hpp",
+      "sha256": "3d795c969bda35864ce5dcb2b927961951bf5257ae2e86e75cfc9738374f60aa"
+    },
+    {
+      "path": "includes/SceneNumerics.hpp",
+      "sha256": "a8ab41b6c68077ab91d0d6bacbce07dbff2ee58d91aecc9974380ec2b87133de"
+    },
+    {
+      "path": "scripts/validation/native_scene_20261119/README.txt",
+      "sha256": "8418fe95b3335341e6e4593cf3c55c5adede4cf5cac88f9e22c3146168a7d0d3"
+    },
+    {
+      "path": "src/SceneComparison.cpp",
+      "sha256": "3641e4a522aeeb6a78c32a6fab21370167b932777e2ea196c91a15c80917acec"
+    },
+    {
+      "path": "src/SceneEvidence.cpp",
+      "sha256": "638737db34c8175e06049dfdc3906ac275b1119a87a6322e9d1e1666b4cc06cd"
+    },
+    {
+      "path": "src/SceneEvidenceMain.cpp",
+      "sha256": "3f904621882c5f263389939fd2b0fbba22feda7f8fe91c3b9b9162fad813e4a9"
+    },
+    {
+      "path": "src/SceneImageIO.cpp",
+      "sha256": "7a247fa457ca2a38adcbb4e6a33ccf7199d20afe0c63b99cae5450f5d84b94e2"
+    },
+    {
+      "path": "src/SceneNumerics.cpp",
+      "sha256": "862522db1c1044732cc288ad46ddaddcec20d20adb7dfd607a786aa8e98b723c"
+    },
+    {
+      "path": "tests/prepare_scene_real_fixture.py",
+      "sha256": "0596898570cc5d5ed29990facaa2c9f0c36faa4630c4e87be317849ce69b37b2"
+    },
+    {
+      "path": "tests/scene_cli_contract.py",
+      "sha256": "ee9b8b452e9673b29fbad915b7121f991cbd8fc83eb5176f6de20751611458fe"
+    },
+    {
+      "path": "tests/scene_evidence_parity.py",
+      "sha256": "ac8dba34332113fd0c055c40848f4c96efc1b0ce7948c76cef4a11367b2a2854"
+    },
+    {
+      "path": "tests/scene_evidence_test.cc",
+      "sha256": "921e600d49106cb1cf858e8542cd1c757618792cf33c8a5fd69b9382aba272e3"
+    },
+    {
+      "path": "tests/scene_image_io_driver.cpp",
+      "sha256": "1988d536d5c73d85191b9dac0521592476d4149e6135055361eccceefaa2dfc2"
+    },
+    {
+      "path": "tests/scene_image_io_parity.py",
+      "sha256": "13e8a231666ca6f0ba0ff9f04c33920eb451c9bb8448504b3ca621c8bce48706"
+    },
+    {
+      "path": "tests/scene_math_driver.cpp",
+      "sha256": "4c8000fa4680b25a85701868888b9b6fb23515b7f0199415ef4cd59818054610"
+    },
+    {
+      "path": "tests/scene_math_parity.py",
+      "sha256": "f571c0c61410cf00b639a9267bc303c2a2e0f48cea9e02c3b660b961010a38d9"
+    },
+    {
+      "path": "tests/scene_numerics_test.cc",
+      "sha256": "1031ca7116820625dea466c0d1519097873d5e855c2bfff29c039e269426eb9f"
+    },
+    {
+      "path": "third_party_notices/NOTICE_SciPy_NNLS.txt",
+      "sha256": "4dc0f49575742aac7ddbad3b4c660e4d34e484cd0a03a199e2bac27015d47dfc"
+    }
+  ],
+  "binary": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_scene_port/integrated_build/scene_evidence_review",
+    "sha256": "961b856ef09e585e0cc753c5311970141c5c51445d029aab62ca4a1a3e08cd8d"
+  },
+  "core_matches_differential_and_sanitizer_sources": true,
+  "reference": {
+    "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_evidence.py",
+    "sha256": "3e37369eedcbc678e82370dccfdc9e7968a8ec0536f082b480686fede8ab7668"
+  },
+  "dependencies": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "nnls_source_sha256": "d22022effc53df4ea9f6bebbe2dd187f9c3e0b3bf3bbb922f211d36ca259be4f",
+    "openblas": {
+      "path": "/opt/anaconda3/lib/libopenblas.dylib",
+      "sha256": "41130cdc4744b91013f33a545f381d54666b4314e28ca0d1d12132e693edd9b6"
+    },
+    "libtiff": {
+      "path": "/opt/homebrew/Cellar/libtiff/4.7.1/lib/libtiff.6.dylib",
+      "sha256": "884ca0193fcb8bdfec15637a42e47c5115af5692c9517f710c4f07076cd8dc80"
+    },
+    "tifffile_reference": "2023.4.12",
+    "compiler": "AppleClang 21.0.0.21000101",
+    "core_fp_contract": "off",
+    "openblas_threads": 1
+  },
+  "results": {
+    "mathematics": {
+      "passed": 338,
+      "failed": 0,
+      "max_absolute": 1.7763568394002505e-15
+    },
+    "tiff_transport": {
+      "passed": 93,
+      "failed": 0,
+      "full_real_tiff_shape_zyx": [
+        50,
+        328,
+        1000
+      ],
+      "all_decoded_voxels_match": true
+    },
+    "scene_comparison": {
+      "passed": 91,
+      "failed": 0,
+      "numerical": {
+        "count": 9837,
+        "maximum_absolute": 2.7284841053187847e-12,
+        "maximum_relative": 1.953177768225545e-08,
+        "maximum_absolute_location": {
+          "case": "real_pos3_f47_large_vs_two",
+          "path": "/model_reports/2/comparisons/0/conditional_bic_delta",
+          "python": -242.68311924474665,
+          "native": -242.68311924474392
+        },
+        "maximum_relative_location": {
+          "case": "decision_boundary_above",
+          "path": "/model_reports/4/comparisons/0/selected_geometry_bic_delta",
+          "python": 4.6564869762732997e-05,
+          "native": 4.65648706722277e-05
+        }
+      },
+      "tolerance": {
+        "rtol": 5e-09,
+        "atol": 5e-10
+      },
+      "decision_fields": "Strict equality for statuses, selected plans, changed flag, dominance and model ledgers",
+      "real_f47_two_plan_subset_selected": "independent",
+      "all_91_timing_checks_passed": true
+    },
+    "cli_failure_contracts": {
+      "passed": 14,
+      "failed": 0,
+      "disk_failure_simulation": "Child-only RLIMIT_FSIZE=1; no real disk was filled"
+    },
+    "repository_ctest": {
+      "passed": 2,
+      "failed": 0,
+      "evidence": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_scene_port/integrated_build/Testing/Temporary/LastTest.log",
+        "sha256": "5da384aae43b456caca8d79594ac83e562a1c6cbe92ddcdac55471bb12b9cc9c"
+      }
+    },
+    "sanitizers": {
+      "status": "passed",
+      "tools": [
+        "AddressSanitizer",
+        "UndefinedBehaviorSanitizer"
+      ],
+      "tests": "2 core CTests and small six-model CLI, followed by final CLI-only incremental check",
+      "external_libraries_instrumented": false,
+      "leak_check_enabled": false
+    }
+  },
+  "evidence": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_scene_port/math_parity_v2/receipt.json",
+      "sha256": "635291ae6487155a6765327de85b4b2aeac3f135ba575da16a4fd41d78da601a"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_scene_port/image_io_parity_v3/receipt.json",
+      "sha256": "04e77ee17bce439863c7fdbb52e5881cfe4c56814c8b14065c01b480c2840ae1"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_scene_port/final91_cli_policy_001/parity_receipt.json",
+      "sha256": "c67bbe3927ab74cb094df59df603bc75f0a7cc99e9595df7fa1d11ee9962fea9"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_scene_port/final_cli_contract_001/receipt.json",
+      "sha256": "8b3e78f3462dfcaf59276c5290a2e241eb4540f41bc4f02dc8332b007056a978"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_scene_port/sanitizer_evidence/receipt.json",
+      "sha256": "b4d635f48f2b00fb441de241c44bcd9bb03ed197945dd4482739f370acb74dc1"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_scene_port/sanitizer_evidence_cli_fix/receipt.json",
+      "sha256": "ce8a96dcbdb0dc7dd99e55fd899d861b5c21068d5f9c8f55e11cffeb7ad6469f"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_scene_port/fixtures/real/receipt.json",
+      "sha256": "c9b45bf0fae310fe7eb14fd6ade4f67aa0fb1e65337b27b913be15a54891eb19"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_scene_port/fixtures/real/full_tiff_receipt.json",
+      "sha256": "ecd2e2e772bda184f2e990aedab8176747a3c685e3df3a88316811dc90e9bdfb"
+    }
+  ],
+  "correctness_fixes_in_port": [
+    "Preserve immutable YAML geometry and metadata across sorting and all six models",
+    "Keep scene names and identity strings intact across YAML serialization",
+    "Reject invalid explicit input memory budgets instead of defaulting",
+    "Exit nonzero for invalid_input, fit_failed and resource_limit",
+    "Flush and verify stdout; output failure cannot return success"
+  ],
+  "remaining_python_stages": [
+    "candidate generation and perturbation",
+    "global candidate assignment",
+    "temporal history and lineage decisions",
+    "orchestration and complete CSV export"
+  ],
+  "resource_notes": {
+    "image_input_default_bytes": 536870912,
+    "scorer_default_bytes": 536870912,
+    "budgets_are_separate_not_total_process_ram": true,
+    "timing": "Wall time per model is included in algorithm time; output serialization excluded",
+    "unsupported_tiff_metadata_or_decoder_warning": "Explicit rejection, no silent repair or fallback winner"
+  },
+  "storage": {
+    "all_generated_builds_and_test_arrays_on_T9": true,
+    "inactive_cpp_tmp_review": "532 MiB historical experiment evidence retained; no source/checkpoint/evidence deleted",
+    "local_cache_recovery": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/local_cache_recovery_20261119/receipt.json",
+      "sha256": "e8758fff8714acc211e3aa1b62d426546db2435099a64fe269f39f8c935e7327"
+    }
+  },
+  "reproduce": {
+    "configure": [
+      "cmake",
+      "-S",
+      "/Users/wangyiding/CellUniverse/C++",
+      "-B",
+      "<T9_BUILD>",
+      "-DCELLUNIVERSE_BUILD_NATIVE_SCENE=ON",
+      "-DOpenCV_DIR=/opt/homebrew/lib/cmake/opencv4",
+      "-DTIFF_INCLUDE_DIR=/opt/homebrew/opt/libtiff/include",
+      "-DTIFF_LIBRARY_RELEASE=/opt/homebrew/opt/libtiff/lib/libtiff.dylib",
+      "-DYAML_CPP_BUILD_TESTS=OFF",
+      "-DYAML_CPP_BUILD_TOOLS=OFF"
+    ],
+    "build": [
+      "cmake",
+      "--build",
+      "<T9_BUILD>",
+      "--target",
+      "scene_evidence_review",
+      "scene_evidence_test",
+      "scene_numerics_test",
+      "scene_math_driver",
+      "scene_image_io_driver",
+      "-j1"
+    ],
+    "scene_parity": [
+      "<VERIFIED_PYTHON>",
+      "-B",
+      "/Users/wangyiding/CellUniverse/C++/tests/scene_evidence_parity.py",
+      "<T9_BUILD>/scene_evidence_review",
+      "/Users/wangyiding/CellUniverse/C++/scripts",
+      "<NEW_T9_OUTPUT>",
+      "--real",
+      "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_scene_port/fixtures/real/pos3_f47_large_vs_two.yaml",
+      "--real",
+      "/Users/wangyiding/CellUniverse/C++/config/experimental/NativeSceneEvidenceDevelopment_20261119.yaml",
+      "--timing"
+    ],
+    "environment": {
+      "TMPDIR": "<T9_TEMP>",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "frozen_running_pipeline_modified": false,
+  "note_on_later_orchestration_fix": "A separate pending Python orchestration fix audits handled infeasible proposals and resumes a sealed baseline. It does not change this native scorer or the running frozen scientific source."
+}

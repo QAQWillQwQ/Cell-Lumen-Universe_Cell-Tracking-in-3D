@@ -24,19 +24,30 @@ class Tests(unittest.TestCase):
   with self.assertRaises(ValueError):p.discover(dict(input_dir=str(self.root),start=1,end=1))
  def base(self):
   base=self.root/'job/baseline';(base/'scene_reviews').mkdir(parents=True);(base/'timing').mkdir()
-  (base/'timing/timing_summary.json').write_text(json.dumps(dict(status='complete',stages=[],active_spans=[])))
+  from hayes_tracking.run_timing import Recorder
+  with Recorder(base/'timing',console=False):pass
+  (base/'manifest.json').write_text(json.dumps(dict(status='complete')))
+  (base/'lineage.json').write_text('{}');(base/'events.jsonl').write_text('')
+  self.reseal(base)
   return base
+ def reseal(self,base):
+  seal=dict(status='complete',scene_review_hashes={q.name:p.sha(q) for q in (base/'scene_reviews').glob('*.json')})
+  for name in ('manifest','lineage','events'):seal[name+'_sha256']=p.sha(base/(name+('.jsonl' if name=='events' else '.json')))
+  (base/'prediction_seal.json').write_text(json.dumps(seal))
  def test_model_execution_failure_blocks_delivery(self):
   for status in ('resource_limit','fit_failed','invalid_input','unknown'):
    base=self.base() if not (self.root/'job').exists() else self.root/'job/baseline'
-   (base/'scene_reviews/f0002.json').write_text(json.dumps(dict(model_reports=[dict(status=status)])))
+   (base/'scene_reviews/f0002.json').write_text(json.dumps(dict(frame=2,model_reports=[dict(status=status)])))
+   self.reseal(base)
    with self.assertRaises(RuntimeError):p.quality_gate(base)
  def test_legitimate_lack_of_evidence_is_visible_warning(self):
-  base=self.base();(base/'scene_reviews/f0002.json').write_text(json.dumps(dict(model_reports=[dict(status='flat_image')])))
+  base=self.base();(base/'scene_reviews/f0002.json').write_text(json.dumps(dict(frame=2,model_reports=[dict(status='flat_image')])))
+  self.reseal(base)
   result=p.quality_gate(base)
   self.assertTrue(result['algorithm_execution_complete']);self.assertFalse(result['all_requested_comparisons_scored']);self.assertEqual(len(result['evidence_warnings']),1)
  def test_complete_needs_review_is_not_fabricated_failure(self):
-  base=self.base();(base/'scene_reviews/f0002.json').write_text(json.dumps(dict(status='needs_review',model_reports=[dict(status='scored')]*6)))
+  base=self.base();(base/'scene_reviews/f0002.json').write_text(json.dumps(dict(frame=2,status='needs_review',model_reports=[dict(status='scored')]*6)))
+  self.reseal(base)
   result=p.quality_gate(base);self.assertTrue(result['all_requested_comparisons_scored']);self.assertFalse(result['accuracy_verified'])
  def test_missing_or_failed_timing_blocks(self):
   base=self.base();(base/'timing/timing_summary.json').unlink()

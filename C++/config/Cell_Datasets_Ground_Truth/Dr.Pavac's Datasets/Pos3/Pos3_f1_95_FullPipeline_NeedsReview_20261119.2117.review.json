@@ -1,0 +1,704 @@
+{
+  "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Review_CSV/Pos3_f1_95_FullPipeline_NeedsReview_20261119.2117.csv",
+  "csv_sha256": "334b262797994ac9220be4d11ec083a69cdaa18dc43082cec7c99a2b98946ed7",
+  "gt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/reviewed_inputs/Pos3.csv",
+  "gt_sha256": "38ff1a254494a4c81899005d9bf97b062159f2747efde268d183f8124474b920",
+  "source": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/anchored_final/lineage.json",
+  "source_sha256": "21990147e604fb090e2f4a807294d4e333d4bb646b547d462673a0a20c45ce48",
+  "reviewed_prefix_end": 91,
+  "prefix_rows_preserved": 2074,
+  "future_rows": 226,
+  "future_edges_preserved": 226,
+  "manual_initialization": true,
+  "future_gt_reads": 0,
+  "future_status": "needs_review",
+  "family_colors_verified": true,
+  "maximum_center_error": 0.0,
+  "maximum_relative_shape_error": 1.569047158710884e-15,
+  "original_gt_not_modified": true,
+  "replay_generated": false,
+  "final_volume_audit": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/receipt.json",
+    "sha256": "4cde98b8937e225d5ee9a41bd8f1825f10ae2c5efce9725e6b3d726bb374e5b5",
+    "flagged_bodies": 30,
+    "unresolved_bodies": 30,
+    "algorithm_execution_complete": true,
+    "all_requested_comparisons_scored": false,
+    "evidence_warnings": [
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0094.json",
+        "field": "reviews/8/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0094.json",
+        "field": "reviews/8/image_evidence/model_reports/4/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0095.json",
+        "field": "reviews/0/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0095.json",
+        "field": "reviews/0/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      }
+    ],
+    "attempted_model_results": 179,
+    "completed_model_results": 177,
+    "cached_model_results": 0,
+    "logically_rejected_comparisons": 0,
+    "logically_unneeded_model_results": 0,
+    "cached_logically_rejected_comparisons": 0,
+    "cached_logically_unneeded_model_results": 0,
+    "accuracy_verified": false,
+    "gt_access": false
+  },
+  "accuracy_verified": false,
+  "full_algorithm_stages_completed": true,
+  "baseline_quality": {
+    "execution_failures": [],
+    "evidence_warnings": [
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+        "field": "volume_sanity_review/initial/reviews/9/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+        "field": "volume_sanity_review/initial/reviews/9/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+        "field": "volume_sanity_review/final/reviews/9/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+        "field": "volume_sanity_review/final/reviews/9/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      }
+    ],
+    "completed_model_results": 6259,
+    "attempted_model_results": 6260,
+    "logically_rejected_comparisons": 5414,
+    "logically_unneeded_model_results": 27070,
+    "cached_model_results": 162,
+    "cached_logically_rejected_comparisons": 0,
+    "cached_logically_unneeded_model_results": 0,
+    "algorithm_execution_complete": true,
+    "all_requested_comparisons_scored": false,
+    "accuracy_verified": false,
+    "timing_audit": {
+      "execution_failures": [],
+      "handled_rejections": [
+        {
+          "frame": 92,
+          "span_id": 50864,
+          "timing_event_line": 1587,
+          "reason": "Spatial assignment failed after 12 iterations: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+          "classification": "completed_infeasible_alternative",
+          "scope": "Conditional alternative was proved infeasible; selected geometry accuracy is not established.",
+          "receipt": {
+            "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0092.json",
+            "field": "component_review/proposals/0"
+          }
+        },
+        {
+          "frame": 95,
+          "span_id": 1543121,
+          "timing_event_line": 36805,
+          "reason": "Spatial assignment failed after 2 iterations: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+          "classification": "completed_infeasible_alternative",
+          "scope": "Conditional alternative was proved infeasible; selected geometry accuracy is not established.",
+          "receipt": {
+            "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0095.json",
+            "field": "component_review/proposals/0"
+          }
+        },
+        {
+          "frame": 95,
+          "span_id": 1543122,
+          "timing_event_line": 36807,
+          "reason": "Spatial assignment failed after 2 iterations: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+          "classification": "completed_infeasible_alternative",
+          "scope": "Conditional alternative was proved infeasible; selected geometry accuracy is not established.",
+          "receipt": {
+            "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0095.json",
+            "field": "component_review/proposals/1"
+          }
+        },
+        {
+          "frame": 95,
+          "span_id": 1543124,
+          "timing_event_line": 36811,
+          "reason": "Spatial assignment failed after 6 iterations: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+          "classification": "completed_infeasible_alternative",
+          "scope": "Conditional alternative was proved infeasible; selected geometry accuracy is not established.",
+          "receipt": {
+            "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0095.json",
+            "field": "component_review/proposals/3"
+          }
+        }
+      ],
+      "evidence_bindings": [
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/prediction_seal.json",
+          "sha256": "8c1e27046bee1b9842149da80c1061475b79378e444b00cfad8f190018095390",
+          "size_bytes": 1730
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/manifest.json",
+          "sha256": "461770724ba17a3ceb232b568308d70c6685905df300fc17e1b879d311a21d03",
+          "size_bytes": 70400
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/lineage.json",
+          "sha256": "0616bc8a6c9379a2a68a2a497c1a7dfcdf800ca835c5e0ea3fdeaba28fb24d0c",
+          "size_bytes": 15252705
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/events.jsonl",
+          "sha256": "5a7e0a1773ba754c67e7f8a67175cc61a1f259422be5be8027eafe997bfd07eb",
+          "size_bytes": 244730750
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_review_inputs.json",
+          "sha256": "2f3ddfa824ef9e5f11c29a8e7be897e1414ed6f46b60aabdf67642030fd3295e",
+          "size_bytes": 16729
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0092.json",
+          "sha256": "6182f43d553fe4e03f0fe187142c60073b53727f949db0ee2605d73d01f2daa1",
+          "size_bytes": 2433038
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0093.json",
+          "sha256": "034784adf5372db042935b8b69e2157e696fc566af48dac0be23d2ab89b39013",
+          "size_bytes": 6558475
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+          "sha256": "ed7dd6d19c15bad7e935cfee6bcafa006d02044131e802b3648d3ae4e9d959ea",
+          "size_bytes": 6197021
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0095.json",
+          "sha256": "38a6025f24b7603c51cbcc82052fdfcfbabdb8dda8aa6f75f308dafccb9022a7",
+          "size_bytes": 41738393
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/timing/timing_summary.json",
+          "sha256": "d9b4cb264c8e87f5cd7ee8153d698569e772594930ca3cbd58215fb68fa97483",
+          "size_bytes": 37010
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/timing/timing_summary_c0bf92b85b514b3ca3f1d576ba5401b7.json",
+          "sha256": "d9b4cb264c8e87f5cd7ee8153d698569e772594930ca3cbd58215fb68fa97483",
+          "size_bytes": 37010
+        },
+        {
+          "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/timing/timing_events.jsonl",
+          "sha256": "d86d59266d8c2bc918121e879e292e227edd40165540bc284f277204169b2e79",
+          "size_bytes": 21671343
+        }
+      ],
+      "session_id": "c0bf92b85b514b3ca3f1d576ba5401b7",
+      "status": "complete_with_handled_rejections",
+      "original_timing_failures": 4
+    }
+  },
+  "pipeline_quality": {
+    "stages": {
+      "baseline": {
+        "execution_failures": [],
+        "evidence_warnings": [
+          {
+            "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+            "field": "volume_sanity_review/initial/reviews/9/image_evidence/status",
+            "status": "insufficient_blocks"
+          },
+          {
+            "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+            "field": "volume_sanity_review/initial/reviews/9/image_evidence/model_reports/5/status",
+            "status": "insufficient_blocks"
+          },
+          {
+            "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+            "field": "volume_sanity_review/final/reviews/9/image_evidence/status",
+            "status": "insufficient_blocks"
+          },
+          {
+            "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+            "field": "volume_sanity_review/final/reviews/9/image_evidence/model_reports/5/status",
+            "status": "insufficient_blocks"
+          }
+        ],
+        "completed_model_results": 6259,
+        "attempted_model_results": 6260,
+        "logically_rejected_comparisons": 5414,
+        "logically_unneeded_model_results": 27070,
+        "cached_model_results": 162,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": false,
+        "accuracy_verified": false,
+        "timing_audit": {
+          "execution_failures": [],
+          "handled_rejections": [
+            {
+              "frame": 92,
+              "span_id": 50864,
+              "timing_event_line": 1587,
+              "reason": "Spatial assignment failed after 12 iterations: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+              "classification": "completed_infeasible_alternative",
+              "scope": "Conditional alternative was proved infeasible; selected geometry accuracy is not established.",
+              "receipt": {
+                "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0092.json",
+                "field": "component_review/proposals/0"
+              }
+            },
+            {
+              "frame": 95,
+              "span_id": 1543121,
+              "timing_event_line": 36805,
+              "reason": "Spatial assignment failed after 2 iterations: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+              "classification": "completed_infeasible_alternative",
+              "scope": "Conditional alternative was proved infeasible; selected geometry accuracy is not established.",
+              "receipt": {
+                "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0095.json",
+                "field": "component_review/proposals/0"
+              }
+            },
+            {
+              "frame": 95,
+              "span_id": 1543122,
+              "timing_event_line": 36807,
+              "reason": "Spatial assignment failed after 2 iterations: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+              "classification": "completed_infeasible_alternative",
+              "scope": "Conditional alternative was proved infeasible; selected geometry accuracy is not established.",
+              "receipt": {
+                "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0095.json",
+                "field": "component_review/proposals/1"
+              }
+            },
+            {
+              "frame": 95,
+              "span_id": 1543124,
+              "timing_event_line": 36811,
+              "reason": "Spatial assignment failed after 6 iterations: The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+              "classification": "completed_infeasible_alternative",
+              "scope": "Conditional alternative was proved infeasible; selected geometry accuracy is not established.",
+              "receipt": {
+                "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0095.json",
+                "field": "component_review/proposals/3"
+              }
+            }
+          ],
+          "evidence_bindings": [
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/prediction_seal.json",
+              "sha256": "8c1e27046bee1b9842149da80c1061475b79378e444b00cfad8f190018095390",
+              "size_bytes": 1730
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/manifest.json",
+              "sha256": "461770724ba17a3ceb232b568308d70c6685905df300fc17e1b879d311a21d03",
+              "size_bytes": 70400
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/lineage.json",
+              "sha256": "0616bc8a6c9379a2a68a2a497c1a7dfcdf800ca835c5e0ea3fdeaba28fb24d0c",
+              "size_bytes": 15252705
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/events.jsonl",
+              "sha256": "5a7e0a1773ba754c67e7f8a67175cc61a1f259422be5be8027eafe997bfd07eb",
+              "size_bytes": 244730750
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_review_inputs.json",
+              "sha256": "2f3ddfa824ef9e5f11c29a8e7be897e1414ed6f46b60aabdf67642030fd3295e",
+              "size_bytes": 16729
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0092.json",
+              "sha256": "6182f43d553fe4e03f0fe187142c60073b53727f949db0ee2605d73d01f2daa1",
+              "size_bytes": 2433038
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0093.json",
+              "sha256": "034784adf5372db042935b8b69e2157e696fc566af48dac0be23d2ab89b39013",
+              "size_bytes": 6558475
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+              "sha256": "ed7dd6d19c15bad7e935cfee6bcafa006d02044131e802b3648d3ae4e9d959ea",
+              "size_bytes": 6197021
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0095.json",
+              "sha256": "38a6025f24b7603c51cbcc82052fdfcfbabdb8dda8aa6f75f308dafccb9022a7",
+              "size_bytes": 41738393
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/timing/timing_summary.json",
+              "sha256": "d9b4cb264c8e87f5cd7ee8153d698569e772594930ca3cbd58215fb68fa97483",
+              "size_bytes": 37010
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/timing/timing_summary_c0bf92b85b514b3ca3f1d576ba5401b7.json",
+              "sha256": "d9b4cb264c8e87f5cd7ee8153d698569e772594930ca3cbd58215fb68fa97483",
+              "size_bytes": 37010
+            },
+            {
+              "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/timing/timing_events.jsonl",
+              "sha256": "d86d59266d8c2bc918121e879e292e227edd40165540bc284f277204169b2e79",
+              "size_bytes": 21671343
+            }
+          ],
+          "session_id": "c0bf92b85b514b3ca3f1d576ba5401b7",
+          "status": "complete_with_handled_rejections",
+          "original_timing_failures": 4
+        }
+      },
+      "temporal": {
+        "stage": "temporal",
+        "seal_sha256": "f9ee8aef57a10e8f00731ad9f51240dac40295b24c54529bb0bf982c7bd85fbb",
+        "files": {
+          "lineage.json": "9b57e5e64144901afe24884eb93563d2b03df91ad8a87baa0a7842383b234675",
+          "protocol.json": "a86f21e9226400020a0fefc95218c7285f826615652f62949c73d8cc5c5ff225",
+          "registration/f0091.json": "e24be33a364809b39a2b06a1c671df7c7d2d9589e02f930d4a9992e72c35333c",
+          "pairs/f0091.json": "9458497bc608ebcdbc2ecf6ae3c6bfd250d173bbe656f16702d3d907227789ef",
+          "timing/f0091.json": "2f986961aaaf1c2cc3189d51b49c49154eae736e90b4230356ba177fee1108ed",
+          "registration/f0092.json": "73678724d8dadd46648758d413f8faa5501b9220d01ba6358b91f42c13e1135f",
+          "pairs/f0092.json": "e6f65978a8de2571a29237444f136d894c907d4938a2f61671aad0fb184b6d5b",
+          "timing/f0092.json": "e95c9f172eda4887dcacff55db1e2ae157a6bb2928aa3b23324ba0ecea869b55",
+          "registration/f0093.json": "54fc3c3ef40204f0330070ceec52c425338c85c6b828991fb5f1162607d40e23",
+          "pairs/f0093.json": "3a8c5259b536de92e64855a7c64d413ecce41c726a903bf386fc1fde0d6a9630",
+          "timing/f0093.json": "a52bb8e110e2dd8634c39f73b4a57d5bddcaca6fae954b776eb63f0df9038d89",
+          "registration/f0094.json": "d334cce48acb530db54a25a107d8c0acefdeb6376e83e4ae501909a047cfcab6",
+          "pairs/f0094.json": "75e67d8d8a57ba2df0c0f538170a3427a176e2fc190b718031eb820f7c237608",
+          "timing/f0094.json": "d842e08d880862328ac9e2f988402e53d3da1b778f04bd72e6de94deb207ae62",
+          "timed_geometry.json": "a2ea50971914ae1edc09d8251df46cd075a2a01d06833225e2a04f1e9fc56278",
+          "affinity/f0092.json": "c07f52bb12add0c78375da8f1aa19b78c7c29369b3e510cfdad7924833224a98",
+          "affinity/f0093.json": "219aa3b10a8bead687f2021dcd0b848faedec3eee435751b7fdff4359aecd0f8",
+          "affinity/f0094.json": "5639986f0f99dc5ee60c090c10cf6ad9c063035a9ae1954b5f03836df41dc93b",
+          "affinity/f0095.json": "572c2b2e20bb50e62107d7ae9a69e0eaa179701adec952d819de5555fe921e42",
+          "assignment.json": "4a62d3bae835f07b1c6fe0466e0b03f497056434485bbc8cd4a4fe12cb0c447b"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "joint": {
+        "stage": "joint",
+        "seal_sha256": "ab23fd57760d4d159ca4713f979fb12ac2bc756f3e3a606ed447ba3146095c14",
+        "files": {
+          "lineage.json": "8b5d60c6f4599c7b1f75687a377cc5ac9e1f32d24de57471da786608e1b2313f",
+          "stages/timing.json": "1b3f40d220865d6a9ad1affebd300b78b1827c469b078c76fe352ba2baed3e88",
+          "stages/bodies.json": "861eb1144d308fb5c953fe9304d8e1490d4046568b119389c10a667faee03046",
+          "stages/links.json": "657f888c321f6ec426c2ac12d8192dfbdb0a4c104de33c3524f782e21daa1a7f",
+          "stages/final.json": "dbf88cf02c46d82470e7de535adc2c6300e29c4665373b551a3f3705ffb9605e",
+          "stages/center_refinement.json": "eed9fb9385d00930f3e0050c25a52179522657efcd5f88289a8f968b00c6c426"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "texture": {
+        "stage": "texture",
+        "seal_sha256": "a235d3ca402c006e459ae99541488a004deca34d6f8947eb3d0f6f1380f4629b",
+        "files": {
+          "lineage.json": "87e89ba1c5ded2a8e5f0a26c340ffe13df22d10c4eb2dcfe6fac8265601f7de9",
+          "stages/texture/f0091.json": "c155840fcb9290782785b6410591efcf92eae85d552f73718cbacef1d1bdc3fd",
+          "stages/texture/f0092.json": "1eb213d0f4585b950963584706f5050cf34f72f46b682db6e8c25f2777ba47cf",
+          "stages/texture/f0093.json": "0f31c513730ac39eb51b64028c0cc1d1b54a1025c88f83e8b3185eb15fe258a3",
+          "stages/texture/f0094.json": "cc7245265008ae04def497bf9563bcee53f940bba801413b0bc7f6915201acfe",
+          "stages/texture/f0095.json": "17c5ae7059f93bf253213d3c494d5c9609347c8cdd445363fe0acd00fff7c259"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "family": {
+        "stage": "family",
+        "seal_sha256": "920d6106a50fcf1176fb795595af99697dc52448ae9b79cb0e144f54a10e68b0",
+        "files": {
+          "lineage.json": "790dff527ffe0c4a819d69d00414af979d3be1c0f16c81cfcff8bdf4dcbb6af4",
+          "stages/poses.json": "e5c1973ace8ed1e4a576469b39e71fc54d2ae02d6f6c86a3cc04c9e57f38df7c",
+          "stages/assignment.json": "e262b9b8364e3ff73451b5df6ee74b055703da4153ec0ad0e1bf0a91eb8b3c15"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "transient": {
+        "stage": "transient",
+        "seal_sha256": "9e8fc99fa217caf86da2ffdddf1fca5aafd18466e46319154214fcfb7d2b5fc6",
+        "files": {
+          "lineage.json": "9643a6262fec08db7cdc991284c9e54ad41e705f7eb52672aa30565310ddfd1d",
+          "stages/single_successors.json": "6f9eef74087b468d96ce25df7c9e3be0f780cbc6aa63aef83a323612ddc35985",
+          "stages/correction.json": "6377a39644287d38c30d650fb92240788e98f987be738f25c34092132b48b670"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "supported": {
+        "stage": "supported",
+        "seal_sha256": "22299c66d901d4a4cd8c9eb366e739c359ce61c947a0e2a20e04031adb714466",
+        "files": {
+          "lineage.json": "81efdd71971b530c3236b71aa2399120792d29869d26025ea5019c336b6a5a1c",
+          "stages/centers/f0091.json": "3c892bc8d41419fbabd32062753d6962d830a98738c68a7af14d697351798d8d",
+          "stages/centers/f0092.json": "a6bcc9fd174a5c8bb71accfdfe11ceea7ab76e78682a24c30f3a4f11a6ae8e81",
+          "stages/centers/f0093.json": "a3c0d02919c27e1af0600fa018dff9687ceb6cae77826c847fd1d6879c7f0ac0",
+          "stages/centers/f0094.json": "e327da312ac1a15050ea5e1b99b927c3e9b81ad73fbb30ebb269fe56b5517d97",
+          "stages/centers/f0095.json": "6260aed6521b50965da35cc610b02bac1215a36245d1b7c928c926e919ec9556",
+          "stages/classification_review.json": "4b3c009429a69c00a0d16fd85fb1b8f2e5d81c4dc6ccda2a11012ec8c81bc1be"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "ownership": {
+        "stage": "ownership",
+        "seal_sha256": "d080c52910c656380344acc0056074d7e95c5d92a094dc82a07d26deb43e4869",
+        "files": {
+          "lineage.json": "ba5951d9e48755d1bd77122cda937417f5b0811fe1fdef245fa418a89aa52e49",
+          "ownership_evidence.json.gz": "e0577c10f238430a12d047be3f5dc5d3e6c01f02de5121ada853e5b62383c232"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "evidence": {
+        "stage": "evidence",
+        "seal_sha256": "bd20c7d82b701b0ba822ef14da4e2480bd903e727a3f775e71e9765166a292a8",
+        "files": {
+          "lineage.json": "b2071ecd700d75a7dec0bb91091a436babbfb912da7cd7b2170477c902cd5340",
+          "stages/protocol.json": "a06ff4ab5d5cf69343569caf2403322a961e591acc6063e94d56d378e417986f",
+          "stages/body/f0091.json": "3c775aa6d8c176da6f2709de6d4461dfc05e27d86e533bff200568899c9a22a0",
+          "stages/body/f0092.json": "3cd9fa67d7a73ad784d96d7193473fc4617abc727d9a50341c562031300ca2b4",
+          "stages/body/f0093.json": "8b217b53c5422db03e0fedd7df9ba9dfd1ef8bc15a216e62db5e7a7e957cfd9c",
+          "stages/body/f0094.json": "bb51f7525da44cbf29dd968e4b8ccfc71bb4a65882ce430a2ca2a3cb9bed9b9c",
+          "stages/body/f0095.json": "9ace20f456aa0dd9088df60c62a9d24cda81b9aecd6ed18a0cbd354f72208cf1",
+          "stages/trim.json": "50356d5094816cfed0d49f9bcdf02c78c027f6943c24e8bf0ce7ce420045e0d3",
+          "stages/texture.json": "459e0475b0f954c88a6c9438d334166d77ac67105113ee913309aaebe5137b7c",
+          "stages/completion.json": "d048aa2344b7530c03903db30356141876eb290730d7863b4d39129a7a00b704"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      },
+      "anchored_final": {
+        "stage": "anchored_final",
+        "seal_sha256": "84150f3c629729090897145a61fce28802e6016fa9af6989c38397d2d6314327",
+        "files": {
+          "lineage.json": "21990147e604fb090e2f4a807294d4e333d4bb646b547d462673a0a20c45ce48",
+          "stages/texture.json": "2ef0f395e941010deb432abfc57aa53fe7eb316258ff444b5a2b69d25a48369f",
+          "stages/links.json": "160e3590534e85949b52f3375259715b98bea1e8a8c6c72c0cdcb2531c6ed5a7",
+          "stages/completion_texture.json": "45314488b7a8418e63abb9beb493cd09c196ca591f3034eb569be8ad299439fe",
+          "stages/completion.json": "bd0c0c0d4027db8d467092c73b0edced0a2c1beca4daa04baa70b35fc62ce824"
+        },
+        "execution_failures": [],
+        "evidence_warnings": [],
+        "attempted_model_results": 0,
+        "completed_model_results": 0,
+        "logically_rejected_comparisons": 0,
+        "logically_unneeded_model_results": 0,
+        "cached_model_results": 0,
+        "cached_logically_rejected_comparisons": 0,
+        "cached_logically_unneeded_model_results": 0,
+        "status_scan": "Streaming JSON tokens; trace JSONL and perturbation payloads are not scanned",
+        "algorithm_execution_complete": true,
+        "all_requested_comparisons_scored": true,
+        "accuracy_verified": false
+      }
+    },
+    "algorithm_execution_complete": true,
+    "all_requested_comparisons_scored": false,
+    "attempted_model_results": 6439,
+    "completed_model_results": 6436,
+    "logically_rejected_comparisons": 5414,
+    "logically_unneeded_model_results": 27070,
+    "cached_model_results": 162,
+    "cached_logically_rejected_comparisons": 0,
+    "cached_logically_unneeded_model_results": 0,
+    "comparison_count_scope": "Attempted and completed count newly computed model reports; reused complete evidence and models omitted after a proven necessary-condition failure are separate and never counted as new scored work.",
+    "evidence_warnings": [
+      {
+        "stage": "baseline",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+        "field": "volume_sanity_review/initial/reviews/9/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "baseline",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+        "field": "volume_sanity_review/initial/reviews/9/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "baseline",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+        "field": "volume_sanity_review/final/reviews/9/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "baseline",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline/scene_reviews/f0094.json",
+        "field": "volume_sanity_review/final/reviews/9/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "final_volume_review",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0094.json",
+        "field": "reviews/8/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "final_volume_review",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0094.json",
+        "field": "reviews/8/image_evidence/model_reports/4/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "final_volume_review",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0095.json",
+        "field": "reviews/0/image_evidence/status",
+        "status": "insufficient_blocks"
+      },
+      {
+        "stage": "final_volume_review",
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0095.json",
+        "field": "reviews/0/image_evidence/model_reports/5/status",
+        "status": "insufficient_blocks"
+      }
+    ],
+    "accuracy_verified": false,
+    "final_volume_review": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/receipt.json",
+      "sha256": "4cde98b8937e225d5ee9a41bd8f1825f10ae2c5efce9725e6b3d726bb374e5b5",
+      "flagged_bodies": 30,
+      "unresolved_bodies": 30,
+      "algorithm_execution_complete": true,
+      "all_requested_comparisons_scored": false,
+      "evidence_warnings": [
+        {
+          "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0094.json",
+          "field": "reviews/8/image_evidence/status",
+          "status": "insufficient_blocks"
+        },
+        {
+          "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0094.json",
+          "field": "reviews/8/image_evidence/model_reports/4/status",
+          "status": "insufficient_blocks"
+        },
+        {
+          "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0095.json",
+          "field": "reviews/0/image_evidence/status",
+          "status": "insufficient_blocks"
+        },
+        {
+          "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/final_volume_review/attempt_0001/f0095.json",
+          "field": "reviews/0/image_evidence/model_reports/5/status",
+          "status": "insufficient_blocks"
+        }
+      ],
+      "attempted_model_results": 179,
+      "completed_model_results": 177,
+      "cached_model_results": 0,
+      "logically_rejected_comparisons": 0,
+      "logically_unneeded_model_results": 0,
+      "cached_logically_rejected_comparisons": 0,
+      "cached_logically_unneeded_model_results": 0,
+      "accuracy_verified": false,
+      "gt_access": false
+    }
+  }
+}
