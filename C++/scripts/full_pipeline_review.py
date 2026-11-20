@@ -3,6 +3,15 @@ from pathlib import Path
 import csv,json,re,shutil
 import yaml
 
+def annotation_frame(filename):
+    """Read a complete positive TIFF frame suffix without changing saved names."""
+    path = Path(filename)
+    match = re.fullmatch(r'(?:t|frame|.+_(?:t|frame))([0-9]+)', path.stem, re.I)
+    if (path.suffix.lower() not in ('.tif', '.tiff') or path.name.startswith('._')
+            or match is None or int(match.group(1)) < 1):
+        raise ValueError('Unknown annotation frame: ' + str(filename))
+    return int(match.group(1))
+
 def validate_jobs(config):
     seen={}
     policy=config.get('temporal_reference_policy','legacy')
@@ -85,9 +94,7 @@ def prepare_job_inputs(job,root,sha,write):
         if boundary.get('csv_sha256') is not None and before!=boundary['csv_sha256']:raise ValueError('Reviewed boundary differs from the configured SHA256')
         with src.open(encoding='utf-8-sig',newline='') as f:r=csv.DictReader(f);fields=r.fieldnames;rows=list(r)
         def frame(row):
-            m=re.search(r'(?:_t|frame)(\d+)',Path(row['file']).stem,re.I)
-            if m is None:raise ValueError('Unknown annotation frame')
-            return int(m.group(1))
+            return annotation_frame(row['file'])
         prefix=[r for r in rows if frame(r)<=anchor]
         if not prefix:raise ValueError('Empty reviewed prefix')
         if len(prefix)==len(rows):shutil.copyfile(src,dst)

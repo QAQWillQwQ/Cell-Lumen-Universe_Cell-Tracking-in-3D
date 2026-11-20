@@ -1,0 +1,208 @@
+{
+  "schema": "native_volume_module_validation_v1",
+  "created_at": "2026-11-19T21:31:12.999718-08:00",
+  "status": "partial_native_port_verified_on_listed_cases_not_enabled_in_default_pipeline",
+  "scope": "C++ implementation of collect_volume_triggers: arithmetic frame volume median, observed continuation growth, legacy Tukey triggers, physical axis diagnostics, and exact audit geometry keys. No Python process is started by native code.",
+  "not_ported": [
+    "TIFF image review",
+    "six image models and residual fitting",
+    "candidate generation and perturbation",
+    "shared source MILP identity assignment",
+    "temporal history and lineage decision",
+    "CSV exporter and dispatcher"
+  ],
+  "runtime_effect": "Default CMake option CELLUNIVERSE_BUILD_NATIVE_VOLUME is OFF. Existing native detector, Python algorithm, production YAML and launched frozen experiments are unchanged.",
+  "source_bindings": [
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/includes/VolumeSanityReview.hpp",
+      "sha256": "3b4d8e30abf4c64aedf805b6ab139d0c58fdfd8959617f51f0b405d71bb3c275",
+      "bytes": 538
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/src/VolumeSanityReview.cpp",
+      "sha256": "83b79b3e9ac2bd86933305347a2f45a870974b131b50f6d75e205dec6973c581",
+      "bytes": 13461
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/src/VolumeSanityReviewMain.cpp",
+      "sha256": "7d0ea4eea432c08ab8f4ddbf1d359fb16c9a68a15c836751a12312318288e513",
+      "bytes": 654
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/tests/volume_sanity_review_test.cc",
+      "sha256": "6bd01c56c9992483ba74ffbef9f5a014967ef1569da31c101c56895edf03179f",
+      "bytes": 4785
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/tests/volume_sanity_parity.py",
+      "sha256": "890346d1fec3fdfda487b86025b4ce4795144a6f20f096a3496e5787d5f94a0e",
+      "bytes": 8484
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/CMakeLists.txt",
+      "sha256": "ae388142ce3eb354b3898d29e5f47d0405df4214270f551d9c95a245dfb75039",
+      "bytes": 13823
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/config/experimental/NativeVolumeTriggersDevelopment_20261119.yaml",
+      "sha256": "12eb64abc0aaa6a6459e19f7ad5021b4e125add04a7604e023df741edb2943db",
+      "bytes": 748
+    }
+  ],
+  "python_reference_bindings": [
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/volume_sanity_review.py",
+      "sha256": "ceda43e2076b007be7fa212e66f3a27b509ade35005068dda6874d8f64457d79",
+      "bytes": 15764
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_assignment.py",
+      "sha256": "edcb58f627adad31bddb77ba7fff53dd3b27161177d28e88ed5f440fa0b84abf",
+      "bytes": 37782
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_evidence.py",
+      "sha256": "3e37369eedcbc678e82370dccfdc9e7968a8ec0536f082b480686fede8ab7668",
+      "bytes": 25213
+    }
+  ],
+  "calibration_binding": {
+    "path": "/Users/wangyiding/CellUniverse/C++/scripts/validation/volume_review_20261118/calibration_policy.json",
+    "sha256": "56c6dec9e1864cd525e2dda86e96c4b26771de3f87bbbb2fc9d58c7988ba4622",
+    "bytes": 3384
+  },
+  "binary": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_port/integrated_build/volume_sanity_review",
+    "sha256": "254f6ce56294f1d9a1317fe5be605a7776171a6c9fd89d0d347a4902b3877197",
+    "bytes": 498280
+  },
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+  "cmake": "cmake version 4.0.1",
+  "dependencies": {
+    "opencv": "4.13.0_3 Homebrew arm64 core",
+    "yaml_cpp": "repository vendored C++/lib/yaml-cpp"
+  },
+  "build": {
+    "source": "/Users/wangyiding/CellUniverse/C++",
+    "directory": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_port/integrated_build",
+    "option": "CELLUNIVERSE_BUILD_NATIVE_VOLUME=ON",
+    "targets": [
+      "volume_sanity_review",
+      "volume_sanity_review_test"
+    ],
+    "parallel_jobs": 1,
+    "other_targets_built": false
+  },
+  "validation": {
+    "ctest": {
+      "test": "volume_sanity_review_test",
+      "passed": 1,
+      "failed": 0
+    },
+    "differential": {
+      "passed": 144,
+      "failed": 0,
+      "case_count": 144,
+      "random_spd_cases": 100,
+      "recorded_f47_before_after_cases": 2,
+      "invalid_cases_rejected": 15,
+      "exact_comparison_fields": "Trigger membership, audit keys, strings, booleans, indices and geometry keys",
+      "numeric_tolerance": {
+        "rtol": 5e-10,
+        "atol": 5e-12
+      },
+      "numeric_differences": {
+        "compared": 7950,
+        "max_absolute": 1.8170968107390172e+134,
+        "max_relative": 1.4530887043290918e-11,
+        "max_absolute_location": {
+          "case": "underflow_median",
+          "field": "/0/physical_semiaxes/2",
+          "python": 9.999999999999998e+149,
+          "native": 1e+150
+        },
+        "max_relative_location": {
+          "case": "random_spd_81",
+          "field": "/4/physical_axis_ratio",
+          "python": 876.1019449890841,
+          "native": 876.1019450018147
+        }
+      },
+      "full_receipt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_port/integrated_parity/parity_receipt.json",
+        "sha256": "2b53ecca82072f5fa9b6a82179abc4883d74dd497d831a1afe4756e5c7a9de6a",
+        "bytes": 16047
+      }
+    },
+    "development_yaml": {
+      "result": [],
+      "exit_code": 0,
+      "scope": "Valid empty request verifies native YAML entry point; no full algorithm or dataset run is implied."
+    }
+  },
+  "real_fixture_bindings": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_port/recorded_fixtures/inference_1795067218116670000.json",
+      "sha256": "ecb1709b8bc041f5dcde18bd05ad3e3565f94249bfbdba9b273937cbeed219ba",
+      "bytes": 37231
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_port/recorded_fixtures/inference_1795068361477581000.json",
+      "sha256": "75a2e759b50fda3de1e10b679bfbd25869dafda9688a71c303c8bb52940f669b",
+      "bytes": 38457
+    }
+  ],
+  "reproduce": {
+    "configure": [
+      "cmake",
+      "-S",
+      "/Users/wangyiding/CellUniverse/C++",
+      "-B",
+      "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_port/integrated_build",
+      "-DCELLUNIVERSE_BUILD_NATIVE_VOLUME=ON",
+      "-DOpenCV_DIR=/opt/homebrew/lib/cmake/opencv4",
+      "-DYAML_CPP_BUILD_TESTS=OFF",
+      "-DYAML_CPP_BUILD_TOOLS=OFF"
+    ],
+    "build": [
+      "cmake",
+      "--build",
+      "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_port/integrated_build",
+      "--target",
+      "volume_sanity_review",
+      "volume_sanity_review_test",
+      "-j1"
+    ],
+    "ctest": [
+      "ctest",
+      "--test-dir",
+      "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_port/integrated_build",
+      "-R",
+      "^volume_sanity_review_test$",
+      "--output-on-failure"
+    ],
+    "parity": [
+      "/Volumes/T9/🦠Cell Universe/🟣Output/⎔Cell_Universe_Studio_App_Biuld/Required_Build_Resources/Python_3.12_Studio_And_Algorithms/bin/python",
+      "/Users/wangyiding/CellUniverse/C++/tests/volume_sanity_parity.py",
+      "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_port/integrated_build/volume_sanity_review",
+      "/Users/wangyiding/CellUniverse/C++/scripts",
+      "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_port/reproduced_parity",
+      "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_port/recorded_fixtures/inference_1795067218116670000.json",
+      "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_port/recorded_fixtures/inference_1795068361477581000.json"
+    ],
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "TMPDIR": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_port"
+    }
+  },
+  "limitations": [
+    "Numerical equivalence is measured within stated tolerance, not claimed bitwise identical on every possible input. Trigger membership and booleans must match exactly.",
+    "Largest absolute numeric difference occurs only in the deliberate 1e150 axis stress case; maximum relative error is reported separately.",
+    "Actual f47 inputs test equivalence of recorded geometries. They do not demonstrate complete native algorithm correctness or a new f47 inference run.",
+    "Volume triggers only request review. They never alone split, delete, relabel, terminate or merge an identity."
+  ],
+  "initial_discrepancy_resolved": "Explicit YAML float tags preserve exponent-only outputs such as 1e+150 in YAML1.1 readers; initial failure output retained externally under parity_001."
+}

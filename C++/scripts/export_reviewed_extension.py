@@ -4,12 +4,17 @@ import csv,json,re,sys,os,colorsys
 import numpy as np
 from hayes_temporal_runtime import read_json,write_json,sha
 from export_hayes_studio_review import export
+from full_pipeline_review import annotation_frame
 INSTALLED_SOURCE=Path('/Users/wangyiding/CellUniverse/Cell_Universe_Studio/Dist/Cell Universe Studio.app/Contents/Resources/app/src')
 
 def frame_of(row):
-    match=re.search(r'(?:t|frame)(\d+)',Path(row['file']).name,re.I)
-    if not match:raise ValueError('Unrecognized TIFF frame: '+row['file'])
-    return int(match.group(1))
+    return annotation_frame(row['file'])
+
+def reviewed_family_color(ancestor, generated):
+    color = ancestor.get('lineageColor') or generated
+    if not isinstance(color, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', color):
+        raise ValueError('Invalid reviewed family color: ' + repr(color))
+    return color
 
 def export_reviewed_extension(source,manifest,boundary,gt,target,*,dataset,studio_source=INSTALLED_SOURCE,volume_audit=None):
     source,manifest,boundary,gt,target=map(Path,(source,manifest,boundary,gt,target))
@@ -57,7 +62,9 @@ def export_reviewed_extension(source,manifest,boundary,gt,target,*,dataset,studi
         ancestor=seedroot.get(oldroot)
         if ancestor:
             row['lineageRoot']=ancestor.get('lineageRoot') or ancestor.get('nodeId') or ancestor['name']
-            row['lineageColor']=ancestor['lineageColor']
+            # A single-frame seed can have no assigned family color yet.
+            # Preserve its original row, and keep the generated future color.
+            row['lineageColor']=reviewed_family_color(ancestor, row['lineageColor'])
         else:row['lineageRoot']=name_map[oldroot]
         if row['nodeId'] in original:
             old=original[row['nodeId']]

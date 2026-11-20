@@ -1,0 +1,63 @@
+{
+  "schema": "reviewed_boundary_launch_validation_v1",
+  "status": "startup_verified_not_completed",
+  "recorded_at": "2026-11-20T05:29:12.071022+00:00",
+  "run_root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117",
+  "dispatch": "/Users/wangyiding/CellUniverse/C++/config/experimental/Cell_illuminate_ReviewedBoundaryRuns_20261119.2117.yaml",
+  "dispatch_sha256": "843f0af9674a00e88a6eced9fe777c802f114a79a2a577afa7f77c8cd2e786d4",
+  "launch_pid": 56231,
+  "pos3_worker_pid": 56234,
+  "baseline_child_pid": 56235,
+  "single_observation": true,
+  "observed_prediction_frame": 92,
+  "observed_stage": "tracking",
+  "last_observed_completed_hypothesis_objects": 39,
+  "seed_objects_total": 53,
+  "observed_run_state": {
+    "status": "running",
+    "pid": 56234,
+    "started_unix": 1795152398.63485,
+    "time_unix": 1795152411.036599,
+    "stage": "baseline",
+    "child_pid": 56235,
+    "latest_event": {
+      "stage": "segmentation",
+      "frame": 92,
+      "end": 95
+    }
+  },
+  "last_observed_log_event": {
+    "type": "progress",
+    "stage": "tracking",
+    "frame": 92,
+    "current": 39,
+    "total": 53,
+    "message": "Evaluated all hypotheses for cell_00039"
+  },
+  "validation_scope": "One startup observation verified real first prediction frame progressed past native segmentation into hypothesis evaluation. No traceback or error appeared in the observed 22-line log tail. This is not a completed frame or biological accuracy validation.",
+  "frame_completed": false,
+  "full_pipeline_completed": false,
+  "accuracy_verified": false,
+  "network_required": false,
+  "serial_order": [
+    "Pos3",
+    "Pos2",
+    "Pos4"
+  ],
+  "launch_command": [
+    "/usr/bin/caffeinate",
+    "-i",
+    "-s",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/⎔Cell_Universe_Studio_App_Biuld/Required_Build_Resources/Python_3.12_Studio_And_Algorithms/bin/python",
+    "-B",
+    "-u",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/source_snapshot/C++/scripts/run_cell_universe_pipeline.py",
+    "--run",
+    "--root",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117"
+  ],
+  "launch_receipt_sha256": "b339f55de593ce2e1a705e934f7950a1460b8ce8c3b8fc95bce1446387a1d541",
+  "source_receipt_sha256": "8c0f3393d2b50cc5db324b5e36d1a08e9533f5b95aba8478d8d889694393678f",
+  "future_gt_used_for_inference": false,
+  "continuous_monitoring_requested": false
+}

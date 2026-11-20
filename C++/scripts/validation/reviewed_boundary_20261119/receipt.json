@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "records": [
+    {
+      "dataset": "Pos3",
+      "source_sha256": "ef5b8ab09ed50ffeda1b29ec0eb30fb29bf1c649cf70a8e9debb6ec101bffd3d",
+      "anchor": 91,
+      "anchor_count": 53,
+      "prefix_rows": 2074,
+      "future_gt_removed": true,
+      "installed_studio_export": {
+        "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/name_compatibility/actual_verified_Pos3/Pos3_synthetic_import_check.csv",
+        "csv_sha256": "447f6fcda2e4abf5255dbb271f10520c13b75b9a5f0374ad0996379d1ae25f09",
+        "gt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/name_compatibility/actual_verified_Pos3/reviewed_inputs/Pos3.csv",
+        "gt_sha256": "38ff1a254494a4c81899005d9bf97b062159f2747efde268d183f8124474b920",
+        "source": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/name_compatibility/actual_verified_Pos3/synthetic_prediction/lineage.json",
+        "source_sha256": "43029e4957a1f08ce6cd1c9ef58ebc5e399b67fb0fe913762a9bec996a15eb83",
+        "reviewed_prefix_end": 91,
+        "prefix_rows_preserved": 2074,
+        "future_rows": 53,
+        "future_edges_preserved": 53,
+        "manual_initialization": true,
+        "future_gt_reads": 0,
+        "future_status": "needs_review",
+        "family_colors_verified": true,
+        "maximum_center_error": 0.0,
+        "maximum_relative_shape_error": 1.8245800193074836e-15,
+        "original_gt_not_modified": true,
+        "replay_generated": false
+      },
+      "color_scope": "Stored family RGB, annotation color, shell, synced color and normal center verified; abnormal ordinary center is transparent. No GUI marker-layer visibility check.",
+      "export_scope": "Synthetic unchanged continuations for transport only, not algorithm accuracy"
+    },
+    {
+      "dataset": "Pos2",
+      "source_sha256": "fc52b719c0d2ad9c619ac4145e4a3b418051d15a962e10091acf004dd86d8b6a",
+      "anchor": 23,
+      "anchor_count": 14,
+      "prefix_rows": 223,
+      "future_gt_removed": true,
+      "installed_studio_export": {
+        "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/name_compatibility/actual_verified_Pos2/Pos2_synthetic_import_check.csv",
+        "csv_sha256": "e7c1e99e21fa6c1ad796ffcbad492334cb10a730386c1690b52cb68dfb4f78c6",
+        "gt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/name_compatibility/actual_verified_Pos2/reviewed_inputs/Pos2.csv",
+        "gt_sha256": "fc52b719c0d2ad9c619ac4145e4a3b418051d15a962e10091acf004dd86d8b6a",
+        "source": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/name_compatibility/actual_verified_Pos2/synthetic_prediction/lineage.json",
+        "source_sha256": "294eb6e430fd443781d6cd6b3ca433f12a6807a0416cfa1e5c925bf4e8246a40",
+        "reviewed_prefix_end": 23,
+        "prefix_rows_preserved": 223,
+        "future_rows": 14,
+        "future_edges_preserved": 14,
+        "manual_initialization": true,
+        "future_gt_reads": 0,
+        "future_status": "needs_review",
+        "family_colors_verified": true,
+        "maximum_center_error": 0.0,
+        "maximum_relative_shape_error": 9.292779556649077e-16,
+        "original_gt_not_modified": true,
+        "replay_generated": false
+      },
+      "color_scope": "Stored family RGB, annotation color, shell, synced color and normal center verified; abnormal ordinary center is transparent. No GUI marker-layer visibility check.",
+      "export_scope": "Synthetic unchanged continuations for transport only, not algorithm accuracy"
+    },
+    {
+      "dataset": "Pos4",
+      "source_sha256": "a6abb51a146decb8e0b866ca6c0c45fe83f904c7a56f9010a2af8193626e733f",
+      "anchor": 1,
+      "anchor_count": 9,
+      "prefix_rows": 9,
+      "future_gt_removed": true,
+      "installed_studio_export": {
+        "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/name_compatibility/actual_strict_Pos4/Pos4_synthetic_import_check.csv",
+        "csv_sha256": "76ccd44d69ec2f40f7773a4749452c1419e67e52b6c6ee22172e8118c30814fe",
+        "gt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/name_compatibility/actual_strict_Pos4/reviewed_inputs/Pos4.csv",
+        "gt_sha256": "a6abb51a146decb8e0b866ca6c0c45fe83f904c7a56f9010a2af8193626e733f",
+        "source": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/name_compatibility/actual_strict_Pos4/synthetic_prediction/lineage.json",
+        "source_sha256": "aaef0e8c771538ccb491e1e4a300017649020e8774ecf83e8222f691b6dd9d2c",
+        "reviewed_prefix_end": 1,
+        "prefix_rows_preserved": 9,
+        "future_rows": 9,
+        "future_edges_preserved": 9,
+        "manual_initialization": true,
+        "future_gt_reads": 0,
+        "future_status": "needs_review",
+        "family_colors_verified": true,
+        "maximum_center_error": 0.0,
+        "maximum_relative_shape_error": 9.534321371487538e-16,
+        "original_gt_not_modified": true,
+        "replay_generated": false
+      },
+      "color_scope": "Stored family RGB, annotation color, shell, synced color and normal center verified; abnormal ordinary center is transparent. No GUI marker-layer visibility check.",
+      "export_scope": "Synthetic unchanged continuations for transport only, not algorithm accuracy"
+    }
+  ],
+  "unit_tests": {
+    "passed": 42,
+    "suites": [
+      "test_annotation_frame_names",
+      "test_full_pipeline_review",
+      "test_export_reviewed_extension",
+      "test_export_hayes_studio_review"
+    ]
+  },
+  "scope": "Reviewed-boundary import/export transport; synthetic unchanged continuation only. Not an algorithm accuracy experiment.",
+  "pos4_initial_color": "All nine GT lineageColor, lineageColorMode and objectCategory values empty; no alternative RGB fields. Original f1 unchanged, future rows get generated family colors without identity change.",
+  "source_sha256": {
+    "full_pipeline_review.py": "aa97fb32b94a3b4ea7cdd1999724816a0f842d68da84ef32ae7a0bc4fae281b9",
+    "export_reviewed_extension.py": "180fc4c29e4e597b4779e2efcd2f89732dd1dda04bb283d43b0a8e2a00365318",
+    "export_hayes_studio_review.py": "2fd5119fcda88fcf95f80871867e73d2eaf0af28a7f0defab76e3ef4f9709ee0"
+  },
+  "evidence_root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/name_compatibility"
+}

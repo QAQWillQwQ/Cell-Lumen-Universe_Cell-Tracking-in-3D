@@ -132,6 +132,23 @@ if(OpenMP_CXX_FOUND)
 endif()
 target_include_directories(${PROJECT_NAME} PRIVATE lib/yaml-cpp/include)
 
+
+# Native numerical volume triggers are a separately verified development port.
+# Keep them opt-in: no default detector, Python pipeline or native backend binding
+# changes until the remaining image and lineage review stages are also ported.
+option(CELLUNIVERSE_BUILD_NATIVE_VOLUME "Build native volume trigger development targets" OFF)
+if(CELLUNIVERSE_BUILD_NATIVE_VOLUME)
+    add_library(volume_sanity_core STATIC src/VolumeSanityReview.cpp)
+    target_include_directories(volume_sanity_core PUBLIC
+            ${OpenCV_INCLUDE_DIRS} ${cwd}/includes ${cwd}/lib/yaml-cpp/include)
+    target_link_libraries(volume_sanity_core PUBLIC opencv_core yaml-cpp)
+    add_executable(volume_sanity_review src/VolumeSanityReviewMain.cpp)
+    target_link_libraries(volume_sanity_review PRIVATE volume_sanity_core)
+    add_executable(volume_sanity_review_test tests/volume_sanity_review_test.cc)
+    target_link_libraries(volume_sanity_review_test PRIVATE volume_sanity_core)
+    add_test(NAME volume_sanity_review_test COMMAND volume_sanity_review_test)
+endif()
+
 # The optional neural bridge must reject invalid mapping/geometry and preserve
 # legacy defaults without importing a model or starting a detector.
 add_executable(neural_controller_contract_test

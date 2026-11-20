@@ -78,7 +78,7 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
     import celluniverse_napari_app.tracking.auto_lineage_io as installed_reader
     from celluniverse_napari_app.core.geometry import rotation_matrix_to_euler, rotation_matrix_from_euler
     from celluniverse_napari_app.tracking.lineage_selection import inspect_csv_selection
-    from celluniverse_napari_app.annotations.annotation_metadata import annotation_color
+    from celluniverse_napari_app.annotations.annotation_metadata import annotation_color, is_abnormal_spheroid
     from celluniverse_napari_app.editor.initial_state_tool import InitialStateBuilder
     from celluniverse_napari_app.editor.synced_review import _cell_color
     from evaluate_hayes_demo import read_predictions
@@ -209,8 +209,13 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
                 if cell.manual_lineage_linked or row['autoLineageReviewStatus'] != 'not_reviewed' or row['finalized'] != '0':
                     raise AssertionError('Prediction was falsely marked human confirmed')
                 expected = tuple(int(row['lineageColor'][i:i+2],16)/255 for i in (1,3,5))
-                if (cell.lineage_color_mode != 'family' or annotation_color(cell) != expected
-                    or InitialStateBuilder._rgba_for_center(editor,cell,alpha=1) != (*expected,1)
+                # Abnormal objects use a separate question-mark marker; Studio
+                # intentionally hides their ordinary center point. Their saved
+                # family color, ellipsoid shell and synced color remain intact.
+                expected_center = (0., 0., 0., 0.) if is_abnormal_spheroid(cell) else (*expected,1)
+                if (cell.lineage_color_mode != 'family' or tuple(cell.lineage_color_rgb) != expected
+                    or annotation_color(cell) != expected
+                    or InitialStateBuilder._rgba_for_center(editor,cell,alpha=1) != expected_center
                     or InitialStateBuilder._rgba_for_ellipsoid_shell(editor,cell,alpha=.15) != (*expected,.15)
                     or _cell_color(cell,0) != (*expected,1)):
                     raise AssertionError('Installed Studio does not display this predicted family color')
@@ -230,7 +235,9 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
         checks.append(dict(display_z_scale=display_scale,rows=len(nodes),edges=len(reconstructed),
                            maximum_center_error=center_error,maximum_relative_tensor_error=tensor_error,
                            families=len(families),distinct_colors=len({next(iter(v)) for v in families.values()}),
-                           center_shell_and_synced_colors_verified=True,unreviewed=len(nodes),manual_linked=0))
+                           center_shell_and_synced_colors_verified=True,stored_family_rgb_verified=True,
+                           abnormal_transparent_centers=sum(is_abnormal_spheroid(c) for cells in imported.cells_by_frame.values() for c in cells),
+                           abnormal_marker_layer_visibility_tested=False,unreviewed=len(nodes),manual_linked=0))
     if (checked_seal(source,seal_path)!=(source_hash,seal_hash)
             or sha(schema_csv)!=schema_hash or sha(manifest_path)!=manifest_hash):
         raise RuntimeError('An input changed during export and verification')

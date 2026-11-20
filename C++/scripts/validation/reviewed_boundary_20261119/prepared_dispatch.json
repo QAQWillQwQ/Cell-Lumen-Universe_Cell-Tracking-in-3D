@@ -1,0 +1,104 @@
+{
+  "schema": "prepared_reviewed_boundary_dispatch_v1",
+  "time": "2026-11-19T21:25:08.712897-08:00",
+  "status": "prepared_not_launched",
+  "dispatch": "/Users/wangyiding/CellUniverse/C++/config/experimental/Cell_illuminate_ReviewedBoundaryRuns_20261119.2117.yaml",
+  "dispatch_sha256": "843f0af9674a00e88a6eced9fe777c802f114a79a2a577afa7f77c8cd2e786d4",
+  "root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117",
+  "actual_frozen_runtime_checks": {
+    "baseline_runtime_load": "passed",
+    "complete_final_profile_chain": "passed",
+    "same_baseline": true,
+    "same_temporal_policy": true
+  },
+  "source_files": 365,
+  "source_receipt_sha256": "8c0f3393d2b50cc5db324b5e36d1a08e9533f5b95aba8478d8d889694393678f",
+  "all_snapshot_hashes_verified": true,
+  "all_raw_tiffs_verified": true,
+  "future_gt_removed_from_worker_inputs": true,
+  "current_gt_files_unchanged": true,
+  "stage_names": [
+    "baseline",
+    "temporal",
+    "joint",
+    "texture",
+    "family",
+    "transient",
+    "supported",
+    "ownership",
+    "evidence",
+    "anchored_final",
+    "final_volume_review",
+    "Studio_export_validation",
+    "delivery"
+  ],
+  "max_parallel": 1,
+  "trace_level": "decisions",
+  "jobs": [
+    {
+      "name": "Pos3",
+      "start": 91,
+      "end": 95,
+      "requested_images": 5,
+      "newly_predicted_frames": 4,
+      "prefix_rows": 2074,
+      "prefix_min": 1,
+      "prefix_max": 91,
+      "seed_objects": 53,
+      "seed_labels": {
+        "[]": 51,
+        "[\"Abnormal Spheroid\"]": 2
+      },
+      "output_csv": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/Pos3_f1_95_FullPipeline_NeedsReview_20261119.2117.csv",
+      "source_csv_sha256": "ef5b8ab09ed50ffeda1b29ec0eb30fb29bf1c649cf70a8e9debb6ec101bffd3d",
+      "frozen_prefix_sha256": "38ff1a254494a4c81899005d9bf97b062159f2747efde268d183f8124474b920"
+    },
+    {
+      "name": "Pos2",
+      "start": 23,
+      "end": 40,
+      "requested_images": 18,
+      "newly_predicted_frames": 17,
+      "prefix_rows": 223,
+      "prefix_min": 1,
+      "prefix_max": 23,
+      "seed_objects": 14,
+      "seed_labels": {
+        "[]": 12,
+        "[\"Abnormal Spheroid\"]": 2
+      },
+      "output_csv": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos2/Pos2_f1_40_FullPipeline_NeedsReview_20261119.2117.csv",
+      "source_csv_sha256": "fc52b719c0d2ad9c619ac4145e4a3b418051d15a962e10091acf004dd86d8b6a",
+      "frozen_prefix_sha256": "fc52b719c0d2ad9c619ac4145e4a3b418051d15a962e10091acf004dd86d8b6a"
+    },
+    {
+      "name": "Pos4",
+      "start": 1,
+      "end": 30,
+      "requested_images": 30,
+      "newly_predicted_frames": 29,
+      "prefix_rows": 9,
+      "prefix_min": 1,
+      "prefix_max": 1,
+      "seed_objects": 9,
+      "seed_labels": {
+        "[\"Abnormal Spheroid\"]": 3,
+        "[]": 6
+      },
+      "output_csv": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/Pos4_f1_30_FullPipeline_NeedsReview_20261119.2117.csv",
+      "source_csv_sha256": "a6abb51a146decb8e0b866ca6c0c45fe83f904c7a56f9010a2af8193626e733f",
+      "frozen_prefix_sha256": "a6abb51a146decb8e0b866ca6c0c45fe83f904c7a56f9010a2af8193626e733f"
+    }
+  ],
+  "launched": false,
+  "quality_note": "A completed pipeline is not proof of biological accuracy. Only complete stage outputs are exported; failures stop the affected job without final CSV delivery.",
+  "statistics_note": "Human abnormal labels are retained in authorized initial frames; future predictions are not selected against future GT.",
+  "source_bindings": {
+    "full_pipeline_review.py": "aa97fb32b94a3b4ea7cdd1999724816a0f842d68da84ef32ae7a0bc4fae281b9",
+    "export_reviewed_extension.py": "180fc4c29e4e597b4779e2efcd2f89732dd1dda04bb283d43b0a8e2a00365318",
+    "export_hayes_studio_review.py": "2fd5119fcda88fcf95f80871867e73d2eaf0af28a7f0defab76e3ef4f9709ee0",
+    "hayes_scene_review_runtime.py": "3de5943371e2e70ee1d7ac8f5cf164c7c9edbfa1585834268cfb31c09418e8d3",
+    "hayes_tracking/volume_sanity_review.py": "ceda43e2076b007be7fa212e66f3a27b509ade35005068dda6874d8f64457d79",
+    "hayes_tracking/scene_persistence.py": "5e11ba12be1776f924c43700f98b916fe95a693865be064a7ad0a636fbd29520"
+  }
+}
