@@ -25,7 +25,8 @@ def _valid_indices(option, parents, candidates):
 
 def review_fixed_geometry_identities(scenes, outside, parents, candidates,
                                      settings, score_option, *,
-                                     competition_requires_review=False):
+                                     competition_requires_review=False,
+                                     shared_identity_evidence=None):
     """Return (replacement or None, generated options, audit).
 
     ``score_option(parent_index, source_indices, cells)`` returns the actual
@@ -55,8 +56,8 @@ def review_fixed_geometry_identities(scenes, outside, parents, candidates,
     owner, death = body_options[0], deaths[0]
     parent_indices = sorted([owner['parent_index'], death['parent_index']])
     sources = sorted(owner['source_indices'])
-    if len(set(parent_indices)) != 2 or len(sources) < 2:
-        audit['reason'] = 'Two distinct parent identities and at least two real sources are required'
+    if len(set(parent_indices)) != 2 or not sources:
+        audit['reason'] = 'Two distinct parent identities and a real source are required'
         return None, [], audit
     complete_scene = selected + list(outside)
     if (Counter(o.get('parent_index') for o in complete_scene if o.get('parent_index') is not None)
@@ -71,6 +72,35 @@ def review_fixed_geometry_identities(scenes, outside, parents, candidates,
     if competition_requires_review:
         audit.update(status='needs_review', reason='Shared identity competition requires a larger joint decision')
         return None, [], audit
+
+    shared = None
+    if len(sources) == 1:
+        from hayes_tracking.scene_contact import _established, _model_support
+        from hayes_tracking.scene_evidence import MODELS
+        proof = shared_identity_evidence or {}
+        audit['shared_identity_evidence'] = proof
+        established, reason = _established(proof.get('history', {}))
+        evidence = proof.get('image_evidence', {})
+        models = evidence.get('model_reports', [])
+        groups = {name: group[0] for group in evidence.get('geometry_groups', []) for name in group if group}
+        exact_binding = (proof.get('parent_ids') == sorted(parents[i]['cell_id'] for i in parent_indices)
+            and proof.get('source_indices') == sources
+            and proof.get('geometry_sha256') == hashlib.sha256(json.dumps(geometry_key(owner['cells'])).encode()).hexdigest())
+        complete = (evidence.get('status') in ('selected', 'needs_review')
+            and len(models) == len(MODELS)
+            and {(m.get('background'), m.get('template')) for m in models} == set(MODELS)
+            and all(m.get('status') == 'scored' for m in models))
+        support = [_model_support(m, groups.get('selected', 'selected')) for m in models] if complete else []
+        audit['shared_selected_body_support'] = support
+        if not (exact_binding and established and complete and all(m['supported'] for m in support)):
+            audit.update(status='needs_review', reason='A shared token requires exact evidence bindings, independent historical identities and positive support for both fixed bodies in all six models and folds')
+            return None, [], audit
+        key = (tuple(sorted(o['hypothesis_id'] for o in selected)), tuple(parent_indices), tuple(sources))
+        shared = dict(group_id='fixed_shared_' + hashlib.sha256(json.dumps(key).encode()).hexdigest()[:20],
+            parent_indices=parent_indices, source_indices=sources,
+            meaning='Two already selected bodies continue established identities; one coarse native observation token is consumed once',
+            identity_evidence='Historical independent basins and complete positive fluorescence in all six models and both folds; exact evidence is in the identity review')
+        audit['policy'] = 'Keep both selected bodies exactly fixed; independent historical identities and positive image support permit paired shared observation ledgers. Explicit structural priors must uniquely identify the biological mapping.'
 
     # Preserve every distinct existing source partition. Duplicate fitted
     # variants do not create multiple identical ancestry competitors.
@@ -88,6 +118,14 @@ def review_fixed_geometry_identities(scenes, outside, parents, candidates,
         key = tuple((o['parent_index'], tuple(sorted(o['source_indices']))) for o in ordered)
         partitions.setdefault(key, []).append(dict(name=name,
             hypothesis_ids=[o['hypothesis_id'] for o in ordered]))
+    if shared is not None:
+        # Token ownership is bookkeeping only; both possible complete ledgers
+        # describe the same observed pair, and neither duplicates a source.
+        for holder in parent_indices:
+            key = tuple((pi, tuple(sources) if pi == holder else ()) for pi in parent_indices)
+            partitions[key] = [dict(name='shared_fixed_selected_geometry',
+                hypothesis_ids=sorted(o['hypothesis_id'] for o in selected),
+                basis='Existing selected two bodies and separately recorded historical and current image evidence')]
     if not partitions:
         audit.update(status='needs_review', reason='No feasible independent continuation source partition exists')
         return None, [], audit
@@ -123,11 +161,13 @@ def review_fixed_geometry_identities(scenes, outside, parents, candidates,
                     hid_key = (owner['hypothesis_id'], death['hypothesis_id'], cache_key)
                     hid = 'fixed_identity_' + hashlib.sha256(json.dumps(hid_key).encode()).hexdigest()[:20]
                     cached[cache_key] = dict(parent_index=pi, source_indices=list(source_ids),
-                        cells=[cell], kind='continuation' if len(source_ids) == 1 else 'merge_correction',
+                        cells=[cell], kind='merge_correction' if len(source_ids) > 1 else 'continuation',
                         hypothesis_id=hid, terms=deepcopy(terms),
                         conditional_identity=dict(selected_hypothesis_ids=sorted(o['hypothesis_id'] for o in selected),
                             selected_body_index=body_index, domain=deepcopy(domain),
                             geometry_optimized=False))
+                if shared is not None:
+                    cached[cache_key]['shared_observation'] = deepcopy(shared)
                 plan.append(cached[cache_key])
             identical = geometry_key([c for o in plan for c in o['cells']]) == fixed_key
             if not identical:
@@ -154,19 +194,62 @@ def review_fixed_geometry_identities(scenes, outside, parents, candidates,
     if priors is None:
         audit.update(status='needs_review', reason='A required structural term is missing or nonfinite')
         return None, generated, audit
+    # A source token records observation ownership, not biological identity.
+    # Two valid ledgers can assign exactly the same retained body to each old
+    # parent; those are one ancestry hypothesis, not two competing identities.
+    groups = {}
+    for name, plan in plans.items():
+        identity = tuple(sorted((o['parent_index'], geometry_key(o['cells'])) for o in plan))
+        groups.setdefault(identity, []).append(name)
     minimum = min(priors.values())
-    winners = sorted(name for name, value in priors.items() if value == minimum)
+    tolerance = 16 * np.finfo(float).eps * max(1., *(abs(value) for value in priors.values()))
+    winners = sorted(name for name, value in priors.items() if value <= minimum + tolerance)
+    winning_groups = [identity for identity, names in groups.items()
+                      if min(priors[name] for name in names) <= minimum + tolerance]
+    audit['structural_prior_roundoff_tolerance'] = tolerance
     audit['lowest_prior_names'] = winners
-    if len(winners) != 1:
-        audit.update(status='needs_review', reason='Exact-geometry identity alternatives have equal structural priors')
+    audit['lowest_prior_identity_group_count'] = len(winning_groups)
+    audit['identity_groups'] = [dict(plan_names=sorted(names),
+        minimum_structural_prior=min(priors[name] for name in names),
+        parent_geometry=[dict(parent_index=pi, exact_geometry_key=geometry) for pi,geometry in identity],
+        equivalence='Same old parent owns exactly the same selected body geometry; only candidate source bookkeeping may differ')
+        for identity,names in sorted(groups.items())]
+    if len(winning_groups) != 1:
+        audit.update(status='needs_review', reason='Different parent-to-body identity assignments have equal structural priors')
         return None, generated, audit
-    winner = winners[0]
+    equivalent = sorted(groups[winning_groups[0]])
+    if 'selected' in equivalent:
+        winner = 'selected'
+    else:
+        ledgers = []
+        for name in equivalent:
+            entries = []; distance = 0.
+            for option in sorted(plans[name], key=lambda o:o['parent_index']):
+                if len(option['cells']) != 1:
+                    raise ValueError('Independent identity ledger must own one fixed body per parent')
+                body = option['cells'][0]
+                for source in sorted(option['source_indices']):
+                    delta = np.subtract(candidates[source]['center_xyz'],body['center_xyz'])
+                    rho2 = float(delta @ np.linalg.solve(np.asarray(body['shape_matrix']),delta))
+                    if not np.isfinite(rho2) or rho2 < 0:
+                        raise ValueError('Invalid native source distance in identity ledger')
+                    distance += rho2
+                    entries.append(dict(parent_index=option['parent_index'],source_index=source,
+                                        native_center_squared_ellipsoid_distance=rho2))
+            signature = tuple((o['parent_index'],tuple(sorted(o['source_indices'])))
+                              for o in sorted(plans[name],key=lambda o:o['parent_index']))
+            ledgers.append(dict(name=name,structural_prior=priors[name],distance=distance,signature=signature,entries=entries))
+        ledgers.sort(key=lambda row:(row['structural_prior'],row['distance'],row['signature'],row['name']))
+        winner = ledgers[0]['name']
+        audit['equivalent_source_ledgers'] = ledgers
+        audit['source_ledger_policy'] = ('After one parent-to-exact-body mapping wins, among the minimum-prior ledgers choose a complete feasible ledger with the smallest sum of native-center squared ellipsoid distances to its assigned bodies; an exact distance tie uses sorted parent/source indices. All equivalent ledgers are retained here. This tie break changes no body or biological identity.')
+        audit['source_ledger_distance_tie'] = len(ledgers)>1 and ledgers[1]['structural_prior']==ledgers[0]['structural_prior'] and ledgers[1]['distance']==ledgers[0]['distance']
     audit['selected_name'] = winner
     if winner == 'selected':
         audit.update(status='retained', reason='Original identity assignment has the unique lowest structural prior on fixed geometry')
         return None, generated, audit
     replacement = plans[winner]
     audit.update(status='corrected', changed=True,
-                 reason='Two existing identities have the unique lowest structural prior on exactly unchanged selected body geometry',
+                 reason='Two existing identities have the unique lowest-prior parent-to-body mapping on exactly unchanged selected geometry; equivalent source ledgers do not create an identity tie',
                  selected_after=[o['hypothesis_id'] for o in replacement])
     return replacement, generated, audit

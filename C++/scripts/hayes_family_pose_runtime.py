@@ -203,12 +203,24 @@ def assign_families(
             candidate["center_xyz"] = np.add(candidate["center_xyz"], delta).tolist()
     for fr in geometry["frames"]:
         fr["cells"] = separate_final_ellipsoids(fr["cells"])[0]
+    reference_policy = original_links.get('reference_policy', 'legacy')
+    if reference_policy == 'incremental':
+        geometry['edges'] = []
+        for edge in original_links['edges']:
+            updated = deepcopy(edge)
+            for frame_key, id_key in [('from_frame', 'from_cell_id'), ('to_frame', 'to_cell_id')]:
+                key = edge[frame_key], edge[id_key]
+                if key not in original_ids:
+                    raise ValueError('Topology needs review: family pose edge lost its body provenance')
+                updated[id_key] = original_ids[key]
+            geometry['edges'].append(updated)
     spacing = manifest["coordinate_system"]["spacing_xyz"]
     links = link_sequence(
         geometry,
         manifest,
         affinity(geometry["frames"], spacing, volumes.get),
         division_model="predictive_separation",
+        reference_policy=reference_policy,
         continuation_evidence=continuation_support(geometry["frames"], hierarchy),
     )
     claimed = set()

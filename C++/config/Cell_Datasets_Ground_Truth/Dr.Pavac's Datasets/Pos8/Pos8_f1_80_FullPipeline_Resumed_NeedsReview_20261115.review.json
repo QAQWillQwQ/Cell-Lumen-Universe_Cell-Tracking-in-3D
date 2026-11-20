@@ -1,0 +1,263 @@
+{
+  "schema": "sealed_studio_prediction_export_v2",
+  "source": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/evidence/lineage.json",
+  "source_sha256": "db3cbab1ac92e994dadfc8f4d5e216a99845b5e73424378262292949e4752d9b",
+  "seal": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/evidence/prediction_seal.json",
+  "seal_sha256": "952f6fb4188181aca754d34755f51f5ef7a888da550811ecc27eaacf86409966",
+  "manifest": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/manifest.json",
+  "manifest_sha256": "c560551e25294bf03ffc2aa49a901de81e2268974a1057a63b2d47b8790a7bcd",
+  "schema_template": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos7_pos8_full_pipeline/inputs/export_calibration.csv",
+  "schema_template_sha256": "672d1b623c9ec9b0ff51899cee78fa13c60f888c957a6f03ed0103ecb04a047e",
+  "template_usage": "Header and saved voxel calibration only; no GT geometry, identities or links",
+  "csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Review_CSV/Pos8_f1_80_FullPipeline_Resumed_NeedsReview_20261115.csv",
+  "csv_sha256": "ee75c77f9a5f0106608f5a8b8b04d39d799ba47c9c4aa5c3a03aac7bc896e5d4",
+  "frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80
+  ],
+  "rows": 1611,
+  "tracks": 106,
+  "root_count": 8,
+  "edges": 1603,
+  "divisions": 49,
+  "validation": [
+    {
+      "display_z_scale": 4.0,
+      "rows": 1611,
+      "edges": 1603,
+      "maximum_center_error": 0.0,
+      "maximum_relative_tensor_error": 2.127557843179336e-15,
+      "families": 8,
+      "distinct_colors": 8,
+      "center_shell_and_synced_colors_verified": true,
+      "unreviewed": 1611,
+      "manual_linked": 0
+    }
+  ],
+  "selection": "One sealed complete prediction sequence; no GT correction or frame splicing",
+  "review_status": "All observations remain not_reviewed; family colors do not imply correctness",
+  "tested_studio_source": "/Users/wangyiding/CellUniverse/Cell_Universe_Studio/Dist/Cell Universe Studio.app/Contents/Resources/app/src",
+  "reader_sha256": "f406d4c2abf196261bea4fe158a0134f7e7e489d89414ea92d3ae76afd5b5526",
+  "exporter_sha256": "3cac5fe0ce41738a07924a761a488e76d600c8af00eeb13753f0aa7ef9015c64",
+  "elapsed_seconds": 2.8352242079999996,
+  "gui_scope": "Installed actual CSV importer and center, shell and synchronized color functions; no GPU screenshot",
+  "accuracy_verified": false,
+  "full_algorithm_stages_completed": true,
+  "baseline_quality": {
+    "execution_failures": [],
+    "evidence_warnings": [
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0039.json",
+        "field": "/volume_flags/2/image_evidence",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0039.json",
+        "field": "/volume_flags/2/image_evidence/model_reports/4",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0040.json",
+        "field": "/volume_flags/3/image_evidence",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0040.json",
+        "field": "/volume_flags/3/image_evidence/model_reports/5",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0041.json",
+        "field": "/volume_flags/3/image_evidence",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0041.json",
+        "field": "/volume_flags/3/image_evidence/model_reports/5",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0051.json",
+        "field": "/volume_flags/0/image_evidence",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0051.json",
+        "field": "/volume_flags/0/image_evidence/model_reports/5",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0052.json",
+        "field": "/volume_flags/1/image_evidence",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0052.json",
+        "field": "/volume_flags/1/image_evidence/model_reports/4",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0053.json",
+        "field": "/volume_flags/6/image_evidence",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0053.json",
+        "field": "/volume_flags/6/image_evidence/model_reports/4",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0055.json",
+        "field": "/volume_flags/5/image_evidence",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0055.json",
+        "field": "/volume_flags/5/image_evidence/model_reports/5",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0060.json",
+        "field": "/volume_flags/7/image_evidence",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0060.json",
+        "field": "/volume_flags/7/image_evidence/model_reports/4",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0063.json",
+        "field": "/volume_flags/8/image_evidence",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0063.json",
+        "field": "/volume_flags/8/image_evidence/model_reports/5",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0076.json",
+        "field": "/volume_flags/2/image_evidence",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      },
+      {
+        "file": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/scene_reviews/f0076.json",
+        "field": "/volume_flags/2/image_evidence/model_reports/5",
+        "status": "insufficient_blocks",
+        "reason": "Too few physical blocks relative to fitted basis"
+      }
+    ],
+    "completed_model_results": 1258,
+    "attempted_model_results": 1268,
+    "algorithm_execution_complete": true,
+    "all_requested_comparisons_scored": false,
+    "accuracy_verified": false
+  },
+  "recovery_overrides": {
+    "run.py": "dc8e89f7e05a983d04204ee62929628b846e2b4713be0c2eb3d5f4aeadc97ff2",
+    "resume_adapter.py": "cc36e66e030cd27c148e10631bdefa0b2637a0ab6ced8949a664c193019623e1",
+    "assignment.py": "1b48f19939037e129470f56ee9ff263da6927b72ae0812fdaff44fb4cd1968e0",
+    "ownership_fixed.py": "1300f0d70eddf06594f3a1eb9116e3137442d75d0dd314a9c74998712e946e34",
+    "scene_assignment.py": "a9603e1c4779e361f7435551762cb543b37ff76bc37010b479774daf64cfcb04"
+  },
+  "recovery_receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline/recovery_receipt.json",
+  "recovery_receipt_sha256": "fcf0d7514229a579404758028c9392cdcf9768c4fae8aa2110e3b526a4a2777c"
+}

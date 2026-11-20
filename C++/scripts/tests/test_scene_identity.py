@@ -127,6 +127,61 @@ class FixedGeometryIdentityTests(unittest.TestCase):
         self.assertEqual(len(audit['lowest_prior_names']), 2)
         self.assertEqual(audit['status'], 'needs_review')
 
+    def test_roundoff_difference_between_true_identity_mappings_remains_unresolved(self):
+        def score(pi, sources, cells):
+            result, domain = self.score(pi, sources, cells)
+            # A mapping differing only by two machine eps must not win ancestry.
+            drift = 2 * np.finfo(float).eps if cells[0]['center_xyz'][0] == self.parents[pi]['center_xyz'][0] else 0.
+            result.update(motion=drift, shape=0., complexity=0.)
+            return result, domain
+        replacement, _, audit = self.run_review(score=score)
+        self.assertIsNone(replacement)
+        self.assertEqual(audit['lowest_prior_identity_group_count'], 2)
+        self.assertEqual(audit['status'], 'needs_review')
+        self.assertGreater(audit['structural_prior_roundoff_tolerance'], 0.)
+
+    def duplicate_source_partition(self):
+        a, b = deepcopy(self.a), deepcopy(self.b)
+        a.update(hypothesis_id='a_other_source',source_indices=[1])
+        b.update(hypothesis_id='b_other_source',source_indices=[0])
+        self.scenes['other_source_ledger'] = [a,b]
+
+    def test_same_identity_geometry_with_different_source_ledgers_is_one_mapping(self):
+        self.duplicate_source_partition()
+        original = geometry_key(self.div['cells'])
+        replacement, _, audit = self.run_review()
+        self.assertEqual(audit['status'],'corrected')
+        self.assertEqual(audit['lowest_prior_identity_group_count'],1)
+        self.assertEqual(len(audit['lowest_prior_names']),2)
+        self.assertEqual(len(audit['equivalent_source_ledgers']),2)
+        self.assertEqual([o['source_indices'] for o in replacement],[[0],[1]])
+        self.assertEqual(geometry_key([c for o in replacement for c in o['cells']]),original)
+        self.assertEqual([o['cells'][0]['center_xyz'][0] for o in replacement],[8.,18.])
+        self.assertLess(audit['equivalent_source_ledgers'][0]['distance'],audit['equivalent_source_ledgers'][1]['distance'])
+
+    def test_equal_distance_ledgers_are_deterministic_without_changing_identity(self):
+        self.duplicate_source_partition()
+        self.candidates[0]['center_xyz']=self.candidates[1]['center_xyz']=[13.,10.,10.]
+        first,_,audit=self.run_review()
+        self.assertTrue(audit['source_ledger_distance_tie'])
+        self.assertEqual([o['source_indices'] for o in first],[[0],[1]])
+        self.scenes=dict(reversed(list(self.scenes.items())))
+        second,_,again=self.run_review()
+        self.assertEqual(first,second)
+        self.assertEqual([o['cells'][0]['center_xyz'][0] for o in second],[8.,18.])
+
+    def test_different_parent_geometry_mapping_tie_remains_unresolved_with_duplicate_ledgers(self):
+        self.duplicate_source_partition()
+        def score(pi,sources,cells):
+            terms,domain=self.score(pi,sources,cells)
+            terms.update(motion=0.,shape=0.,complexity=0.)
+            return terms,domain
+        replacement,_,audit=self.run_review(score=score)
+        self.assertIsNone(replacement)
+        self.assertEqual(audit['lowest_prior_identity_group_count'],2)
+        self.assertEqual(len(audit['lowest_prior_names']),4)
+        self.assertEqual(audit['status'],'needs_review')
+
     def test_missing_terms_and_nonexact_rescores_cannot_be_used(self):
         def bad(pi, sources, cells):
             result, domain = self.score(pi, sources, cells)

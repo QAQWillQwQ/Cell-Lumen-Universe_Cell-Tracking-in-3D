@@ -1,0 +1,41 @@
+{
+  "schema": "user_confirmed_lineage_review_v1",
+  "recorded_at": "2026-11-18T20:46:42.447530-08:00",
+  "dataset": "Pos8",
+  "from_frame": 7,
+  "to_frame": 8,
+  "decision": "Two existing objects continue independently; no division",
+  "user_statement": "各自延续，并且永远记忆，正常细胞不可能生成任何异常光团，被人工标注的异常椭球光团不可能与真正的细胞椭球产生任何谱系联系。",
+  "normal_spatial_object": "Left blue normal cell in user screenshots",
+  "abnormal_spatial_object": "Small abnormal light body below and near center; not the bright body at lower right",
+  "original_csv_names": {
+    "normal_before": "pos8_prediction_cell_000020",
+    "normal_after": "pos8_prediction_cell_0000200",
+    "abnormal_before": "pos8_prediction_cell_00003",
+    "abnormal_after": "pos8_prediction_cell_0000201"
+  },
+  "confirmed_spatial_edges": [
+    [
+      "normal_before",
+      "normal_after"
+    ],
+    [
+      "abnormal_before",
+      "abnormal_after"
+    ]
+  ],
+  "supersedes_pending_decision_receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_audit/f7_f8_user_review_status.json",
+  "prior_receipt_sha256": "1a2991570a382f8b9b42834c844956a11c95b37aabfd3b8f668ba572db3e8d66",
+  "gt_modified_by_this_receipt": false,
+  "new_gt_file_verification": "User-authorized independent correction passed installed Studio import and geometry preservation checks",
+  "inference_uses_gt_labels": false,
+  "long_term_project_instruction": "/Users/wangyiding/CellUniverse/AGENTS.md",
+  "corrected_gt_csv": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos8/Pos8_f1_80_GTthrough25_F8Continuations_20261118.2051.csv",
+  "corrected_gt_sha256": "ce5615029b3c48ff9bf10bd8fe4ef1b9a07c4e4f7af2b2c18bf53b7f0d98cad9",
+  "reliable_frames": [
+    1,
+    25
+  ],
+  "correction_receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_audit/gt_f8_correction/receipt.json",
+  "evidence_receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_audit/f7_f8_confirmed_continuations.json"
+}

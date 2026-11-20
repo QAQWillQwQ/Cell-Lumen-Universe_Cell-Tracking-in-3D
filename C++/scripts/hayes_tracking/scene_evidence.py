@@ -264,7 +264,7 @@ def _direction(report,winner,other):
 
 
 def compare_scenes(image, plans, neighbors, spacing, *, extent=2., selected_name=None, motion_priors=None,
-                   memory_budget_bytes=DEFAULT_MEMORY_BUDGET_BYTES):
+                   memory_budget_bytes=DEFAULT_MEMORY_BUDGET_BYTES, required_dominance=None):
     """Require six-model dominance, pooling exactly identical geometry.
 
     Returns selected only with a unique robust geometric winner and a unique
@@ -284,6 +284,14 @@ def compare_scenes(image, plans, neighbors, spacing, *, extent=2., selected_name
         groups=[sorted(names) for _,names in sorted(grouped.items())]
         representatives={names[0]:plans[names[0]] for names in groups}
         groupmap={names[0]:names for names in groups}
+        required = None
+        if required_dominance is not None:
+            if (not isinstance(required_dominance, (list, tuple)) or len(required_dominance) != 2
+                    or any(name not in plans for name in required_dominance)):
+                raise ValueError('Required dominance must name two existing scenes')
+            required = tuple(next(g[0] for g in groups if name in g) for name in required_dominance)
+            if required[0] == required[1]:
+                raise ValueError('Required dominance needs distinct geometries')
     except (ValueError,TypeError,KeyError,IndexError,OverflowError) as exc:
         return {'status':'invalid_input','reason':str(exc),'selected_name':selected_name,'changed':False}
     reports=[]
@@ -297,6 +305,15 @@ def compare_scenes(image, plans, neighbors, spacing, *, extent=2., selected_name
                     'geometry_groups':groups,'model_reports':reports,'heuristic':HEURISTIC,
                     'memory_budget_bytes':r.get('memory_budget_bytes'),
                     'estimated_peak_bytes':r.get('estimated_peak_bytes')}
+        if required is not None:
+            counterexample = _direction(r, *required)
+            if not counterexample['passes']:
+                return dict(status='ruled_out', selected_name=selected_name, changed=False,
+                    geometry_groups=groups, model_reports=reports, heuristic=HEURISTIC,
+                    required_dominance=list(required_dominance), representative_dominance=list(required),
+                    rejection_proof=dict(background=background, template=template, **counterexample),
+                    omitted_models=[dict(background=b, template=t) for b,t in MODELS[len(reports):]],
+                    reason='A completed model disproves required all-model dominance. Remaining models cannot make this candidate eligible; no alternative winner is inferred.')
     dominance={name:[] for name in representatives};winners=[]
     for name in representatives:
         for r in reports:
@@ -319,3 +336,48 @@ def compare_scenes(image, plans, neighbors, spacing, *, extent=2., selected_name
         result['reasons']=['Identical geometry has multiple identity plans without motion priors'];return result
     result.update(status='selected',selected_name=chosen,changed=selected_name is not None and chosen!=selected_name)
     return result
+
+
+def validate_dominance_rejection(result):
+    """Verify the saved counterexample to an all-model requirement.
+
+    This certifies rejection only. It neither selects the other geometry nor
+    substitutes for the six completed fits required when accepting a division.
+    """
+    if result.get('status') != 'ruled_out' or result.get('changed') is not False:
+        raise ValueError('Expected an unchanged, logically rejected comparison')
+    reports = result.get('model_reports')
+    if not isinstance(reports, list) or not 1 <= len(reports) <= len(MODELS):
+        raise ValueError('Missing completed rejection models')
+    if [(r.get('background'), r.get('template')) for r in reports] != list(MODELS[:len(reports)]):
+        raise ValueError('Rejection models are not an ordered prefix')
+    if any(r.get('status') != 'scored' for r in reports):
+        raise ValueError('A failed computation is not a dominance counterexample')
+    omitted = [dict(background=b, template=t) for b,t in MODELS[len(reports):]]
+    if result.get('omitted_models') != omitted:
+        raise ValueError('Omitted model ledger mismatch')
+    names = result.get('required_dominance')
+    groups = result.get('geometry_groups', [])
+    if not isinstance(names, (list, tuple)) or len(names) != 2:
+        raise ValueError('Missing two required scene names')
+    representatives = []
+    for name in names:
+        memberships = [g for g in groups if isinstance(g, list) and name in g]
+        if len(memberships) != 1 or not memberships[0]:
+            raise ValueError('Ambiguous required scene representative')
+        representatives.append(memberships[0][0])
+    if len(set(representatives)) != 2 or result.get('representative_dominance') != representatives:
+        raise ValueError('Invalid required geometry pair')
+    for index, report in enumerate(reports):
+        proof = _direction(report, *representatives)
+        fields = ('paired_improvement','paired_naive_se','cv_improvement','selected_bic_improvement')
+        if not all(np.isfinite(float(proof[k])) for k in fields) or proof['paired_naive_se'] < 0:
+            raise ValueError('Nonfinite or invalid counterexample values')
+        if index < len(reports)-1 and not proof['passes']:
+            raise ValueError('Rejection must stop at its first counterexample')
+    if proof['passes']:
+        raise ValueError('Saved comparison does not disprove required dominance')
+    expected = dict(background=reports[-1]['background'], template=reports[-1]['template'], **proof)
+    if result.get('rejection_proof') != expected:
+        raise ValueError('Saved rejection proof differs from recorded model comparison')
+    return True

@@ -19,9 +19,25 @@ import hayes_hierarchy_runtime as rt
 import hayes_reviewed_baseline_runtime as seeded
 from hayes_tracking.scene_assignment import review_assignment
 from hayes_tracking.scene_evidence import compare_scenes
-from hayes_tracking.scene_tracking import track_frame as coverage_track_frame
+from hayes_tracking.scene_completion import require_completed_scene_evidence, compact_scene_review
+from hayes_tracking.scene_tracking import track_frame as coverage_track_frame, proposal_coverage
 from hayes_tracking.assignment import solve_assignment as budgeted_assignment
+from hayes_tracking.assignment import solve_options as component_assignment
 import hayes_temporal_runtime
+
+
+def read_history_with_policy(lineage, frame, parents, indices, spacing, image_loader,
+                             settings, *, use_distinct_ancestors=False):
+    """Use the frozen run policy for history; ancestry remains a separate path."""
+    if use_distinct_ancestors:
+        from hayes_tracking.scene_ancestry import ancestral_basin_separation
+        return ancestral_basin_separation(lineage, frame, parents, indices, spacing, image_loader)
+    from hayes_tracking.scene_persistence import historical_basin_separation
+    enabled = settings.get('observed_division_endpoints', False)
+    if not isinstance(enabled, bool):
+        raise ValueError('observed_division_endpoints must be an explicit boolean')
+    return historical_basin_separation(lineage, frame, parents, indices, spacing, image_loader,
+                                      observed_division_endpoints=enabled)
 
 
 def timed_sha(path):
@@ -34,9 +50,10 @@ def input_stamp(args):
     scripts = Path(__file__).resolve().parent
     source_paths = [Path(__file__), Path(rt.__file__), Path(seeded.__file__),
                     Path(hayes_temporal_runtime.__file__)]
-    source_paths += sorted((scripts/'hayes_tracking').glob('*.py'))
-    source_paths += sorted((scripts/'hayes_joint').glob('*.py'))
-    _, _, resources = rt.load_config(args.config, args.cpp_root)
+    source_paths += sorted(p for p in (scripts/'hayes_tracking').glob('*.py') if not p.name.startswith('._'))
+    source_paths += sorted(p for p in (scripts/'hayes_joint').glob('*.py') if not p.name.startswith('._'))
+    _, section, resources = rt.load_config(args.config, args.cpp_root)
+    args.proposal_coverage = proposal_coverage(section['optimization'])
     stamp = dict(schema='cell_lumen_scene_review_runner_v1',
         sources={str(p.resolve()): timed_sha(p) for p in source_paths},
         resources={k: dict(path=str(v), sha256=timed_sha(v)) for k, v in resources.items()},
@@ -44,10 +61,10 @@ def input_stamp(args):
         seed_kind=args.seed_kind if args.seed else None,
         baseline_config=timed_sha(args.config), input_directory=str(args.input_dir.resolve()),
         start=args.start, end=args.end, solver_seconds=args.solver_seconds,
-        trace_level='full' if args.seed else args.trace_level,
+        trace_level=args.trace_level,
         seed_provenance=args.seed_provenance if args.seed else None,
         cache_manifest=timed_sha(args.reuse_detections/'manifest.json') if args.reuse_detections else None)
-    stamp['proposal_coverage'] = 'physical radius plus nearest coverage in both directions'
+    stamp['proposal_coverage'] = deepcopy(args.proposal_coverage)
     return stamp, source_paths
 
 
@@ -64,8 +81,8 @@ def validate_output_start(args, stamp_path, stamp):
                  'prediction_seal.json', 'pending_prediction_seal.json')
     if not stamp_path.exists() and (
             any((args.output/name).exists() for name in artifacts)
-            or any((args.output/'checkpoints').glob('*.json'))
-            or any((args.output/'scene_reviews').glob('*.json'))):
+            or any(not p.name.startswith('._') for p in (args.output/'checkpoints').glob('*.json'))
+            or any(not p.name.startswith('._') for p in (args.output/'scene_reviews').glob('*.json'))):
         raise ValueError('Existing inference artifacts lack a matching scene-review wrapper stamp; use a new output directory')
     if not args.seed and (args.output/'manifest.json').exists():
         raise ValueError('The automatic hierarchy runner does not resume an existing manifest; use a new output directory')
@@ -84,8 +101,8 @@ def verify_scene_review_evidence(args, stamp):
     """Verify every transitioned frame, including frames resumed from cache.
 
     The initial frame has no previous-parent assignment and no scene review.
-    An explicitly recorded resource_limit is an incomplete image comparison,
-    but a valid retained assignment receipt; it is not fabricated success.
+    A resource or fitting failure is incomplete computation and cannot be sealed
+    as a complete frame, including when loaded from an older checkpoint.
     """
     manifest = json.loads((args.output/'manifest.json').read_text())
     lineage = json.loads((args.output/'lineage.json').read_text())
@@ -99,7 +116,7 @@ def verify_scene_review_evidence(args, stamp):
             sorted(d['frame'] for d in decisions) != frames[1:]):
         raise ValueError('Expected one scene-review decision per frame after initialization')
     expected = {f'f{f:04}.json' for f in frames[1:]}
-    actual = {p.name for p in (args.output/'scene_reviews').glob('*.json')}
+    actual = {p.name for p in (args.output/'scene_reviews').glob('*.json') if not p.name.startswith('._')}
     if actual != expected:
         raise ValueError('Scene-review evidence coverage mismatch: missing=' + str(sorted(expected-actual))
                          + ', unexpected=' + str(sorted(actual-expected)))
@@ -117,6 +134,7 @@ def verify_scene_review_evidence(args, stamp):
             raise ValueError(f'Scene-review evidence hash or path mismatch in frame {frame}')
         if review.get('frame') != frame or review.get('source_stamp') != stamp:
             raise ValueError(f'Scene-review evidence frame or source stamp mismatch in frame {frame}')
+        require_completed_scene_evidence(review, 'frame_' + str(frame))
         chosen = decision['chosen_hypotheses']
         selections = [chosen, compact.get('selected'), review.get('selected'),
                       solver.get('selected_after_scene_review')]
@@ -132,7 +150,8 @@ def verify_scene_review_evidence(args, stamp):
     return hashes
 
 def initialize_provenance(document, args):
-    document['proposal_coverage'] = 'physical radius plus nearest coverage in both directions; no forced ancestry'
+    document['proposal_coverage'] = deepcopy(
+        getattr(args, 'proposal_coverage', proposal_coverage({})))
     if not args.seed:
         return
     manual = args.seed_kind == 'reviewed'
@@ -243,7 +262,8 @@ def _run(args):
     rt.Trace = ProvenanceTrace
     rt.pull = lambda *a, **kw: observe_pull(original_pull, *a, **kw)
     rt.solve_assignment = lambda parents, candidates, hypotheses, birth, death: budgeted_assignment(
-        parents, candidates, hypotheses, birth, death, seconds=args.solver_seconds)
+        parents, candidates, hypotheses, birth, death, seconds=args.solver_seconds,
+        on_progress=lambda _event: rt.check_cancelled())
 
     def frame_track(volume, parents, candidates, frame, trace, settings, spacing, serial):
         if seed:
@@ -271,8 +291,7 @@ def _run(args):
                     raise ValueError('Borrowed scene geometry is outside valid image support')
                 with span('identity_residual_score', frame=frame):
                     return domain.score(bodies, exact=True), domain.description
-            def historical_separation(indices):
-                from hayes_tracking.scene_persistence import historical_basin_separation
+            def historical_separation(indices, *, use_distinct_ancestors=False):
                 prior_lineage = json.loads((args.output/'lineage.json').read_text())
                 prior_manifest = json.loads((args.output/'manifest.json').read_text())
                 records = {r['frame']: r for r in prior_manifest['frames'] if r['frame'] < frame}
@@ -282,34 +301,49 @@ def _run(args):
                         raise ValueError('Historical image changed during scene review')
                     with span('historical_image_read', frame=frame, image_frame=f):
                         return tifffile.imread(path)
-                with span('historical_separation', frame=frame):
-                    return historical_basin_separation(prior_lineage, frame, previous,
-                        indices, spacing, image_loader)
+                with span('ancestral_separation' if use_distinct_ancestors else 'historical_separation', frame=frame):
+                    return read_history_with_policy(prior_lineage, frame, previous,
+                        indices, spacing, image_loader, settings,
+                        use_distinct_ancestors=use_distinct_ancestors)
             def timed_compare(*a, **kw):
                 with span('scene_image_comparison', frame=frame):
-                    return compare_scenes(*a, **kw)
+                    evidence = compare_scenes(*a, **kw)
+                    try:
+                        require_completed_scene_evidence(evidence)
+                    except RuntimeError as exc:
+                        rt.write_json(args.output/'scene_review_failures'/f'f{frame:04}.json',
+                            dict(frame=frame, status='failed', error=str(exc),
+                                 source_stamp=stamp, image_evidence=evidence))
+                        raise
+                    return evidence
             def contact_proposals(merge, death):
                 from hayes_tracking.scene_contact_proposals import shared_observation_hypotheses
                 return shared_observation_hypotheses(rt, volume, previous, detections,
-                    merge, death, settings, spacing, trace, frame)
+                    merge, death, settings, spacing, trace, frame, existing_hypotheses=hypotheses)
+            def solve_component(parents, candidates, options, _initial_seconds):
+                with span('component_assignment', frame=frame):
+                    return component_assignment(parents, candidates, options,
+                        seconds=args.solver_seconds,
+                        on_progress=lambda _event: rt.check_cancelled())
             with span('scene_review', frame=frame):
                 selected, report = review_assignment(volume, previous, detections, hypotheses,
                     chosen, original, settings, spacing, timed_compare,
                     score_option=score_fixed_identity, historical_separation=historical_separation,
-                    contact_proposals=contact_proposals)
+                    contact_proposals=contact_proposals, component_solve=solve_component,
+                    ancestral_separation=lambda indices: historical_separation(indices, use_distinct_ancestors=True))
             review_report = report['scene_review']
             audit_path = args.output/'scene_reviews'/f'f{frame:04}.json'
             audit_path.parent.mkdir(exist_ok=True)
             rt.write_json(audit_path, dict(frame=frame, source_stamp=stamp, **review_report))
-            compact = deepcopy(review_report)
-            for r in compact['reviews']:
-                r.pop('image_evidence', None)
-            for r in compact['volume_flags']:
-                r.pop('image_evidence', None)
+            compact = compact_scene_review(review_report)
             compact.update(evidence_path=str(audit_path.relative_to(args.output)), evidence_sha256=timed_sha(audit_path))
             report['scene_review'] = compact
             report['objective'] = compact['selected_legacy_objective']
-            if any(r['changed'] for r in compact['reviews']):
+            if (any(r['changed'] for r in compact['reviews'])
+                    or compact.get('component_review', {}).get('changed')
+                    or compact.get('division_review', {}).get('changed')
+                    or compact.get('borrowed_geometry_review', {}).get('changed')
+                    or compact.get('shared_fixed_identity_review', {}).get('changed')):
                 report['status'] = 'Legacy optimum revised by experimental scene and identity review'
                 report['mip_gap'] = None
             return selected, report
@@ -346,9 +380,54 @@ def _run(args):
                     cost_before=None, cost_after=None, terms={}, decision=r['status'],
                     reason=r['reason'], review_path=f'scene_reviews/f{frame:04}.json',
                     identity_plan=ids, old_local_cost_is_not_common_scene_cost=True)
+            for index, r in enumerate(review_report.get('component_review', {}).get('components', [])):
+                ids = r.get('selected_after', r['selected_before'])
+                selected = [c for c in cells if c.get('hypothesis_id') in ids]
+                parent_ids = sorted({cid for condition in r.get('conditions', [])
+                                     for cid in condition.get('parent_ids', [])})
+                trace.emit(frame=frame, cell_id=parent_ids[0] if parent_ids else '__frame__',
+                    kind='scene_component_review', hypothesis_id=f'component_review_{index}',
+                    previous=[], proposed=selected, accepted=selected,
+                    cost_before=None, cost_after=None, terms={}, decision=r['status'],
+                    reason=r['reason'], review_path=f'scene_reviews/f{frame:04}.json',
+                    component_index=index, parent_ids=parent_ids, identity_plan=ids,
+                    old_local_cost_is_not_common_scene_cost=True)
+            for index, r in enumerate(review_report.get('borrowed_geometry_review', {}).get('reviews', [])):
+                ids = r.get('selected_after', r['selected_before'])
+                selected = [c for c in cells if c.get('hypothesis_id') in ids]
+                trace.emit(frame=frame, cell_id=r['parent_ids'][0], kind='scene_borrowed_geometry_review',
+                    hypothesis_id=f'borrowed_geometry_review_{index}', previous=[], proposed=selected, accepted=selected,
+                    cost_before=None, cost_after=None, terms={}, decision=r['status'],
+                    reason=r['reason'], review_path=f'scene_reviews/f{frame:04}.json',
+                    borrowed_review_index=index, parent_ids=r['parent_ids'], identity_plan=ids,
+                    old_local_cost_is_not_common_scene_cost=True)
+            for index, r in enumerate(review_report.get('division_review', {}).get('reviews', [])):
+                hid = r.get('selected_after', r['selected_before'])
+                selected = [c for c in cells if c.get('hypothesis_id') == hid]
+                trace.emit(frame=frame, cell_id=r['parent_id'], kind='scene_division_review',
+                    hypothesis_id=f'division_review_{index}', previous=[], proposed=selected, accepted=selected,
+                    cost_before=None, cost_after=None, terms={}, decision=r['status'],
+                    reason=r.get('reason', 'No supported division change'),
+                    review_path=f'scene_reviews/f{frame:04}.json', division_review_index=index,
+                    identity_plan=[hid], old_local_cost_is_not_common_scene_cost=True)
+            for index, r in enumerate(review_report.get('shared_fixed_identity_review', {}).get('reviews', [])):
+                ids = r.get('selected_after', r['selected_before'])
+                selected = [c for c in cells if c.get('hypothesis_id') in ids]
+                trace.emit(frame=frame, cell_id=r['parent_ids'][0], kind='scene_shared_identity_review',
+                    hypothesis_id=f'shared_identity_review_{index}', previous=[], proposed=selected, accepted=selected,
+                    cost_before=None, cost_after=None, terms={}, decision=r['status'],
+                    reason=r.get('reason', 'No unique supported identity change'),
+                    review_path=f'scene_reviews/f{frame:04}.json', shared_identity_review_index=index,
+                    parent_ids=r['parent_ids'], identity_plan=ids, geometry_changed=False,
+                    old_local_cost_is_not_common_scene_cost=True)
+        component_reviews = (review_report or {}).get('component_review', {}).get('components', [])
+        division_reviews = (review_report or {}).get('division_review', {}).get('reviews', [])
+        borrowed_reviews = (review_report or {}).get('borrowed_geometry_review', {}).get('reviews', [])
+        shared_identity_reviews = (review_report or {}).get('shared_fixed_identity_review', {}).get('reviews', [])
         print(json.dumps(dict(stage='scene_review', frame=frame,
-            changed=sum(r['changed'] for r in (review_report or {}).get('reviews', [])),
-            reviews=len((review_report or {}).get('reviews', [])))), flush=True)
+            changed=sum(r['changed'] for r in (review_report or {}).get('reviews', []))
+                + sum(r['changed'] for r in component_reviews) + sum(r['changed'] for r in division_reviews) + sum(r['changed'] for r in borrowed_reviews) + sum(r['changed'] for r in shared_identity_reviews),
+            reviews=len((review_report or {}).get('reviews', [])) + len(component_reviews) + len(division_reviews) + len(borrowed_reviews) + len(shared_identity_reviews))), flush=True)
         return cells, edges, serial, decision
 
     rt.track_frame = frame_track
@@ -386,7 +465,7 @@ def _run(args):
                     raise ValueError('Underlying provisional output hash changed: ' + name)
             manifest['scene_review'] = dict(**stamp, directory='scene_reviews',
                 source_snapshot='scene_review_sources',
-                policy='Shared voxels, six-model consensus; only restore two existing continuations',
+                policy='Common raw voxels and explicit history review complete source ownership: restore independent identities, reassign supported body geometry, or accept same-mother division proposals when all six image models support both daughters. Volume alone never assigns ancestry.',
                 stable_release=False)
             initialize_provenance(manifest, args)
             initialize_provenance(seal, args)

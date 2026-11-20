@@ -6,7 +6,7 @@ from unittest.mock import patch
 import numpy as np
 import hayes_hierarchy_runtime as rt
 from hayes_tracking.scene_contact import contact_scene_choice, is_independent_continuation_scene
-from hayes_tracking.scene_contact_proposals import shared_observation_hypotheses, shared_observation_supported
+from hayes_tracking.scene_contact_proposals import shared_observation_hypotheses, shared_observation_supported, shared_observation_basis
 from hayes_tracking.scene_evidence import compare_scenes
 
 
@@ -27,9 +27,10 @@ class SharedObservationTests(unittest.TestCase):
         z,y,x=np.mgrid[:25,:25,:25]
         self.volume=3.+40*np.exp(-((x-8)**2+(y-12)**2+(z-12)**2)/5.)+30*np.exp(-((x-16)**2+(y-12)**2+(z-12)**2)/9.)
         self.trace=Trace()
-    def generate(self, runtime=rt, volume=None):
+    def generate(self, runtime=rt, volume=None, existing_hypotheses=()):
         return shared_observation_hypotheses(runtime,self.volume if volume is None else volume,
-            self.parents,self.candidates,self.merge,self.death,self.settings,np.ones(3),self.trace,11)
+            self.parents,self.candidates,self.merge,self.death,self.settings,np.ones(3),self.trace,11,
+            existing_hypotheses=existing_hypotheses)
 
     def test_actual_voxel_fitting_preserves_two_identities_and_one_source_token(self):
         before=deepcopy((self.parents,self.candidates,self.merge,self.death))
@@ -91,6 +92,46 @@ class SharedObservationTests(unittest.TestCase):
         self.assertFalse(shared_observation_supported(self.parents,self.candidates,self.merge,self.death))
         with patch.object(rt,'pull') as pull:self.assertEqual(self.generate(),[])
         pull.assert_not_called()
+
+    def competing_option(self):
+        self.candidates=[deepcopy(self.parents[0])]
+        self.candidates[0]['cell_id']='small_detection'
+        self.merge['cells']=[self.candidates[0]]
+        domain=rt.Domain(self.volume,self.parents[1],self.candidates+self.parents,self.settings,np.ones(3))
+        return dict(parent_index=1,source_indices=[0],cells=[deepcopy(self.candidates[0])],
+            kind='continuation',hypothesis_id='scored_competitor',
+            terms=domain.score([self.candidates[0]],exact=True))
+
+    def test_missing_native_body_can_request_review_from_scored_competition(self):
+        competitor=self.competing_option()
+        self.assertFalse(shared_observation_supported(self.parents,self.candidates,self.merge,self.death))
+        basis=shared_observation_basis(self.parents,self.candidates,self.merge,self.death,
+            existing_hypotheses=[competitor])
+        self.assertEqual(basis['reason'],'scored_existing_identity_competes_for_same_observation')
+        self.assertGreater(basis['contact_values'][1],1.)
+        options=self.generate(existing_hypotheses=[competitor])
+        self.assertEqual({o['parent_index'] for o in options},{0,1})
+        for i in (0,1):
+            own=[o for o in options if o['parent_index']==i]
+            self.assertTrue(any(o['terms']['foreground_level']>o['terms']['background_level'] for o in own))
+        for left in (o for o in options if o['parent_index']==0):
+            for right in (o for o in options if o['parent_index']==1):
+                self.assertTrue(is_independent_continuation_scene([left,right]))
+                self.assertEqual(left['source_indices']+right['source_indices'],[0])
+                self.assertEqual(left['shared_observation']['review_trigger'],basis)
+
+    def test_missing_native_trigger_requires_existing_full_support_image_fit(self):
+        competitor=self.competing_option()
+        for field,value in [('exact_full_roi',False),('normalized_residual',1.),
+                            ('foreground_level',competitor['terms']['background_level']),('total',float('nan'))]:
+            changed=deepcopy(competitor);changed['terms'][field]=value
+            self.assertIsNone(shared_observation_basis(self.parents,self.candidates,self.merge,self.death,
+                existing_hypotheses=[changed]))
+        for field,value in [('parent_index',0),('source_indices',[1]),('kind','division'),
+                            ('shared_observation',{'group_id':'recursive'})]:
+            changed=deepcopy(competitor);changed[field]=value
+            self.assertIsNone(shared_observation_basis(self.parents,self.candidates,self.merge,self.death,
+                existing_hypotheses=[changed]))
 
     def test_wrong_event_or_same_parent_is_not_shared_contact(self):
         for key,value in [('kind','continuation'),('parent_index',0)]:

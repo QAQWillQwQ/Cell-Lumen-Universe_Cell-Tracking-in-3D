@@ -1,0 +1,48 @@
+{
+  "schema": "scene_fixed_identity_source_ledger_validation_v1",
+  "status": "verified_local_regression_not_full_fresh_pipeline",
+  "gt_in_inference": false,
+  "source_sha256": {
+    "hayes_tracking/scene_identity.py": "3e436468d046ee337257dd65185df40cff893d27f8dda505b18c673ee492c128",
+    "tests/test_scene_identity.py": "01bec0b110d3807aa87023096d24998737769af8b023c68cc5cf4da5917118ce"
+  },
+  "evidence": {
+    "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos7_audit/pos3_f47_sister_history/f46_fixed_identity_repaired.json",
+    "sha256": "96790e4060eacdbf18b20726d7ab6ab7edc41ff77433bdbc9f2b327f20e08051"
+  },
+  "scope": "Actual raw f46 Domain.score; fixed selected geometry and original feasible source proposals; six-model pixel comparison not rerun because neither geometry nor scene changed.",
+  "raw_frame": 46,
+  "original_error": "Two already separate old cells 00046 and 00050 were labeled death plus division in f46; f47 then interpreted their touching geometry as sister merger. Correct f46 identity mapping was rejected because two complete source ledgers tied, despite identical biological ancestry.",
+  "fix": "Group alternatives by parent and exact retained geometry; compare finite structural priors between biological mappings, with 16 machine eps scaled roundoff tolerance. Within one winning mapping preserve feasible exact source coverage and choose native source center squared ellipsoid distance; log every equivalent ledger and deterministic exact tie.",
+  "verified": {
+    "replacement_parents": [
+      "cell_00046",
+      "cell_00050"
+    ],
+    "replacement_kinds": [
+      "continuation",
+      "continuation"
+    ],
+    "selected_geometry_exactly_unchanged": true,
+    "global_parent_and_source_coverage_valid": true,
+    "prior_correct": 0.00501138483462563,
+    "prior_swapped": 0.10157644021568017,
+    "prior_false_division_and_death": 1.0914175222489662,
+    "equivalent_ledger_distances": [
+      0.13071469239560837,
+      9.299067452037345
+    ],
+    "actual_fixed_geometry_scoring_seconds": 0.625211707996641,
+    "tests": {
+      "external_identity": 15,
+      "promoted_identity_assignment": 43,
+      "all_passed": true
+    }
+  },
+  "limitations": [
+    "Uses original candidates and original prior algorithm history, not a fresh full automatic sequence.",
+    "Fixed geometry correction cannot demonstrate that original body geometry is optimal.",
+    "The f47 new propagation result must still be checked after f46 corrected ancestry is applied.",
+    "No claim that all Pos3 or other dataset GT errors are fixed."
+  ]
+}

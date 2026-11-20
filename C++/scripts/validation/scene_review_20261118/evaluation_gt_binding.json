@@ -1,0 +1,31 @@
+{
+  "schema": "evaluation_gt_binding_validation_v1",
+  "tests": {
+    "external_review_and_refresh": 32,
+    "main_pipeline": 51,
+    "main_refresh": 8,
+    "external_gate_tests": 27
+  },
+  "checks": [
+    "Explicit configured GT SHA must match before snapshot",
+    "Frozen evaluator CSV is outside inference worker inputs",
+    "Original GT may be edited later without changing frozen evaluator input",
+    "Tampering frozen evaluator CSV fails before evaluation",
+    "New development profile updates bind exact GT path/hash while preserving job frame range",
+    "Historical profiles remain unchanged",
+    "Reviewed boundary source SHA must match before seed preparation",
+    "Prefix snapshot SHA is distinct from full source when future annotation rows are removed",
+    "New extension boundary uses same reviewed source hash as its evaluation binding",
+    "Ignored abnormal or Unknown edges incident to matched known GT cannot falsely pass",
+    "Wrong incoming links to known GT block as well as wrong outgoing links",
+    "Pure excluded glow edges and size needs_review alone do not fail accuracy gate"
+  ],
+  "source_sha256": {
+    "full_pipeline_review.py": "997ac23a22d764823d507eb4a4acc2d73c904ff4c317ab81374117db3689e26e",
+    "refresh_development_profiles.py": "0e0cab951e474ad4ab911bd986602743707aef71249f190060a1959adee00ba7",
+    "tests/test_full_pipeline_review.py": "ea6afe8439bd99710245de6248b437fb3266c465c7e739a24bee34280f35c695",
+    "tests/test_refresh_development_profiles.py": "9438ec6a8541195603d2c2d798f3f1b242a9df13ef9e9a791b6e785ac682fadc"
+  },
+  "development_only": true,
+  "no_full_run_launched": true
+}

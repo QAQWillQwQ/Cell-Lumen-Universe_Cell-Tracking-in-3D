@@ -1,0 +1,489 @@
+{
+  "schema": "volume_sanity_scene_validation_v1",
+  "status": "verified_local_replay_not_full_pipeline",
+  "scope": "One complete Pos3 f47 scene review from original recorded candidates and original algorithm history; GT used only after inference. Does not certify a fresh complete dataset run.",
+  "source_hashes": {
+    "hayes_tracking/volume_sanity_review.py": "ceda43e2076b007be7fa212e66f3a27b509ade35005068dda6874d8f64457d79",
+    "hayes_tracking/scene_assignment.py": "edcb58f627adad31bddb77ba7fff53dd3b27161177d28e88ed5f440fa0b84abf",
+    "tests/test_volume_sanity_review.py": "11227299363f1efdfa74339997311a02d06b6ed23e1dd86d22a8ddf6a6a17597",
+    "tests/test_volume_scene_integration.py": "b6352896db1ed0b10515fdb0a28ef9c0febba6deeefa20b9665be23821a1c05f"
+  },
+  "calibration_sha256": "56c6dec9e1864cd525e2dda86e96c4b26771de3f87bbbb2fc9d58c7988ba4622",
+  "policy": {
+    "schema": "volume_sanity_review_v1",
+    "same_frame_volume_ratio": [
+      0.1,
+      3.5
+    ],
+    "continuation_volume_ratio": [
+      0.25,
+      2.5
+    ],
+    "calibration_sha256": "56c6dec9e1864cd525e2dda86e96c4b26771de3f87bbbb2fc9d58c7988ba4622"
+  },
+  "observed_division_endpoints": true,
+  "history_source_sha256": "5e11ba12be1776f924c43700f98b916fe95a693865be064a7ad0a636fbd29520",
+  "full_evidence": {
+    "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos3_volume_f47_replay/inference_1795068361477581000",
+    "result_sha256": "662276e1949396d0ff93d889f7759c36491f560ef64eab36dfff290f6b318f08",
+    "raw_review_sha256": "60284327c3f116d16440d439714e8e471a299e8bd727773a7b390f4b8cd5f9cf",
+    "input_receipt_sha256": "43001abc0dbdf0d8f97de37c30523ddd06c07a7ebfcb6347d13b5debae6cc574",
+    "gt_sha256": "07d3caf496a575a7ce0dce2526e25bd4310e6c2a95a64c473d63fb219f0d8be6",
+    "verified_images": {
+      "47": {
+        "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udcbfData/PAVAK_2026/Pos3/SPIMA/SPIMA_t047.tif",
+        "sha256": "87337effd872d7d626e71241481177d6106a0dd58f35ae3291aaa4be9f4394f3"
+      },
+      "46": {
+        "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udcbfData/PAVAK_2026/Pos3/SPIMA/SPIMA_t046.tif",
+        "sha256": "3fa9577280199cf5a34fd0673c9852feb370c91525cbd0d95ca9330921da470b"
+      }
+    }
+  },
+  "computation": {
+    "seconds": 92.53104449999955,
+    "peak_rss_bytes": 144162816,
+    "comparison_count": 69,
+    "all_scene_computations_complete": true,
+    "all_selected_candidate_references_resolve": true,
+    "source_unchanged": true
+  },
+  "single_frame_47_normal": {
+    "before": {
+      "frame": 47,
+      "known_gt": 16,
+      "predictions": 17,
+      "matched": 14,
+      "missing": 2,
+      "extra": 3,
+      "ignored_prediction_count": 0
+    },
+    "after": {
+      "frame": 47,
+      "known_gt": 16,
+      "predictions": 18,
+      "matched": 16,
+      "missing": 0,
+      "extra": 2,
+      "ignored_prediction_count": 0
+    }
+  },
+  "normal_record_totals_46_47": {
+    "before": {
+      "known_gt": 32,
+      "unknown_gt_excluded": 0,
+      "predictions": 34,
+      "matched": 30,
+      "missing": 2,
+      "extra": 4,
+      "ignored_prediction_count": 0,
+      "median_matched_ellipsoid_volume_ratio": 1.0000000023703182
+    },
+    "after": {
+      "known_gt": 32,
+      "unknown_gt_excluded": 0,
+      "predictions": 35,
+      "matched": 32,
+      "missing": 0,
+      "extra": 3,
+      "ignored_prediction_count": 0,
+      "median_matched_ellipsoid_volume_ratio": 1.000000003634732
+    }
+  },
+  "normal_links_46_to_47": {
+    "before": {
+      "tp": 13,
+      "fp": 4,
+      "fn": 3,
+      "precision": 0.7647058823529411,
+      "recall": 0.8125,
+      "f1": 0.7878787878787878
+    },
+    "after": {
+      "tp": 15,
+      "fp": 3,
+      "fn": 1,
+      "precision": 0.8333333333333334,
+      "recall": 0.9375,
+      "f1": 0.8823529411764706
+    }
+  },
+  "normal_complete_divisions_46_to_47": {
+    "before": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0
+    },
+    "after": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0
+    }
+  },
+  "overcontainment_repair": {
+    "original": [
+      "f0047_cell_00056_0005_merge_correction",
+      "cell_00057_disappearance"
+    ],
+    "selected": [
+      "f0047_cell_00056_0003_continuation",
+      "f0047_cell_00057_0001_continuation"
+    ],
+    "raw_birth_history": {
+      "complete": true,
+      "separated": true,
+      "reviewed_independent_boundary": false,
+      "frames": [
+        {
+          "frame": 46,
+          "cell_ids": [
+            "cell_00056",
+            "cell_00057"
+          ],
+          "saddle": 0.2741375631157247,
+          "reviewed_boundary": false,
+          "division_endpoint": false,
+          "observed_division_endpoint": true,
+          "center_containment_squared_radii": [
+            5.8073951855555315,
+            4.382521172288428
+          ],
+          "common_parent": true
+        }
+      ],
+      "gt_access": false,
+      "policy": "Unbroken independent continuations to previously observed 3D basins or explicit distinct identities in the reviewed initial boundary. A reviewed contact does not imply a visible dark valley.",
+      "observed_division_endpoints_enabled": true,
+      "observed_division_endpoint_used": true,
+      "birth_endpoint_evidence_scope": "A complete binary event validates only ledger structure. Distinct daughter bodies and positive raw birth-image basin separation support preserving two observed bodies, but do not certify the old mother-daughter relationship as biological division. The optional path also requires positive per-body current image support in every declared model and validation fold.",
+      "reason": "Distinct non-contained daughter bodies have positive basin separation in the actual recorded birth image; complete event structure does not certify biological ancestry and parent geometry was not duplicated"
+    },
+    "all_six_current_models_improve": true,
+    "complete_per_body_support": {
+      "supported": true,
+      "models": [
+        {
+          "background": "constant",
+          "template": "mask",
+          "full": {
+            "supported": true,
+            "body_amplitudes": [
+              1.9399572605781246,
+              2.42816440499702
+            ],
+            "numerical_tolerance": 1.0783216120011741e-15,
+            "reason": "Every target has positive fluorescence support"
+          },
+          "folds": [
+            {
+              "supported": true,
+              "body_amplitudes": [
+                1.5810536206550003,
+                2.0130984490207595
+              ],
+              "numerical_tolerance": 8.939952995760157e-16,
+              "reason": "Every target has positive fluorescence support"
+            },
+            {
+              "supported": true,
+              "body_amplitudes": [
+                1.5526530277832844,
+                2.007544379603871
+              ],
+              "numerical_tolerance": 8.915287972772173e-16,
+              "reason": "Every target has positive fluorescence support"
+            }
+          ],
+          "supported": true
+        },
+        {
+          "background": "constant",
+          "template": "smooth",
+          "full": {
+            "supported": true,
+            "body_amplitudes": [
+              4.514141399503258,
+              5.633767966513843
+            ],
+            "numerical_tolerance": 5.003791129455453e-15,
+            "reason": "Every target has positive fluorescence support"
+          },
+          "folds": [
+            {
+              "supported": true,
+              "body_amplitudes": [
+                4.330085096921091,
+                5.37043420973463
+              ],
+              "numerical_tolerance": 4.769903769505595e-15,
+              "reason": "Every target has positive fluorescence support"
+            },
+            {
+              "supported": true,
+              "body_amplitudes": [
+                4.256494227487751,
+                5.3938676043131135
+              ],
+              "numerical_tolerance": 4.7907168048705216e-15,
+              "reason": "Every target has positive fluorescence support"
+            }
+          ],
+          "supported": true
+        },
+        {
+          "background": "affine",
+          "template": "mask",
+          "full": {
+            "supported": true,
+            "body_amplitudes": [
+              2.000352464316931,
+              2.442326115930875
+            ],
+            "numerical_tolerance": 1.0846106750199148e-15,
+            "reason": "Every target has positive fluorescence support"
+          },
+          "folds": [
+            {
+              "supported": true,
+              "body_amplitudes": [
+                1.6595223929684153,
+                2.0209528664618457
+              ],
+              "numerical_tolerance": 8.974833616112602e-16,
+              "reason": "Every target has positive fluorescence support"
+            },
+            {
+              "supported": true,
+              "body_amplitudes": [
+                1.6305041203994726,
+                2.0167950581988285
+              ],
+              "numerical_tolerance": 8.956369238250288e-16,
+              "reason": "Every target has positive fluorescence support"
+            }
+          ],
+          "supported": true
+        },
+        {
+          "background": "affine",
+          "template": "smooth",
+          "full": {
+            "supported": true,
+            "body_amplitudes": [
+              4.651218723765181,
+              5.651164350514736
+            ],
+            "numerical_tolerance": 5.019242222305863e-15,
+            "reason": "Every target has positive fluorescence support"
+          },
+          "folds": [
+            {
+              "supported": true,
+              "body_amplitudes": [
+                4.510490034377055,
+                5.385722916121782
+              ],
+              "numerical_tolerance": 4.783482868583795e-15,
+              "reason": "Every target has positive fluorescence support"
+            },
+            {
+              "supported": true,
+              "body_amplitudes": [
+                4.433413244548522,
+                5.408560234629383
+              ],
+              "numerical_tolerance": 4.803766482046064e-15,
+              "reason": "Every target has positive fluorescence support"
+            }
+          ],
+          "supported": true
+        },
+        {
+          "background": "quadratic",
+          "template": "mask",
+          "full": {
+            "supported": true,
+            "body_amplitudes": [
+              1.6505289155000853,
+              2.0242943054835845
+            ],
+            "numerical_tolerance": 8.989672586261863e-16,
+            "reason": "Every target has positive fluorescence support"
+          },
+          "folds": [
+            {
+              "supported": true,
+              "body_amplitudes": [
+                1.3658620885750263,
+                1.6784226562999036
+              ],
+              "numerical_tolerance": 7.453693912306674e-16,
+              "reason": "Every target has positive fluorescence support"
+            },
+            {
+              "supported": true,
+              "body_amplitudes": [
+                1.3389284059422473,
+                1.674521350861471
+              ],
+              "numerical_tolerance": 7.436368635811301e-16,
+              "reason": "Every target has positive fluorescence support"
+            }
+          ],
+          "supported": true
+        },
+        {
+          "background": "quadratic",
+          "template": "smooth",
+          "full": {
+            "supported": true,
+            "body_amplitudes": [
+              3.827816679246337,
+              4.6484483125689176
+            ],
+            "numerical_tolerance": 4.128651476315175e-15,
+            "reason": "Every target has positive fluorescence support"
+          },
+          "folds": [
+            {
+              "supported": true,
+              "body_amplitudes": [
+                3.767837647569945,
+                4.500406110175255
+              ],
+              "numerical_tolerance": 3.997163586944245e-15,
+              "reason": "Every target has positive fluorescence support"
+            },
+            {
+              "supported": true,
+              "body_amplitudes": [
+                3.6813501332337526,
+                4.509550944738652
+              ],
+              "numerical_tolerance": 4.0052858316551824e-15,
+              "reason": "Every target has positive fluorescence support"
+            }
+          ],
+          "supported": true
+        }
+      ]
+    },
+    "image_comparisons": [
+      {
+        "background": "constant",
+        "template": "mask",
+        "winner": "alternative_0006",
+        "other": "selected",
+        "paired_improvement": 0.011095818924793381,
+        "paired_naive_se": 0.002875011594478932,
+        "cv_improvement": 0.013814755418673242,
+        "selected_bic_improvement": 106.80076042987457,
+        "passes": true
+      },
+      {
+        "background": "constant",
+        "template": "smooth",
+        "winner": "alternative_0006",
+        "other": "selected",
+        "paired_improvement": 0.026034234724605757,
+        "paired_naive_se": 0.004128719183205264,
+        "cv_improvement": 0.030956656726410643,
+        "selected_bic_improvement": 298.03382251753465,
+        "passes": true
+      },
+      {
+        "background": "affine",
+        "template": "mask",
+        "winner": "alternative_0006",
+        "other": "selected",
+        "paired_improvement": 0.010050617454956211,
+        "paired_naive_se": 0.002850508352813674,
+        "cv_improvement": 0.01188346587416001,
+        "selected_bic_improvement": 167.7731411441473,
+        "passes": true
+      },
+      {
+        "background": "affine",
+        "template": "smooth",
+        "winner": "alternative_0006",
+        "other": "selected",
+        "paired_improvement": 0.025228307851800604,
+        "paired_naive_se": 0.004181498305442916,
+        "cv_improvement": 0.02939683918683744,
+        "selected_bic_improvement": 440.4473074884363,
+        "passes": true
+      },
+      {
+        "background": "quadratic",
+        "template": "mask",
+        "winner": "alternative_0006",
+        "other": "selected",
+        "paired_improvement": 0.01678234029683297,
+        "paired_naive_se": 0.0024819570885865326,
+        "cv_improvement": 0.019600710920294372,
+        "selected_bic_improvement": 510.937289042683,
+        "passes": true
+      },
+      {
+        "background": "quadratic",
+        "template": "smooth",
+        "winner": "alternative_0006",
+        "other": "selected",
+        "paired_improvement": 0.029176591950595212,
+        "paired_naive_se": 0.0033737143484575934,
+        "cv_improvement": 0.0339362803996461,
+        "selected_bic_improvement": 924.0672631363659,
+        "passes": true
+      }
+    ]
+  },
+  "volume_scan_counts": {
+    "initial": {
+      "triggered_body_count": 4,
+      "comparison_count": 4,
+      "cached_comparison_count": 0
+    },
+    "final": {
+      "triggered_body_count": 3,
+      "comparison_count": 3,
+      "cached_comparison_count": 0
+    }
+  },
+  "limitations": [
+    "Normal only evaluation filters GT categories; extras are unmatched predicted frame records, not established abnormal classifications.",
+    "Three remaining extra records across f46 and f47 include one pre-existing f46 record. f47 has two unmatched predictions.",
+    "One separate false division from old cell_00055 remains; this receipt does not claim all lineage is correct.",
+    "A positive selected-versus-absent image test establishes signal support only, never correct single-body boundaries.",
+    "Empirical thresholds are development calibration from GT, not independent validation; no GT or manual labels are read during inference.",
+    "Birth endpoint validates distinct observed body persistence, not correctness of old biological mother-daughter relation."
+  ],
+  "failed_control": {
+    "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos3_volume_f47_replay/inference_1795067218116670000",
+    "reason": "All scene computations completed but old history stopped before birth-frame image and retained giant plus disappearance."
+  },
+  "tests": {
+    "count": 60,
+    "seconds": 31.302,
+    "status": "passed",
+    "modules": [
+      "test_volume_sanity_review",
+      "test_volume_scene_integration",
+      "test_scene_assignment",
+      "test_final_volume_review"
+    ],
+    "log": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos8_audit/volume_review_audit/promoted_volume_tests.log",
+    "log_sha256": "e84870af5712904384df4b84f1ba32c60e08051642366e3e1d40f465612f7ab0",
+    "covers": [
+      "empirical OR legacy geometry alternative review",
+      "complete image support without boundary certification",
+      "birth without parent",
+      "changed final geometry review",
+      "exact geometry evidence reuse",
+      "resource and fit failure stopping",
+      "manual category labels unused",
+      "global volume change and low peer count",
+      "long axis metrics without invented threshold",
+      "final volume export integration"
+    ]
+  }
+}

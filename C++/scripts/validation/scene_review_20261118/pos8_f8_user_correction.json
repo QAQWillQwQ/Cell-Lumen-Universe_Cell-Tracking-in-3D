@@ -1,0 +1,85 @@
+{
+  "schema": "user_authorized_gt_topology_correction_v1",
+  "source": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos8/🎞️f1~25✅pos8_Lineage_11182026.2047.csv",
+  "source_sha256": "670757c04f14bf01ace55f980dec8eb5160073b534064bf1b0290229cf704ad9",
+  "source_unchanged": true,
+  "original_backup": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_audit/gt_f8_correction/🎞️f1~25✅pos8_Lineage_11182026.2047.csv",
+  "backup_sha256": "670757c04f14bf01ace55f980dec8eb5160073b534064bf1b0290229cf704ad9",
+  "output": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos8/Pos8_f1_80_GTthrough25_F8Continuations_20261118.2051.csv",
+  "output_sha256": "ce5615029b3c48ff9bf10bd8fe4ef1b9a07c4e4f7af2b2c18bf53b7f0d98cad9",
+  "created_local": "20261118.2051",
+  "reliable_gt_frames": [
+    1,
+    25
+  ],
+  "unreviewed_tail_frames": [
+    26,
+    80
+  ],
+  "rows": 1523,
+  "field_changes": {
+    "name": 18,
+    "nodeId": 18,
+    "parentId": 119,
+    "lineageRoot": 87,
+    "lineageColor": 87
+  },
+  "changed_rows": 119,
+  "authorized_change": "User confirmed f7 to f8 are two continuations, no division between normal cell and abnormal glow.",
+  "other_fields_unchanged": true,
+  "geometry_unchanged": true,
+  "labels_unchanged": true,
+  "algorithm_evidence_preserved": true,
+  "studio_import": {
+    "source": "/Users/wangyiding/CellUniverse/Cell_Universe_Studio/Dist/Cell Universe Studio.app/Contents/Resources/app/src",
+    "frames": [
+      1,
+      80
+    ],
+    "records": 1523,
+    "gaps": [],
+    "geometry_exact": true,
+    "labels_exact": true
+  },
+  "f7_f8_two_continuations": true,
+  "f17_f18_normal_two_daughter_division_preserved": true,
+  "no_duplicate_frame_identities": true,
+  "parent_consistent_per_identity": true,
+  "remaining_gt_graph_issues": [
+    {
+      "kind": "identity_gap",
+      "from": {
+        "frame": 9,
+        "cell_id": "pos8_prediction_cell_00003"
+      },
+      "to": {
+        "frame": 12,
+        "cell_id": "pos8_prediction_cell_00003"
+      }
+    },
+    {
+      "kind": "identity_gap",
+      "from": {
+        "frame": 11,
+        "cell_id": "pos8_prediction_cell_00002010"
+      },
+      "to": {
+        "frame": 18,
+        "cell_id": "pos8_prediction_cell_00002010"
+      }
+    },
+    {
+      "kind": "identity_gap",
+      "from": {
+        "frame": 11,
+        "cell_id": "pos8_prediction_cell_00002011"
+      },
+      "to": {
+        "frame": 18,
+        "cell_id": "pos8_prediction_cell_00002011"
+      }
+    }
+  ],
+  "scope": "Only rename two identities into their established preceding identities, redirect exact parent references, and restore abnormal family display metadata. No additional labels, geometries or links corrected.",
+  "full_change_ledger": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_audit/gt_f8_correction/receipt.json"
+}

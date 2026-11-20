@@ -3,7 +3,7 @@
 Frame checkpoints and immutable event shards allow restart without repeating
 completed inference. No future annotation is available to this worker.
 """
-import argparse,copy,json,gzip,os,signal,subprocess,sys,time,shutil
+import argparse,copy,json,gzip,hashlib,os,signal,subprocess,sys,time,shutil
 from pathlib import Path
 import numpy as np,tifffile,yaml
 import hayes_hierarchy_runtime as rt
@@ -23,14 +23,29 @@ def timed_digest(raw):
     with span('hashing', events=False):
         return digest_bytes(raw)
 
-def archive_trace(raw,path):
+def archive_trace(source,path):
+    """Archive and verify in bounded chunks; return the uncompressed hash.
+
+    Source is preserved until the caller has a verified archive. An interrupted
+    archive remains a .partial file and cannot masquerade as a complete shard.
+    """
+    source,path=Path(source),Path(path)
+    partial=path.with_name(path.name+'.partial')
+    expected=hashlib.sha256()
     with span('trace_compression'):
-        compressed=gzip.compress(raw,compresslevel=1,mtime=0)
-    with span('trace_archive_write'):
-        path.write_bytes(compressed)
+        with source.open('rb') as src, partial.open('wb') as raw:
+            with gzip.GzipFile(fileobj=raw,mode='wb',compresslevel=1,mtime=0) as dst:
+                while chunk:=src.read(1024*1024):
+                    expected.update(chunk);dst.write(chunk)
+            raw.flush();os.fsync(raw.fileno())
+    actual=hashlib.sha256()
     with span('trace_archive_verify'):
-        if gzip.decompress(path.read_bytes())!=raw:
+        with gzip.open(partial,'rb') as src:
+            while chunk:=src.read(1024*1024):actual.update(chunk)
+        if actual.digest()!=expected.digest():
             raise ValueError('Trace compression failed readback verification')
+    partial.replace(path)
+    return expected.hexdigest()
 
 def run(args):
     if current() is not None:
@@ -53,7 +68,7 @@ def _run(args):
     spacing=np.asarray(section['spacing_xyz'],float);settings=section['optimization']
     stamp=dict(config_sha256=timed_sha(args.config),seed_sha256=timed_sha(args.seed),
                runner_sha256=timed_sha(__file__),solver_seconds=args.solver_seconds,start=start,end=args.end,
-               input_directory=str(args.input_dir.resolve()),
+               input_directory=str(args.input_dir.resolve()),trace_level=getattr(args,'trace_level','full'),
                resources={k:dict(path=str(v),sha256=timed_sha(v)) for k,v in resources.items()})
     stamp_path=out/'run_inputs.json'
     if stamp_path.exists() and json.loads(stamp_path.read_text())!=stamp:
@@ -63,7 +78,7 @@ def _run(args):
                 or any(old.get(k)!=stamp.get(k) for k in (set(old)|set(stamp))-allowed)):
             raise ValueError('Run inputs changed beyond the explicitly allowed solver budget continuation')
         history=out/'resume_provenance';history.mkdir(exist_ok=True)
-        evidence=dict(old_inputs=old,new_inputs=stamp,existing_checkpoints={p.name:timed_sha(p) for p in sorted((out/'checkpoints').glob('*.json'))},
+        evidence=dict(old_inputs=old,new_inputs=stamp,existing_checkpoints={p.name:timed_sha(p) for p in sorted(p for p in (out/'checkpoints').glob('*.json') if not p.name.startswith('._'))},
                       rationale='Only wall time budget increases; same candidate costs, objective and geometric constraints.',created=time.time())
         write(history/f'budget_resume_{int(time.time())}.json',evidence)
     write(stamp_path,stamp)
@@ -75,11 +90,11 @@ def _run(args):
         code_sha256=timed_sha(resources['runtime']),resources=stamp['resources'],
         gt_reads=1,manual_initialization=True,initialization=seed,solver_seconds=args.solver_seconds,
         driver_sha256=timed_sha(__file__),continuation_provenance='resume_provenance',
-        future_gt_reads=0,nn_training=False,ml_enabled=False,settings=settings,trace_scope='full',
+        future_gt_reads=0,nn_training=False,ml_enabled=False,settings=settings,trace_scope=stamp['trace_level'],
         detector_mode='native_brightness_only',created_unix=time.time(),
         limitations=['Only the first frame is supplied by the user; later frames are predictions.',
                      'This is the initial hierarchy pass; subsequent joint refinement is a separate recorded stage.',
-                     'All evaluated perturbations are recorded. Short native detection retries are not learning.'])
+                     'Decision traces retain complete candidates and pull summaries; full traces also retain every perturbation. Short native detection retries are not learning.'])
     nc=out/'brightness_config.yaml'
     resolved=rt.brightness_config(yaml.safe_load(resources['source_config'].read_text()))
     nc.write_text(yaml.safe_dump(resolved,sort_keys=False))
@@ -150,11 +165,9 @@ def _run(args):
                     if previous_attempt.exists():
                         preserved=out/'failed_trace_attempts'/f'f{f:04}_{int(time.time())}.jsonl.gz'
                         preserved.parent.mkdir(exist_ok=True)
-                        with span('trace_read'):
-                            raw=previous_attempt.read_bytes()
-                        archive_trace(raw,preserved)
+                        archive_trace(previous_attempt,preserved)
                         previous_attempt.unlink()
-                    trace=rt.Trace(td,'full')
+                    trace=rt.Trace(td,stamp['trace_level'])
                     try:
                         if i==0:
                             previous=copy.deepcopy(seed['cells']);serial=len(previous)+1;edges=[];decision=None
@@ -170,14 +183,12 @@ def _run(args):
                                 trace,settings,spacing,serial)
                             del volume
                     finally:trace.close()
-                    with span('trace_read'):
-                        raw=(td/'events.jsonl').read_bytes()
                     shard.parent.mkdir(exist_ok=True)
-                    archive_trace(raw,shard)
+                    uncompressed_hash=archive_trace(td/'events.jsonl',shard)
                     (td/'events.jsonl').unlink();td.rmdir()
                     cp=dict(frame=f,frame_record=record,image_sha256=image_hash,cells=previous,edges=edges,
                             decision=decision,next_id=serial,events_sha256=timed_sha(shard),
-                            events_uncompressed_sha256=timed_digest(raw),event_count=trace.seq)
+                            events_uncompressed_sha256=uncompressed_hash,event_count=trace.seq)
                     write(checkpoint,cp,stage='checkpoint_write')
                 manifest['frames'].append(record)
                 lineage['frames'].append(dict(frame=f,cells=previous));lineage['edges'].extend(edges)
@@ -209,6 +220,7 @@ if __name__=='__main__':
     p.add_argument('--end',type=int,required=True)
     p.add_argument('--solver-seconds',type=float,default=120.)
     p.add_argument('--resume-budget-only',action='store_true')
+    p.add_argument('--trace-level',choices=('full','decisions'),default='full')
     args=p.parse_args()
     signal.signal(signal.SIGTERM,rt.cancel);signal.signal(signal.SIGINT,rt.cancel)
     run(args)

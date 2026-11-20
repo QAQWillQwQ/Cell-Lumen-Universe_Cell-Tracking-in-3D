@@ -1,0 +1,13 @@
+{
+  "scope": "scene review computation completeness and failure propagation; no claim of GT accuracy",
+  "tests": 26,
+  "passed": true,
+  "source_hashes": {
+    "hayes_scene_review_runtime.py": "cf7291c98998046bdfb9bc29ee99c804490632c22f86e61b435c274b29aaf365",
+    "hayes_tracking/scene_completion.py": "2e76a730f5199bb66449644c7a6ee4bf9347285150c6a6c594361958c7282ac8",
+    "tests/test_scene_completion.py": "e860e967be3e8bed4383fc39e7633b61bc39078589f5a47f60662c0f6b098239",
+    "tests/test_scene_review_runtime.py": "9323bca9225d9a798d254eb2800f7fa8702c5cca690b7ae4fec077b51e039859"
+  },
+  "external_evidence": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/scene_completion",
+  "behavior": "Fatal scene computation failure stops current frame before lineage propagation. Nested partial model results cannot receive a complete seal. Inconclusive but completed evidence remains explicit."
+}

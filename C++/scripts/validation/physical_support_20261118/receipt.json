@@ -1,0 +1,262 @@
+{
+  "schema": "physical_support_validation_v1",
+  "status": "locally_verified_development_not_full_dataset_validation",
+  "setting": "hayes_demo.optimization.nearest_supplement_pair_scope",
+  "value": "physical_support",
+  "default": "all_sources",
+  "rule": "For a compound proposal with multiple sources, every source body must intersect or numerically touch the previous parent search sphere. Any clearly separated source excludes the whole compound seed. Single source internal division and all single body nearest continuations remain available.",
+  "semantics": {
+    "existing_search_radius_multiplier_unchanged": true,
+    "score_formula_and_weights_unchanged": true,
+    "nearest_single_body_coverage_preserved": true,
+    "single_source_internal_divisions_preserved": true,
+    "gt_used_for_inference": false,
+    "frame_or_identity_conditions": false
+  },
+  "source_sha256": {
+    "hayes_tracking/scene_tracking.py": "3f09c55e20328cf85fff6911677e69f9f7464165060e78667a03aac890409b5c",
+    "hayes_scene_review_runtime.py": "965b4c3059bbab39f4effadcaa247b25b998fe204845d48c9ec0aea83e424ce2",
+    "tests/test_nearest_pair_scope.py": "0bd83a8c83bd2618176e79f076557bb8e7ec3c43617a2d79649aeb7c628fd3ad",
+    "tests/test_scene_review_runtime.py": "50ccc31c99ff202e65542c52a8f2a07ff32c8d2c241aabd3fa8cc0832648c211"
+  },
+  "full_scene_replay": {
+    "dataset": "Pos8",
+    "frame": 17,
+    "evaluated_frames": [
+      16,
+      17
+    ],
+    "input_scope": "Completed original native candidates and their scores, original raw TIFF, frozen scene code. This is not a fresh whole-prefix run.",
+    "ground_truth": {
+      "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos8/Pos8_f1_80_GTthrough25_F8Continuations_20261118.2051.csv",
+      "sha256": "ce5615029b3c48ff9bf10bd8fe4ef1b9a07c4e4f7af2b2c18bf53b7f0d98cad9",
+      "reliable_frame_range": [
+        1,
+        25
+      ]
+    },
+    "seconds": 419.845669792001,
+    "peak_rss_bytes": 104136704,
+    "comparison_count": 542,
+    "all_scene_computations_complete": true,
+    "all_selected_candidate_references_resolve": true,
+    "source_snapshot_unchanged": true,
+    "before": {
+      "centers": {
+        "known_gt": 10,
+        "unknown_gt_excluded": 4,
+        "predictions": 15,
+        "matched": 10,
+        "missing": 0,
+        "extra": 1,
+        "ignored_prediction_count": 4,
+        "median_matched_ellipsoid_volume_ratio": 1.0000000004425522
+      },
+      "edges": {
+        "tp": 4,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.8,
+        "f1": 0.7272727272727273
+      },
+      "divisions": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "unscorable_edges": 0
+    },
+    "after": {
+      "centers": {
+        "known_gt": 10,
+        "unknown_gt_excluded": 4,
+        "predictions": 15,
+        "matched": 10,
+        "missing": 0,
+        "extra": 1,
+        "ignored_prediction_count": 4,
+        "median_matched_ellipsoid_volume_ratio": 1.0000000004425522
+      },
+      "edges": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "divisions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "unscorable_edges": 0
+    },
+    "note": "The remote small light spot remains a separate extra prediction. Its removal is not used to improve normal-cell counts."
+  },
+  "complete_global_controls": [
+    {
+      "dataset": "pos8_audit",
+      "frame": 5,
+      "option_count": 978,
+      "removed_count": 0,
+      "legacy_selected_count": 4,
+      "candidate_selected_count": 4,
+      "removed_selected": [],
+      "new_selected": [],
+      "unchanged": true,
+      "legacy_solver_seconds": 0.23118716699900688,
+      "candidate_solver_seconds": 0.15241724999941653
+    },
+    {
+      "dataset": "pos8_audit",
+      "frame": 17,
+      "option_count": 1333,
+      "removed_count": 98,
+      "legacy_selected_count": 7,
+      "candidate_selected_count": 8,
+      "removed_selected": [
+        "f0017_cell_00007_0004_division"
+      ],
+      "new_selected": [
+        "d0017_0000_birth",
+        "f0017_cell_00007_0323_merge_correction"
+      ],
+      "unchanged": false,
+      "legacy_solver_seconds": 0.17501875000016298,
+      "candidate_solver_seconds": 0.5388089999978547
+    },
+    {
+      "dataset": "pos7_audit",
+      "frame": 56,
+      "option_count": 931,
+      "removed_count": 0,
+      "legacy_selected_count": 36,
+      "candidate_selected_count": 36,
+      "removed_selected": [],
+      "new_selected": [],
+      "unchanged": true,
+      "legacy_solver_seconds": 0.1373003750013595,
+      "candidate_solver_seconds": 0.14599850000013248
+    }
+  ],
+  "f18_candidate_coverage_only": [
+    {
+      "parent": "cell_00005",
+      "sources": [
+        6,
+        7
+      ],
+      "retained": [
+        6,
+        7
+      ],
+      "all_retained": true
+    },
+    {
+      "parent": "cell_00012",
+      "sources": [
+        3,
+        4
+      ],
+      "retained": [
+        3,
+        4
+      ],
+      "all_retained": true
+    }
+  ],
+  "fast_continuation_coverage": {
+    "dataset": "Pos3",
+    "frame": 7,
+    "parent_id": "cell_00015",
+    "candidate_index": 6,
+    "physical_distance": 33.50577,
+    "search_radius": 22.792004576336318,
+    "reason": "The current bidirectional nearest coverage includes the parent nearest candidate outside the radius; compound scope does not remove singleton proposals.",
+    "scope": "Historical geometry coverage only, not a fresh scene run."
+  },
+  "rejected_variants": [
+    "physical_only center eligibility removed a genuine Pos7 f56 daughter despite body intersection",
+    "Equal child motion repricing regressed a genuine Pos7 f56 division; no motion formula change promoted",
+    "Exploratory backward image ancestry policy was not promoted"
+  ],
+  "verification": {
+    "tests_passed": 39,
+    "test_modules": {
+      "test_nearest_pair_scope": 7,
+      "test_scene_tracking": 2,
+      "test_scene_review_runtime": 23,
+      "test_hayes_ellipsoid_contact": 7
+    },
+    "diff_whitespace_check": "passed"
+  },
+  "evidence": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_support_scope_replay_v2/inference_1795064664816283000/Pos8_f17_replay.json",
+      "sha256": "b5af866393612923a2b4f9cce852b66ed4893177a44a76c3a97edca83df36b79",
+      "bytes": 4623621
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_support_scope_replay_v2/inference_1795064664816283000/raw_completed_review.json",
+      "sha256": "e2d2a4a0f5bc8052f1eaa58f9a62e88bb60a36c81b20b92b5b066fff659676e7",
+      "bytes": 4573138
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_support_scope_replay_v2/inference_1795064664816283000/Pos8_f17_before_evaluation.json",
+      "sha256": "4a7daa5d1e88a106741d1457c53c06d355a70e8daa77483468b0ed294bf85169",
+      "bytes": 28139
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_support_scope_replay_v2/inference_1795064664816283000/Pos8_f17_after_evaluation.json",
+      "sha256": "a9cb637d88fd26c9a5a93d88a36e332f3d720739b57caf26cd3224aa65e7362e",
+      "bytes": 24999
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_support_scope_replay_v2/inference_1795064664816283000/source_snapshot.json",
+      "sha256": "b653298dd56dc0ccbc3d910b23c2c84aff37a73472d16955b35fdbc9ad1b2908",
+      "bytes": 28364
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_support_scope_replay_v2/inference_1795064664816283000/input_receipt.json",
+      "sha256": "b95ab6ba5f719437d3474828a10f88fa2a7a613437a7ba534e6817aeea9ebd3c",
+      "bytes": 47519
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_audit/physical_support_controls.json",
+      "sha256": "8066b245c8800deea89f8b6e779e53704ada939e27d49992a723d93cf6e16bf1",
+      "bytes": 5533
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_audit/physical_support_contact_equivalence.json",
+      "sha256": "d65c92e36bbf32a0ea42f23eea1171ddd69d0a2398af91f0bd961d9f8e5eddd3",
+      "bytes": 657
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_audit/pair_scope_structural_controls_compact.json",
+      "sha256": "dbe0099b93ca99b1b6a43009be241f89826e3136e33a195c354f3b7b2d554fd2",
+      "bytes": 2968
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_audit/pair_scope_negative_control_failure.json",
+      "sha256": "946bb3dd929b3db14b11b5c13a76c54e06ad54e70ea918426bac6bfed7be6006",
+      "bytes": 3166
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_audit/replay_output_smoke_receipt.json",
+      "sha256": "db99c20066fbf8db945e7775d5c2411149a6aedb5d716ac0fe7c9f9014825d92",
+      "bytes": 1625
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos8_audit/development_policy_decisions.json",
+      "sha256": "30464a0c048f103d6d455275aff2c393bd50da716f14dfa66b9b4a63e46a9356",
+      "bytes": 3543
+    }
+  ],
+  "limitations": [
+    "No full Pos3, Pos7, or Pos8 run is certified by this local receipt.",
+    "Physical support is a proposal membership rule, not proof of division. Image and multi-frame review still decide among retained hypotheses.",
+    "Earlier interrupted v1 replay has no completed result and is excluded from validation."
+  ]
+}

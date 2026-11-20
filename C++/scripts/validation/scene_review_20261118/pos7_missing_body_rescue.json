@@ -1,0 +1,66 @@
+{
+  "schema": "pos7_missing_body_review_validation_v1",
+  "gt_access_in_inference": false,
+  "scope": "Recorded baseline f36 candidates and raw TIFF with newly fitted historical proposals, not a fresh end-to-end run.",
+  "source_prediction": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos7_through88_recovery/Pos7/evidence/lineage.json",
+  "source_sha256": "8c26fe32e2703ffe6d7d092bcd6f75dee9eec4f78242d02f2535bfc41d325cac",
+  "audit": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos7_audit",
+  "original_final_normal": {
+    "gt_rows": 1189,
+    "matched": 1180,
+    "missing": 9,
+    "extra": 47,
+    "edge_tp": 1162,
+    "edge_fp": 46,
+    "edge_fn": 16,
+    "division_tp": 40,
+    "division_fn": 1,
+    "division_fp": 1
+  },
+  "replay": {
+    "frame": 36,
+    "restored_original_identity": "cell_00046",
+    "preserved_original_identity": "cell_00006",
+    "source_indices": [
+      19
+    ],
+    "history_positive_saddle_frame": 34,
+    "saddle": 0.2959416937680956,
+    "all_six_models_and_two_folds_support_both_bodies": true,
+    "restored_center_in_gt_ellipsoid": true,
+    "restored_center_rho": 0.741581824088514,
+    "estimated_shape_iou": 0.25252631676705384,
+    "seconds": 1.6191054999981134
+  },
+  "tests": {
+    "experimental_with_assignment": 40,
+    "promoted_contact_tests": 33
+  },
+  "evidence": {
+    "f36_rescue_replay.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos7_audit/f36_rescue_replay.json",
+      "sha256": "c3e699af5ed20cab2abedef0a8a42c818b29228a4d56d407b543bfa13878fff6"
+    },
+    "stage_summary.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos7_audit/stage_summary.json",
+      "sha256": "d0fcc9a43cf8f0d5a6bdde2ff4622acc89a3e81eda678e723891bad5c18eeae5"
+    },
+    "normal_geometry_ledger.csv": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos7_audit/normal_geometry_ledger.csv",
+      "sha256": "21d3ec8d0d3be6c4890ee9f0f297c5e522c0cb326c44c8114f19097e209779dc"
+    },
+    "lineage_error_ledger.csv": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos7_audit/lineage_error_ledger.csv",
+      "sha256": "8674397406ad9d58fe927f35882f66289c3a519b53a30942b3bd99ecf2cc8829"
+    },
+    "pos7_f35_37_raw_GT_prediction.png": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/pos7_audit/pos7_f35_37_raw_GT_prediction.png",
+      "sha256": "fc9c41b08a4566e694ef665343460172020b34f61cf0d62a94ed4c717275d6aa"
+    }
+  },
+  "limitations": [
+    "No claim that f37 onward, full lineage or segmentation was fixed by this local replay.",
+    "Original final output and GT remain unchanged.",
+    "Annotation omissions around abnormal blobs can contribute extra rows; no automatic assertion all extras are errors."
+  ]
+}

@@ -1,9 +1,10 @@
-"""Development joint review of a consumed body and a disappearing identity.
+"""Review complete source ownership, independent identities and missed divisions.
 
 The existing assignment supplies proposals, not immutable biological truth.
-Review compares complete feasible two-parent scenes on identical raw voxels.
-It never reads GT, invents a division from a size flag, or silently changes an
-unscorable decision. Review policy and all alternatives remain in the receipt.
+Review compares complete feasible scenes on identical raw voxels. Independent
+identity repairs require historical evidence. A new division requires complete
+six-model image support. Size alone never creates a split. No GT is read and
+unscorable decisions remain explicit in the receipt with their alternatives.
 """
 from collections import Counter, defaultdict
 from copy import deepcopy
@@ -55,9 +56,11 @@ def cost(scene):
 
 
 def structural_identity_priors(scenes, settings):
-    """Use recorded history/structure terms only to resolve identical geometry.
+    """Expose finite motion, shape and event terms without the image residual.
 
-    Normal hypotheses must explicitly record motion, shape and complexity.
+    Same-geometry identity ties and complete component comparisons use these
+    priors under their separately logged policies. They are penalties, not
+    historical image evidence. Normal hypotheses record motion, shape and complexity.
     The unobserved penalty is required only for an unobserved continuation (or
     when explicitly present). Endpoint costs come from the declared settings.
     Missing terms never fall back to the image-containing legacy total.
@@ -105,7 +108,7 @@ def structural_identity_priors(scenes, settings):
         plans[name] = dict(complete=bool(valid), value=value, hypotheses=components)
     complete = all(p['complete'] for p in plans.values())
     priors = {name: p['value'] for name, p in plans.items()} if complete else None
-    audit = dict(policy='Exact geometry identity ties use explicit motion, shape, complexity, applicable unobserved penalty and declared endpoint costs; image residuals and legacy total are excluded.',
+    audit = dict(policy='Explicit motion, shape, complexity, applicable unobserved penalty and declared endpoint costs; image residuals and legacy total are excluded. Same-geometry identity ties and complete component review apply these finite priors under separately recorded policies, not as historical image evidence.',
         plans=plans, supplied_to_motion_priors=complete,
         unresolved_plans=[name for name, p in plans.items() if not p['complete']],
         missing_term_policy='If any plan lacks a finite required term, no identity priors are supplied; a geometric tie remains unresolved.')
@@ -311,11 +314,19 @@ def _record_solver_selection(report, original, chosen):
 
 def review_assignment(image, parents, candidates, hypotheses, chosen, solver,
                       settings, spacing, compare_scenes, *, score_option=None, historical_separation=None,
-                      contact_proposals=None):
+                      contact_proposals=None, component_solve=None, ancestral_separation=None):
     original = list(chosen); chosen = list(chosen)
+    from hayes_tracking.volume_sanity_review import (
+        review_volume_sanity, link_actual_scene_repairs, collect_volume_triggers)
+    volume_cache = {}
+    initial_volume_audit = review_volume_sanity(
+        image, parents, chosen, settings, spacing, compare_scenes,
+        phase='initial_scene', cache=volume_cache)
     options = options_with_endpoints(parents, candidates, hypotheses,
                                     settings['birth_cost'], settings['disappearance_cost'])
-    flags = volume_flags(parents, chosen)
+    flags = (collect_volume_triggers(parents, chosen, settings, spacing)
+             if settings.get('volume_sanity_review') is not None
+             else volume_flags(parents, chosen))
     reviews = []
     identity_options = []
     history_cache = {}
@@ -326,16 +337,18 @@ def review_assignment(image, parents, candidates, hypotheses, chosen, solver,
         return history_cache[key]
     shared_regions, shared_reviews = [], []
     if contact_proposals is not None and historical_separation is not None:
-        from hayes_tracking.scene_contact_proposals import shared_observation_supported
+        from hayes_tracking.scene_contact_proposals import shared_observation_basis
         for merge in original:
             for death in original:
-                if not shared_observation_supported(parents, candidates, merge, death):
+                basis = shared_observation_basis(parents, candidates, merge, death,
+                    existing_hypotheses=hypotheses)
+                if basis is None:
                     continue
                 history = history_for([merge['parent_index'], death['parent_index']])
                 established = history.get('complete') and (history.get('separated')
                     or history.get('reviewed_independent_initialization'))
                 audit = dict(parent_ids=[parents[o['parent_index']]['cell_id'] for o in (merge, death)],
-                    source_indices=merge['source_indices'], history=history, generated=[])
+                    source_indices=merge['source_indices'], history=history, generated=[], review_trigger=basis)
                 if established:
                     generated = contact_proposals(merge, death)
                     hypotheses.extend(generated); options.extend(generated); identity_options.extend(generated)
@@ -520,6 +533,46 @@ def review_assignment(image, parents, candidates, hypotheses, chosen, solver,
                               + str(flag['image_evidence'].get('status', 'unknown')) + '): '
                               + str(flag['image_evidence'].get('reason', 'No completed image comparison'))
                               + '; no shape or identity change was made')
+    # A swallowed identity can be assigned to a different observation instead
+    # of disappearing. Revisit the entire affected assignment component; keep
+    # earlier accepted image/history repairs protected from the legacy cost.
+    from hayes_tracking.scene_component import review_components
+    protected = [hid for review in reviews if review.get('changed')
+                 for hid in review.get('selected_after', [])]
+    chosen, component_review = review_components(
+        image, parents, candidates, options, chosen, settings, spacing,
+        compare_scenes, historical_separation, protected_hypotheses=protected,
+        **({'solve': component_solve} if component_solve is not None else {}))
+    from hayes_tracking.scene_borrowed import review_borrowed_geometry
+    protected += [hid for component in component_review.get('components', [])
+                  if component.get('changed') for hid in component.get('selected_after', [])]
+    chosen, generated, borrowed_review = review_borrowed_geometry(
+        image, parents, candidates, options, chosen, settings, spacing,
+        compare_scenes, historical_separation, score_option, protected_hypotheses=protected)
+    existing_ids = {o['hypothesis_id'] for o in hypotheses}
+    fresh = [o for o in generated if o['hypothesis_id'] not in existing_ids]
+    hypotheses.extend(fresh); options.extend(fresh); identity_options.extend(fresh)
+    protected += [hid for review in borrowed_review.get('reviews', [])
+                  if review.get('changed') for hid in review.get('selected_after', [])]
+    from hayes_tracking.scene_division import review_divisions
+    chosen, division_review = review_divisions(
+        image, parents, candidates, options, chosen, settings, spacing,
+        compare_scenes, historical_separation, protected_hypotheses=protected)
+    # Single native observations can already have two fitted bodies but the
+    # wrong ancestry. Review these explicitly after geometric repairs, keeping
+    # every selected body fixed and competing restorations unresolved together.
+    protected += [review['selected_after'] for review in division_review.get('reviews', [])
+                  if review.get('changed')]
+    from hayes_tracking.scene_shared_identity import review_shared_fixed_identities
+    from hayes_tracking.run_timing import span
+    with span('shared_fixed_identity_review'):
+        chosen, generated, shared_identity_review = review_shared_fixed_identities(
+            image, parents, candidates, chosen, settings, spacing, compare_scenes,
+            historical_separation, score_option, ancestral_separation=ancestral_separation,
+            protected_hypotheses=protected)
+    existing_ids = {o['hypothesis_id'] for o in hypotheses}
+    fresh = [o for o in generated if o['hypothesis_id'] not in existing_ids]
+    hypotheses.extend(fresh); options.extend(fresh); identity_options.extend(fresh)
     report = deepcopy(solver)
     if identity_options and 'alternatives' in report:
         report['alternatives'].extend(dict(
@@ -533,12 +586,20 @@ def review_assignment(image, parents, candidates, hypotheses, chosen, solver,
         selected=[o['hypothesis_id'] for o in chosen],
         original_objective=cost(original), selected_legacy_objective=cost(chosen),
         volume_flags=flags, reviews=reviews, shared_observation_proposals=shared_reviews,
+        component_review=component_review, borrowed_geometry_review=borrowed_review,
+        division_review=division_review, shared_fixed_identity_review=shared_identity_review,
         limitations=['Experimental common-image comparison, not a globally optimal joint pixel solver',
                      'Initial optimized geometry was fitted on these same images',
                      'Scene feasibility enforces center containment exclusion only; complete solid ellipsoid contact is a separate downstream check',
-                     'Only two-parent loss-of-identity repairs are applied; larger conflicts remain for review',
+                     'Two-identity restoration conditions may reassign complete affected components; unsupported or conflicting components remain for review',
                      'Conditional identity review can retain unverified geometry; it compares explicit structural priors only between identical rendered bodies',
                      'A volume flag never forces a split or declares an abnormal cell'])
+    final_volume_audit = review_volume_sanity(
+        image, parents, chosen, settings, spacing, compare_scenes,
+        phase='final_scene', cache=volume_cache, related_scene_review=report['scene_review'])
+    report['scene_review']['volume_sanity_review'] = dict(
+        initial=link_actual_scene_repairs(initial_volume_audit, report['scene_review'], chosen),
+        final=final_volume_audit)
     report['selected_after_scene_review'] = [o['hypothesis_id'] for o in chosen]
     if Counter(o['parent_index'] for o in chosen if o['parent_index'] is not None) != Counter(range(len(parents))):
         raise ValueError('Scene review violated parent ownership')

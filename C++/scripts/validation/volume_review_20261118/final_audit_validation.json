@@ -1,0 +1,57 @@
+{
+  "schema": "final_volume_audit_validation_v1",
+  "status": "targeted_tests_passed_not_full_pipeline_accuracy",
+  "scope": "Final sealed prediction audit, no geometry or identity modification; numeric policy only, no GT reads during inference. Same GT was used to calibrate thresholds and is not independent validation.",
+  "tests": {
+    "main_combined": 117,
+    "passed": true,
+    "seconds": 7.395,
+    "log": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_dispatch/final_volume_main_tests.log",
+    "targeted_final_adapter": 13,
+    "targeted_cached_counts": 5,
+    "external_combined": 107
+  },
+  "installed_studio": {
+    "automatic_csv": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_dispatch/volume_export_smoke/Volume_Audit_Import_Verified.csv",
+    "rows": 3,
+    "edges": 2,
+    "max_center_error": 0.0,
+    "max_relative_tensor_error": 1.874849858152308e-16,
+    "reviewed_prefix_export": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_dispatch/volume_export_smoke/Volume_Audit_Reviewed_Extension.csv",
+    "prefix_rows_preserved": 1,
+    "future_rows": 2,
+    "future_edges_preserved": 2,
+    "max_reviewed_relative_shape_error": 6.798699777552593e-16,
+    "labels_preserved": true,
+    "unresolved_links_preserved": true,
+    "no_gui_screenshot": true,
+    "limitation": "Synthetic three-frame geometry and TIFF for transport; not algorithm accuracy. First driver used an implicit installation path then an incomplete geometry header; both were corrected explicitly and failed logs retained without changing Studio."
+  },
+  "execution_guards": [
+    "unique adjacent final edges, no inferred birth-parent association",
+    "divisions and unobserved tracks excluded from continuation ratio",
+    "raw image read only on flagged frames",
+    "every flagged body audited exactly once",
+    "resource and fitting failure block export and preserve complete failure audit",
+    "new attempt preserves failed or interrupted prior evidence",
+    "source, settings, raw image and audit hashes verified",
+    "same four limits verified against frozen calibration record",
+    "cached full model evidence remains validated, but is not counted as new model work"
+  ],
+  "source_hashes": {
+    "final_volume_review.py": "a4a7ed2a066d8cc37912424cb86557610a1e97ab322987a112415093835682ef",
+    "run_cell_universe_pipeline.py": "c707303e6b62ec55a37893bfe5ebc41d82ca517c10c2fefa4cdf25210ac181f4",
+    "full_pipeline_quality.py": "a8ed7099bd32bee8b512eeefe3d2a37388c088ef96fb48a551ac6d3e6aa47814",
+    "export_hayes_studio_review.py": "d1017b3b08c8ebd67d6fb100f53afa228be14d6ebdafd0e9bad445ee43bab372",
+    "export_reviewed_extension.py": "354c52542d9cea6359cd84067a461347ed674f7e7a34240a80f3bffc506f89e0",
+    "tests/test_final_volume_review.py": "d9272bde47cb1a3d19563a9496db77674018f17027363777a0b54ac7134d63bd",
+    "tests/test_final_volume_worker.py": "36780b1eb1b180cf7cbb20fcffd2cd3947d93dc7a5c889a9f0b4bf3d57a6b655",
+    "tests/test_cached_work_counts.py": "fffb02b0156d9620eba1a3432bb68ed1d3107677621c91bd21154a79853284bc"
+  },
+  "artifacts": [
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_dispatch/volume_export_smoke/smoke_receipt.json",
+    "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_dispatch/volume_export_smoke/reviewed_export_smoke_receipt.json"
+  ],
+  "full_run_started": false,
+  "calibration_policy_sha256": "56c6dec9e1864cd525e2dda86e96c4b26771de3f87bbbb2fc9d58c7988ba4622"
+}

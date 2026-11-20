@@ -1,0 +1,319 @@
+{
+  "schema": "scene_component_scope_and_division_shortcut_validation_v1",
+  "scope": "Original saved full candidate sets plus raw TIFF and previous algorithm states; fresh complete scene review only, not a new whole dataset run.",
+  "GT_usage": "GT only evaluated after output selection.",
+  "limitations": [
+    "Pos3 f87 now matches 53/53 GT frame records not explicitly marked abnormal, but retains four incorrect and four missing adjacent-frame links plus one false division event. Do not claim complete lineage correctness.",
+    "Final temporal, ownership and solid-contact stages are not part of these local scene replays.",
+    "Peak RSS includes loading and scene review, not later GT evaluation or file serialization; it is not whole-system RAM.",
+    "Wall-clock measurements are single observations; unchanged stages also sped up, so model-fit count is the exact demonstrated work reduction."
+  ],
+  "pos3_f87": {
+    "dataset": 3,
+    "frame": 87,
+    "seconds": 231.71907129100146,
+    "peak_RSS_MiB": 199.1875,
+    "all_selected_references_resolve": true,
+    "source_unchanged": true,
+    "bound_source_hashes": {
+      "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_assignment.py": "8518da9ac7fe4ef31785a3760d34d3b893233ddaee5b50b89422e06bfcf8bfe7",
+      "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_component.py": "7810c20d0e8427fbbf0e8c6e56efcf1868363a57dd8659216ee72ba380931782",
+      "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_contact.py": "a3e19b0c68753edaedcc15310300b72d676f92080dc2e47a1eebe9959bedcbc0",
+      "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_division.py": "2576e2254ac5719ba7a4c3118d1fd7494a491f7ad30ac84db3ad938e39d4dcac",
+      "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_borrowed.py": "62177454596ce0801c737def39889c581c56aa11b66e24c8d0a7b7c85a77f5a3",
+      "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_contact_proposals.py": "e8d5e2fd6eaa513a1eb6f471920efba77b7c8e300184cbd089db78eafa706032",
+      "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_persistence.py": "7361b1564609ef3d286ea5f58e3463426b3c19d91730fffdfccd7bb79a8f66af",
+      "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_evidence.py": "b0003ec5b7b702994883dacfe89e3a3db6c4d6e76a438f61d85e8c119d97e685",
+      "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_identity.py": "3e436468d046ee337257dd65185df40cff893d27f8dda505b18c673ee492c128",
+      "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/assignment.py": "4a7ff08462d386c4a7bbef54d00f045f8f87666fe4cd6a909fad76337c18c189",
+      "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/division_shortcut/scene_evidence_shortcut.py": "3e37369eedcbc678e82370dccfdc9e7968a8ec0536f082b480686fede8ab7668",
+      "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/division_shortcut/scene_completion_shortcut.py": "eadc274d9bfbb0f24035240969b1abfef8bed2ff1ad53ad71fa4ec22cbcc9838",
+      "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/division_shortcut/scene_division_shortcut.py": "fecfa7e4647342815d955006fb447e08a89a96ebe329718a41ffa661a23bcd38",
+      "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/component_scope_fix/scene_component.py": "53ebe6b33735791e690dc5025033172f3c200d26f0043dd92a061f47c7df7012",
+      "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/shared_assignment/assignment_shared.py": "4a7ff08462d386c4a7bbef54d00f045f8f87666fe4cd6a909fad76337c18c189"
+    },
+    "before": {
+      "frame_records": {
+        "frame": 87,
+        "known_gt": 53,
+        "unknown_gt_excluded": 1,
+        "predictions": 53,
+        "matched": 49,
+        "missing": 4,
+        "extra": 3,
+        "ignored_prediction_count": 1,
+        "missing_gt": [
+          {
+            "frame": 87,
+            "cell_id": "pos3_extension_20261106_cell_000280"
+          },
+          {
+            "frame": 87,
+            "cell_id": "pos3_extension_20261106_cell_00086"
+          },
+          {
+            "frame": 87,
+            "cell_id": "pos3_prediction_cell_000111110"
+          },
+          {
+            "frame": 87,
+            "cell_id": "pos3_prediction_cell_000200101"
+          }
+        ],
+        "extra_predictions": [
+          {
+            "frame": 87,
+            "cell_id": "cell_00035"
+          },
+          {
+            "frame": 87,
+            "cell_id": "cell_00039"
+          },
+          {
+            "frame": 87,
+            "cell_id": "cell_00052"
+          }
+        ],
+        "ignored_predictions": [
+          {
+            "frame": 87,
+            "cell_id": "cell_00054"
+          }
+        ]
+      },
+      "edges": {
+        "tp": 44,
+        "fp": 8,
+        "fn": 9,
+        "precision": 0.8461538461538461,
+        "recall": 0.8301886792452831,
+        "f1": 0.8380952380952381
+      },
+      "divisions": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "mean_matched_shape_IoU": 0.7758311928191737,
+      "min_matched_shape_IoU": 0.3932461473605671
+    },
+    "after": {
+      "frame_records": {
+        "frame": 87,
+        "known_gt": 53,
+        "unknown_gt_excluded": 1,
+        "predictions": 54,
+        "matched": 53,
+        "missing": 0,
+        "extra": 0,
+        "ignored_prediction_count": 1,
+        "missing_gt": [],
+        "extra_predictions": [],
+        "ignored_predictions": [
+          {
+            "frame": 87,
+            "cell_id": "cell_00054"
+          }
+        ]
+      },
+      "edges": {
+        "tp": 49,
+        "fp": 4,
+        "fn": 4,
+        "precision": 0.9245283018867925,
+        "recall": 0.9245283018867925,
+        "f1": 0.9245283018867925
+      },
+      "divisions": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "mean_matched_shape_IoU": 0.7617822580556394,
+      "min_matched_shape_IoU": 0.3932461473605671
+    },
+    "accepted_components": [
+      {
+        "selected_before": [
+          "f0087_cell_00035_0028_merge_correction",
+          "cell_00043_disappearance"
+        ],
+        "selected_after": [
+          "f0087_cell_00035_0027_continuation",
+          "f0087_cell_00043_0047_merge_correction"
+        ],
+        "reason": "Established independent identities and complete component evidence support the reassignment"
+      },
+      {
+        "selected_before": [
+          "f0087_cell_00038_0001_continuation",
+          "f0087_cell_00039_0000_continuation",
+          "f0087_cell_00049_0001_continuation",
+          "f0087_cell_00052_0005_merge_correction"
+        ],
+        "selected_after": [
+          "f0087_cell_00038_0021_continuation",
+          "f0087_cell_00039_0033_continuation",
+          "f0087_cell_00049_0009_merge_correction",
+          "f0087_cell_00052_0009_continuation"
+        ],
+        "reason": "Established independent identities and complete component evidence support the reassignment"
+      }
+    ],
+    "evidence_files": {
+      "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/component_scope_fix/full_results/Pos3_f87_replay.json": "391a9dc995d0e008db438ac8fa3082197c3dd2645c0b217609cdf5f1a9130b1f",
+      "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/component_scope_fix/full_results/Pos3_f87_after.json": "3574712dec559a0b430255de83369fa0e25a2fd32fb4be8fa0a169f4dccf4b06",
+      "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/component_scope_fix/full_results/Pos3_f87_after_evaluation.json": "b2632e775cf4c000a3d06e4e91510b97c821b4fd37a90e3bf73d0f766aa6c2ad"
+    }
+  },
+  "division_shortcut": {
+    "schema": "exact_division_rejection_shortcut_real_comparison_v1",
+    "scope": "Original saved candidate sets and original raw TIFF, whole scene assignment review. Not a fresh segmentation/perturbation run and not downstream final temporal stage.",
+    "selection_rule": "All six declared image models must support a division. One complete counterexample proves this conjunction false; omitted models are explicitly recorded. Accepted candidates retain all six models and positive full and fold support.",
+    "GT_usage": "Post-selection evaluation only. No GT used to select proposals.",
+    "timing_caution": "These are single observed wall-clock runs. Other unchanged parts also became faster, so wall-clock change cannot all be attributed to the shortcut; model fit count is the exact work reduction.",
+    "cases": [
+      {
+        "frame": 36,
+        "selected_exactly_equal": true,
+        "final_geometry_identity_and_edges_bytes_equal": true,
+        "final_sha256": "8f164cbf1347cb25f38f577faebf0acc70bffbf310c13f24ea574bf592ee4191",
+        "evaluation_exactly_equal_after_removing_prediction_path": true,
+        "old_review_seconds": 254.44427804099905,
+        "new_review_seconds": 8.44526391600084,
+        "old_division": {
+          "seconds": 228.54947945800086,
+          "alternatives": 150,
+          "scored_models": 900,
+          "statuses": {
+            "needs_review": 58,
+            "selected": 92
+          },
+          "eligible": []
+        },
+        "new_division": {
+          "seconds": 4.4163171670006705,
+          "alternatives": 150,
+          "scored_models": 150,
+          "statuses": {
+            "ruled_out": 150
+          },
+          "eligible": []
+        },
+        "new_peak_RSS_MiB": 242.171875,
+        "all_selected_references_resolve": true,
+        "source_unchanged": true,
+        "source_hashes": {
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_assignment.py": "8518da9ac7fe4ef31785a3760d34d3b893233ddaee5b50b89422e06bfcf8bfe7",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_component.py": "7810c20d0e8427fbbf0e8c6e56efcf1868363a57dd8659216ee72ba380931782",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_contact.py": "a3e19b0c68753edaedcc15310300b72d676f92080dc2e47a1eebe9959bedcbc0",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_division.py": "2576e2254ac5719ba7a4c3118d1fd7494a491f7ad30ac84db3ad938e39d4dcac",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_borrowed.py": "62177454596ce0801c737def39889c581c56aa11b66e24c8d0a7b7c85a77f5a3",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_contact_proposals.py": "e8d5e2fd6eaa513a1eb6f471920efba77b7c8e300184cbd089db78eafa706032",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_persistence.py": "7361b1564609ef3d286ea5f58e3463426b3c19d91730fffdfccd7bb79a8f66af",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_evidence.py": "b0003ec5b7b702994883dacfe89e3a3db6c4d6e76a438f61d85e8c119d97e685",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_identity.py": "3e436468d046ee337257dd65185df40cff893d27f8dda505b18c673ee492c128",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/assignment.py": "4a7ff08462d386c4a7bbef54d00f045f8f87666fe4cd6a909fad76337c18c189",
+          "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/division_shortcut/scene_evidence_shortcut.py": "3e37369eedcbc678e82370dccfdc9e7968a8ec0536f082b480686fede8ab7668",
+          "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/division_shortcut/scene_completion_shortcut.py": "eadc274d9bfbb0f24035240969b1abfef8bed2ff1ad53ad71fa4ec22cbcc9838",
+          "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/division_shortcut/scene_division_shortcut.py": "fecfa7e4647342815d955006fb447e08a89a96ebe329718a41ffa661a23bcd38",
+          "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/component_scope_fix/scene_component.py": "53ebe6b33735791e690dc5025033172f3c200d26f0043dd92a061f47c7df7012",
+          "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/shared_assignment/assignment_shared.py": "4a7ff08462d386c4a7bbef54d00f045f8f87666fe4cd6a909fad76337c18c189"
+        }
+      },
+      {
+        "frame": 56,
+        "selected_exactly_equal": true,
+        "final_geometry_identity_and_edges_bytes_equal": true,
+        "final_sha256": "0626ba66598368201aeaf89570ca20298c034a02159b9d16a6278987f437180c",
+        "evaluation_exactly_equal_after_removing_prediction_path": true,
+        "old_review_seconds": 285.6186963750006,
+        "new_review_seconds": 19.776544917000138,
+        "old_division": {
+          "seconds": 256.7761895000003,
+          "alternatives": 214,
+          "scored_models": 1284,
+          "statuses": {
+            "needs_review": 104,
+            "selected": 110
+          },
+          "eligible": [
+            {
+              "id": "f0056_cell_00047_0004_division",
+              "models": 6
+            },
+            {
+              "id": "f0056_cell_00047_0012_division",
+              "models": 6
+            }
+          ]
+        },
+        "new_division": {
+          "seconds": 14.094685459000175,
+          "alternatives": 214,
+          "scored_models": 224,
+          "statuses": {
+            "ruled_out": 212,
+            "selected": 2
+          },
+          "eligible": [
+            {
+              "id": "f0056_cell_00047_0004_division",
+              "models": 6
+            },
+            {
+              "id": "f0056_cell_00047_0012_division",
+              "models": 6
+            }
+          ]
+        },
+        "new_peak_RSS_MiB": 177.8125,
+        "all_selected_references_resolve": true,
+        "source_unchanged": true,
+        "source_hashes": {
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_assignment.py": "8518da9ac7fe4ef31785a3760d34d3b893233ddaee5b50b89422e06bfcf8bfe7",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_component.py": "7810c20d0e8427fbbf0e8c6e56efcf1868363a57dd8659216ee72ba380931782",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_contact.py": "a3e19b0c68753edaedcc15310300b72d676f92080dc2e47a1eebe9959bedcbc0",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_division.py": "2576e2254ac5719ba7a4c3118d1fd7494a491f7ad30ac84db3ad938e39d4dcac",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_borrowed.py": "62177454596ce0801c737def39889c581c56aa11b66e24c8d0a7b7c85a77f5a3",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_contact_proposals.py": "e8d5e2fd6eaa513a1eb6f471920efba77b7c8e300184cbd089db78eafa706032",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_persistence.py": "7361b1564609ef3d286ea5f58e3463426b3c19d91730fffdfccd7bb79a8f66af",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_evidence.py": "b0003ec5b7b702994883dacfe89e3a3db6c4d6e76a438f61d85e8c119d97e685",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_identity.py": "3e436468d046ee337257dd65185df40cff893d27f8dda505b18c673ee492c128",
+          "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/assignment.py": "4a7ff08462d386c4a7bbef54d00f045f8f87666fe4cd6a909fad76337c18c189",
+          "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/division_shortcut/scene_evidence_shortcut.py": "3e37369eedcbc678e82370dccfdc9e7968a8ec0536f082b480686fede8ab7668",
+          "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/division_shortcut/scene_completion_shortcut.py": "eadc274d9bfbb0f24035240969b1abfef8bed2ff1ad53ad71fa4ec22cbcc9838",
+          "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/division_shortcut/scene_division_shortcut.py": "fecfa7e4647342815d955006fb447e08a89a96ebe329718a41ffa661a23bcd38",
+          "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/component_scope_fix/scene_component.py": "53ebe6b33735791e690dc5025033172f3c200d26f0043dd92a061f47c7df7012",
+          "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/shared_assignment/assignment_shared.py": "4a7ff08462d386c4a7bbef54d00f045f8f87666fe4cd6a909fad76337c18c189"
+        }
+      }
+    ]
+  },
+  "unit_controls": {
+    "component_scope": 4,
+    "persistence_semantics": 2,
+    "division_shortcut": 4,
+    "prior_external_existing_component": 10,
+    "prior_external_existing_persistence": 9,
+    "prior_external_existing_division": 12
+  },
+  "promoted_module_hashes": {
+    "scene_component.py": "53ebe6b33735791e690dc5025033172f3c200d26f0043dd92a061f47c7df7012",
+    "scene_persistence.py": "49274cdae7b2dca1b49f19c560312825a6707d63aabf342760e82dc2fe86e0a3",
+    "scene_division.py": "e5a59a457b359bcd6a759812f7145d459320c0fd5cc2ed60e94fad91131d59aa"
+  },
+  "promoted_regression": {
+    "tests": 101,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 27.169279207999352,
+    "log_path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/component_scope_fix/promoted_tests.log",
+    "log_sha256": "6559554232c18ce0f939329c47c001a32bb755eccbee60db8c7349fbb3225da4"
+  },
+  "original_downstream_residual_check": {
+    "result": "The four residual local false/missing f86-to-f87 links are all corrected in the archived original temporal stage and remain correct through archived anchored_final. Actual matched parent-child continuation edges were checked. This is evidence about the old downstream pipeline, not a completed validation of the newly modified pipeline.",
+    "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/component_scope_fix/f87_remaining_lineage_readonly.json",
+    "sha256": "71b74f7589b7217e3055c8da982f161c31360142c4329adb8a98d248fb4089f8"
+  }
+}

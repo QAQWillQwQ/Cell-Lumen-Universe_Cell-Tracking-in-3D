@@ -1,0 +1,119 @@
+{
+  "schema": "unified_dispatch_review_20261118_v1",
+  "status": "dispatch_tests_passed_algorithm_validation_not_started",
+  "source_hashes": {
+    "scripts/run_cell_universe_pipeline.py": "96e8810397bd88da7bb629cbc7b05b1b8db1122f28a3781065513fe0ecc30c3a",
+    "scripts/full_pipeline_review.py": "0f2d99497a4a18347872939082e86b0bb76ff3e3d8344ef9784394986d1abe9d",
+    "scripts/export_reviewed_extension.py": "2e09203645c3539f3af983fbc7e47d3260fd9899c3031499464080b78bbef7a2",
+    "scripts/tests/test_full_pipeline_review.py": "7247b3105a430ff413b5497b3477ade3878ac0a76936d5f111926aac4bc903b3",
+    "scripts/tests/test_export_reviewed_extension.py": "638da13a4f0a1a21078ef8d566d67002f47cc73a223f93f4fbf6afcae4f96384",
+    "scripts/full_pipeline_quality.py": "75a25e7039cba4495d5825ed897b3e120c411ade067ae4f4a9368ac2607e071d",
+    "scripts/tests/test_full_pipeline_quality.py": "cddccfdefebbab209e34af77e2e83cb7378e7a2c873cf7cd732055a03d0f6614"
+  },
+  "tests": {
+    "total": 41,
+    "passed": 41,
+    "modules": [
+      "test_full_pipeline",
+      "test_full_pipeline_review",
+      "test_export_reviewed_extension",
+      "test_full_pipeline_quality"
+    ]
+  },
+  "reviewed_export": {
+    "source": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261115/pos3_f85_95_contact_history/Pos3/anchored_final/lineage.json",
+    "source_sha256": "16a7532f5e361094936259922344e7ef0657ac574529915ee1afe4f6984a55e6",
+    "prefix_rows_preserved": 1752,
+    "future_rows": 525,
+    "future_edges_preserved": 504,
+    "maximum_center_error": 0.0,
+    "maximum_relative_shape_error": 1.7924231225030244e-15,
+    "artifact": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/unified_dispatch/export_validation/Pos3_export_check.csv"
+  },
+  "real_controls": {
+    "original_pos7_gate": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/unified_dispatch/gate_original_pos7_control.json",
+    "pos8_incremental_gate": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/unified_dispatch/gate_pos8_incremental_control.json",
+    "pos8_explicit_abnormal_graph_warnings": 3,
+    "pos8_still_failed_normal_lineage": true
+  },
+  "inference_gt_isolation": "Evaluation GT only passed to posthoc evaluator. Reviewed inference receives seed geometry from anchor only. Prefix CSV is clipped at anchor and copied unchanged in final export.",
+  "native_cache": "Only sealed and hash-checked native geometry reused; tracking reruns fresh.",
+  "validation_scope": "No missing GT records lacking abnormal or unknown labels; all their explicit edges and complete binary divisions; no extra outgoing edge from matched known parent. Center inside GT ellipsoid only; exact segmentation not certified.",
+  "launch_status": "Hold: temporal algorithm policy under review; no snapshot or launch of validation queue yet.",
+  "configuration": "config/experimental/Cell_illuminate_UnifiedIdentityReview_20261118.1924.yaml",
+  "downstream_quality": {
+    "schema": "all_sealed_stages_v1",
+    "streaming_read_size_bytes": 65536,
+    "files_checked": "lineage, every StageStore record, and compressed ownership evidence including decompressed hash",
+    "failed_computation_blocks_delivery": true,
+    "flat_or_insufficient_evidence_reported_as_warning": true,
+    "recheck_hashes_before_export": true,
+    "real_historical_eight_stage_control": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/unified_dispatch/historical_stage_quality/summary.json",
+    "real_historical_control": [
+      {
+        "stage": "temporal",
+        "seconds": 10.255906166999921,
+        "complete": true,
+        "warnings": 0,
+        "models": 0,
+        "records": 352
+      },
+      {
+        "stage": "joint",
+        "seconds": 4.246751083999698,
+        "complete": true,
+        "warnings": 0,
+        "models": 0,
+        "records": 6
+      },
+      {
+        "stage": "texture",
+        "seconds": 0.8894660830010253,
+        "complete": true,
+        "warnings": 0,
+        "models": 0,
+        "records": 89
+      },
+      {
+        "stage": "family",
+        "seconds": 1.2758671670017065,
+        "complete": true,
+        "warnings": 0,
+        "models": 0,
+        "records": 3
+      },
+      {
+        "stage": "transient",
+        "seconds": 0.4766534580012376,
+        "complete": true,
+        "warnings": 0,
+        "models": 0,
+        "records": 3
+      },
+      {
+        "stage": "supported",
+        "seconds": 0.702781292002328,
+        "complete": true,
+        "warnings": 0,
+        "models": 0,
+        "records": 90
+      },
+      {
+        "stage": "ownership",
+        "seconds": 0.3924650000008114,
+        "complete": true,
+        "warnings": 0,
+        "models": 0,
+        "records": 2
+      },
+      {
+        "stage": "evidence",
+        "seconds": 3.4744681249976566,
+        "complete": true,
+        "warnings": 0,
+        "models": 0,
+        "records": 93
+      }
+    ]
+  }
+}

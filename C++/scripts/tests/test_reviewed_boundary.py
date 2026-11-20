@@ -1,6 +1,6 @@
 from copy import deepcopy
 import unittest
-from hayes_reviewed_boundary_runtime import exact_boundary_map,rename_graph
+from hayes_reviewed_boundary_runtime import exact_boundary_map,rename_graph,restore_boundary_reference
 from hayes_tracking.endpoint_completion import validate_graph
 
 def body(cid,x):return dict(cell_id=cid,parent_id=None,center_xyz=[x,0,0],shape_matrix=[[1,0,0],[0,1,0],[0,0,1]],event='initialization')
@@ -28,4 +28,20 @@ class BoundaryTests(unittest.TestCase):
         seed=[body('cell_00001',0)];changed=deepcopy(seed)
         changed[0]['shape_matrix'][0][0]=2
         self.assertIsNone(exact_boundary_map(changed,seed))
+    def test_changed_boundary_releases_only_its_first_transition(self):
+        payload=dict(reference_policy='incremental',frames=[
+            dict(frame=20,cells=[body('cell_00009',0)]),
+            dict(frame=21,cells=[body('cell_00009',1)]),
+            dict(frame=22,cells=[body('cell_00009',2)])],edges=[
+            dict(from_frame=20,to_frame=21,from_cell_id='cell_00009',to_cell_id='cell_00009',kind='continuation'),
+            dict(from_frame=21,to_frame=22,from_cell_id='cell_00009',to_cell_id='cell_00009',kind='continuation')])
+        seed=dict(frame=20,cells=[body('cell_00001',.1)])
+        original=deepcopy(payload)
+        result=restore_boundary_reference(payload,seed,'verified-seed-digest')
+        self.assertEqual(result['frames'][0]['cells'],seed['cells'])
+        self.assertEqual(result['frames'][1:],payload['frames'][1:])
+        self.assertEqual(result['edges'],payload['edges'][1:])
+        self.assertEqual(result['topology_evidence']['released_reference_edges'],payload['edges'][:1])
+        self.assertEqual(payload,original)
+
 if __name__=='__main__':unittest.main()

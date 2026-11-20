@@ -1,0 +1,63 @@
+{
+  "schema": "external_disk_metadata_inventory_repair_v1",
+  "failed_run": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_gt_validation_20261118.1924",
+  "failed_queue_status": {
+    "status": "completed_with_failures",
+    "jobs": [
+      {
+        "name": "Pos8",
+        "returncode": 1,
+        "state": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_gt_validation_20261118.1924/Pos8/run_state.json",
+        "validation_status": null
+      },
+      {
+        "name": "Pos7",
+        "returncode": 1,
+        "state": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_gt_validation_20261118.1924/Pos7/run_state.json",
+        "validation_status": null
+      },
+      {
+        "name": "Pos3",
+        "returncode": 1,
+        "state": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_gt_validation_20261118.1924/Pos3/run_state.json",
+        "validation_status": null
+      },
+      {
+        "name": "Pos3_extension",
+        "returncode": null,
+        "status": "skipped_validation_not_passed",
+        "required": [
+          "Pos8",
+          "Pos7",
+          "Pos3"
+        ]
+      }
+    ],
+    "time_unix": 1795065820.602533,
+    "pid": 67422
+  },
+  "no_prediction_frames": {
+    "Pos8": true,
+    "Pos7": true,
+    "Pos3": true
+  },
+  "repair": "Ignore macOS AppleDouble ._ metadata when collecting source and JSON evidence; retain real-file hashes, evidence coverage, execution failure checks and source bytes. No metadata files deleted.",
+  "tests": {
+    "external_targeted": 7,
+    "main_combined": 89,
+    "passed": true,
+    "seconds": 45.412,
+    "log": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_dispatch/appledouble_fix/main_test_final.log"
+  },
+  "initial_test_issue": "An extra is_file filter on mocked evidence paths prevented legacy mock fixtures from reaching source-hash checks; removed it to preserve existing behavior except explicit metadata exclusion. Initial failed test log retained.",
+  "source_hashes": {
+    "hayes_scene_review_runtime.py": "1efc76fe74ef06d4d37a60b97e1e33e486c949df8206ea0882efe9ed265e4687",
+    "hayes_joint_runtime.py": "58279fbb4c0bec0601557951fa50bb347ab66780bbbea903813c397a8218d121",
+    "hayes_temporal_runtime.py": "908f5bdae33283d2ae0e39eee6abe3b922cc7506db57822e6803ee3fcd8a622d",
+    "run_cell_universe_pipeline.py": "a32c0581ce4393cacbcd6d1d48ce246367d630812c0245e86e47a73c521cb307",
+    "full_pipeline_quality.py": "f16e250577936d2942249fb16e54adb86fdefa9f2bd9e785d4259011fa642642",
+    "hayes_reviewed_baseline_runtime.py": "94de52c096a37b5607896e7516ff0920c828e8b0454d458f1466bfcf6e0c24cf",
+    "tests/test_appledouble_inventory.py": "8fd9ff4ac99378685863d58c8a361fc01741eaee78f1f981347a766ff1665e35"
+  },
+  "next_full_run": "Not started; waiting for requested volume review integration; 2119 development profile now remains bound to its old runtime and needs a new named profile refresh."
+}

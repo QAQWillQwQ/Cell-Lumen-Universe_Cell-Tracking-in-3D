@@ -10,6 +10,25 @@ import hayes_scene_review_runtime as runner
 
 
 class SceneRunnerTests(unittest.TestCase):
+    def test_manifest_and_stamp_share_actual_proposal_scope(self):
+        args = SimpleNamespace(config=Path('/test.yaml'), cpp_root=None,
+            seed=None, input_dir=Path('/raw'), start=1, end=2,
+            solver_seconds=1., trace_level='summary', reuse_detections=None)
+        section = dict(optimization=dict(nearest_supplement_pair_scope='physical_support'))
+        with patch.object(runner.rt, 'load_config', return_value=({}, section, {})), patch.object(
+                runner, 'timed_sha', return_value='0' * 64):
+            stamp, _ = runner.input_stamp(args)
+        document = {}
+        runner.initialize_provenance(document, args)
+        self.assertEqual(document['proposal_coverage'], stamp['proposal_coverage'])
+        self.assertEqual(document['proposal_coverage']['nearest_supplement_pair_scope'],
+                         'physical_support')
+        self.assertIn('full 3D bodies', document['proposal_coverage']['compound_sources'])
+        self.assertIn('preserved', document['proposal_coverage']['single_source_internal_split'])
+        document['proposal_coverage']['compound_sources'] = 'changed'
+        self.assertNotEqual(document['proposal_coverage'], stamp['proposal_coverage'])
+
+
     def test_entry_point_records_failure_without_changing_exception(self):
         from hayes_tracking.run_timing import current
         with tempfile.TemporaryDirectory(dir=os.environ.get('CELLUNIVERSE_TEST_ROOT')) as directory:
@@ -126,7 +145,7 @@ class SceneEvidenceSealTests(unittest.TestCase):
             reuse_detections=None)
         stamp = dict(sources={}, seed='synthetic' if seeded else None)
         review = dict(frame=start+1, source_stamp=stamp, selected=['accepted'],
-                      reviews=[dict(status='needs_review', image_evidence=dict(status='resource_limit'))])
+                      reviews=[dict(status='needs_review', image_evidence=dict(status='needs_review'))])
         name = f'f{start+1:04}.json'; evidence_path = output/'scene_reviews'/name
         review_text = json.dumps(review)
         compact = dict(selected=['accepted'], evidence_path='scene_reviews/'+name,
@@ -157,6 +176,20 @@ class SceneEvidenceSealTests(unittest.TestCase):
         stack.enter_context(patch.object(runner.rt, 'sha', side_effect=lambda p:
             hashlib.sha256(files[str(p)].encode()).hexdigest()))
         return stack
+
+    def test_old_resource_failure_cannot_be_sealed(self):
+        import hashlib
+        args, stamp, files, path = self.fixture()
+        review = json.loads(files[str(path)])
+        review['component_review'] = dict(components=[dict(image_evidence=dict(
+            status='needs_review', model_reports=[dict(status='resource_limit')]))])
+        files[str(path)] = json.dumps(review)
+        lineage_path = str(args.output/'lineage.json')
+        lineage = json.loads(files[lineage_path])
+        lineage['decisions'][0]['solver']['scene_review']['evidence_sha256'] = hashlib.sha256(files[str(path)].encode()).hexdigest()
+        files[lineage_path] = json.dumps(lineage)
+        with self.view(files), self.assertRaisesRegex(RuntimeError, 'Incomplete'):
+            runner.verify_scene_review_evidence(args, stamp)
 
     def test_automatic_initial_frame_needs_no_scene_review(self):
         args, stamp, files, path = self.fixture()

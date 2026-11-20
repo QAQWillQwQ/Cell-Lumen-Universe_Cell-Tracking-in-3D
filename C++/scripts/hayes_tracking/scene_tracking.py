@@ -22,7 +22,73 @@ def nearest_candidates(distances):
     return np.flatnonzero(values == values.min()).tolist() if values.size else []
 
 
+def physical_support_sources(parent, candidates, allowed, radius, spacing):
+    """Intersect full candidate bodies with the existing physical search sphere.
+
+    The sphere is expressed in raw coordinates using physical voxel spacing.
+    Exact affine contact preserves rotation and anisotropy. Numerical tangency
+    is retained and reported, rather than treated as evidence of separation.
+    """
+    from hayes_tracking.ellipsoid_contact import ellipsoid_contact
+    spacing = np.asarray(spacing, dtype=float)
+    if (spacing.shape != (3,) or not np.all(np.isfinite(spacing))
+            or np.any(spacing <= 0) or not np.isfinite(radius) or radius <= 0):
+        raise ValueError('Physical search requires positive finite radius and spacing')
+    sphere = dict(center_xyz=parent['center_xyz'],
+                  shape_matrix=np.diag((float(radius) / spacing) ** 2).tolist())
+    accepted, records = [], []
+    for index in allowed:
+        contact = ellipsoid_contact(sphere, candidates[index])
+        retained = contact['relation'] != 'separated'
+        if retained:
+            accepted.append(index)
+        records.append(dict(source_index=index, retained_for_compound=retained,
+                            contact=contact))
+    return accepted, records
+
+
+def nearest_pair_seed_scope(seeds, physical_indices, policy):
+    """Separate single-target coverage from evidence for a compound event.
+
+    Nearest supplementation is a correspondence proposal. It does not establish
+    that a distant detection and a local detection belong to one division or
+    merged observation. Physical support applies to compound source membership,
+    not to the existence of a single detected body. Single-source image proposals retain their existing
+    evidence path, including a locally generated internal pair.
+    """
+    if policy not in ('all_sources', 'physical_support'):
+        raise ValueError('Unknown nearest_supplement_pair_scope')
+    physical = set(physical_indices)
+    allowed = []
+    excluded = []
+    for index, (kind, sources, bodies) in enumerate(seeds):
+        compound = kind in ('division', 'merge_correction') and len(sources) > 1
+        if policy == 'physical_support' and compound and not set(sources) <= physical:
+            excluded.append(dict(seed_index=index, kind=kind, source_indices=list(sources)))
+        else:
+            allowed.append(index)
+    return allowed, excluded
+
+
+def proposal_coverage(settings):
+    """Describe the effective proposal policy in manifests and input stamps."""
+    policy = settings.get('nearest_supplement_pair_scope', 'all_sources')
+    nearest_pair_seed_scope([], [], policy)
+    return dict(
+        schema='native_proposal_coverage_v2',
+        correspondence='physical radius plus nearest coverage in both directions',
+        nearest_supplement_pair_scope=policy,
+        compound_sources=('all supplemented sources' if policy == 'all_sources'
+                          else 'sources whose full 3D bodies intersect the original physical search sphere'),
+        single_source_internal_split='preserved; generated from image evidence',
+        forced_ancestry=False,
+        limitations='Nearest correspondence does not establish a compound event. Physical support is a proposal scope, not proof of division; single-source internal divisions remain possible and require image review. A true target can still be nonnearest.')
+
+
 def track_frame(rt, volume, previous, candidates, frame, trace, settings, spacing, next_id):
+    pair_policy = settings.get('nearest_supplement_pair_scope', 'all_sources')
+    # Validate even an empty frame, before it can produce a success artifact.
+    nearest_pair_seed_scope([], [], pair_policy)
     hypotheses = []
     raw_winners = {}
     from hayes_tracking.hierarchy import extra_seeds
@@ -74,7 +140,30 @@ def track_frame(rt, volume, previous, candidates, frame, trace, settings, spacin
                 seeds.append(('unobserved_continuation', [], [parent]))
             seeds.extend(extra_seeds(rt, volume, parent, candidates,
                                      allowed, domain, spacing, trace, frame))
+            compound_sources, support_contacts = (physical_support_sources(
+                parent, candidates, allowed, radius * float(settings['search_radius_multiplier']), spacing)
+                if pair_policy == 'physical_support' else (allowed, []))
+            retained_seeds, excluded_seeds = nearest_pair_seed_scope(
+                seeds, compound_sources, pair_policy)
+            trace.emit(frame=frame, cell_id=parent['cell_id'], kind='nearest_pair_scope',
+                       hypothesis_id='source_scope', previous=[parent], proposed=[], accepted=[],
+                       cost_before=None, cost_after=None, terms={}, decision='evaluated',
+                       reason='Nearest coverage remains available to every single-source proposal; compound source relations use the configured evidence scope.',
+                       policy=pair_policy, physical_indices=original_allowed,
+                       supplemented_indices=sorted(set(allowed)-set(original_allowed)),
+                       compound_source_indices=compound_sources,
+                       physical_support_contacts=support_contacts,
+                       search_radius_physical=radius * float(settings['search_radius_multiplier']),
+                       metric_spacing_xyz=spacing.tolist(),
+                       retained_seed_count=len(retained_seeds),
+                       excluded_seed_count=len(excluded_seeds),
+                       excluded_source_combination_count=len({tuple(sorted(x['source_indices']))
+                                                              for x in excluded_seeds}),
+                       excluded_seeds=excluded_seeds)
+        retained_seeds = set(retained_seeds)
         for si, (kind, indices, seed) in enumerate(seeds):
+            if si not in retained_seeds:
+                continue
             hid = f'f{frame:04}_{parent["cell_id"]}_{si:04}_{kind}'
             fitted, terms = rt.pull(domain, seed, trace, frame, parent, hid, settings)
             if kind == 'unobserved_continuation':

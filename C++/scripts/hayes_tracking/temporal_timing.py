@@ -174,7 +174,46 @@ def compare_family(frame, family, frames, volumes, spacing):
     )
 
 
-def retime(lineage, cases):
+def review_timing_case(case, frames, image_loader, spacing, *, extent=1.5):
+    """Check event timing with the current mother as a spatial competitor.
+
+    Future daughter texture may explain a mother's internal bright lobes. That
+    alone cannot establish two independent bodies one frame earlier. This
+    second comparison uses the same current voxels, neighbors and six declared
+    spatial models for the retained mother and the proposed daughter pair.
+    It is conditional model evidence, not independent registration validation.
+    """
+    from .scene_evidence import compare_scenes
+    if 'scores' not in case or not evidence(case['scores'])['block_mdl_prefers_pair']:
+        return dict(case, common_scene_evidence=dict(status='not_requested',
+            reason='No supported timing change from the preceding texture comparison'))
+    mothers=[c for c in frames[case['frame']] if c['cell_id']==case['parent']]
+    if len(mothers)!=1:
+        raise ValueError('Timing review requires one identifiable current mother')
+    review=compare_scenes(image_loader(case['frame']),
+        {'selected':mothers,'pair':case['cells']},
+        [c for c in frames[case['frame']] if c['cell_id']!=case['parent']],
+        spacing,extent=extent,selected_name='selected')
+    return dict(case,common_scene_evidence=review)
+
+
+def _timing_scene_acceptance(case):
+    from .scene_evidence import MODELS
+    review=case.get('common_scene_evidence')
+    if not isinstance(review,dict):
+        raise ValueError('A timing change lacks its required current-body scene review')
+    models=review.get('model_reports',[])
+    fatal={'resource_limit','fit_failed','invalid_input'}
+    if review.get('status') in fatal or any(m.get('status') in fatal for m in models):
+        raise RuntimeError('Timing scene review did not finish; event changes cannot be certified')
+    complete=(len(models)==len(MODELS)
+        and {(m.get('background'),m.get('template')) for m in models}==set(MODELS)
+        and all(m.get('status')=='scored' for m in models))
+    return bool(complete and review.get('status')=='selected'
+                and review.get('selected_name')=='pair')
+
+
+def retime(lineage, cases, *, require_scene_evidence=False):
     """Apply supported timing changes, keeping explicit rejection evidence.
 
     Earlier accepted changes may conflict with a later proposal. Such proposals
@@ -200,6 +239,13 @@ def retime(lineage, cases):
                 'Single body evidence with complexity penalty preferred'
             )
             continue
+        if require_scene_evidence:
+            accept=_timing_scene_acceptance(case)
+            decision['common_scene_evidence']=deepcopy(case['common_scene_evidence'])
+            if not accept:
+                decision.update(applied=False,
+                    reason='Future texture improvement does not have complete six-model spatial support against the current mother; original event timing retained')
+                continue
         f, parent = case['frame'], case['parent']
         now = next(r for r in payload['frames'] if r['frame'] == f)
         future = next(r for r in payload['frames'] if r['frame'] == f + 1)
@@ -277,7 +323,8 @@ def retime(lineage, cases):
         accepted.append(dict(frame=f, parent=parent, children=case['children']))
     payload.pop('decisions', None)
     payload['temporal_timing'] = dict(
-        accepted=accepted, gt_access=False, replay_available=False
+        accepted=accepted, gt_access=False, replay_available=False,
+        requires_current_body_scene_review=bool(require_scene_evidence)
     )
     return payload, decisions
 

@@ -1,0 +1,78 @@
+{
+  "schema": "scene_division_validation_20261118_v1",
+  "inference_gt_access": false,
+  "fresh_full_run": false,
+  "source_hashes": {
+    "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_division.py": "c1a684feaf3193ea09c90027b1b38a161a5ed3f2f0fb8eb435a3fef0cc2f86de",
+    "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_assignment.py": "d8ee41e54acc8a4d495ba79bf685bee1f8e9e1fa50d826b600291266e4aa04ce",
+    "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_component.py": "7810c20d0e8427fbbf0e8c6e56efcf1868363a57dd8659216ee72ba380931782",
+    "/Users/wangyiding/CellUniverse/C++/scripts/tests/test_scene_division.py": "3f4e180bff3be70cb5281e177dad06ffd4b8afd928b630622f3bdcc01726ce54",
+    "/Users/wangyiding/CellUniverse/C++/scripts/tests/test_scene_assignment.py": "cfabb0393237f725fbdd26f8ab52d114a613b8726360994f550ec21f98a04bcc"
+  },
+  "related_tests": {
+    "count": 91,
+    "passed": true,
+    "seconds": 4.13
+  },
+  "positive_recorded_candidate_replay": {
+    "dataset": "Pos7",
+    "frame": 56,
+    "seconds": 38.396810874997755,
+    "changes": 1,
+    "reviewed_mothers": 27,
+    "changed_hypothesis": "f0056_cell_00047_0004_division",
+    "matched_gt_bodies": [
+      {
+        "gt_id": "pos7_prediction_cell_000400",
+        "center": [
+          101.558685,
+          164.114349,
+          28.9514332
+        ],
+        "predicted_center": [
+          102.385208129883,
+          166.04830702929166,
+          28.826071804118694
+        ],
+        "rho": 0.24845302976969985,
+        "iou": 0.4172919723150253
+      },
+      {
+        "gt_id": "pos7_prediction_cell_000401",
+        "center": [
+          122.663593,
+          150.220563,
+          31.2182741
+        ],
+        "predicted_center": [
+          121.527702331543,
+          149.9464604641894,
+          30.83186016284309
+        ],
+        "rho": 0.29085869881443915,
+        "iou": 0.5998675826879848
+      }
+    ],
+    "scope": "Original completed hypotheses and TIFF, full frame ownership preserved; no fresh segmentation and no new inference on all frames"
+  },
+  "negative_image_control": {
+    "dataset": "Pos8",
+    "frame": 4,
+    "changed": false,
+    "scope": "Recorded future daughters registered into current frame; negative image control, synthetic ownership scaffold"
+  },
+  "artifacts": {
+    "f56_division_module_replay.json": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos7_audit/f56_division_module_replay.json",
+      "sha256": "dfa84ab2420fb3c2cdd4529258c58b9e69336b979b2c2d638f6c4df8cdabccff"
+    },
+    "pos8_f4_division_negative.json": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos7_audit/pos8_f4_division_negative.json",
+      "sha256": "7cee9dae0d8d313c6b56d2b3b00fc4b607f3a50e34b40d196dc0a3c1cae9f9be"
+    },
+    "f56_remaining_replay.json": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos7_audit/f56_remaining_replay.json",
+      "sha256": "fd59533afc025d6ebfc00e01175ec62fc08ea1dd213f16e614b86bcba5d47dbd"
+    }
+  }
+}

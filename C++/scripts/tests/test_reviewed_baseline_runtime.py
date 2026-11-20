@@ -64,5 +64,24 @@ class ReviewedBaselineTests(unittest.TestCase):
         tifffile.imwrite(self.paths[11],np.ones((4,5),dtype=np.uint16))
         with self.assertRaisesRegex(ValueError,'complete 3D stack'):self.run_driver()
         self.assertEqual(self.calls,0)
+    def test_compact_trace_preserves_candidates_and_rejects_changed_policy_on_resume(self):
+        self.args.trace_level='decisions'
+        track=self.fake_track
+        def with_events(volume,previous,candidates,frame,trace,settings,spacing,serial):
+            for kind in ('perturb','hypothesis','pull_summary'):
+                trace.emit(frame=frame,kind=kind,hypothesis_id='candidate',
+                    previous=previous,proposed=previous,accepted=previous,
+                    terms={'total':1.},decision='evaluated')
+            return track(volume,previous,candidates,frame,trace,settings,spacing,serial)
+        self.fake_track=with_events
+        self.run_driver()
+        events=[json.loads(line) for line in (self.out/'events.jsonl').read_text().splitlines()]
+        self.assertNotIn('perturb',[e['kind'] for e in events])
+        for kind in ('hypothesis','pull_summary','decision'):
+            self.assertIn(kind,[e['kind'] for e in events])
+        manifest=json.loads((self.out/'manifest.json').read_text())
+        self.assertEqual(manifest['trace_scope'],'decisions')
+        self.args.trace_level='full'
+        with self.assertRaisesRegex(ValueError,'Run inputs changed'):self.run_driver()
 
 if __name__=='__main__':unittest.main()

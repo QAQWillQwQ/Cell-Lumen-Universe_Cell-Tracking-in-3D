@@ -1,0 +1,132 @@
+{
+  "schema": "fixed_shared_identity_validation_v1",
+  "dataset": "Pos8",
+  "transition": [
+    10,
+    11
+  ],
+  "scope": "Original selected geometry and sealed raw TIFF replay, with explicit final whole-scene pass and all six current image models. This is not a fresh full pipeline run.",
+  "gt_used_for_inference": false,
+  "ground_truth": {
+    "path": "/Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos8/Pos8_f1_80_GTthrough25_F8Continuations_20261118.2051.csv",
+    "sha256": "ce5615029b3c48ff9bf10bd8fe4ef1b9a07c4e4f7af2b2c18bf53b7f0d98cad9",
+    "excluded_trash": []
+  },
+  "main_scene_tests": {
+    "count": 211,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 40.973
+  },
+  "external_tests": 36,
+  "seconds": 3.60401316700154,
+  "peak_rss_bytes": 196395008,
+  "model_support": [
+    {
+      "background": "constant",
+      "template": "mask",
+      "supported": true
+    },
+    {
+      "background": "constant",
+      "template": "smooth",
+      "supported": true
+    },
+    {
+      "background": "affine",
+      "template": "mask",
+      "supported": true
+    },
+    {
+      "background": "affine",
+      "template": "smooth",
+      "supported": true
+    },
+    {
+      "background": "quadratic",
+      "template": "mask",
+      "supported": true
+    },
+    {
+      "background": "quadratic",
+      "template": "smooth",
+      "supported": true
+    }
+  ],
+  "before": {
+    "centers": {
+      "known_gt": 10,
+      "unknown_gt_excluded": 4,
+      "predictions": 14,
+      "matched": 10,
+      "missing": 0,
+      "extra": 0,
+      "ignored_prediction_count": 4,
+      "median_matched_ellipsoid_volume_ratio": 0.9999999989789954
+    },
+    "edges": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8
+    },
+    "divisions": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0
+    },
+    "unscorable_edges": 0
+  },
+  "after": {
+    "centers": {
+      "known_gt": 10,
+      "unknown_gt_excluded": 4,
+      "predictions": 14,
+      "matched": 10,
+      "missing": 0,
+      "extra": 0,
+      "ignored_prediction_count": 4,
+      "median_matched_ellipsoid_volume_ratio": 0.9999999989789954
+    },
+    "edges": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "divisions": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    "unscorable_edges": 0
+  },
+  "geometry_exactly_unchanged": true,
+  "all_parent_and_source_tokens_preserved": true,
+  "generated_options": 8,
+  "unique_parent_to_body_mapping": true,
+  "equivalent_source_ledgers": 2,
+  "common_ancestor_negative": "Original Pos3 f46 siblings56/57 share old50: rejected without loading historical image",
+  "source_sha256": {
+    "hayes_tracking/scene_identity.py": "dff9a6992706264e58715c16bc5305474a88e90a1a13a5caf1639a51c1100cbb",
+    "hayes_tracking/scene_ancestry.py": "791b109d81a50e8102a0c4c81dc0070dcc18a4b4f1a77193b0409f6403aec40d",
+    "hayes_tracking/scene_shared_identity.py": "b8923806cbcb43e04601b44f67c909fa7cc0a9398df5e2ca3b1b802288dcf459",
+    "hayes_tracking/scene_assignment.py": "ade274e27befb64c5b0a0b5cfa46495f193e2e78274d3bae650ce79ce851ff94",
+    "hayes_scene_review_runtime.py": "6157301a7fd3b2857891180e217aa09b5f4fceff4e77f0cab91670f9aaed5dce",
+    "tests/test_scene_shared_identity.py": "f6e3134f1a8b5bef14d7e3e5f061ffcb61ad3382a643a4194bc87a48e2e2c786",
+    "tests/test_scene_ancestry.py": "fd9a40a2c7f2a45ed74fbf4170b769e0d9a9c18326a274999444c5c81981fe97",
+    "tests/test_scene_shared_identity_pass.py": "0c7a9c02950b36e2286e7fbef06e64a88d81a254d4dfc6f343a9ee8711180076",
+    "tests/test_scene_shared_identity_integration.py": "71fdf7a95954917ff4085c30edea6e752edde6a5f47e3985cad9977c5d5d1303"
+  },
+  "artifacts": {
+    "replay": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos8_audit/f11_fixed_shared_identity/f11_fixed_identity_replay.json",
+    "evaluation": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos8_audit/f11_fixed_shared_identity/f10_11_after_evaluation.json",
+    "history": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos8_audit/f11_fixed_shared_identity/history.json",
+    "negative": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos8_audit/f11_fixed_shared_identity/pos3_f46_common_ancestor_negative.json",
+    "timing": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos8_audit/f11_fixed_shared_identity/image_model_timing/timing_summary.json"
+  }
+}

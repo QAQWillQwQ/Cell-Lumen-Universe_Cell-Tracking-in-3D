@@ -1,0 +1,19 @@
+{
+  "scope": "Logical rejection accounting only; no change to candidate acceptance criteria",
+  "tests": {
+    "quality": 12,
+    "review": 19,
+    "pipeline": 12,
+    "passed": 43
+  },
+  "notes": [
+    "Actual model reports and proved unnecessary later models are counted separately.",
+    "The first combined invocation also named a nonexistent test_full_pipeline_runner module; the actual test_full_pipeline module was then run successfully.",
+    "The new division shortcut is still an external prototype, not yet used by a fresh complete run."
+  ],
+  "source_sha256": {
+    "full_pipeline_quality.py": "d3a141400b16bf8bedaae69dc7355479bf8e3de19fc15128bf90f06a854a6d30",
+    "run_cell_universe_pipeline.py": "695128711cdc0588f0c595c766f586f19217636f5c8b271b6b5a1aae6f672428",
+    "tests/test_full_pipeline_quality.py": "5bda5caf36f46a927c71a39b6bcd2bfd1b578a58de5d1ad97ca7a791b75b6545"
+  }
+}

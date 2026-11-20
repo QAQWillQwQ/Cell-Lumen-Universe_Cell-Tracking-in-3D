@@ -5,6 +5,7 @@ explicit continuity preference, not a calibrated posterior or proof of biology.
 """
 import numpy as np
 from hayes_tracking.scene_evidence import MODELS
+from hayes_tracking.scene_contact import is_independent_continuation_scene
 
 
 def persistent_scene_choice(scenes, evidence, structural, history, *, competing=False):
@@ -32,9 +33,7 @@ def persistent_scene_choice(scenes, evidence, structural, history, *, competing=
         return None,audit
     eligible=[]
     for name, scene in scenes.items():
-        if (len(scene)!=2 or any(o['kind']!='continuation' or len(o['cells'])!=1
-                or not o['source_indices'] for o in scene)
-                or len({o['parent_index'] for o in scene})!=2):
+        if not is_independent_continuation_scene(scene):
             continue
         comparisons=[x for x in evidence.get('dominance',{}).get(name,[]) if x.get('other')=='selected']
         complete=(len(comparisons)==len(expected) and
@@ -44,10 +43,16 @@ def persistent_scene_choice(scenes, evidence, structural, history, *, competing=
         strong=complete and any(x.get('passes') is True for x in comparisons)
         prior=structural.get(name)
         finite=prior is not None and np.isfinite(prior)
-        accepted=positive and strong and finite
+        body_support = None
+        if history.get('observed_division_endpoint_used'):
+            from hayes_tracking.scene_component import _support
+            body_support = _support(evidence, name, sum(len(o['cells']) for o in scene))
+        supported = body_support is None or body_support['supported']
+        accepted=positive and strong and finite and supported
         audit['candidates'][name]=dict(all_models_improve=bool(positive),
             some_model_passes_full_gate=bool(strong),structural_prior=prior,
-            eligible=bool(accepted),comparisons=comparisons)
+            eligible=bool(accepted),comparisons=comparisons,
+            birth_endpoint_current_body_support=body_support)
         if accepted:eligible.append((float(prior),name))
     if not eligible:
         audit['reason']='No independent continuation scene has consistent current image support'
@@ -64,11 +69,17 @@ def persistent_scene_choice(scenes, evidence, structural, history, *, competing=
     return winner,audit
 
 
-def historical_basin_separation(lineage, frame, parents, indices, spacing, image_loader):
+def historical_basin_separation(lineage, frame, parents, indices, spacing, image_loader, *,
+                                observed_division_endpoints=False):
     """Read only earlier algorithm observations and raw images, never GT files."""
     from hayes_joint.physical_evidence import _saddle
+    if not isinstance(observed_division_endpoints, bool):
+        raise ValueError('observed_division_endpoints must be an explicit boolean')
     audit=dict(complete=True,separated=False,reviewed_independent_boundary=False,frames=[],gt_access=False,
                policy='Unbroken independent continuations to previously observed 3D basins or explicit distinct identities in the reviewed initial boundary. A reviewed contact does not imply a visible dark valley.')
+    audit['observed_division_endpoints_enabled'] = observed_division_endpoints
+    audit['observed_division_endpoint_used'] = False
+    audit['birth_endpoint_evidence_scope'] = ('A complete binary event validates only ledger structure. Distinct daughter bodies and positive raw birth-image basin separation support preserving two observed bodies, but do not certify the old mother-daughter relationship as biological division. The optional path also requires positive per-body current image support in every declared model and validation fold.')
     frames={}
     for record in lineage['frames']:
         f=int(record['frame'])
@@ -123,13 +134,26 @@ def historical_basin_separation(lineage, frame, parents, indices, spacing, image
                       len({(p[0],p[1]) for p in previous})==len(keys))
         # A later independently continuing pair may reach one daughter's
         # first recorded frame. Inspect that actual image before stopping;
-        # never follow a division backwards and substitute its mother. Two
-        # sisters from the same division cannot establish independence here.
+        # never follow a division backwards and substitute its mother. The default path
+        # does not use sisters from the same division; the explicit optional
+        # birth-image path below can inspect those two actual observed bodies.
         division_endpoint = (walked_continuations > 0
             and all(valid_endpoint(key, p) for key, p in zip(keys, previous))
             and any(p[2] == 'division' for p in previous)
             and len({(p[0], p[1]) for p in previous}) == len(keys))
-        if not reviewed_boundary and not continuation and not division_endpoint:
+        distinct_geometry = not (np.array_equal(cells[0]['center_xyz'], cells[1]['center_xyz'])
+            and np.array_equal(cells[0]['shape_matrix'], cells[1]['shape_matrix']))
+        delta = np.asarray(cells[0]['center_xyz'], float) - np.asarray(cells[1]['center_xyz'], float)
+        center_radii = [float(delta @ np.linalg.solve(np.asarray(c['shape_matrix'], float), delta))
+                        for c in cells]
+        # This optional witness is the actual daughter pair in its recorded
+        # birth image, never two copies of a shared mother. The complete binary
+        # ledger and non-contained distinct bodies must exist before pixels are read.
+        observed_endpoint = (observed_division_endpoints
+            and all(valid_endpoint(key, p) for key, p in zip(keys, previous))
+            and any(p[2] == 'division' for p in previous)
+            and distinct_geometry and all(np.isfinite(r) and r > 1 for r in center_radii))
+        if not reviewed_boundary and not continuation and not division_endpoint and not observed_endpoint:
             audit['reason']='History stops at missing link, division, or unreviewed initialization';break
         f=keys[0][0];saddle=_saddle(image_loader(f),cells,np.asarray(spacing))
         if not np.isfinite(saddle):
@@ -137,16 +161,21 @@ def historical_basin_separation(lineage, frame, parents, indices, spacing, image
         distinct_geometry = not (np.array_equal(cells[0]['center_xyz'], cells[1]['center_xyz'])
                                  and np.array_equal(cells[0]['shape_matrix'], cells[1]['shape_matrix']))
         audit['frames'].append(dict(frame=f,cell_ids=[k[1] for k in keys],saddle=float(saddle),reviewed_boundary=reviewed_boundary,
-                                   division_endpoint=division_endpoint))
+                                   division_endpoint=division_endpoint,
+                                   observed_division_endpoint=observed_endpoint,
+                                   center_containment_squared_radii=center_radii,
+                                   common_parent=bool(all(p is not None for p in previous) and len({(p[0], p[1]) for p in previous}) == 1)))
         if saddle>0:
-            audit.update(separated=True,reason='Distinct basins observed on independent histories');return audit
+            audit.update(separated=True, observed_division_endpoint_used=bool(observed_endpoint and not continuation),
+                reason=('Distinct non-contained daughter bodies have positive basin separation in the actual recorded birth image; complete event structure does not certify biological ancestry and parent geometry was not duplicated'
+                        if observed_endpoint and not continuation else 'Distinct basins observed on independent histories'));return audit
         if reviewed_boundary and distinct_geometry:
             audit.update(reviewed_independent_boundary=True,
                          reviewed_independent_initialization=dict(frame=f, cell_ids=[k[1] for k in keys]),
                          reason='Distinct identities explicitly supplied in the reviewed initial frame, even though their fluorescence is connected')
             return audit
-        if division_endpoint:
-            audit['reason']='No basin separation at the validated division endpoint; earlier mother identities were not substituted'
+        if division_endpoint or observed_endpoint:
+            audit['reason']='No basin separation at the structurally complete division endpoint; earlier mother identities were not substituted'
             break
         if not continuation:break
         keys=[(p[0],p[1]) for p in previous]

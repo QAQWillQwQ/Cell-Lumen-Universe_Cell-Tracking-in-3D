@@ -56,12 +56,14 @@ def installed_color_probe(builder):
     return editor
 
 def export(source, manifest_path, schema_csv, target, *, seal_path=None,
-           studio_source=INSTALLED_SOURCE, dataset='Pos1'):
+           studio_source=INSTALLED_SOURCE, dataset='Pos1', volume_audit=None):
     started = time.monotonic()
     source, manifest_path, schema_csv, target, studio_source = map(
         Path, (source, manifest_path, schema_csv, target, studio_source))
     seal_path = Path(seal_path) if seal_path else source.parent / 'prediction_seal.json'
     source_hash, seal_hash = checked_seal(source, seal_path)
+    from final_volume_review import load_volume_review_links
+    volume_links, volume_summary = load_volume_review_links(volume_audit, source, manifest_path)
     receipt_path = target.with_suffix('.review.json')
     if target.exists() or receipt_path.exists():
         raise FileExistsError('Use a new output name; existing CSV and review evidence will not be replaced')
@@ -155,6 +157,7 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
                    autoLineageSource=f'{source.parent.name}; sha256={source_hash}',
                    autoLineageEvidence=json.dumps({'event':cell['event'],'track_id':cid,
                                                   'incoming_edge':incoming.get((f,cid)),
+                                                  **({'final_volume_review':volume_links[f,cid]} if (f,cid) in volume_links else {}),
                                                   **{k:cell[k] for k in ('abnormal_review','abnormal_fragment_review',
                                                                         'spatial_background_review','classification_review')
                                                      if k in cell}},separators=(',',':')),
@@ -192,6 +195,8 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
                 if set(cell.cell_labels) != set(original.get('cellLabels', [])):
                     raise AssertionError('Studio importer changed the predicted labels')
                 evidence = json.loads(row['autoLineageEvidence'])
+                if evidence.get('final_volume_review') != volume_links.get((f, cid)):
+                    raise AssertionError('Studio import lost the final volume audit link')
                 for key in ('abnormal_review', 'abnormal_fragment_review', 'spatial_background_review', 'classification_review'):
                     if evidence.get(key) != original.get(key):
                         raise AssertionError('Studio import lost the provisional classification evidence')
@@ -241,6 +246,10 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
                    tested_studio_source=str(studio_source),reader_sha256=sha(installed_reader.__file__),
                    exporter_sha256=sha(__file__),elapsed_seconds=time.monotonic()-started,
                    gui_scope='Installed actual CSV importer and center, shell and synchronized color functions; no GPU screenshot')
+    if volume_audit is not None:
+        if load_volume_review_links(volume_audit, source, manifest_path)[1] != volume_summary:
+            raise RuntimeError('Final volume audit changed during export')
+        receipt['final_volume_audit'] = volume_summary
     with receipt_path.open('x') as handle:
         handle.write(json.dumps(receipt,indent=2,ensure_ascii=False)+'\n')
     return receipt

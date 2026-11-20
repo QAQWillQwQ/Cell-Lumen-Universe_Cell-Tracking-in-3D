@@ -167,6 +167,56 @@ class Patch:
 
     def fit(self, coarse_start=True):
         q, coarse = self.coarse() if coarse_start else (np.zeros(3), None)
+        return self._fit_from(q, coarse)
+
+    def fit_from_anchor(self, anchor, *, max_nfev=150):
+        """Offer a known previous body as a competing registration seed.
+
+        This never replaces the automatic local/coarse proposals. A small child
+        must not exclude a plausible existing mother solely because its radius
+        makes the automatic search window smaller. Include the anchor body box,
+        bounded by the image support, and report any clipped boundary seed.
+        The caller must compare complete competing scenes before changing links;
+        an independently good fit can reuse a neighbor's signal incorrectly.
+        """
+        if not isinstance(max_nfev, int) or max_nfev <= 0:
+            raise ValueError('Registration fit budget must be a positive integer')
+        center = np.asarray(anchor['center_xyz'], dtype=float)
+        tensor = np.asarray(anchor['shape_matrix'], dtype=float)
+        if (center.shape != (3,) or tensor.shape != (3, 3)
+                or not np.all(np.isfinite(center))
+                or not np.all(np.isfinite(tensor))
+                or not np.allclose(tensor, tensor.T)
+                or np.any(np.linalg.eigvalsh(tensor) <= 0)):
+            raise ValueError('Registration anchor requires finite center and positive body tensor')
+        q = (center - self.cell['center_xyz']) * self.spacing / self.radius
+        extent = np.sqrt(np.diag(tensor)) * self.spacing / self.radius
+        original = self.bounds
+        lower = np.maximum(np.minimum(original[0], q - extent),
+                           -self.lo * self.spacing / self.radius)
+        upper = np.minimum(np.maximum(original[1], q + extent),
+                           (np.asarray(self.target.shape[::-1]) - self.hi)
+                           * self.spacing / self.radius)
+        self.bounds = (np.minimum(lower, -1e-9), np.maximum(upper, 1e-9))
+        seed = np.clip(q, *self.bounds)
+        try:
+            result = self._fit_from(seed, None, max_nfev=max_nfev)
+            result['anchor'] = dict(
+                cell_id=anchor.get('cell_id'), center_xyz=center.tolist(),
+                shape_matrix=tensor.tolist(), seed_normalized=q.tolist(),
+                used_seed_normalized=seed.tolist(),
+                outside_automatic_bounds=bool(np.any(q < original[0])
+                                              or np.any(q > original[1])),
+                seed_clipped_to_image_support=bool(np.any(seed != q)),
+                initial_score=self.residual(seed, np.arange(len(self.xyz)), True),
+                automatic_bounds_normalized=[b.tolist() for b in original],
+            )
+            return result
+        finally:
+            # Different candidate seeds and later automatic fits stay independent.
+            self.bounds = original
+
+    def _fit_from(self, q, coarse, *, max_nfev=150):
         q = np.clip(q, *self.bounds)
         screen = least_squares(
             self.residual,
@@ -175,7 +225,7 @@ class Patch:
             bounds=self.bounds,
             x_scale='jac',
             diff_step=1e-4,
-            max_nfev=150,
+            max_nfev=max_nfev,
             ftol=1e-8,
             xtol=1e-8,
             gtol=1e-8,
@@ -188,7 +238,7 @@ class Patch:
             bounds=self.bounds,
             x_scale='jac',
             diff_step=1e-4,
-            max_nfev=150,
+            max_nfev=max_nfev,
             ftol=1e-8,
             xtol=1e-8,
             gtol=1e-8,

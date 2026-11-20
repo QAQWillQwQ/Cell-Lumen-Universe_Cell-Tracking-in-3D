@@ -67,6 +67,19 @@ class SceneAssignmentTests(unittest.TestCase):
         self.assertEqual({o['hypothesis_id'] for o in selected}, {'a_cont', 'b_cont'})
         self.assertTrue(report['scene_review']['reviews'][0]['changed'])
 
+    def test_two_existing_cells_survive_three_detector_fragments(self):
+        # One biological cell has two detector peaks. Its one-body proposal is
+        # named merge_correction, which must still participate as continuation.
+        self.candidates.append(body('fragment',16.5))
+        self.merge['source_indices']=[0,1,2]
+        self.b.update(kind='merge_correction',source_indices=[1,2])
+        selected,report=review_assignment(np.zeros((25,25,25)),self.parents,self.candidates,
+            self.hyp,[self.merge,self.death],{},self.settings,[1.,1.,1.],self.contact_evidence,
+            historical_separation=lambda ids:dict(complete=True,separated=True))
+        self.assertEqual({o['hypothesis_id'] for o in selected},{'a_cont','b_cont'})
+        self.assertTrue(report['scene_review']['reviews'][0]['changed'])
+        self.assertEqual(sorted(i for o in selected for i in o['source_indices']),[0,1,2])
+
     def test_uncertainty_retains_result_but_records_review(self):
         def evidence(*args, **kwargs):
             return dict(status='needs_review', selected_name='selected')
@@ -259,7 +272,9 @@ class SceneAssignmentTests(unittest.TestCase):
         selected, report = review_assignment(np.zeros((25,25,85)), parents, candidates,
             chosen + [division], chosen, {}, self.settings, [1.,1.,1.], evidence)
         self.assertEqual(selected, chosen)
-        self.assertEqual(len(calls), 1)
+        self.assertTrue(calls)
+        self.assertFalse(report['scene_review']['division_review']['changed'])
+        self.assertFalse(report['scene_review']['division_review']['reviews'][0]['alternatives'][0]['positive_support']['supported'])
         flag = report['scene_review']['volume_flags'][0]
         self.assertIn('image_evidence', flag)
         self.assertEqual(flag['status'], 'needs_review')

@@ -61,6 +61,23 @@ class ContactSceneTests(unittest.TestCase):
         scene[1]['source_indices']=[3]
         self.assertFalse(is_independent_continuation_scene(scene))
 
+    def test_detector_fragment_merge_is_one_identity_continuation(self):
+        scenes,evidence,prior,history=fixture()
+        scenes['selected'][0]['source_indices']=[0,1,2]
+        scenes['stay'][1].update(kind='merge_correction',source_indices=[1,2])
+        scenes['swap'][0].update(kind='merge_correction',source_indices=[1,2])
+        self.assertTrue(is_independent_continuation_scene(scenes['stay']))
+        self.assertEqual(contact_scene_choice(scenes,evidence,prior,history)[0],'stay')
+        for case in ('two_bodies','same_parent','duplicate_source','unobserved','division'):
+            scene=copy.deepcopy(scenes['stay'])
+            if case=='two_bodies':scene[1]['cells'].append({})
+            elif case=='same_parent':scene[1]['parent_index']=0
+            elif case=='duplicate_source':scene[1]['source_indices']=[0,1]
+            elif case=='unobserved':scene[1]['source_indices']=[]
+            else:scene[1]['kind']='division'
+            with self.subTest(case=case):
+                self.assertFalse(is_independent_continuation_scene(scene))
+
     def test_positive_history_and_current_targets_override_worse_image_rank(self):
         scenes,evidence,prior,history=fixture()
         evidence['status']='selected'

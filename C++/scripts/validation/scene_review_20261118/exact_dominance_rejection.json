@@ -1,0 +1,20 @@
+{
+  "schema": "exact_dominance_rejection_promotion_v1",
+  "unit_tests": 39,
+  "unit_tests_passed": true,
+  "unit_seconds": 30.526,
+  "test_modules": [
+    "test_scene_evidence",
+    "test_scene_dominance_shortcut",
+    "test_scene_completion",
+    "test_full_pipeline_quality"
+  ],
+  "real_equivalence_receipt": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/division_shortcut/real_comparison_receipt.json",
+  "semantics": "A completed first counterexample proves required all-model dominance false. No omitted model is counted as completed. Acceptable division candidates still require all six models. Resource and numerical failures are not rejection evidence.",
+  "source_sha256": {
+    "hayes_tracking/scene_evidence.py": "3e37369eedcbc678e82370dccfdc9e7968a8ec0536f082b480686fede8ab7668",
+    "hayes_tracking/scene_completion.py": "256d7b056ca16710446bd7a52fde5847fe3b0f5df3ddef89c817bcce69f8b96a",
+    "tests/test_scene_dominance_shortcut.py": "a35f0dc4ed0cb80eb159533740fb2c30c743be58576645b548a20f5854e90db8"
+  },
+  "fresh_full_dataset_validation_complete": false
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "development_profile_refresh_validation_v1",
+  "status": "implementation_verified_actual_config_refresh_pending_algorithm_source_finalization",
+  "tests": {
+    "external": 23,
+    "promoted_combined": 49,
+    "all_passed": true,
+    "native_binding_scope_metadata_followup": 4
+  },
+  "changes": [
+    "New development baseline pins current runtime and helpers while refusing changed native detector binary or configuration.",
+    "New joint profile binds exactly the new baseline; every final profile ancestor is copied and rebound without modifying historical presets.",
+    "Existing matching temporal policy is verified and returned unchanged without creating duplicate dispatch files. Explicit legacy control from incremental creates a true legacy clone.",
+    "Historical native seals without status remain valid only for their known schema and complete exactly bound manifest; declared failed or unknown seals reject reuse."
+  ],
+  "native_cache_audit": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/unified_dispatch/native_cache_binding_audit.json",
+  "actual_original_binding_audit": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/unified_dispatch/resource_binding_audit_before.json",
+  "tracking_reused": false,
+  "launched": false,
+  "accuracy_verified": false,
+  "source_sha256": {
+    "refresh_development_profiles.py": "09d112af7eed303d9ccf4b7d551291ddede1c77d600955d62d770d294fde3b53",
+    "full_pipeline_review.py": "3705e9dffb6ab3c8f93c94d17c8dac51bb53982759ab235d6ec38bf5a985cb66",
+    "tests/test_refresh_development_profiles.py": "820aaf06f8d8a86b764879a768c6e089a82b4c4c858c5897a9be83d7e4be23ae",
+    "tests/test_full_pipeline_review.py": "7f8b7b965b80849e83f79644e375e75020622780e06477bf4f734562319bd270"
+  }
+}

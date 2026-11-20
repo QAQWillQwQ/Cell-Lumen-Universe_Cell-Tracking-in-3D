@@ -101,7 +101,7 @@ def predictive_separation(delta, parent_covariance, quantization, model):
 
 
 def choose(parents, children, frames, edges, spacing_matrix, volume, affinities, frame,
-           division_model='empirical_gaussian', continuation_support=None):
+           division_model='empirical_gaussian', continuation_support=None, reference_events=None):
     if division_model not in ('empirical_gaussian', 'predictive_separation'):
         raise ValueError(f'Unknown division model: {division_model}')
     model = event_parameters(frames, edges, spacing_matrix)
@@ -119,6 +119,7 @@ def choose(parents, children, frames, edges, spacing_matrix, volume, affinities,
     # explanations, keeping numerical ties. This does not apply to shape fitting.
     birth_cost = float(np.log(volume) - np.log(model['birth_rate']))
     children_in_affinity = [current['children'].index(geometry_id(c)) for c in children]
+    required = {(e['parent_index'], tuple(e['source_indices']), e['kind']) for e in (reference_events or [])}
     removed = 0
     options = []
     for pi, parent in enumerate(parents):
@@ -150,7 +151,7 @@ def choose(parents, children, frames, edges, spacing_matrix, volume, affinities,
             cost = -np.log(event[1]) + motion_cost(centers[ci] - mu, motion)
             cost += appearances[ci]
             single_costs.append(cost)
-            if cost > disappearance['total'] + birth_cost + 1e-9:
+            if cost > disappearance['total'] + birth_cost + 1e-9 and (pi, (ci,), 'continuation') not in required:
                 removed += 1
                 continue
             options.append(
@@ -179,7 +180,7 @@ def choose(parents, children, frames, edges, spacing_matrix, volume, affinities,
             cost += appearance_pair
             alternative = min(disappearance['total'] + 2 * birth_cost,
                               single_costs[ai] + birth_cost, single_costs[bi] + birth_cost)
-            if cost > alternative + 1e-9:
+            if cost > alternative + 1e-9 and (pi, (ai, bi), 'division') not in required:
                 removed += 1
                 continue
             options.append(
@@ -203,15 +204,154 @@ def choose(parents, children, frames, edges, spacing_matrix, volume, affinities,
                 terms=dict(total=birth_cost),
             )
         )
+    reference_audit = []
+    if required:
+        by_parent = {pi: (indices, kind) for pi, indices, kind in required}
+        owners = {ci: pi for pi, indices, _ in required for ci in indices}
+        if len(by_parent) != len(required) or len(owners) != sum(len(ids) for _, ids, _ in required):
+            raise ValueError('Topology needs review: reference events do not have unique ownership')
+        allowed = []
+        for option in options:
+            pi, ids, kind = option['parent_index'], tuple(option['source_indices']), option['kind']
+            conflict = ((pi in by_parent and (ids, kind) != by_parent[pi])
+                        or any(ci in owners and owners[ci] != pi for ci in ids))
+            if not conflict:
+                allowed.append(option)
+        for event in reference_events:
+            signature = (event['parent_index'], tuple(event['source_indices']), event['kind'])
+            preserved = next((o for o in allowed if (o['parent_index'], tuple(o['source_indices']), o['kind']) == signature), None)
+            if preserved is None:
+                raise ValueError('Topology needs review: reference event has no feasible option')
+            alternatives = sorted((o for o in options if o['parent_index'] == event['parent_index']),
+                                  key=lambda o: o['terms']['total'])[:3]
+            reference_audit.append(dict(event=event, retained_cost=preserved['terms']['total'],
+                                        statistical_alternatives=[dict(hypothesis_id=o['hypothesis_id'],
+                                            kind=o['kind'], source_indices=o['source_indices'], terms=o['terms']) for o in alternatives],
+                                        reason='Unchanged observed event retained; fixed geometry statistics supply no contrary topology evidence'))
+        options = allowed
     chosen, solver = solve_options(parents, children, options)
+    solver['reference_events'] = reference_audit
     solver['dominated_fixed_geometry_options'] = removed
     return chosen, solver, model
 
 
-def link_sequence(lineage, manifest, affinities, on_frame=None, *, division_model='empirical_gaussian', continuation_evidence=None):
+def reference_after_body_merges(geometry, reference, reports):
+    """Carry unchanged event components through actual geometry merge evidence.
+
+    repair_geometry returns bodies and accepted or rejected image comparisons.
+    Only accepted comparisons release topology touching their original bodies.
+    A division is released as a complete event, never as one daughter edge.
+    This is not a fabricated permission flag: receipts must carry the observed
+    source set and finite image saddle and registration uncertainty values.
+    """
+    result = deepcopy(geometry)
+    old = {(r['frame'], c['cell_id']) for r in reference['frames'] for c in r['cells']}
+    new = {(r['frame'], c['cell_id']) for r in geometry['frames'] for c in r['cells']}
+    if new - old:
+        raise ValueError('Topology needs review: unrecorded replacement body in geometry stage')
+    affected, accepted = set(), []
+    for report in reports:
+        if report.get('merge') is not True:
+            continue
+        ids = report.get('source_ids', [])
+        if len(ids) < 2 or len(set(ids)) != len(ids) or not all(
+            np.isfinite(report.get(k, np.nan)) for k in ('saddle', 'registration_uncertainty')):
+            raise ValueError('Topology needs review: incomplete geometry merge evidence')
+        members = {(report['frame'], cid) for cid in ids}
+        if not members <= old:
+            raise ValueError('Topology needs review: merge source is absent from reference')
+        affected.update(members)
+        accepted.append(deepcopy(report))
+    if not (old - new) <= affected:
+        raise ValueError('Topology needs review: removed body has no accepted image comparison')
+    groups = {}
+    for edge in reference['edges']:
+        groups.setdefault((edge['from_frame'], edge['from_cell_id']), []).append(edge)
+    kept, released = [], []
+    for group in groups.values():
+        endpoints = {(e['from_frame'], e['from_cell_id']) for e in group}
+        endpoints.update((e['to_frame'], e['to_cell_id']) for e in group)
+        (released if endpoints & affected else kept).extend(deepcopy(group))
+    if any((e['from_frame'], e['from_cell_id']) not in new or
+           (e['to_frame'], e['to_cell_id']) not in new for e in kept):
+        raise ValueError('Topology needs review: stale geometry reference edge')
+    result['edges'] = kept
+    result['reference_policy'] = 'incremental'
+    result['topology_evidence'] = dict(source='joint_geometry_image_comparisons',
+                                      accepted=accepted, released_reference_edges=released)
+    return result
+
+
+def reference_events_for_frame(lineage, frame, parents, children):
+    """Bind upstream topology to the exact bodies passed to fixed geometry linking.
+
+    A stage that changes body count or event topology must first produce updated
+    edges from its own image evidence. Missing endpoints, ambiguous provenance,
+    incomplete divisions and overlapping bodies are review errors. This helper
+    never guesses a replacement or repairs a stale edge by nearest distance.
+    """
+    def indexed(cells, key, label):
+        result = {}
+        for i, cell in enumerate(cells):
+            identity = key(cell)
+            if identity in result:
+                raise ValueError(f'Topology needs review: ambiguous {label} {identity}')
+            result[identity] = i
+        return result
+    if 'edges' not in lineage:
+        raise ValueError('Topology needs review: geometry stage omitted reference edges')
+    previous = next(r['cells'] for r in lineage['frames'] if r['frame'] == frame - 1)
+    current = next(r['cells'] for r in lineage['frames'] if r['frame'] == frame)
+    old_ids = indexed(previous, lambda c: c['cell_id'], 'reference parent')
+    new_ids = indexed(current, lambda c: c['cell_id'], 'reference child')
+    parent_map = indexed(parents, geometry_id, 'parent geometry provenance')
+    child_map = indexed(children, geometry_id, 'child geometry provenance')
+    if set(parent_map) != set(old_ids) or set(child_map) != set(new_ids):
+        raise ValueError('Topology needs review: reference bodies were removed or replaced')
+    for source, mapping, actual in [(previous, parent_map, parents), (current, child_map, children)]:
+        for cell in source:
+            target = actual[mapping[cell['cell_id']]]
+            if any(not np.array_equal(np.asarray(cell[k]), np.asarray(target[k]))
+                   for k in ('center_xyz', 'shape_matrix')):
+                raise ValueError('Topology needs review: reference geometry changed without updated evidence')
+    groups, incoming = {}, set()
+    for edge in lineage['edges']:
+        if edge['to_frame'] != frame:
+            continue
+        pid, cid = edge['from_cell_id'], edge['to_cell_id']
+        if edge['from_frame'] != frame - 1 or pid not in old_ids or cid not in new_ids:
+            raise ValueError('Topology needs review: stale or nonconsecutive reference edge')
+        if cid in incoming:
+            raise ValueError('Topology needs review: a body has more than one incoming reference edge')
+        incoming.add(cid)
+        groups.setdefault(pid, []).append(edge)
+    events = []
+    for pid, group in sorted(groups.items()):
+        kinds = {e['kind'] for e in group}
+        if kinds == {'continuation'} and len(group) == 1:
+            kind = 'continuation'
+        elif kinds == {'division'} and len(group) == 2:
+            kind = 'division'
+        else:
+            raise ValueError('Topology needs review: incomplete or invalid reference event')
+        kids = [e['to_cell_id'] for e in group]
+        events.append(dict(parent_index=parent_map[pid], source_indices=sorted(child_map[k] for k in kids),
+                           kind=kind, reference_parent_id=pid, reference_child_ids=sorted(kids)))
+    internal, _, _ = selected_conflicts([dict(cells=children)], [0])
+    if internal:
+        raise ValueError('Topology needs review: reference bodies are not geometrically feasible')
+    return events
+
+
+def link_sequence(lineage, manifest, affinities, on_frame=None, *, division_model='empirical_gaussian', continuation_evidence=None, reference_policy='legacy'):
     """Relink all frames, preserving geometry provenance for appearance lookup."""
+    if reference_policy not in ('legacy', 'incremental'):
+        raise ValueError('Unknown temporal reference policy')
     S = np.diag(manifest['coordinate_system']['spacing_xyz'])
     frames = [deepcopy(lineage['frames'][0])]
+    if reference_policy == 'incremental':
+        for cell in frames[0]['cells']:
+            cell['geometry_source_id'] = cell['cell_id']
     edges, decisions = [], []
     serial = 1 + max(int(c['cell_id'].split('_')[-1]) for c in frames[0]['cells'])
     for record in lineage['frames'][1:]:
@@ -233,9 +373,10 @@ def link_sequence(lineage, manifest, affinities, on_frame=None, *, division_mode
             * np.linalg.det(S)
         )
         support = {'continuation_support': continuation_evidence.get(f)} if continuation_evidence else {}
+        reference = reference_events_for_frame(lineage, f, parents, children) if reference_policy == 'incremental' else None
         chosen, solver, model = choose(
             parents, children, frames, edges, S, volume, affinities, f, division_model,
-            **support,
+            reference_events=reference, **support,
         )
         current = []
         for option in chosen:
@@ -296,6 +437,8 @@ def link_sequence(lineage, manifest, affinities, on_frame=None, *, division_mode
         edges=edges,
         decisions=decisions,
         gt_access=False,
+        reference_policy=reference_policy,
+        topology_evidence=deepcopy(lineage.get('topology_evidence')),
         geometry_mode='Fixed by preceding temporal pass',
         replay_available=False,
     )

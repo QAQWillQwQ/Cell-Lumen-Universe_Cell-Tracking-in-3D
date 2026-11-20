@@ -256,6 +256,7 @@ def refine(profile, tracked, baseline, output, end=None):
 
         result = link_sequence(geometry, manifest, affinities, on_frame=progress,
                                division_model='predictive_separation',
+                               reference_policy=geometry.get('reference_policy', 'legacy'),
                                continuation_evidence=continuation_support(geometry['frames'], hierarchy))
         seen = set()
         for frame in result['frames']:

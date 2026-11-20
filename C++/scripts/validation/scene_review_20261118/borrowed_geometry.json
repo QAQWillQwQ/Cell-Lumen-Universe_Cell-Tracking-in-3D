@@ -1,0 +1,100 @@
+{
+  "schema": "borrowed_geometry_validation_20261118_v1",
+  "gt_used_in_selection": false,
+  "not_fresh_fullrun": true,
+  "scope": "Original completed f59 hypotheses and raw TIFF; old independent trajectories restored from a complete two-body donor fit. Post-selection GT scoring only.",
+  "related_tests": {
+    "count": 105,
+    "passed": true,
+    "seconds": 18.825
+  },
+  "source_hashes": {
+    "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_borrowed.py": "62177454596ce0801c737def39889c581c56aa11b66e24c8d0a7b7c85a77f5a3",
+    "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_assignment.py": "5a2e0c66f03f0427dfe6ef00f64fe07c735c637ca3429395d10352fff1db4e24",
+    "/Users/wangyiding/CellUniverse/C++/scripts/tests/test_scene_borrowed.py": "be8e406a23648d305d9533464f9ec4cfa18d2bfc180f5c73359a5a54e65f144f"
+  },
+  "replay_seconds": 20.012986500001716,
+  "changed_parent_pairs": 1,
+  "reviewed_parent_pairs": 15,
+  "source_token_ledger": "source36: parent63; source40: parent92; both donor tokens retained exactly once",
+  "image_conclusion": "All six models and both folds support both bodies. Three smooth models strongly favor replacement; mask models do not strongly favor original. Direction is not unanimous.",
+  "two_frame_evaluation": {
+    "centers": {
+      "known_gt": 92,
+      "unknown_gt_excluded": 1,
+      "predictions": 93,
+      "matched": 92,
+      "missing": 0,
+      "extra": 0,
+      "ignored_prediction_count": 1,
+      "median_matched_ellipsoid_volume_ratio": 1.0000000002838294
+    },
+    "edges": {
+      "tp": 46,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "divisions": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "unscorable_edges": 0
+  },
+  "shape_examples": [
+    {
+      "gt_id": "Manual_f55_13_1",
+      "parent_id": "cell_00063",
+      "gt_center": [
+        258.242633,
+        200.237144,
+        17.6257665
+      ],
+      "predicted_center": [
+        258.8408484129317,
+        198.15915158706835,
+        18.0
+      ],
+      "rho": 0.3869461109701936,
+      "iou": 0.32150831627236515
+    },
+    {
+      "gt_id": "pos7_prediction_cell_00039011",
+      "parent_id": "cell_00092",
+      "gt_center": [
+        264.308096,
+        220.940209,
+        16.7291601
+      ],
+      "predicted_center": [
+        262.89787896767086,
+        216.84084841293165,
+        16.789787896767084
+      ],
+      "rho": 0.41040600269700683,
+      "iou": 0.3924809133260101
+    }
+  ],
+  "artifacts": {
+    "f59_borrowed_module_replay.json": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos7_audit/f59_borrowed_module_replay.json",
+      "sha256": "bffd5920e9f025b976094f802bf475254737b2712f9c9525821bd65a9253bc3c"
+    },
+    "f59_source_ledger.json": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos7_audit/f59_source_ledger.json",
+      "sha256": "a64e92cbe14bccbd7224dc9471cfaf966c1182afd86fdef26828ebbd02803ec7"
+    },
+    "f58_59_borrowed_evaluation.json": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos7_audit/f58_59_borrowed_evaluation.json",
+      "sha256": "93dcd5f2d0e3a409aa2a2ed3e3973b0edea75bba657073f6087ff428e633d871"
+    },
+    "pos7_f59_original_replay_GT.png": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos7_audit/pos7_f59_original_replay_GT.png",
+      "sha256": "cef518eb7c1b365397e58f782f8b70119b17895a8e65752e4ca37b1ddf8aa351"
+    }
+  },
+  "metadata_note": "Selected geometry replay predates only the identifier hash namespace update and completed-but-uninformative status classification update. Main integrated replay is pending; do not call this a fresh complete run."
+}

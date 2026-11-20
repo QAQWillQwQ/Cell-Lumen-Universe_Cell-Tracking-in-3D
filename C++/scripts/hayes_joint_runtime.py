@@ -20,7 +20,7 @@ from hayes_hierarchy_runtime import resolve_resource
 from hayes_tracking.assignment import selected_conflicts
 from hayes_tracking.final_contact import separate_final_ellipsoids
 from hayes_tracking.temporal_evidence import texture_descriptor, texture_affinity
-from hayes_tracking.temporal_linkage import link_sequence
+from hayes_tracking.temporal_linkage import link_sequence, reference_after_body_merges
 from hayes_tracking.temporal_timing import retime
 from hayes_joint.artifacts import annotate_artifact_tracks, annotate_fragment_review
 from hayes_joint.physical_evidence import feasible_timing_case, repair_geometry
@@ -38,6 +38,8 @@ def read_profile(path):
         raise ValueError('Expected joint body detection profile')
     if config['division_model'] not in ('predictive_separation', 'empirical_gaussian'):
         raise ValueError('Unknown daughter separation model')
+    if config.get('temporal_reference_policy', 'legacy') not in ('legacy', 'incremental'):
+        raise ValueError('Unknown temporal reference policy')
     if config.get('center_refinement') not in (None, 'bracketed_native'):
         raise ValueError('Unknown center refinement')
     if config.get('persistence_evidence') not in (None, 'hierarchy_continuation'):
@@ -78,13 +80,14 @@ def affinity(frames, spacing, volume_get):
 
 def sources():
     paths = [Path(__file__).resolve(), SCRIPTS / 'hayes_temporal_runtime.py',
-             *sorted((SCRIPTS / 'hayes_joint').glob('*.py')),
-             *sorted((SCRIPTS / 'hayes_tracking').glob('*.py'))]
+             *sorted(p for p in (SCRIPTS / 'hayes_joint').glob('*.py') if not p.name.startswith('._')),
+             *sorted(p for p in (SCRIPTS / 'hayes_tracking').glob('*.py') if not p.name.startswith('._'))]
     return {str(path.relative_to(SCRIPTS)): sha(path) for path in paths}
 
 
 def refine(config_path, baseline, temporal, output):
     config, _ = read_profile(config_path)
+    reference_policy = config.get('temporal_reference_policy', 'legacy')
     manifest, hierarchy, initial_seal = validate_baseline(baseline)
     if manifest['config_sha256'] != config['base_profile_sha256']:
         raise ValueError('Baseline was generated with a different YAML')
@@ -107,17 +110,26 @@ def refine(config_path, baseline, temporal, output):
         trials = []
         for f in sorted(frames)[:-1]:
             for case in load_stage(temporal, time_seal, f'timing/f{f:04}.json'):
-                trials.append(feasible_timing_case(case, frames, volumes.get, np.asarray(spacing)))
-        geometry, evidence = retime(hierarchy, trials)
+                candidate = feasible_timing_case(case, frames, volumes.get, np.asarray(spacing))
+                if reference_policy == 'incremental':
+                    from hayes_tracking.temporal_timing import review_timing_case
+                    candidate = review_timing_case(candidate, frames, volumes.get, np.asarray(spacing),
+                        extent=manifest['settings'].get('roi_extent_multiplier', 1.5))
+                trials.append(candidate)
+        geometry, evidence = retime(hierarchy, trials,
+            require_scene_evidence=reference_policy == 'incremental')
         return dict(geometry=geometry, evidence=evidence)
 
     timed = store.get('timing.json', timing)
 
     def body_selection():
         provisional = link_sequence(timed['geometry'], manifest,
-                                    affinity(timed['geometry']['frames'], spacing, volumes.get))
+                                    affinity(timed['geometry']['frames'], spacing, volumes.get),
+                                    reference_policy=reference_policy)
         geometry, merges = repair_geometry(provisional, manifest, lambda f: load_stage(
             temporal, time_seal, f'registration/f{f:04}.json'), volumes.get)
+        if reference_policy == 'incremental':
+            geometry = reference_after_body_merges(geometry, provisional, merges)
         geometry, poses = refine_native_poses(geometry, hierarchy, manifest, baseline, volumes.get)
         geometry, birth_shapes = refine_retimed_extents(geometry, timed['evidence'], manifest, baseline, volumes.get)
         preliminary = []
@@ -136,6 +148,7 @@ def refine(config_path, baseline, temporal, output):
     links = store.get('links.json', lambda: link_sequence(
         geometry, manifest, affinity(geometry['frames'], spacing, volumes.get),
         division_model=config['division_model'],
+        reference_policy=reference_policy,
         continuation_evidence=continuation_support(geometry['frames'], hierarchy)
         if config.get('persistence_evidence') == 'hierarchy_continuation' else None))
 
@@ -175,7 +188,7 @@ def main():
     parser.add_argument('--end', type=int)
     parser.add_argument('--trace-level', choices=('decisions','full'), default='decisions')
     args = parser.parse_args()
-    _, profile = read_profile(args.config)
+    config, profile = read_profile(args.config)
     if args.baseline is None:
         if args.input_dir is None or args.start is None or args.end is None or args.start >= args.end:
             parser.error('New inference requires --input-dir and at least two consecutive frames')
@@ -189,7 +202,8 @@ def main():
     if args.temporal is None:
         args.temporal = args.output / 'temporal'
         subprocess.run([sys.executable, str(SCRIPTS / 'hayes_temporal_runtime.py'), '--baseline',
-                        str(args.baseline), '--output', str(args.temporal)], check=True)
+                        str(args.baseline), '--output', str(args.temporal), '--reference-policy',
+                        config.get('temporal_reference_policy', 'legacy')], check=True)
     refine(args.config.resolve(), args.baseline, args.temporal, args.output / 'joint')
 
 

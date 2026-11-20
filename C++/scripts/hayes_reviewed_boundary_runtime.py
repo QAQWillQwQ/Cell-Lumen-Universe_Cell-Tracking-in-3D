@@ -45,6 +45,25 @@ def rename_graph(data,initial_map):
     result.pop('decisions',None)
     return result
 
+def restore_boundary_reference(original, seed, seed_digest):
+    """Replace only the reviewed boundary, recording its released transition.
+
+    Future identities remain constrained by their already observed event graph.
+    The changed first transition is reassigned using the supplied reviewed
+    bodies and predicted future image evidence; no future GT is consumed.
+    """
+    geometry=deepcopy(original)
+    geometry['frames'][0]['cells']=deepcopy(seed['cells'])
+    if original.get('reference_policy','legacy') == 'incremental':
+        released=[e for e in geometry['edges'] if e['from_frame']==seed['frame']]
+        geometry['edges']=[e for e in geometry['edges'] if e['from_frame']!=seed['frame']]
+        geometry['topology_evidence']=dict(source='reviewed_boundary_replacement',
+            frame=seed['frame'], seed_sha256=seed_digest,
+            before_ids=[c['cell_id'] for c in original['frames'][0]['cells']],
+            after_ids=[c['cell_id'] for c in seed['cells']],
+            released_reference_edges=released, future_geometry_unchanged=True)
+    return geometry
+
 def finalize(location):
     location=Path(location);baseline=location/'baseline';tracked=location/'evidence';out=location/'anchored_final'
     seed=read_json(location/'boundary/seed.json');original=read_json(tracked/'lineage.json')
@@ -54,6 +73,7 @@ def finalize(location):
     manifest=read_json(baseline/'manifest.json');hierarchy=read_json(baseline/'lineage.json')
     if (seed['frame']!=original['frames'][0]['frame'] or hierarchy['frames'][0]['cells']!=seed['cells']):
         raise ValueError('Prediction was not initialized at the requested reviewed frame')
+    reference_policy=original.get('reference_policy','legacy')
     stamp=dict(runtime=sha(__file__),source_hashes=sources(),input=sha(tracked/'lineage.json'),
                seed=sha(location/'boundary/seed.json'),manifest=sha(baseline/'manifest.json'))
     store=StageStore(out/'stages',stamp)
@@ -66,14 +86,14 @@ def finalize(location):
         result=rename_graph(original,mapping)
         result['frames'][0]['cells']=deepcopy(seed['cells'])
     else:
-        geometry=deepcopy(original);geometry['frames'][0]['cells']=deepcopy(seed['cells'])
+        geometry=restore_boundary_reference(original,seed,sha(location/'boundary/seed.json'))
         for frame in geometry['frames']:
             for cell in frame['cells']:cell.pop('geometry_source_id',None)
         volumes=Volumes(manifest);spacing=manifest['coordinate_system']['spacing_xyz']
         texture=store.get('texture.json',lambda:texture_evidence(geometry['frames'],spacing,volumes.get))
         texture={int(f):v for f,v in texture.items()}
         linked=store.get('links.json',lambda:link_sequence(geometry,manifest,texture,
-            division_model='predictive_separation',continuation_evidence=continuation_support(geometry['frames'],hierarchy)))
+            division_model='predictive_separation',reference_policy=reference_policy,continuation_evidence=continuation_support(geometry['frames'],hierarchy)))
         by_key={(f['frame'],c['cell_id']):c for f in geometry['frames'] for c in f['cells']}
         result=deepcopy(linked)
         for frame in result['frames'][1:]:

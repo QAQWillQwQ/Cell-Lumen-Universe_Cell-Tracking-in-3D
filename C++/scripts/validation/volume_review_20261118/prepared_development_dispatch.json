@@ -1,0 +1,112 @@
+{
+  "schema": "prepared_development_launch_hold_v1",
+  "status": "held_not_launched",
+  "timestamp": "2026-11-18T22:17:56.934535-08:00",
+  "dispatch": "/Users/wangyiding/CellUniverse/C++/config/experimental/Cell_illuminate_UnifiedVolumeReview_20261118.2215.yaml",
+  "dispatch_sha256": "369d51f1c46ca63783376ff4acd97bd6707653af6e811162f787240ee5bb54e9",
+  "snapshot_verified": true,
+  "runtime_validation": {
+    "baseline_runtime_load": "passed",
+    "complete_final_profile_chain": "passed",
+    "same_baseline": true,
+    "same_temporal_policy": true
+  },
+  "source_files": 355,
+  "source_bytes": 11379350,
+  "prepared_only": true,
+  "native_detection_started": false,
+  "tracking_started": false,
+  "launched": false,
+  "development_only": true,
+  "stable_release": false,
+  "full_GT_validation_completed": false,
+  "jobs": [
+    {
+      "name": "Pos8",
+      "start": 1,
+      "end": 25,
+      "tiffs": 25,
+      "initialization": "automatic",
+      "tracking_reused": false
+    },
+    {
+      "name": "Pos7",
+      "start": 1,
+      "end": 60,
+      "tiffs": 60,
+      "initialization": "automatic",
+      "tracking_reused": false
+    },
+    {
+      "name": "Pos3",
+      "start": 1,
+      "end": 91,
+      "tiffs": 91,
+      "initialization": "automatic",
+      "tracking_reused": false
+    },
+    {
+      "name": "Pos3_extension",
+      "start": 91,
+      "end": 100,
+      "tiffs": 10,
+      "initialization": "reviewed_boundary",
+      "tracking_reused": false
+    }
+  ],
+  "same_parameters_for_all_jobs": true,
+  "evaluation_separate_from_workers": true,
+  "calibration_binding": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_volume_gt_validation_20261118.2215/inputs/volume_review_calibration.json",
+    "sha256": "56c6dec9e1864cd525e2dda86e96c4b26771de3f87bbbb2fc9d58c7988ba4622",
+    "source_uri": "celluniverse://scripts/validation/volume_review_20261118/calibration_policy.json",
+    "inference_uses": "Only the numeric settings; recorded GT paths are not opened"
+  },
+  "tests": {
+    "combined": {
+      "log": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_dispatch/final_volume_history_config_tests.log",
+      "passed": 133,
+      "initial_count_assertion_failure": 1
+    },
+    "followup": {
+      "log": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_dispatch/volume_regression_followup.log",
+      "passed": 24,
+      "failures": 0,
+      "overlaps_previous": true
+    },
+    "remaining_failures": 0,
+    "explanation": "Old volume diagnostic and independent division review are separate score comparisons; test now checks both semantics and isolates the original single volume pass. No inference change was made for this assertion."
+  },
+  "df": "Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s1s1   228Gi    12Gi   3.3Gi    78%    459k   35M    1%   /\n/dev/disk4s1     1.8Ti   1.7Ti    97Gi    95%       1     0  100%   /Volumes/T9\n",
+  "memory_pressure": {
+    "returncode": 0,
+    "stdout": "The system has 8589934592 (524288 pages with a page size of 16384).\nSystem-wide memory free percentage: 42%\n",
+    "stderr": ""
+  },
+  "current_swap_usage": "not measured; prior query denied",
+  "snapshot_root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_volume_gt_validation_20261118.2215",
+  "evidence_files": {
+    "source_receipt.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_volume_gt_validation_20261118.2215/source_receipt.json",
+      "sha256": "b5425a7d9289d9611cca3305df890ee2e79c12c0b5decf088c53d74fac2e495a"
+    },
+    "launch_hold.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_volume_gt_validation_20261118.2215/launch_hold.json",
+      "sha256": "9249f51e2959eac2fdaee09b802de0ac15de4e9ad2e005103645cb97fb648d2c"
+    },
+    "evaluation_plan.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_volume_gt_validation_20261118.2215/evaluation_plan.json",
+      "sha256": "3819ee87e2d2858878b192452edd7ce4a7c91e05151af196658ed533ec7f8f24"
+    },
+    "plan.json": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_volume_gt_validation_20261118.2215/plan.json",
+      "sha256": "6fdd2f06c9710995ff660b4cb3e33ae4f96b6afc24bf79018c06202649c4444b"
+    },
+    "dispatch.yaml": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_volume_gt_validation_20261118.2215/dispatch.yaml",
+      "sha256": "369d51f1c46ca63783376ff4acd97bd6707653af6e811162f787240ee5bb54e9"
+    }
+  },
+  "git_diff_check": "passed",
+  "scope_note": "Development configuration preparation only. Targeted image replays and unit tests do not establish full sequence accuracy. The full validation queue was not started."
+}

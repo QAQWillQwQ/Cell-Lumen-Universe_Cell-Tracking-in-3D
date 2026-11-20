@@ -1,0 +1,140 @@
+{
+  "schema": "observed_birth_endpoint_history_validation_v1",
+  "policy": {
+    "setting": "optimization.observed_division_endpoints",
+    "default": false,
+    "development_value": true,
+    "requires": "Complete binary event structure, distinct non-contained recorded bodies, positive raw birth-image basin separation; never substitute shared mother geometry. Current full and two-fold body support in all six declared image models is required when this new witness is used.",
+    "limitation": "Complete birth-event structure and observed separated bodies do not prove the saved mother-daughter ancestry was biologically correct."
+  },
+  "sources": {
+    "hayes_tracking/scene_persistence.py": "5e11ba12be1776f924c43700f98b916fe95a693865be064a7ad0a636fbd29520",
+    "hayes_scene_review_runtime.py": "3de5943371e2e70ee1d7ac8f5cf164c7c9edbfa1585834268cfb31c09418e8d3",
+    "tests/test_scene_birth_endpoint.py": "5ea2c5fa2fb3216b62163094bba811728a0a559f3ef4cf388a7871420dd216b8",
+    "tests/test_scene_birth_runtime.py": "54f9db8ae1f6fe5fc8607a7d8a8e45527185734806500c252dcddeabc9911577"
+  },
+  "tests": {
+    "passed": 48,
+    "failures": 0,
+    "errors": 0,
+    "promoted_source_seconds": 0.373,
+    "modules": [
+      "test_scene_birth_endpoint",
+      "test_scene_birth_runtime",
+      "test_scene_persistence",
+      "test_scene_review_runtime",
+      "test_scene_completion"
+    ]
+  },
+  "positive_raw_birth_evidence": {
+    "frame": 46,
+    "saddle": 0.2741375631157247,
+    "center_containment_squared_radii": [
+      5.8073951855555315,
+      4.382521172288428
+    ],
+    "raw_sha256": "3fa9577280199cf5a34fd0673c9852feb370c91525cbd0d95ca9330921da470b"
+  },
+  "negative_real_early_pair": {
+    "dataset": "Pos8",
+    "frame": 4,
+    "saddle": 0.0,
+    "history_separated": false,
+    "selected": null,
+    "granted_history_selected": null,
+    "scope": "Real Pos8 f4 raw image and previously rejected early registered pair. Complete birth ledger is hypothetical for a guard test, not original ancestry. No GT read and no new fluorescence-model fits.",
+    "new_fits": 0
+  },
+  "fresh_scene_replay": {
+    "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos3_volume_f47_replay/inference_1795068361477581000",
+    "receipt_sha256": "662276e1949396d0ff93d889f7759c36491f560ef64eab36dfff290f6b318f08",
+    "frame": 47,
+    "seconds": 92.53104449999955,
+    "peak_rss_bytes": 144162816,
+    "comparison_count": 69,
+    "all_scene_computations_complete": true,
+    "all_sources_unchanged": true,
+    "all_candidate_references_resolve": true,
+    "gt_used_for_selection": false,
+    "before": {
+      "centers": {
+        "known_gt": 32,
+        "unknown_gt_excluded": 0,
+        "predictions": 34,
+        "matched": 30,
+        "missing": 2,
+        "extra": 4,
+        "ignored_prediction_count": 0,
+        "median_matched_ellipsoid_volume_ratio": 1.0000000023703182
+      },
+      "edges": {
+        "tp": 13,
+        "fp": 4,
+        "fn": 3,
+        "precision": 0.7647058823529411,
+        "recall": 0.8125,
+        "f1": 0.7878787878787878
+      },
+      "divisions": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "unscorable_edges": 0
+    },
+    "after": {
+      "centers": {
+        "known_gt": 32,
+        "unknown_gt_excluded": 0,
+        "predictions": 35,
+        "matched": 32,
+        "missing": 0,
+        "extra": 3,
+        "ignored_prediction_count": 0,
+        "median_matched_ellipsoid_volume_ratio": 1.000000003634732
+      },
+      "edges": {
+        "tp": 15,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.8333333333333334,
+        "recall": 0.9375,
+        "f1": 0.8823529411764706
+      },
+      "divisions": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "unscorable_edges": 0
+    },
+    "scope": "Fresh complete common-scene fitting of original recorded f47 candidates and algorithm history, plus volume review; not fresh candidate generation or full f1-91 inference."
+  },
+  "limitations": [
+    "The f47 two-body repair does not alter the incorrect historical f46 mother-daughter labels.",
+    "Original f47 still contains an unrelated false division; this receipt does not certify perfect lineage.",
+    "Original images and candidate records are reused development cases, not held-out validation."
+  ],
+  "evidence": [
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos3_audit/division_endpoint_history/test_receipt.json",
+      "sha256": "fee2a6dfeae56fdac8c18b4174a5ae864e45b385a960e55ce49743045d533c54"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos3_audit/division_endpoint_history/runtime_test_receipt.json",
+      "sha256": "c8ae9e56c0097ce2f653bd86abb1c985b773aaa0c2bb01776b65ae9065b591dd"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos3_audit/division_endpoint_history/real_birth_endpoint.json",
+      "sha256": "783ebd0c83e4841a6b7e0f2eecc42d285f023f5b6af2e146259ea1f34bb15529"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos3_audit/division_endpoint_history/f47_history_decision_replay.json",
+      "sha256": "6fb9586c5838055d74fdd2c8762056407063d2b9c101f3a326224eb2a79bf39c"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/pos3_audit/division_endpoint_history/real_f4_negative.json",
+      "sha256": "38f02464c6ff2606152cc2b50bee6c725dda80f2eaffc1cba5fe270b478c3a96"
+    }
+  ]
+}

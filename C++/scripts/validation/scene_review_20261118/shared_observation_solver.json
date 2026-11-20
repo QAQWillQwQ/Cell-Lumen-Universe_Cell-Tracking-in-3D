@@ -1,0 +1,45 @@
+{
+  "modules": [
+    "test_assignment_resume",
+    "test_scene_assignment",
+    "test_scene_component",
+    "test_scene_borrowed",
+    "test_scene_division",
+    "test_shared_assignment"
+  ],
+  "tests": 79,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "seconds": 18.574632542000472,
+  "prototype": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/shared_assignment/assignment_shared.py",
+  "main_source_modified": false,
+  "source_sha256": {
+    "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/shared_assignment/assignment_shared.py": "4a7ff08462d386c4a7bbef54d00f045f8f87666fe4cd6a909fad76337c18c189",
+    "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/shared_assignment/test_shared_assignment.py": "b8c4bfd60560048696026d08ef44df76323e9714a44e93e6c56c0e316119d45f",
+    "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/assignment.py": "1b48f19939037e129470f56ee9ff263da6927b72ae0812fdaff44fb4cd1968e0"
+  },
+  "initial_harness_issue": "First combined invocation injected the new solver into the legacy comparison reference too. Its regression expectation failed; the runner now loads the main legacy module separately. No implementation change was needed for that invocation error.",
+  "actual_f87_component_solver_control": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261118/component_scope_fix/f87_solver_scope_shared_solver.json",
+  "schema": "shared_observation_solver_validation_v1",
+  "promoted": true,
+  "main_tests": {
+    "tests": 80,
+    "passed": true,
+    "seconds": 4.355,
+    "modules": [
+      "test_assignment_shared",
+      "test_assignment_resume",
+      "test_scene_assignment",
+      "test_scene_component",
+      "test_scene_borrowed",
+      "test_scene_division"
+    ]
+  },
+  "scope": "Shared observation members must be selected together and own the declared native observation once. Complete geometry remains subject to spatial cuts. This is a ledger invariant, not an image or ancestry decision.",
+  "full_dataset_validation_complete": false,
+  "promoted_source_sha256": {
+    "hayes_tracking/assignment.py": "4a7ff08462d386c4a7bbef54d00f045f8f87666fe4cd6a909fad76337c18c189",
+    "tests/test_assignment_shared.py": "7b1399d0846a92781140e1209f8c4a1c08bddef46f34c8722bed73afa770c6f8"
+  }
+}

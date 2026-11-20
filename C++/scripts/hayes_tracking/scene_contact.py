@@ -13,12 +13,16 @@ from hayes_tracking.scene_evidence import MODELS
 def is_independent_continuation_scene(scene):
     """Validate two identities and their explicit observation ownership.
 
+    A merge_correction combines detector fragments for one existing identity;
+    with exactly one output body it is still a biological continuation. The
+    proposal label must not erase this valid alternative to identity fusion.
+
     Normally each identity owns separate source candidates. A touching pair
     may instead share one coarse observation, recorded on both options while
     its ownership token appears exactly once. An empty-source option alone is
     never evidence for an observed continuation.
     """
-    if (len(scene) != 2 or any(o.get('kind') != 'continuation'
+    if (len(scene) != 2 or any(o.get('kind') not in ('continuation', 'merge_correction')
             or len(o.get('cells', [])) != 1 for o in scene)):
         return False
     parents = [o.get('parent_index') for o in scene]

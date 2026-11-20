@@ -4,6 +4,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import unittest
 from copy import deepcopy
+from unittest.mock import patch
 import numpy as np
 from hayes_tracking.scene_assignment import volume_flags, review_assignment
 
@@ -75,9 +76,35 @@ class VolumeReviewTests(unittest.TestCase):
         alternative['kind']='division';alternative['cells']=[body(0,.01),body(30,.01)]
         calls=[]
         def compare(*args,**kwargs):
-            calls.append(1);return dict(status='needs_review')
+            calls.append((deepcopy(args[1]), deepcopy(kwargs)));return dict(status='needs_review')
         selected,report=review_assignment(np.zeros((25,25,250)),parents,candidates,
             chosen+[alternative],chosen,{},dict(birth_cost=1.2,disappearance_cost=1.05,
             roi_extent_multiplier=2.,extra_body_penalty=.03),[1,1,1],compare)
-        self.assertEqual(selected,chosen);self.assertEqual(len(calls),1)
+        self.assertEqual(selected,chosen)
+        # Legacy size diagnostics and the newer missed-division review have
+        # different scoring contracts even if this fixture has zero priors.
+        self.assertEqual(len(calls),2)
+        self.assertEqual(set(calls[0][0]), {'selected','bodies_2'})
+        self.assertIn('motion_priors', calls[0][1])
+        self.assertNotIn('required_dominance', calls[0][1])
+        self.assertEqual(set(calls[1][0]), {'selected','division'})
+        self.assertEqual(calls[1][1]['required_dominance'], ('division','selected'))
+        self.assertNotIn('motion_priors', calls[1][1])
+        self.assertEqual(calls[0][0]['bodies_2'], calls[1][0]['division'])
+        for phase in ('initial','final'):
+            audit=report['scene_review']['volume_sanity_review'][phase]
+            self.assertEqual(audit['status'], 'not_enabled')
+            self.assertEqual(audit['comparison_count'], 0)
+            self.assertEqual(audit['cached_comparison_count'], 0)
         self.assertIn('image_evidence',report['scene_review']['volume_flags'][0])
+        # Isolate the original diagnostic: neither terminal volume audit nor
+        # another stage repeats it. The independent division pass is call 2.
+        calls.clear()
+        with patch('hayes_tracking.scene_division.review_divisions',
+                   side_effect=lambda *a,**k:(a[4],dict(reviews=[],changed=False))):
+            unchanged,isolated=review_assignment(np.zeros((25,25,250)),parents,candidates,
+                chosen+[alternative],chosen,{},dict(birth_cost=1.2,disappearance_cost=1.05,
+                roi_extent_multiplier=2.,extra_body_penalty=.03),[1,1,1],compare)
+        self.assertEqual(unchanged,chosen)
+        self.assertEqual(len(calls),1)
+        self.assertEqual(set(calls[0][0]), {'selected','bodies_2'})

@@ -170,7 +170,7 @@ def source_hashes():
     scripts = Path(__file__).resolve().parent
     paths = [
         Path(__file__).resolve(),
-        *sorted((scripts / 'hayes_tracking').glob('*.py')),
+        *sorted(p for p in (scripts / 'hayes_tracking').glob('*.py') if not p.name.startswith('._')),
     ]
     return {str(p.relative_to(scripts)): sha(p) for p in paths}
 
@@ -248,7 +248,7 @@ class Volumes:
         return self.cache[frame]
 
 
-def run(baseline, output):
+def run(baseline, output, reference_policy="legacy"):
     baseline, output = Path(baseline).resolve(), Path(output).absolute()
     if output == baseline or baseline in output.parents:
         raise ValueError('Use a separate output directory; preserve baseline evidence')
@@ -256,6 +256,7 @@ def run(baseline, output):
     sources = source_hashes()
     stamp = dict(
         schema='hayes_temporal_runtime_v1',
+        reference_policy=reference_policy,
         source_hashes=sources,
         libraries={
             name: importlib.metadata.version(name)
@@ -318,15 +319,21 @@ def run(baseline, output):
             available = {
                 t: volumes.get(t) for t in (frame - 1, frame, frame + 1) if t in frames
             }
-            return [
+            cases = [
                 compare_family(frame, family, frames, available, spacing)
                 for family in candidates
             ]
+            if reference_policy == 'incremental':
+                from hayes_tracking.temporal_timing import review_timing_case
+                cases = [review_timing_case(case, frames, volumes.get, spacing,
+                    extent=manifest['settings'].get('roi_extent_multiplier', 1.5)) for case in cases]
+            return cases
 
         all_cases.extend(store.get(f'timing/f{frame:04}.json', comparison))
     timed = store.get(
         'timed_geometry.json',
-        lambda: dict(zip(('lineage', 'evidence'), retime(lineage, all_cases))),
+        lambda: dict(zip(('lineage', 'evidence'), retime(lineage, all_cases,
+            require_scene_evidence=reference_policy == 'incremental'))),
     )
     geometry = timed['lineage']
     affinities = {}
@@ -371,7 +378,7 @@ def run(baseline, output):
 
     final = store.get(
         'assignment.json',
-        lambda: link_sequence(geometry, manifest, affinities, on_frame),
+        lambda: link_sequence(geometry, manifest, affinities, on_frame, reference_policy=reference_policy),
     )
     if source_hashes() != sources:
         raise RuntimeError(
@@ -406,8 +413,9 @@ def main():
         required=True,
         help='Separate persistent output; matching verified stages can resume',
     )
+    parser.add_argument("--reference-policy", choices=("legacy", "incremental"), default="legacy")
     args = parser.parse_args()
-    run(args.baseline, args.output)
+    run(args.baseline, args.output, reference_policy=args.reference_policy)
 
 
 if __name__ == '__main__':
