@@ -13,6 +13,16 @@ import uuid
 
 _ACTIVE = ContextVar('hayes_run_timing', default=None)
 
+# Publish only broad work boundaries. Per-candidate perturbation and residual
+# spans remain in the timing ledger, never thousands of GUI status writes.
+LIVE_STAGES = frozenset({'input_provenance', 'source_snapshot', 'frame_total',
+    'native_detection_process', 'image_read', 'tracking_frame',
+    'initial_assignment', 'scene_review', 'effect_summary',
+    'checkpoint_write', 'final_events_assembly', 'baseline_process',
+    'temporal', 'joint', 'texture', 'family', 'transient', 'supported',
+    'ownership', 'evidence', 'final_volume_review', 'csv_export_validation',
+    'final_validation', 'preflight', 'baseline_validation'})
+
 
 def current():
     return _ACTIVE.get()
@@ -48,11 +58,57 @@ class Recorder:
         # attempts instead of silently replacing timing after a resume.
         self.stream = self.path.open('a', encoding='utf-8')
         self.started = self.clock()
+        self.started_unix = time.time()
+        self._last_live = float('-inf')
         self.stack, self.rows = [], {}
         self.root_seconds = 0.
         self.next_span = 0
         self.closed = False
         self._emit(dict(event='run_start', monotonic=self.started))
+        self._activity()
+
+    def _live_snapshot(self, *, force=False, status='running'):
+        now = self.clock()
+        if not force and now - self._last_live < 1.0:
+            return
+        self._last_live = now
+        value = self.summary(status, ended=now)
+        rows = {(r['stage'], r['frame']): dict(r) for r in value['frame_stages']}
+        active = []
+        for index, item in enumerate(self.stack):
+            elapsed = max(0., now-item['start'])
+            child_live = max(0., now-self.stack[index+1]['start']) if index+1 < len(self.stack) else 0.
+            exclusive = max(0., elapsed-item['children']-child_live)
+            key = item['name'], item['metadata'].get('frame')
+            row = rows.setdefault(key, dict(stage=key[0], frame=key[1], calls=0, failures=0,
+                                            inclusive_seconds=0., exclusive_seconds=0.))
+            row['inclusive_seconds'] += elapsed; row['exclusive_seconds'] += exclusive
+            active.append(dict(stage=key[0], frame=key[1], elapsed_seconds=elapsed))
+        stages = {}
+        for row in rows.values():
+            group = stages.setdefault(row['stage'], dict(stage=row['stage'], calls=0, failures=0,
+                              inclusive_seconds=0., exclusive_seconds=0.))
+            for key in ('calls', 'failures', 'inclusive_seconds', 'exclusive_seconds'):
+                group[key] += row[key]
+        value.update(schema='hayes_live_timing_v1', generated_unix=time.time(),
+                     started_unix=self.started_unix, active_details=active,
+                     stages=list(stages.values()), frame_stages=list(rows.values()))
+        value['accounted_exclusive_seconds'] = sum(row['exclusive_seconds'] for row in rows.values())
+        path = self.output/'timing_live.json'; temporary = path.with_suffix('.json.tmp')
+        temporary.write_text(json.dumps(value, allow_nan=False), encoding='utf-8'); temporary.replace(path)
+
+    def _activity(self, status='running'):
+        """One atomic, bounded current activity record, separate from scores."""
+        active = next((item for item in reversed(self.stack) if item['name'] in LIVE_STAGES), None)
+        value = dict(schema='hayes_live_activity_v1', session_id=self.session_id,
+                     status=status, updated_unix=time.time(),
+                     stage=active['name'] if active else None,
+                     frame=active['metadata'].get('frame') if active else None,
+                     fraction=None)
+        path = self.output / 'live_activity.json'
+        temporary = path.with_suffix('.json.tmp')
+        temporary.write_text(json.dumps(value, allow_nan=False), encoding='utf-8')
+        temporary.replace(path)
 
     def _emit(self, value):
         self.stream.write(json.dumps(dict(schema='hayes_wall_timing_v1',
@@ -73,6 +129,9 @@ class Recorder:
         self.next_span += 1
         parent = self.stack[-1]['id'] if self.stack else None
         self.stack.append(item)
+        self._live_snapshot(force=name in LIVE_STAGES)
+        if name in LIVE_STAGES:
+            self._activity()
         if events:
             self._emit(dict(event='stage_start', span_id=item['id'], parent_span_id=parent,
                             stage=name, monotonic=item['start'], **inherited))
@@ -88,6 +147,8 @@ class Recorder:
             exclusive = max(0., elapsed-item['children'])
             if self.stack.pop() is not item:
                 raise RuntimeError('Timing spans exited out of order')
+            if name in LIVE_STAGES:
+                self._activity(status if status == 'failed' else 'running')
             if self.stack:
                 self.stack[-1]['children'] += elapsed
             else:
@@ -97,6 +158,7 @@ class Recorder:
                 failures=0, inclusive_seconds=0., exclusive_seconds=0.))
             row['calls'] += 1; row['failures'] += status != 'complete'
             row['inclusive_seconds'] += elapsed; row['exclusive_seconds'] += exclusive
+            self._live_snapshot(force=name in LIVE_STAGES, status='running')
             if events or status != 'complete':
                 self._emit(dict(event='stage_end', span_id=item['id'], parent_span_id=parent,
                     stage=name, monotonic=end, inclusive_seconds=elapsed,
@@ -149,6 +211,8 @@ class Recorder:
         self._emit(dict(event='run_end', status=status, monotonic=ended,
                         elapsed_seconds=result['elapsed_seconds']))
         self.stream.close(); self.closed = True
+        self._activity(status)
+        self._live_snapshot(force=True, status=status)
         if self.console:
             print(json.dumps(dict(stage='timing_complete', status=status,
                 seconds=result['elapsed_seconds'], summary=str(self.output/'timing_summary.json'))), flush=True)

@@ -346,7 +346,8 @@ def prepare(config_path, cpp):
                                     revisions=[], confirmed_categories=categories, initial_source='human' if accepted else 'automatic'))
     return status(root, 'ready', stage='prepared', frame=cfg['start'], end=cfg['end'], run_id=session['run_id'],
                   mode=cfg.get('mode', 'assisted'), accepted_csv=accepted, accepted_frame=cfg['start'] if accepted else cfg['start']-1,
-                  dataset=cfg['dataset'],input_dir=cfg['input_dir'],start=cfg['start'],algorithm_variant=session['algorithm_variant'])
+                  dataset=cfg['dataset'],input_dir=cfg['input_dir'],start=cfg['start'],
+                  first_prediction_frame=cfg['start'] + bool(accepted),algorithm_variant=session['algorithm_variant'])
 
 
 def bind_history(prefix, boundary_dir, raw_images, method):
@@ -598,7 +599,12 @@ def accept(root, session, ledger, request, csv_path, method):
     ledger.update(accepted_csv=str(target), accepted_sha256=sha(target), accepted_frame=frame)
     write(root / 'ledger.json', ledger)
     write(root / 'reviews' / (request['request_id'] + '.json'), dict(request=request, acceptance=revision))
-    status(root, 'ready', stage='accepted', frame=frame, accepted_frame=frame, accepted_csv=str(target), request=None)
+    from assisted_pipeline_timing import record_review
+    record_review(root, request, revision)
+    # Automatic acceptance is still inside a live worker. Publishing "ready"
+    # here would briefly unlock an attached Studio while the next frame starts.
+    status(root, 'running' if method == 'automatic' else 'ready', stage='accepted',
+           frame=frame, accepted_frame=frame, accepted_csv=str(target), request=None)
 
 
 def recover_acceptance(root,ledger):
@@ -617,6 +623,8 @@ def recover_acceptance(root,ledger):
         if intent['request']!=request or intent['acceptance']!=revision:
             raise ValueError('Acceptance recovery intent changed')
     write(root/'reviews'/(request['request_id']+'.json'),dict(request=request,acceptance=revision))
+    from assisted_pipeline_timing import record_review
+    record_review(root,request,revision)
     if read(root/'status.json').get('state')!='completed':
         status(root,'ready',stage='accepted',frame=revision['frame'],accepted_frame=revision['frame'],
                accepted_csv=ledger['accepted_csv'],request=None)
@@ -624,6 +632,14 @@ def recover_acceptance(root,ledger):
 
 
 def initialize(root):
+    from hayes_tracking.run_timing import Recorder, activate, span
+    plan=read(Path(root)/'plan.json')
+    with Recorder(Path(root)/plan['jobs'][0]['name']/'timing') as recorder, activate(recorder):
+        with span('whole_pipeline'):
+            return _initialize(root)
+
+
+def _initialize(root):
     """The first observation has no transition to refine or infer ancestry from."""
     import run_cell_universe_pipeline as full
     signal.signal(signal.SIGTERM,full.cancel)
@@ -636,7 +652,8 @@ def initialize(root):
     def state(**values):
         write(loc/'run_state.json',dict(status='running',started_unix=started,**values))
     try:
-        full.verify_snapshot(root,job)
+        from hayes_tracking.run_timing import span
+        with span('preflight'):full.verify_snapshot(root,job)
         state(stage='initial_segmentation')
         base=loc/'baseline'
         command=[sys.executable,'-B','-u',str(full.resolve(plan['baseline_runner'],cpp)),
@@ -645,8 +662,8 @@ def initialize(root):
                  '--output',str(base),'--cpp-root',str(cpp),'--trace-level','decisions',
                  '--solver-seconds',str(plan['execution'].get('solver_seconds',120))]
         write(loc/'command.json',command)
-        full.run_baseline_process(command,state)
-        full.seal(base)
+        with span('baseline_process'):full.run_baseline_process(command,state)
+        with span('baseline_validation'):full.seal(base)
         state(stage='initial_volume_review')
         from final_volume_review import run_final_volume_review
         settings=read(base/'manifest.json')['settings']
@@ -654,9 +671,10 @@ def initialize(root):
         state(stage='initial_csv_export')
         from export_hayes_studio_review import export
         target=loc/'initial.csv'
-        export(base/'lineage.json',base/'manifest.json',Path(plan['export']['schema_csv']),target,
-               dataset=job['dataset'],studio_source=Path(plan['export']['studio_source']),volume_audit=binding)
-        full.verify_snapshot(root,job)
+        with span('csv_export_validation'):
+            export(base/'lineage.json',base/'manifest.json',Path(plan['export']['schema_csv']),target,
+                   dataset=job['dataset'],studio_source=Path(plan['export']['studio_source']),volume_audit=binding)
+        with span('final_validation'):full.verify_snapshot(root,job)
         write(loc/'run_state.json',dict(status='complete',stage='initialization_delivered',
               delivered_csv=str(target),csv_sha256=sha(target),started_unix=started,completed_unix=time.time(),
               all_applicable_stages_completed=True,full_algorithm_stages_completed=False,
@@ -754,14 +772,24 @@ def run(root,_locked=False,_guard_fds=()):
                         try:
                             while process.poll() is None:
                                 state = read(job_state) if job_state.exists() else {}
+                                activity_path = loc / cfg['dataset'] / 'baseline/timing/live_activity.json'
+                                activity = read(activity_path) if activity_path.exists() else {}
+                                from assisted_pipeline_timing import safe_update as update_timing
+                                update_timing(root,loc,cfg['dataset'],frame,live=True)
                                 status(root, 'running', stage=state.get('stage', 'starting'), frame=frame,
-                                       worker_pid=process.pid, worker_log=str(loc / 'worker.log'), transition_dir=str(loc))
+                                       worker_pid=process.pid, worker_log=str(loc / 'worker.log'), transition_dir=str(loc),
+                                       activity=activity if state.get('stage') in {'baseline','initial_segmentation'} else {},
+                                       latest_event=state.get('latest_event'))
                                 time.sleep(2)
                         finally:
                             stop_owned_process(process)
+                        from assisted_pipeline_timing import safe_update as update_timing
+                        update_timing(root,loc,cfg['dataset'],frame)
                         if process.returncode:
                             raise RuntimeError('Complete algorithm failed; no next frame started. See ' + str(loc / 'worker.log'))
                 result = read(job_state)
+                from assisted_pipeline_timing import safe_update as update_timing
+                update_timing(root,loc,cfg['dataset'],frame)
                 initialization_complete = (not ledger['accepted_csv'] and result.get('initialization_only') is True
                          and result.get('all_applicable_stages_completed') is True
                          and result.get('not_applicable_stages')==list(STAGES))

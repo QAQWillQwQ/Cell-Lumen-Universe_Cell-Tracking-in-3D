@@ -252,6 +252,21 @@ class AssistedProtocol(unittest.TestCase):
             self.assertEqual(ap.read(self.root/'status.json')['state'],'completed')
             self.assertEqual(len(ap.csv_rows(self.root/'final.csv')[1]),2)
 
+    def test_automatic_acceptance_never_publishes_editable_ready_between_frames(self):
+        session,frames,transition=self.setup_session()
+        session['config'].update(mode='automatic',review_every_frame=False)
+        ap.write(self.root/'session.json',session)
+        observed=[];real_status=ap.status
+        def record(root,state,**values):
+            observed.append((state,values.get('stage')))
+            return real_status(root,state,**values)
+        with patch.object(ap,'check_storage'),patch.object(ap,'prepare_transition',side_effect=transition), \
+             patch.object(ap,'status',side_effect=record):
+            self.assertEqual(ap.run(self.root),0)
+        self.assertEqual(frames,[1,2])
+        self.assertTrue(any(stage=='accepted' for _,stage in observed))
+        self.assertTrue(all(state=='running' for state,stage in observed if stage=='accepted'))
+
     def test_initialization_only_receipt_does_not_claim_temporal_stages(self):
         session,_,transition=self.setup_session();session['config']['end']=1
         ap.write(self.root/'session.json',session)

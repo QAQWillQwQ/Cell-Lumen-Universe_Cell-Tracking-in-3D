@@ -18,6 +18,49 @@ class TimingFixture:
     def events(self):return [json.loads(s) for s in (self.root/'timing_events.jsonl').read_text().splitlines()]
 
 class TimingTests(TimingFixture, unittest.TestCase):
+    def test_live_projection_accounts_nested_spans_without_double_counting(self):
+        with self.recorder() as rec,timing.activate(rec):
+            with timing.span('tracking_frame',frame=2):
+                self.clock.advance(1)
+                with timing.span('perturbation'):
+                    self.clock.advance(2)
+                    with timing.span('residual_score_full',events=False):
+                        self.clock.advance(3);rec._live_snapshot(force=True)
+                        value=json.loads((self.root/'timing_live.json').read_text())
+                        rows={r['stage']:r for r in value['stages']}
+                        self.assertEqual(sum(r['exclusive_seconds'] for r in rows.values()),6)
+                        self.assertEqual(rows['perturbation']['inclusive_seconds'],5)
+                        self.assertEqual(rows['perturbation']['exclusive_seconds'],2)
+                        self.assertEqual(rows['residual_score_full']['exclusive_seconds'],3)
+                        before=(self.root/'timing_live.json').read_bytes()
+                        with timing.span('score_detail',events=False):pass
+                        self.assertEqual((self.root/'timing_live.json').read_bytes(),before)
+
+    def test_long_native_post_stage_publishes_without_waiting_for_next_span(self):
+        with self.recorder() as rec,timing.activate(rec):
+            with timing.span('whole_pipeline'):
+                for stage in ('baseline_process','joint','final_volume_review','csv_export_validation'):
+                    with timing.span(stage):
+                        value=json.loads((self.root/'timing_live.json').read_text())
+                        self.assertEqual(value['active_details'][-1]['stage'],stage)
+
+    def test_live_activity_restores_outer_stage_without_per_candidate_writes(self):
+        with self.recorder() as rec,timing.activate(rec):
+            with timing.span('tracking_frame',frame=83):
+                path=self.root/'live_activity.json'
+                tracking=path.read_bytes()
+                self.assertEqual(json.loads(tracking)['stage'],'tracking_frame')
+                with timing.span('perturbation',cell_id='a'):
+                    with timing.span('residual_score_full',events=False):
+                        self.assertEqual(path.read_bytes(),tracking)
+                with timing.span('initial_assignment'):
+                    self.assertEqual(json.loads(path.read_text())['stage'],'initial_assignment')
+                restored=json.loads(path.read_text())
+                self.assertEqual((restored['stage'],restored['frame']),('tracking_frame',83))
+                self.assertIsNone(restored['fraction'])
+        self.assertEqual(json.loads(path.read_text())['status'],'complete')
+        self.assertIsNone(json.loads(path.read_text())['stage'])
+
     def test_nested_exclusive_inherited_frame_and_suppressed_events(self):
         with self.recorder() as rec,timing.activate(rec):
             self.clock.advance(2)
