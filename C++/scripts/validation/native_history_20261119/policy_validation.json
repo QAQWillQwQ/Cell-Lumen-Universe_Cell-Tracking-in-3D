@@ -1,0 +1,171 @@
+{
+  "schema": "celluniverse.native_history_policy_parity.v1",
+  "status": "passed",
+  "requests": 113,
+  "passed": 113,
+  "groups": [
+    {
+      "name": "contact",
+      "passed": 48,
+      "total": 48,
+      "receipt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/validation/contact_v2/receipt.json",
+        "sha256": "c18e921fa0f69c541231255f63a94f53b41df728e725eaf9a97a55c2b4faf673"
+      },
+      "binary": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/build/history_review",
+        "sha256": "2fc433af4ac4f7d7dd602d00adcde9666bda1ff4809f986cf495d7d94babaf8b"
+      },
+      "fixture_receipt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/fixtures/contact_v1/receipt.json",
+        "sha256": "9f2de07a47ec8cde377d5be456059d28cb127fd6dfb57aea1dfc0841ba4080fb"
+      }
+    },
+    {
+      "name": "persistence",
+      "passed": 27,
+      "total": 27,
+      "receipt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/validation/persistence_v2/receipt.json",
+        "sha256": "090716c6d408a3b368282805a749438267e50caba7b308194f61d3bd4bde37c6"
+      },
+      "binary": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/build/history_review",
+        "sha256": "2fc433af4ac4f7d7dd602d00adcde9666bda1ff4809f986cf495d7d94babaf8b"
+      },
+      "fixture_receipt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/fixtures/persistence_v1/decisions/receipt.json",
+        "sha256": "7002e0d5120a270e5de1398f13a46e65cf58cae230ca925c43eaaeaba680755f"
+      }
+    },
+    {
+      "name": "traversal",
+      "passed": 38,
+      "total": 38,
+      "receipt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/validation/traversal_v2/receipt.json",
+        "sha256": "d3ac38ae8cb03ab0530b145dc6dc75dc43c116b4a712359a5fe56aafb44c9fc6"
+      },
+      "binary": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/build/history_traversal_driver",
+        "sha256": "cde898248dfac7f88599d76b9a3bda28ad5b22ab8497c9ffbc01c6489c76f1f9"
+      },
+      "fixture_receipt": {
+        "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/fixtures/persistence_v1/traversal/receipt.json",
+        "sha256": "3cce18fb213eaa80e0806266a74172a5d1a5d5a61eb03b98e59c56d88c58d4a1"
+      }
+    }
+  ],
+  "comparison": "All output keys, reasons, scalar types, numerical values, order, identity decisions and callback bodies compared exactly; no numeric tolerance.",
+  "scope": [
+    "48 pure contact continuity and ownership decisions",
+    "27 pure persistence decisions and per-body image-support policy requests",
+    "38 isolated historical traversal requests with callbacks recorded from the Python unit fixtures; exact frame, observed body geometry, physical spacing and callback order verified",
+    "The traversal unit callback does not exist in the production HistoryMain interface. This receipt does not verify raw-image saddle values, full tracking frames or GT accuracy."
+  ],
+  "source_bindings": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/includes/SceneContact.hpp",
+      "sha256": "a7053c266bdc98dc22bdcd46e0588016d98511059775c5f0b82a2a872df6039c"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/includes/ScenePersistence.hpp",
+      "sha256": "8d5ad94031d30c4dcb6d46cc38931bfe2d7421c2e991fffb1065b083ef9166f4"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/src/SceneContact.cpp",
+      "sha256": "d9a92a99fb3217798a61cc6be6866068bb74b244d03a9283f8fe23eeb1bac453"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/src/ScenePersistence.cpp",
+      "sha256": "b835c77ce3a024ec746e20498207ff4db2f08a9a81afb40ffb7389f687e7653f"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/src/HistoricalBasinTraversal.cpp",
+      "sha256": "8860ec96748bc84857788c02a7b3d3bf85daf28c30c24bf7202e2561a933f2c3"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/tests/prepare_contact_fixtures.py",
+      "sha256": "7d33df75a02855d3cca81ab0ad1ce6242ff2553a58d0fa860570f4ec97a88645"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/tests/prepare_persistence_fixtures.py",
+      "sha256": "663ce1d1ac9245aa1e5102352322d3fcb9efe707b5807418e38d0ad76a561943"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/tests/contact_parity.py",
+      "sha256": "39be1668a258b6442f2d2ec7eca597ebd237be8a91df53627dd0c60fd14445e9"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/tests/HistoryTraversalDriver.cpp",
+      "sha256": "54c458bdd0e371e4aacf2cd5d6d4ee41026770df02879f807bd8ca16a64b2145"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/tests/HistoryTraversalContract.cpp",
+      "sha256": "7858af4013438385d98e230bbd20f8ec2dc2c3b62e7e3b524d377fe681c3200e"
+    }
+  ],
+  "reference_sources": [
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/tests/test_scene_contact.py",
+      "sha256": "95c3ad468696462e6b9bc91609e5a73f797b86898a0943d2f835d92343b933ac"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_contact.py",
+      "sha256": "a3e19b0c68753edaedcc15310300b72d676f92080dc2e47a1eebe9959bedcbc0"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_evidence.py",
+      "sha256": "3e37369eedcbc678e82370dccfdc9e7968a8ec0536f082b480686fede8ab7668"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_persistence.py",
+      "sha256": "5e11ba12be1776f924c43700f98b916fe95a693865be064a7ad0a636fbd29520"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_component.py",
+      "sha256": "53ebe6b33735791e690dc5025033172f3c200d26f0043dd92a061f47c7df7012"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/tests/test_scene_persistence.py",
+      "sha256": "d1f34dd9080120549e460841b745b27b32a2f320696cfde3e1b4d292e29c1c10"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/tests/test_scene_persistence_semantics.py",
+      "sha256": "9d2645bad67f47315610ab221013c258962b9ade64a4800b6c2de57ce6a71b84"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/tests/test_scene_birth_endpoint.py",
+      "sha256": "5ea2c5fa2fb3216b62163094bba811728a0a559f3ef4cf388a7871420dd216b8"
+    }
+  ],
+  "contract": {
+    "status": "passed",
+    "binary": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/build/history_traversal_contract",
+      "sha256": "05cc5e57a04e590925829fa4a2afa9abe9787a616c889b54a6dbf3cbbf79b6ce"
+    },
+    "stdout": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/validation/traversal_v2/contract.stdout.log",
+      "sha256": "f2855cef5931a87f6cffee0c97478aecece41d81d7205c2bce08fb4e0270c1fd"
+    },
+    "stderr": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/validation/traversal_v2/contract.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks": [
+      "Missing image callback throws",
+      "Image IO error propagates once",
+      "std::bad_alloc propagates once, never becomes absent evidence",
+      "Reviewed distinct contact is retained without claiming a visible valley",
+      "Actual observed bodies and spacing delivered to callback",
+      "Caller input unchanged"
+    ]
+  },
+  "binary_scope_note": "The 48 contact and 27 persistence requests bind the tested earlier history_review hash shown in those receipts. Their policy source remained unchanged when real TIFF history dispatch and BasinEvidence were added afterwards. The 38 traversal requests bind the rebuilt driver. Real TIFF and basin checks have separate receipts.",
+  "corrected_test_only_issues": [
+    "JSON output parsed with json.loads before YAML fallback so 1e-300 remains numeric; no algorithm tolerance changed.",
+    "Test driver checks mutation using YAML serialization so a deliberate NaN callback reaches the production incomplete-evidence branch instead of being rejected by JSON serialization."
+  ],
+  "pending": "Parent performs repository promotion and integrated verification; this receipt alone does not establish full pure C++ pipeline readiness."
+}

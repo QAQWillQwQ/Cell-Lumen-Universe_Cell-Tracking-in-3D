@@ -4,6 +4,8 @@
 #include <string>
 
 namespace celluniverse::scene {
+// Direct SciPy 1.13.1 NNLS, without scene column normalization.
+Eigen::VectorXd rawNonnegativeLeastSquares(const Eigen::MatrixXd&, const Eigen::VectorXd&);
 struct FitResult {
     Eigen::VectorXd background;
     Eigen::VectorXd weights;

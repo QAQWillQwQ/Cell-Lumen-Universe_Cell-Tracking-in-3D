@@ -6,6 +6,10 @@
 #include <iostream>
 #include <limits>
 #include <regex>
+#include <unistd.h>
+#include <fcntl.h>
+#include <cerrno>
+#include <sys/stat.h>
 
 extern "C" void openblas_set_num_threads(int);
 namespace {
@@ -36,7 +40,61 @@ YAML::Node outputTree(const YAML::Node& input) {
     if(input.IsSequence()) { YAML::Node out(YAML::NodeType::Sequence); for(const auto& item:input) out.push_back(outputTree(item)); return out; }
     return YAML::Clone(input);
 }
-void emit(const YAML::Node& result) { YAML::Emitter out; out.SetDoublePrecision(17); out<<outputTree(result); if(!out.good()) throw std::runtime_error(out.GetLastError()); std::cout<<out.c_str()<<'\n'; std::cout.flush(); if(!std::cout) throw std::runtime_error("Could not write complete residual report"); }
+void emit(const YAML::Node& result, celluniverse::timing::Recorder* recorder) {
+    std::string content;
+    {
+        celluniverse::timing::Scope timer(recorder, celluniverse::timing::Stage::ResultSerialization);
+        YAML::Emitter out; out.SetDoublePrecision(17); out<<outputTree(result);
+        if(!out.good()) throw std::runtime_error(out.GetLastError());
+        content=out.c_str();
+    }
+    celluniverse::timing::Scope timer(recorder, celluniverse::timing::Stage::ResultWrite);
+    std::cout<<content<<'\n'; std::cout.flush();
+    if(!std::cout) throw std::runtime_error("Could not write complete residual report");
+}
+void writeTiming(const std::filesystem::path& path, YAML::Node report, int code) {
+    report["operation_exit_code"]=code;
+    report["operation_succeeded"]=code==0;
+    report["output_scope"]="Includes result serialization and stdout write. Timing sidecar serialization and write are excluded to avoid recursive accounting.";
+    YAML::Emitter out; out.SetDoublePrecision(17); out<<report;
+    if(!out.good()) throw std::runtime_error(out.GetLastError());
+    auto partial=path;partial+="."+std::to_string(getpid())+".partial";
+    int fd=open(partial.c_str(),O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW,0600);
+    if(fd<0) throw std::runtime_error("Could not create native timing audit temporary file");
+    struct stat created{};
+    bool identified=fstat(fd,&created)==0;
+    try {
+        if(!identified) throw std::runtime_error("Could not identify native timing audit temporary file");
+        const std::string bytes=std::string(out.c_str())+'\n';
+        std::size_t offset=0;
+        while(offset<bytes.size()) {
+            const auto count=write(fd,bytes.data()+offset,bytes.size()-offset);
+            if(count<0&&errno==EINTR) continue;
+            if(count<=0) throw std::runtime_error("Could not write native timing audit");
+            offset+=static_cast<std::size_t>(count);
+        }
+        int flushed;do { flushed=fsync(fd); } while(flushed<0&&errno==EINTR);
+        if(flushed) throw std::runtime_error("Could not flush native timing audit");
+        // Some external filesystems assign a new inode when a new file lands
+        // on disk. The close/rename failure path must use the flushed identity.
+        identified=fstat(fd,&created)==0;
+        if(!identified) throw std::runtime_error("Could not identify flushed native timing audit");
+        const int closing=fd;fd=-1;
+        if(close(closing)) throw std::runtime_error("Could not close native timing audit");
+        std::filesystem::rename(partial,path);
+    } catch(...) {
+        // Check ownership while the descriptor is still open: close itself
+        // may change a provisional inode. Never remove a replaced path.
+        if(fd>=0) identified=fstat(fd,&created)==0;
+        struct stat current{};
+        if(identified&&lstat(partial.c_str(),&current)==0
+           &&current.st_dev==created.st_dev&&current.st_ino==created.st_ino) {
+            unlink(partial.c_str());
+        }
+        if(fd>=0){const int closing=fd;fd=-1;close(closing);}
+        throw;
+    }
+}
 std::size_t traceBytes(const YAML::Node& node,std::size_t limit) {
     // Conservative accounting for the small-fixture CLI's retained YAML tree.
     // This is separate from the ROI budget. Production callers can stream
@@ -53,19 +111,48 @@ int main(int argc,char** argv) {
     if(argc!=2) { std::cerr<<"Usage: residual_review INPUT.yaml\n"; return 2; }
     openblas_set_num_threads(1);
     YAML::Node result;
+    celluniverse::timing::Recorder recorder;
+    std::filesystem::path timingOutput;
+    int exitCode=1;
+    {
+    celluniverse::timing::Scope operationTimer(&recorder, celluniverse::timing::Stage::Operation);
     try {
         using namespace celluniverse::residual;
-        const auto request=YAML::LoadFile(argv[1]);
+        YAML::Node request;
+        {
+            celluniverse::timing::Scope timer(&recorder, celluniverse::timing::Stage::RequestRead);
+            request=YAML::LoadFile(argv[1]);
+        }
+        if(request["timing_output"]) {
+            timingOutput=request["timing_output"].as<std::string>();
+            if(timingOutput.is_relative()) timingOutput=std::filesystem::absolute(argv[1]).parent_path()/timingOutput;
+            const auto samePath=[&](const std::filesystem::path& input) {
+                return std::filesystem::weakly_canonical(timingOutput)==std::filesystem::weakly_canonical(input)
+                    || (std::filesystem::exists(timingOutput)&&std::filesystem::exists(input)&&std::filesystem::equivalent(timingOutput,input));
+            };
+            bool overlaps=samePath(std::filesystem::absolute(argv[1]));
+            if(request["image"].IsMap()) for(const auto* key:{"tiff","raw_f64"}) {
+                if(request["image"][key]) {
+                    std::filesystem::path input(request["image"][key].as<std::string>());
+                    if(input.is_relative()) input=std::filesystem::absolute(argv[1]).parent_path()/input;
+                    overlaps=overlaps||samePath(input);
+                }
+            }
+            if(overlaps) { timingOutput.clear(); throw std::invalid_argument("Timing output must not overwrite request or image inputs"); }
+        }
         const auto operation=request["operation"].as<std::string>("score");
         const auto spacing=spacingFromNode(request["spacing_xyz"]);
         if(operation=="perturb") {
             result["status"]="perturbed"; result["evaluations"]=YAML::Node(YAML::NodeType::Sequence);
-            for(const auto& e:request["evaluations"]) { YAML::Node r; r["name"]=YAML::Clone(e["name"]); r["cell"]=cellToNode(perturb(cellFromNode(e["cell"]),e["operation"].as<std::string>(),e["axis"].as<int>(),e["amount"].as<double>(),spacing)); result["evaluations"].push_back(r); }
+            for(const auto& e:request["evaluations"]) { YAML::Node r; r["name"]=YAML::Clone(e["name"]); r["cell"]=cellToNode(perturb(cellFromNode(e["cell"]),e["operation"].as<std::string>(),e["axis"].as<int>(),e["amount"].as<double>(),spacing,&recorder)); result["evaluations"].push_back(r); }
         } else {
-            const auto image=load(request,std::filesystem::absolute(argv[1]).parent_path());
+            const auto image=[&] {
+                celluniverse::timing::Scope timer(&recorder, celluniverse::timing::Stage::ImageRead);
+                return load(request,std::filesystem::absolute(argv[1]).parent_path());
+            }();
             const auto parent=cellFromNode(request["parent"]);
             const auto candidates=cellsFromNode(request["candidates"]);
-            const Domain domain(image,parent,candidates,request["settings"],spacing,limit(request["memory_budget_bytes"],512ULL*1024*1024));
+            const Domain domain(image,parent,candidates,request["settings"],spacing,limit(request["memory_budget_bytes"],512ULL*1024*1024),&recorder);
             result["roi"]=YAML::Clone(domain.description);
             if(operation=="score") {
                 result["status"]="scored"; result["evaluations"]=YAML::Node(YAML::NodeType::Sequence);
@@ -81,7 +168,15 @@ int main(int argc,char** argv) {
     } catch(const std::length_error& e) { result=YAML::Node(YAML::NodeType::Map); result["status"]="resource_limit"; result["reason"]=e.what(); }
       catch(const std::bad_alloc&) { result=YAML::Node(YAML::NodeType::Map); result["status"]="resource_limit"; result["reason"]="Native allocation failed"; }
       catch(const std::exception& e) { result=YAML::Node(YAML::NodeType::Map); result["status"]="invalid_input"; result["reason"]=e.what(); }
-    try { emit(result); } catch(const std::exception& e) { std::cerr<<e.what()<<'\n'; return 1; }
     const auto status=result["status"].as<std::string>();
-    return status=="scored"||status=="perturbed"||status=="pulled"?0:1;
+    exitCode=status=="scored"||status=="perturbed"||status=="pulled"?0:1;
+    try { emit(result,&recorder); }
+    catch(const std::exception& e) { std::cerr<<e.what()<<'\n'; exitCode=1; }
+    if(exitCode) operationTimer.fail();
+    }
+    if(!timingOutput.empty()) {
+        try { writeTiming(timingOutput,recorder.snapshot(),exitCode); }
+        catch(const std::exception& e) { std::cerr<<e.what()<<'\n';return 1; }
+    }
+    return exitCode;
 }

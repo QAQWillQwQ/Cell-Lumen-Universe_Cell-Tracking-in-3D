@@ -1,0 +1,8 @@
+{
+  "rename_exclusive_return": -1,
+  "rename_exclusive_errno": 45,
+  "hardlink_errno": 45,
+  "symlink_is_link": true,
+  "symlink_content": "complete payload\n",
+  "symlink_second_errno": 17
+}

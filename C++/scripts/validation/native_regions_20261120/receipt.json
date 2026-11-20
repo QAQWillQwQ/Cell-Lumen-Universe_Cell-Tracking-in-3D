@@ -1,0 +1,161 @@
+{
+  "schema": "native_volume_regions_validation_v1",
+  "status": "passed",
+  "promoted": [
+    {
+      "path": "includes/VolumeRegions.hpp",
+      "sha256": "e611914482e3e99ba47234ba56e114d7d470f69b826bed47ba7c4599015a87ea"
+    },
+    {
+      "path": "src/VolumeRegions.cpp",
+      "sha256": "93ac81ae250c9fa5af4cdfb34af1acb87e0d26cc4f61ed3216a1dee1f164f7a9"
+    },
+    {
+      "path": "tests/regions_probe.cpp",
+      "sha256": "86fd32888a54f2376bbe3afc577516f938b81c646ac704c32f8e65efa35a49af"
+    },
+    {
+      "path": "tests/regions_parity.py",
+      "sha256": "61d6dbd62a3a8ef029a15f8ed7a6848e9c30407e921dc5b16d8e234964f4805e"
+    },
+    {
+      "path": "tests/regions_failures.py",
+      "sha256": "03662dde12d831ae704559d908c855c732cba0bb09465b2a758bbaed3c737e46"
+    }
+  ],
+  "python_source": {
+    "path": "scripts/hayes_tracking/regions.py",
+    "sha256": "27702000af3ac72c20005eb66ba89312ac82e27f63ecd31e7aa191812e1184e1"
+  },
+  "reference_versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "skimage": "0.23.2"
+  },
+  "upstream_scikit_image_commit": "b76ff13478a5123e4d8b422586aaa54c791f2604",
+  "upstream_verified_files": {
+    "commit": "b76ff13478a5123e4d8b422586aaa54c791f2604",
+    "files": [
+      {
+        "path": "LICENSE.txt",
+        "git_blob_sha1": "6b5ebe05aaebeaa1a0761facd5dafa70cfbf24dd",
+        "sha256": "c7cc95fbd4661dc0327c843404583929d6b39dbfe3553f6b1d6445a5fe5e1ebf"
+      },
+      {
+        "path": "skimage/morphology/_extrema_cy.pyx",
+        "git_blob_sha1": "1c4738da76799ede65fca139a38327a14bb97bf4",
+        "sha256": "e18f84575dccd528589c7171119fe7d47472eca527272acb9f45be29d743ba5f"
+      },
+      {
+        "path": "skimage/morphology/_util.py",
+        "git_blob_sha1": "bcdfdb643e08b95f2d6a36ef1719991180353113",
+        "sha256": "4c16daf63ded177b2b2feab9e1c3584d1698cb7ffcacfb83ef7bf5af58badef7"
+      },
+      {
+        "path": "skimage/morphology/extrema.py",
+        "git_blob_sha1": "fab938cd4bb2180886a5b290b4a94d09e48601a1",
+        "sha256": "ecb1b2020acddcc4ed76a91dff1dcd7b515334aa676e1180ea42ec0c265e3767"
+      },
+      {
+        "path": "skimage/segmentation/_watershed.py",
+        "git_blob_sha1": "78751a1ff7b8fcc6090f0ae6c27192c2fd75ee16",
+        "sha256": "23885a1b4b6e1c054af9172a64eea6c263cfe6602aa8727281833b0def02fba7"
+      },
+      {
+        "path": "skimage/segmentation/_watershed_cy.pyx",
+        "git_blob_sha1": "98763a6c8fd7a3e6c4d18d0d4336591f9cb72ad4",
+        "sha256": "d60c4b2d6f5a1e40b255bcfe02433abd7a31430ebcd6db5b3b902d755d4a0ace"
+      },
+      {
+        "path": "skimage/segmentation/heap_general.pxi",
+        "git_blob_sha1": "cbea98d614b7acf17d004a94c99c5afd0fa3ef09",
+        "sha256": "3919604e681d0a16d3e6de5acb4b24487d046cb70d819c82d24a5b2178e37901"
+      },
+      {
+        "path": "skimage/segmentation/heap_watershed.pxi",
+        "git_blob_sha1": "d9a6848b9e8a3d692497c99bb2eb99eba5653ef8",
+        "sha256": "bd759a028e000e009e4beed9c4846015687c1b3a1a0bdecaafead258d40ea64c"
+      }
+    ]
+  },
+  "installed_python_wrapper_matches": [
+    {
+      "path": "skimage/morphology/extrema.py",
+      "source_sha256": "ecb1b2020acddcc4ed76a91dff1dcd7b515334aa676e1180ea42ec0c265e3767",
+      "installed_sha256": "ecb1b2020acddcc4ed76a91dff1dcd7b515334aa676e1180ea42ec0c265e3767",
+      "equal": true
+    },
+    {
+      "path": "skimage/morphology/_util.py",
+      "source_sha256": "4c16daf63ded177b2b2feab9e1c3584d1698cb7ffcacfb83ef7bf5af58badef7",
+      "installed_sha256": "4c16daf63ded177b2b2feab9e1c3584d1698cb7ffcacfb83ef7bf5af58badef7",
+      "equal": true
+    },
+    {
+      "path": "skimage/segmentation/_watershed.py",
+      "source_sha256": "23885a1b4b6e1c054af9172a64eea6c263cfe6602aa8727281833b0def02fba7",
+      "installed_sha256": "23885a1b4b6e1c054af9172a64eea6c263cfe6602aa8727281833b0def02fba7",
+      "equal": true
+    }
+  ],
+  "result": {
+    "differential_cases": 70,
+    "labels": "Every voxel identical",
+    "graph_max_absolute_error": 0.0,
+    "rtol": 2e-12,
+    "atol": 1e-14,
+    "failure_cases": 11
+  },
+  "evidence": [
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261120/native_regions_port/validation_001/receipt.json",
+      "sha256": "6f54a8ab39130c66fbbe2a3b037711729947b6da3b09fba6cdd46b9b8d6b5508"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261120/native_regions_port/failures_001/receipt.json",
+      "sha256": "12d48f7bb42e26da5a7b8dae898fe3a0ef32c5b5f595c663316da0510826ff72"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261120/native_regions_port/build_commands_001.json",
+      "sha256": "417c5e02bc68628e983d31ca9fd77abf8718d7dc98eae9b9a5b1323fe9bea0da"
+    }
+  ],
+  "binaries": [
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261120/native_regions_port/build/regions_probe",
+      "sha256": "4503b3e8a6861938f7a726099566ca671952ec9fff0824af99ff85f5f52be2c7"
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261120/native_regions_port/build/libvolume_regions.a",
+      "sha256": "3fae9a1ae02bdb8b54d44f91d99cf396c6e2d8561b6c4b6bf07ecd1bc24eb2dd"
+    }
+  ],
+  "semantics": [
+    "Input cast to float32 and every Gaussian axis rounded to float32; SciPy reflect/truncate and contracted double accumulation preserved.",
+    "Every equal-height plateau evaluated with 26 connectivity; no peak count cap or valley threshold. Constant image has no maxima.",
+    "Watershed preserves stable distance-ordered 26 neighbors, C-order seed insertion, zero marker ages and exact strict-comparison heap swaps.",
+    "All label interfaces accumulated in axis and C order; float32 quantile endpoint subtraction before float64 interpolation."
+  ],
+  "real_evidence": {
+    "request": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_scene_port/fixtures/real/pos3_f47_large_vs_two.yaml",
+    "request_sha256": "91dbc7360a0665e56e1024892fb79a5dda5b2ac8e200de0fa491f14fbee01554",
+    "raw": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_scene_port/fixtures/real/pos3_f47_real_roi.f64",
+    "raw_sha256": "f71626280865fa00c79304bb93beaecc56cc3d999e5fa851b6edaca75dc3e1a8",
+    "crop_slices": [
+      [
+        7,
+        18
+      ],
+      [
+        44,
+        55
+      ],
+      [
+        39,
+        50
+      ]
+    ]
+  },
+  "memory_policy": "Conservative whole-workspace budget with explicit resource_limit failure, no ROI shrink, sample fallback, or partial graph. Caller-owned image storage excluded.",
+  "limitations": "Component equivalence only, not full pipeline or biological GT acceptance. Finite float32-representable voxels are required; nonfinite or overflowing voxels are explicit input errors. F47 test uses a small retained raw ROI and no GT for selection."
+}

@@ -1,0 +1,21 @@
+{
+  "source": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261120/native_temporal_port",
+  "scope": "Component parity only; full native pipeline not complete",
+  "files": {
+    "src/TemporalLinkage.cpp": "0fc2445b1e0c76a67758f77893640d515ccf7358e5da5b097a29f03e5979ace6",
+    "includes/TemporalLinkage.hpp": "331c2f514af456e6b557cd7b6a50c1fc170272a593b2849a13b5dd80ca0f6405",
+    "src/TemporalTiming.cpp": "da5e50999e8b7cc236365ff516199843c703361ed9688cc551cfc31cb1cd5c7d",
+    "includes/TemporalTiming.hpp": "52fae0a2c24b66bb696169a2a41129b84ef83d6e9e118da0cea0c0062f8ba41d",
+    "src/ContinuationEvidence.cpp": "590ca8ae5d6edc4c0e89e8f690b52e7c8ca2636cffc13b3bf116eab45cffdb0f",
+    "includes/ContinuationEvidence.hpp": "704b10a6513300c70bb9c409afed83aa5d0968beb74887081cc598d0dbad87f6",
+    "src/SceneNumerics.cpp": "ff41efe267935bf3df549b15758e7426b2c79a1e9c8cf6dc86cb974732f2ad8b",
+    "includes/SceneNumerics.hpp": "c37ca796db934c762b37dd4ac8184e61682bfa46a90f2deb78ec470f7c57a0b1",
+    "tests/temporal_linkage_probe.cpp": "b0b479e4ed19ef626a51e360e13ee2c38918ebf386f62bbab1c51568ba3a04a1",
+    "tests/temporal_linkage_parity.py": "0f0d02921cc0d8141603cfab3d10c0a4af8d7a73b5705be0b7b4f99375669251",
+    "tests/temporal_timing_probe.cpp": "637e149a2e17969d2d66955a19ce2180d5e6441876ba9bf63cf4212061a68682",
+    "tests/temporal_timing_parity.py": "db9f7e315be6ace2e92f8941544040c11f4adca22b8f0ad4d365b94e62577a71",
+    "tests/continuation_probe.cpp": "a3ce2bff566271a068194ed1ec3fa19074272a497b1781de63d5e663b8d0d2b7",
+    "tests/continuation_parity.py": "eb37109c4bae7b899fe48d8479047a11391d6219195ded4e38de0cc51a9ff4ca",
+    "tests/temporal_linkage_contract.cpp": "fa1b45f6986ffabae3fd77f522f7822644b3b2dbdaa71faeb925373ab9b64f90"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "native_pipeline_entry_smoke_v1",
+  "status": "passed",
+  "runtime_sha256": "6846c33b2f72dd0c04acd4d73cea2300b65f161702947d361028f536ce398bd1",
+  "source_sha256": {
+    "src/NativePipelineMain.cpp": "3c094157c115b096e7abb020f04ebfce8fd7b243282778e60b09cb2406619c7f",
+    "src/NativeDetectionGeometry.cpp": "bc07d5b40683829b9b4777f76310e0de8a8804ea8f90645b859dbd6068f2ab2d",
+    "src/NativeDetectorProcess.cpp": "f309de1977154f7a444850813f72226414eeaf215815694506284dd9058a33c1",
+    "src/FinalVolumeReview.cpp": "e6def936833c51977bf5dc6750eb26dc7f337d613a2c0094f7c9dd1f2f8643e6",
+    "src/SceneRestoration.cpp": "27c8fa3a5dcbeb26661af19c949db72a8be79fe7d5fb288f414469f202df7d5d",
+    "includes/NativeDetection.hpp": "fa167e8ca7f7cf8d802adb11059ad84011003dff46336c2b60c799accb4d10cb",
+    "includes/FinalVolumeReview.hpp": "8a015bbd40b5d76fbaf70c7d8b018f0f399548aa83f5654ea48e30ad13243d02",
+    "includes/SceneRestoration.hpp": "fc163de6f7aa1a3f32c522eb8e85e441dff75846a76aad0b633b5ca9fa156a9a"
+  },
+  "latest_build_tests": {
+    "synthetic_frames": [
+      1,
+      2
+    ],
+    "observations": 4,
+    "tracks": 2,
+    "edges": 2,
+    "csv_round_trip": true,
+    "completed_delivery_reused": true,
+    "frame_checkpoints_reused_without_changes": 2
+  },
+  "earlier_candidate_real_run": {
+    "dataset": "Pos3",
+    "frames": [
+      1,
+      2
+    ],
+    "observations": 15,
+    "tracks": 9,
+    "edges": 6,
+    "unresolved_volume_frame_records": 5,
+    "gt_evaluated": false,
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_pipeline_entry/smoke_pos3_f1_2_v1"
+  },
+  "latest_evidence": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_pipeline_entry/official_smoke",
+  "development_yaml": "/Users/wangyiding/CellUniverse/C++/config/experimental/Cell_illuminate_NativePipelineDevelopment_20261120.0202.yaml",
+  "full_legacy_migration_complete": false,
+  "old_postprocessing_not_fully_connected": [
+    "temporal",
+    "joint",
+    "texture",
+    "family",
+    "transient",
+    "supported",
+    "ownership",
+    "evidence"
+  ],
+  "accuracy_verified": false,
+  "reviewed_initialization_end_to_end_tested": false
+}

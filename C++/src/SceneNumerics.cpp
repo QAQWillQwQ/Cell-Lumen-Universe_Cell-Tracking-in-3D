@@ -210,6 +210,8 @@ VectorXd nonnegativeLeastSquares(const MatrixXd& a, const VectorXd& b) {
 }
 }
 
+VectorXd rawNonnegativeLeastSquares(const MatrixXd& a, const VectorXd& b) { return nonnegativeLeastSquares(a, b); }
+
 MatrixXd thinR(const MatrixXd& matrix) {
     int m = checkedSize(matrix.rows()), n = checkedSize(matrix.cols()), k = std::min(m, n);
     if (!matrix.allFinite()) throw std::runtime_error("QR requires finite input");

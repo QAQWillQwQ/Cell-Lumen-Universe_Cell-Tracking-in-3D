@@ -1,0 +1,103 @@
+{
+  "status": "passed",
+  "binary": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/build/scene_shared_identity_driver",
+  "binary_sha256": "d4f1bd19174d2d70b1fd675c3905c6dcb74c5b406ccc2c42ea7b07c1ce532ce4",
+  "passed": 8,
+  "total": 8,
+  "fixture_receipt": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/fixtures/shared_v1/receipt.json",
+    "sha256": "bbbae858c801228ca18a40b61e9e6140a0ad776a6c86dbee30c1c873c209d896"
+  },
+  "comparison_policy": "All returned keys, values, decisions, list order, reasons and floating values exact. No tolerance masks boundary decisions.",
+  "cases": [
+    {
+      "name": "test_different_ancestor_fallback_is_explicitly_recorded_0",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "792c4f93993ebd99f068789b726e51b3ef2a67f2d509b51f84edc1176b85b54b",
+      "expected_sha256": "366ae8f1cd980e773e8d0d92a0a70dbab367b6dd990334610e6957eef8bc1f93",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/shared_v3/test_different_ancestor_fallback_is_explicitly_recorded_0.yaml",
+      "output_sha256": "98f274cbc05782c36c9481bc0e9b0455ce19044a9a01fe6e8c02ed498f2fe45a",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_failed_image_execution_cannot_become_partial_output_1",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "a3ab96d5dcdfe38439bf91f6cadeea92e9c7214c23b2266efefacad076dac6d4",
+      "expected_sha256": "efa9f7dc4567274fa7c8feb67e9789383e3188b9eb4690554f5d2318a0d2b1fd",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/shared_v3/test_failed_image_execution_cannot_become_partial_output_1.yaml",
+      "output_sha256": "5e940e365309e0338e64d0bbc7d3288b93878210a4723d08fede4b4954a8ef32",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_invalid_history_does_not_fall_back_to_ancestors_2",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "636ad32e524fb0b2be9b383581ffed02254a8e3424113030c21dad510a4c790d",
+      "expected_sha256": "fbc11c6e54433aafd5d68f8e8c3a152d81879b4ae37ebb9c6bb53e8645dae30c",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/shared_v3/test_invalid_history_does_not_fall_back_to_ancestors_2.yaml",
+      "output_sha256": "8bd02cca25ad9ae6691a8c4e7660994079fa7022ab017be8da7671d9b6aaa152",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_protected_previously_verified_event_is_not_reinterpreted_3",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "f117b02c7a8282269c53dd06c42fd8e4338961b61f3017d426080491d24a1cb5",
+      "expected_sha256": "048af5de1b64818773fab2c5ade066c16d07be1c6e732e30f295dbb373fc808c",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/shared_v3/test_protected_previously_verified_event_is_not_reinterpreted_3.yaml",
+      "output_sha256": "455b3ec8777c9d61df7387f7d814725914cd2b090290fda6b41e0f6e3c1973a3",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_same_death_claimed_by_two_owners_remains_unresolved_4",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "d831008c3078d802137e4a21556992425e95996eb426caf7002d59058075ccde",
+      "expected_sha256": "f09bab70bcc41af18c59f3ca2f64cb7ace854d8f3be8c713a2f2f70bf3c8f2e8",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/shared_v3/test_same_death_claimed_by_two_owners_remains_unresolved_4.yaml",
+      "output_sha256": "e35310e73385df1be2be48aaa57bdc6376b4fc2eb2b98503091ecdd2e0dc3739",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_same_owner_competing_deaths_remain_unresolved_and_fit_once_5",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "8e92bac515f5286567517c6b3336485c7a29f3a02fc0094ae5d83b044a280a76",
+      "expected_sha256": "919532a3910c973f4cf5d740c261ca1b4612919fff91aed48935aad88282ec94",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/shared_v3/test_same_owner_competing_deaths_remain_unresolved_and_fit_once_5.yaml",
+      "output_sha256": "de23aaea438151c5310feefa29613862d5af7bbe57638eb99086796910ff8d4e",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_same_owner_competing_deaths_remain_unresolved_and_fit_once_6",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "462c4381e29a5d965ea21ca78bde24305bf8eefd62e7ab0b5fc61f2fa144d4ab",
+      "expected_sha256": "43804617a732949e0fcc94ae94af09d78fd591537585cea694cc4048f7ba87fb",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/shared_v3/test_same_owner_competing_deaths_remain_unresolved_and_fit_once_6.yaml",
+      "output_sha256": "f9a5ebeced5f16589eca641cd03854baacdf9703292b13d3b404503c28dc8d81",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_single_source_two_body_case_enters_explicit_pass_7",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "5fd1378c997a983c133894c773e6b82af9c5338b19cb5cdafc87c8868b3761c3",
+      "expected_sha256": "07eb73787c27c01737dbf33b101ff55edc37794ee642743f1f782c6ef59ec19e",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/shared_v3/test_single_source_two_body_case_enters_explicit_pass_7.yaml",
+      "output_sha256": "520d4037b8a7f06109f763c386dc3f6b2e11f345e11ea81465d10e8e94c2320a",
+      "stderr_bytes": 0
+    }
+  ],
+  "scope": "Pure contact continuity policy; no images scored, assignments solved or GT consulted."
+}

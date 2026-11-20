@@ -1,0 +1,10 @@
+{
+  "source": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261120/native_tiff_digest_port",
+  "scope": "22 digest checks and 92 TIFF transport checks; not full algorithm validation",
+  "files": {
+    "includes/SceneImageIO.hpp": "bf3e161c3a9c1ef790607b6dcca963b18053f487ff961bec387481aa7b9a3dd1",
+    "src/SceneImageIO.cpp": "ff2f7c97ef67565e191b8ced027adf1ed6090c4fa38883ff57a3cd9ed7dd92be",
+    "tests/TiffDigestDriver.cpp": "d0ca1d73837c9b3c2078871291bda50abdfb5229366153817a6fa5eecca1e5a6",
+    "tests/tiff_digest_parity.py": "8506ca6f7e10b75c60cafcc2e3a45492ef971ec67f235be2f281fa98550d5c36"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "celluniverse.assignment_test_parser_correction.v1",
+  "status": "test_parser_corrected",
+  "scope": "Validation input and output parsing only. No native algorithm, solver, parameters or expected answers changed.",
+  "reason": "Native CLI emits valid JSON. Parse JSON before the YAML fallback so JSON scientific literals such as 1e-300 retain their numeric type under PyYAML 1.1.",
+  "prior_validation": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_assignment_port/validation/assignment_parity_validation.json",
+    "sha256": "ffefd0a4478f5ec11d87b53c789fc6d2f40565d16d8f143d9e73a12c59eac937",
+    "requests": 41,
+    "passed": 41,
+    "interpretation": "Prior results remain evidence for the exact tested files. Their historical test hashes are retained unchanged."
+  },
+  "current_test_bindings": [
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/tests/assignment_parity.py",
+      "sha256": "07225d21fd317c223ab5c860c215e9415663ccc54f813c4e65374097eeb96921",
+      "external_path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_assignment_port/tests/assignment_parity.py"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/tests/assignment_checkpoint_interop.py",
+      "sha256": "1f01460ae1a92ad0e27ad409a8049d9fecbd1733b429e58abe9eee53e8931e6e",
+      "external_path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_assignment_port/tests/assignment_checkpoint_interop.py"
+    }
+  ],
+  "next_validation": "Parent will run the promoted integrated binary against all 41 requests and checkpoint interoperability, binding these current scripts."
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "vendored_scipy_highs_source_v1",
+  "created_at": "2026-11-19T23:20:46.871955-08:00",
+  "scipy_version": "1.13.1",
+  "scipy_commit": "44e4ebaac992fde33f04638b99629d23973cb9b2",
+  "highs_source_commit": "4a122958a82e67e725d08153e099efe4dad099a2",
+  "version_caveat": "Vendored upstream CMake says 1.2.2; SciPy meson defines runtime banner 1.2.0. Exact source commit and SciPy compile list are the identity; banner alone is insufficient.",
+  "conda_recipe": {
+    "meta": {
+      "path": "/opt/anaconda3/pkgs/scipy-1.13.1-py312ha409365_0/info/recipe/meta.yaml",
+      "sha256": "49cfef76d82c83215be8185139f1aeb10533a617d0556e9255d0caa3f7960340",
+      "bytes": 7464
+    },
+    "build_script": {
+      "path": "/opt/anaconda3/pkgs/scipy-1.13.1-py312ha409365_0/info/recipe/build.sh",
+      "sha256": "bb7f3ae96d9310e4d34d1b7b58d690990302fcc1bc18d96100352afabb538c5b",
+      "bytes": 1139
+    },
+    "bundled_patch": {
+      "path": "/opt/anaconda3/pkgs/scipy-1.13.1-py312ha409365_0/info/recipe/patches/0002-arff-nodata-test-remove-endian-check.patch",
+      "sha256": "720c1fb886f32942a5585940af12b15809361d5711257d82854130cfc93cb737",
+      "bytes": 567
+    },
+    "patch_assessment": "Only bundled patch comments an ARFF test endian assertion. Recipe source stanza declares no patches; no HiGHS modifications found in recipe or build.sh."
+  },
+  "verification": {
+    "native_probe": {
+      "version": "1.2.0",
+      "highs_int_bits": 32,
+      "pass_status": 0,
+      "run_status": 0,
+      "model_status": 7,
+      "objective": 1,
+      "gap": 0,
+      "x": [
+        1,
+        0
+      ],
+      "defaults": {
+        "presolve": "choose",
+        "solver": "choose",
+        "parallel": "choose",
+        "threads": 0,
+        "random_seed": 0
+      }
+    },
+    "scipy_probe": {
+      "scipy": "1.13.1",
+      "status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "objective": 1.0,
+      "gap": 0.0,
+      "x": [
+        1.0,
+        0.0
+      ]
+    },
+    "equal_objective_gap_and_selected_columns": true,
+    "probe_source": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_assignment_dependency/abi_probe.cpp",
+      "sha256": "4d918e7d50290b669e6cc201f49186edc4ab4d01a0cf6f324a3311335dcba322",
+      "bytes": 1739
+    },
+    "native_result": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_assignment_dependency/abi_probe.json",
+      "sha256": "8478ef21144a0bb52222f0ef843eae9139e3b7989d62e3f0b619005f081a6f15",
+      "bytes": 219
+    },
+    "scipy_result": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_assignment_dependency/scipy_probe.json",
+      "sha256": "689664d3ba687f9e63e5866b65cf80f0f9dd969de24e01f7b49b0c7d112ab240",
+      "bytes": 158
+    },
+    "scope": "Small two-variable equal-cost MIP plus ABI/default-option probe. Full assignment parity is separate, not claimed here."
+  },
+  "source_files": 407,
+  "compile_sources": 160,
+  "full_release_archive_obtained": false,
+  "upstream_sources_modified": false,
+  "native_library_sha256_tested": "714038c4a5b3c59dadb2e91cd49191f5f94714805667fbe0240ca03abb6aed24",
+  "full_external_receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_assignment_dependency/receipt.json",
+  "full_external_receipt_sha256": "de1e382b5422448a5ff49fb0f978f123beeaf3205272b1267146b6649601f193",
+  "source_ledger_sha256": "927f4b449a0a213512f91dc5d1dd42283eea7eef7455704f059620af471c9c70",
+  "relative_build_cmake_sha256": "e31b5f67e5c79c21890b3c2635611fb8100455b9ef0c12a1fe3476b1905a1583",
+  "scope": "Source promotion and exact byte verification; native assignment parity receipt is maintained separately."
+}

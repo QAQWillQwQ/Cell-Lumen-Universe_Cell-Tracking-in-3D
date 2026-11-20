@@ -1,0 +1,21 @@
+{
+  "schema": "native_scene_timing_io_promotion_v1",
+  "status": "verified_external_cli_promoted",
+  "files": [
+    {
+      "path": "src/SceneEvidenceMain.cpp",
+      "sha256": "487bab235aeb47a12ffdf45b109ec833ae11fd1b4520a0646085db990c40ceec"
+    },
+    {
+      "path": "tests/scene_timing_io_contract.py",
+      "sha256": "43b2166b0f527b6b152b0494ebc2a3cd8e1aca5ff290d55bb0c4a6e2a56a97e0"
+    }
+  ],
+  "before_source_sha256": "3f904621882c5f263389939fd2b0fbba22feda7f8fe91c3b9b9162fad813e4a9",
+  "validation_receipt_sha256": "42bbce874e91b46727511f113fd1a5e619d8682a56458fd4b79d1aa47313b6a0",
+  "verified_cases": 11,
+  "scope": "Timing sidecar transport only, with unchanged scoring report checked against previous verified binary. No scoring formulas or comparison policies changed.",
+  "publication": "Exclusive hidden .data creation and fsync followed by rename without replacement; on tested T9 unsupported filesystems atomic relative symbolic link publishes completed permanent backing data.",
+  "archive_policy": "Dereference the final timing symlink when copying, or preserve both the link and hidden .data backing. A successful backing is permanent log data, never a disposable cache.",
+  "failure_cleanup": "Fresh fd identity before close; durable identity refreshed after fsync, because T9 changes newly created inode IDs on flush. Only owned unpublished data is removed."
+}

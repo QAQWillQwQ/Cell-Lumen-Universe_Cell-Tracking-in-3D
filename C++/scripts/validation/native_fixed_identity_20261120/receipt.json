@@ -1,0 +1,44 @@
+{
+  "schema": "native_fixed_geometry_identity_validation_v1",
+  "status": "passed",
+  "parity": {
+    "passed": 36,
+    "total": 36,
+    "existing_python_test_methods": 21,
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/identity_v1/receipt.json",
+    "sha256": "ce156171b816e705421ef110f95898f3449d9241929baeb0b1a4dd2e387728cd"
+  },
+  "exception_contract": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/identity_exception_contract.json",
+    "sha256": "0f20ecb99db7f7f2a2ffa60d769ab523c1ec245cccb7ee511f011002a33b6338"
+  },
+  "sources": [
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/includes/SceneIdentity.hpp",
+      "sha256": "0d9a5504423efead5087a46a6b03f76fa1bc7e7542dbf4bb1398040a14537dce"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/src/SceneIdentity.cpp",
+      "sha256": "e60beb2e90f82cf00a5b2e8e73d9cc69e5abeb2bff3b5bb56e37803f86c9e9bd"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/tests/SceneIdentityDriver.cpp",
+      "sha256": "022b4b6442997ef73fe5a8159c53e1ad8f6599be52916f83bbff211d6ce3ed95"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/tests/prepare_scene_identity_fixtures.py",
+      "sha256": "5efbdd11e8474288c6c15690ca831a372ada77df0ff9cde944c0b1244fe79a5b"
+    }
+  ],
+  "binary": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/build/scene_identity_driver",
+    "sha256": "bc57402ad56320e301c6be59c7c8705f0e154bea76fefc1e69a97d54cf7740e6"
+  },
+  "dependencies": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/build/libscene_review_support.a",
+      "sha256": "1f88fc24ca1f6d9cbca93515b1fcc46839a4abed2c99e9d43b5ddaaf9facc0fa"
+    }
+  ],
+  "scope": "Exact conditional identity policy, score callback arguments and order, geometry and metadata immutability, shared observation evidence binding, proposal hashes and identity tie decisions. Python existing tests computed real Domain scores; native test driver replays captured callback results. Production C++ requires real exact scoring callback. No full experiment or GT evaluation."
+}

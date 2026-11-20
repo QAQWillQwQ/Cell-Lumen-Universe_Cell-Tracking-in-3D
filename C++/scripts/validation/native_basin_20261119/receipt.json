@@ -1,0 +1,135 @@
+{
+  "schema": "native_historical_basin_validation_v1",
+  "created_at": "2026-11-19T23:39:18.439332-08:00",
+  "status": "verified_module_not_active_full_pipeline_replacement",
+  "promoted_files": [
+    {
+      "path": "includes/BasinEvidence.hpp",
+      "sha256": "651cd3f91ed76a02f5feea15595363a4af3611f42ef91eda37245152acfe529c",
+      "bytes": 394
+    },
+    {
+      "path": "src/BasinEvidence.cpp",
+      "sha256": "0d46eaba13587148de60ee0e1307ad98035e2ab88dfb221a7a861ab0955d4615",
+      "bytes": 13360
+    },
+    {
+      "path": "tests/basin_probe.cpp",
+      "sha256": "8e1a33c2c87fe5b1c3117cc5163fa339e6b6b76a99960ed7f83bd4bd3a2705fa",
+      "bytes": 1356
+    },
+    {
+      "path": "tests/basin_parity.py",
+      "sha256": "4c8323b904f1d0bc3f6fa15699d110d9410f5dee10c24311904e9916bb365b32",
+      "bytes": 4933
+    },
+    {
+      "path": "tests/basin_failures.py",
+      "sha256": "e53a9ab9baca32c3cd1bd48f5b62d2e4ada265c4fe79f4b811e0bd9bd043438f",
+      "bytes": 1639
+    },
+    {
+      "path": "tests/basin_contract.txt",
+      "sha256": "e4242cff24dd880a6038edefb1ffffa6070ea77c7cf3c9633397189718040ac2",
+      "bytes": 2313
+    }
+  ],
+  "reference": {
+    "python": {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_joint/physical_evidence.py",
+      "sha256": "58f5e28309676060062d06c4e455d5e38095a56aff34b8cc4ac2181dc38c72c7",
+      "bytes": 17654
+    },
+    "functions": [
+      "_local_patch",
+      "_bottleneck",
+      "_saddle"
+    ],
+    "scipy_version": "1.13.1",
+    "scipy_commit": "44e4ebaac992fde33f04638b99629d23973cb9b2",
+    "reference_source_receipt": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/reference/receipt.json",
+      "sha256": "c33a2c519754d460c8254bb62a9edeb93ac6328d8812813204d0ab43fc8c916c",
+      "bytes": 1054
+    },
+    "copyright": "SciPy Peter J. Verveer BSD notice retained verbatim in BasinEvidence.cpp"
+  },
+  "scientific_parity": {
+    "passed": 54,
+    "total": 54,
+    "all_values_bitwise_equal_in_tested_cases": true,
+    "maximum_absolute_error": 0.0,
+    "strict_zero_vs_positive_decision_equal": true,
+    "original_rtol": 2e-12,
+    "original_atol": 1e-14,
+    "tolerance_relaxed": false,
+    "full_receipt": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/basin_validation_002/receipt.json",
+      "sha256": "42549dd3cfbf1d01b97372855566c644ede212b4e46e1efa5b579bfcbbf33fa0",
+      "bytes": 16105
+    },
+    "native_probe_sha256": "b6126a0905337a014302da9068984448b7f627080db832cb5a083b557b3c2a84",
+    "real_crop_scope": "Both implementations read the same earlier saved raw Pos3 f47 crop. This is not a whole TIFF or whole lineage biological accuracy claim.",
+    "real_crop_sha256": "f71626280865fa00c79304bb93beaecc56cc3d999e5fa851b6edaca75dc3e1a8"
+  },
+  "failure_contract": {
+    "passed": 4,
+    "total": 4,
+    "cases": [
+      "oversized Gaussian kernel",
+      "NaN ROI",
+      "infinite ROI",
+      "zero spacing"
+    ],
+    "policy": "Explicit nonzero failure without a score; no ROI truncation, subsampling or silent skip",
+    "receipt": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/basin_failure_validation_001/receipt.json",
+      "sha256": "4d78b612ced43f9d1537b5d779c83739b3270d446f0431d1b4ad68db5fd97f5b",
+      "bytes": 970
+    }
+  },
+  "fma_diagnosis": {
+    "initial_result": "53/54 within fixed tolerance; zero/positive decisions already matched; one boundary reflection case differed by 2.1378298437069176e-14",
+    "initial_receipt": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/basin_validation_001/receipt.json",
+      "sha256": "a5f270042db266674726fc964234341e0f42b0f6e56cd7c19814abfbd2f3e3e6",
+      "bytes": 16454
+    },
+    "retained_failed_executable": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/basin_validation_001/basin_probe_before_fma",
+      "sha256": "7ccedb1da5893eec0a6417cb510d0257b46fdfa076639f319c3c0f4970c10f62",
+      "bytes": 690184
+    },
+    "source_of_difference": "Installed SciPy ARM64 Gaussian correlation fused each symmetric-pair multiply-add; unfused C++ rounded twice. Radius and all kernel coefficients matched exactly.",
+    "fix": "Explicit std::fma only for that correlation accumulator; no change to score threshold or other numerical modules.",
+    "six_intermediate_voxels_bitwise_equal": true,
+    "diagnostic": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/basin_kernel_diagnostic.json",
+      "sha256": "6c7b263cdac08dc102ce4c70a93b35379f2547a4849a95216eda85f0c921905a",
+      "bytes": 2295
+    },
+    "diagnostic_log": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_history_port/basin_kernel_diagnostic.log",
+      "sha256": "77c54ad2c74b1fe8f144a58a70af1fdce023a519c79cd416d09fa5557003352c",
+      "bytes": 1616
+    }
+  },
+  "memory_budget": {
+    "work_bytes": 536870912,
+    "input_image_memory": "Caller owned and separate",
+    "behavior": "Reject oversized ROI/kernel without computing an incomplete score"
+  },
+  "reproduction": {
+    "test_script": "tests/basin_parity.py",
+    "command_arguments": "--binary <basin_probe> --output <new_external_directory> --python-source <C++/scripts/hayes_joint/physical_evidence.py> --real <raw_ROI_and_algorithm_plans.yaml>",
+    "synthetic_random_seed": 183112,
+    "real_fixture_external_request": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_scene_port/fixtures/real/pos3_f47_large_vs_two.yaml",
+    "real_fixture_schema": "image.shape_zyx, image.raw_f64, plans.independent, plans.selected, spacing",
+    "future_gt_read": false
+  },
+  "limitations": [
+    "Validated against this verified SciPy ARM64 environment; not a cross-platform floating-point guarantee.",
+    "Historical traversal and whole-dataset GT correctness are validated separately.",
+    "Current frozen Pos2/Pos3/Pos4 mixed pipeline snapshots were not modified."
+  ]
+}

@@ -158,7 +158,8 @@ Cell combine(const Cells& cells,const std::string& id) {
     for(std::size_t k=0;k<cells.size();++k) { const Vec3 d=cells[k].center-out.center; out.shape+=weights[k]*(cells[k].shape+5.*(d*d.transpose())); }
     checkGeometry(out); return out;
 }
-Cell perturb(const Cell& source,const std::string& operation,int axis,double amount,const Vec3& spacing) {
+Cell perturb(const Cell& source,const std::string& operation,int axis,double amount,const Vec3& spacing,timing::Recorder* recorder) {
+    timing::Scope timer(recorder, timing::Stage::PerturbationGeometry);
     require(axis>=0&&axis<3,"Perturbation axis out of range");
     Cell out{source.id,source.center,source.shape,nullptr};
     Mat3 tensor=physicalShape(source,spacing),vectors=tensor; Vec3 vals;
@@ -197,25 +198,35 @@ struct Domain::Data {
     std::vector<std::size_t> ids;
     double background=0,amplitude=0,extra=0,motion=0,volume=0,minAxis=0;
     YAML::Node description;
-    Data(const scene::Volume& image,const Cell& parent,const Cells& candidates,const YAML::Node& settings,const Vec3& spacing,std::size_t budget) {
+    Data(const scene::Volume& image,const Cell& parent,const Cells& candidates,const YAML::Node& settings,const Vec3& spacing,std::size_t budget,timing::Recorder* recorder) {
+        timing::Scope timer(recorder, timing::Stage::DomainInitialization);
         require(spacing.allFinite()&&(spacing.array()>0).all(),"Spacing must be finite and positive");
+        // Validate the caller-owned volume before deriving or converting ROI
+        // coordinates. A double representation of INT64_MAX rounds to 2^63;
+        // malformed dimensions must not reach a floating-to-integer cast.
+        std::size_t imageCount=1;
+        for(const auto dimension:image.shapeZYX) {
+            require(dimension>0&&dimension<=static_cast<std::size_t>(std::numeric_limits<std::int64_t>::max()),"Image dimension outside supported integer range");
+            require(imageCount<=std::numeric_limits<std::size_t>::max()/dimension,"Image size overflow");
+            imageCount*=dimension;
+        }
+        require(imageCount==image.values.size(),"Image length differs from dimensions");
+        for(int i=0;i<3;++i) volumeShape[i]=static_cast<std::int64_t>(image.shapeZYX[2-i]);
         const double margin=number(settings["roi_extent_multiplier"]);
         require(std::isfinite(margin),"Nonfinite ROI extent");
         Vec3 low=parent.center-margin*parent.shape.diagonal().array().sqrt().matrix();
         Vec3 high=parent.center+margin*parent.shape.diagonal().array().sqrt().matrix();
         for(const auto& c:candidates) { low=low.cwiseMin(c.center-margin*c.shape.diagonal().array().sqrt().matrix()); high=high.cwiseMax(c.center+margin*c.shape.diagonal().array().sqrt().matrix()); }
-        std::size_t count=1,imageCount=1;
+        std::size_t count=1;
         for(int i=0;i<3;++i) {
-            require(image.shapeZYX[2-i]<=static_cast<std::size_t>(std::numeric_limits<std::int64_t>::max()),"Image dimension too large");
-            volumeShape[i]=static_cast<std::int64_t>(image.shapeZYX[2-i]);
             const double l=std::max(std::floor(low[i])-2,0.);
             const double h=std::min(std::ceil(high[i])+3,static_cast<double>(volumeShape[i]));
             require(std::isfinite(l)&&std::isfinite(h)&&h>l,"Empty parent ROI");
+            const double integerUpperExclusive=std::ldexp(1.,63);
+            require(l>=0.&&h>=0.&&l<integerUpperExclusive&&h<integerUpperExclusive,"ROI endpoint outside supported integer range");
             lo[i]=static_cast<std::int64_t>(l); hi[i]=static_cast<std::int64_t>(h); size[i]=static_cast<std::size_t>(hi[i]-lo[i]);
             require(count<=std::numeric_limits<std::size_t>::max()/size[i],"ROI size overflow"); count*=size[i];
-            require(image.shapeZYX[i]&&imageCount<=std::numeric_limits<std::size_t>::max()/image.shapeZYX[i],"Image size overflow"); imageCount*=image.shapeZYX[i];
         }
-        require(imageCount==image.values.size(),"Image length differs from dimensions");
         require(count>=4,"Not enough voxels to fit a local image model");
         if(!budget||count>budget/64) throw std::length_error("Residual ROI exceeds memory budget before allocation");
         y.reserve(count);
@@ -243,10 +254,11 @@ struct Domain::Data {
     }
     Vec3 xyz(std::size_t at) const { return {double(lo[0]+at%size[0]),double(lo[1]+(at/size[0])%size[1]),double(lo[2]+at/(size[0]*size[1]))}; }
 };
-Domain::Domain(const scene::Volume& v,const Cell& p,const Cells& c,const YAML::Node& s,const Vec3& sp,std::size_t budget):Domain(std::make_shared<Data>(v,p,c,s,sp,budget),p,sp) {}
-Domain::Domain(std::shared_ptr<const Data> d,const Cell& p,const Vec3& sp):spacing(sp),parent(p),description(YAML::Clone(d->description)),data_(std::move(d)) {}
+Domain::Domain(const scene::Volume& v,const Cell& p,const Cells& c,const YAML::Node& s,const Vec3& sp,std::size_t budget,timing::Recorder* recorder):Domain(std::make_shared<Data>(v,p,c,s,sp,budget,recorder),p,sp,recorder) {}
+Domain::Domain(std::shared_ptr<const Data> d,const Cell& p,const Vec3& sp,timing::Recorder* recorder):spacing(sp),parent(p),description(YAML::Clone(d->description)),data_(std::move(d)),recorder_(recorder) {}
 
 YAML::Node Domain::score(const Cells& cells,bool exact) const {
+    timing::Scope timer(recorder_, exact ? timing::Stage::FullResidual : timing::Stage::SampledResidual);
     const auto& d=*data_; const auto n=exact?d.y.size():d.ids.size();
     std::vector<double> y(n); for(std::size_t i=0;i<n;++i) y[i]=d.y[exact?i:d.ids[i]];
     std::vector<unsigned char> mask(n,0);
@@ -298,6 +310,7 @@ YAML::Node Domain::score(const Cells& cells,bool exact) const {
     return result;
 }
 bool Domain::valid(const Cells& cells) const {
+    timing::Scope timer(recorder_, timing::Stage::GeometryValidation);
     const auto& d=*data_;
     for(const auto& c:cells) {
         const Vec3 extent=c.shape.diagonal().array().sqrt().matrix();

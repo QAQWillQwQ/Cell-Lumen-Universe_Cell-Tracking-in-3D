@@ -1,5 +1,6 @@
 #pragma once
 #include "SceneEvidence.hpp"
+#include "NativeStageTiming.hpp"
 #include <Eigen/Core>
 #include <memory>
 #include <string>
@@ -26,7 +27,7 @@ Mat3 physicalShape(const Cell&, const Vec3& spacing);
 double cellRadius(const Cell&, const Vec3& spacing);
 Cell combine(const Cells&, const std::string& id);
 Cell perturb(const Cell&, const std::string& operation, int axis, double amount,
-             const Vec3& spacing);
+             const Vec3& spacing, timing::Recorder* recorder = nullptr);
 
 class Domain {
 public:
@@ -36,15 +37,18 @@ public:
     // Exceeding the budget fails explicitly, without reducing support.
     Domain(const scene::Volume&, const Cell& parent, const Cells& candidates,
            const YAML::Node& settings, const Vec3& spacing,
-           std::size_t memoryBudgetBytes = 512ULL * 1024 * 1024);
+           std::size_t memoryBudgetBytes = 512ULL * 1024 * 1024,
+           timing::Recorder* recorder = nullptr);
     YAML::Node score(const Cells&, bool exact = false) const;
     bool valid(const Cells&) const;
+    timing::Recorder* timingRecorder() const noexcept { return recorder_; }
     const Vec3 spacing;
     const Cell parent;
     const YAML::Node description;
 private:
     struct Data;
     std::shared_ptr<const Data> data_;
-    Domain(std::shared_ptr<const Data>, const Cell&, const Vec3&);
+    timing::Recorder* recorder_ = nullptr;
+    Domain(std::shared_ptr<const Data>, const Cell&, const Vec3&, timing::Recorder*);
 };
 }

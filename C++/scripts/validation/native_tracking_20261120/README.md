@@ -1,0 +1,11 @@
+# Native candidate construction and frame tracking
+
+The native `SceneTracking` library implements the complete current `scene_tracking.track_frame` path: bidirectional candidate coverage, detector and watershed proposals, connected basin hierarchy, physical ellipsoid contact, residual pulling, native global assignment, output identities and lineage edges. It keeps the original candidate order, hypothesis identifiers, integer trace fields and scientific parameters. It does not read GT.
+
+The production caller can provide `TrackingContext.solve` to run native scene review before identities are emitted, and `TrackingContext.pull` to decorate the same pull operation with the runtime audit. These callbacks are explicit composition points, not Python wrappers. Full scene review, temporal registration, later postprocessing and dataset orchestration are separate modules; this receipt does not claim those are delivered by `trackFrame` alone.
+
+The region computation is a pure function reused once across the three proposal families. Full proposal and trace comparisons confirm the same output order and values. Resource budgets fail explicitly rather than dropping proposals. Exceptions from cancellation, trace, progress, pull and assignment propagate without returning a partial frame. The image and caller input nodes must remain unchanged during the call. Returned outputs do not alias caller inputs.
+
+Validation used 47 frozen Python calls, including 11 complete frame tracking cases with actual residual evaluation, watershed regions and HiGHS assignment. All discrete values and field types matched; maximum floating difference was 3.55e-15. The native contract passed 40 checks. The tests include 3-region hierarchy, anisotropic bodies, nearest-distance ties, detector dropout, compound physical support, split hypotheses and real perturbation. Synthetic mechanism cases do not establish dataset GT accuracy.
+
+`tracking_review` is a small differential-test CLI. Its collected trace has a separate 64 MiB limit; this is not a claim that total process memory is covered by the image or domain budget. Production callers should use the streaming trace callback. Build/test evidence and source hash bindings are in the adjacent compact receipt; full requests and output archives remain on T9.

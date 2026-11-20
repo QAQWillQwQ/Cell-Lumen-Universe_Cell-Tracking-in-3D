@@ -1,0 +1,46 @@
+{
+  "schema": "native_scene_review_support_validation_v1",
+  "status": "passed",
+  "scope": "Common scene proposal enumeration, exact ownership and containment, identity competition graph, explicit structural priors, immutable solver selection audit, completion gates and compact audit. Full review orchestration not yet migrated.",
+  "parity": {
+    "passed": 67,
+    "total": 67,
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/support_v2/receipt.json",
+    "sha256": "3df01a06130dc2e745fc1afd53f7f3b8e0b6eea2f49944e9432f45afe058e3a5"
+  },
+  "sources": [
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/includes/SpatialAssignment.hpp",
+      "sha256": "8ff2963b87ae4ddf6ff380646c24e58816310e92c0b485f5694d17da5e965045"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/src/SpatialAssignment.cpp",
+      "sha256": "9a2b2870be79eb55de90822ac73dc8005583f40e26ad79bed62486b612ffb9f3"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/includes/SceneReviewSupport.hpp",
+      "sha256": "1e52c4407d8957429b315542c0d88542f4d01b3447a4500045a8f900daab10eb"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/src/SceneReviewSupport.cpp",
+      "sha256": "f64f4e6abec3513fc7b0408d1a4fe5cbeb7d530c15edfcef8b13be3124e9857e"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/tests/SceneReviewSupportDriver.cpp",
+      "sha256": "005f364c28677d91ab124d5767b6f73ec08fcd71ddf6bf76f2346abade4b9fdc"
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/tests/prepare_scene_review_support.py",
+      "sha256": "30040301a947273c116ef17b36c9d3d56ddc3d00cb1006106608d8dca8976f07"
+    }
+  ],
+  "binary": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/build/scene_review_support_driver",
+    "sha256": "aa54e71a6501460d1ca76ca28ef1b91af9856415a31c1897ab8f94d55ec1b86a"
+  },
+  "limitations": [
+    "selectedConflicts public native indices are explicitly nonnegative, matching production callers; arbitrary negative Python list indexing is not an exposed native contract.",
+    "No dataset or GT consulted; no new experiment run.",
+    "The first pass found an empty string truth conversion error; corrected without changing numeric tolerance. First failed evidence retained."
+  ]
+}

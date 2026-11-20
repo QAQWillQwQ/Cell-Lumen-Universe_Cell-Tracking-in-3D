@@ -1,0 +1,727 @@
+{
+  "status": "passed",
+  "total": 99,
+  "passed": 99,
+  "max_abs_error": 7.105427357601002e-15,
+  "binary_sha256": "ed23111907f54be5a745b0f12bbd5e2ce376cf1a1c6255359002cc33abaa82f8",
+  "python_sha256": "b250ee6898d0cb87845be73194029ce85b04a0637a57bcf1416f8571206952fc",
+  "cases": [
+    {
+      "name": "body_0",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "gaussian_0",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "predictive_0",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "body_1",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "gaussian_1",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "predictive_1",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "body_2",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "gaussian_2",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "predictive_2",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 1.7763568394002505e-15
+    },
+    {
+      "name": "body_3",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "gaussian_3",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "predictive_3",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "body_4",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "gaussian_4",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "predictive_4",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "body_5",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "gaussian_5",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "predictive_5",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 1.7763568394002505e-15
+    },
+    {
+      "name": "body_6",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "gaussian_6",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "predictive_6",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "body_7",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "gaussian_7",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "predictive_7",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "body_8",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "gaussian_8",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "predictive_8",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 3.552713678800501e-15
+    },
+    {
+      "name": "body_9",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "gaussian_9",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "predictive_9",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "body_10",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "gaussian_10",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "predictive_10",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 3.552713678800501e-15
+    },
+    {
+      "name": "body_11",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "gaussian_11",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "predictive_11",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 7.105427357601002e-15
+    },
+    {
+      "name": "events_empty_1",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_1_near_empirical_gaussian",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_1_near_predictive_separation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "events_continue_1",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "reference_1",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "sequence_1_legacy",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "sequence_1_incremental",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_reference_1",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_1_far_empirical_gaussian",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "support_1_empirical_gaussian",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_1_far_predictive_separation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "support_1_predictive_separation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_1_split_empirical_gaussian",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_1_split_predictive_separation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_1_tie_empirical_gaussian",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_1_tie_predictive_separation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "events_empty_2",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_2_near_empirical_gaussian",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_2_near_predictive_separation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "events_continue_2",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "reference_2",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "sequence_2_legacy",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "sequence_2_incremental",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_reference_2",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_2_far_empirical_gaussian",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "support_2_empirical_gaussian",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_2_far_predictive_separation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "support_2_predictive_separation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_2_split_empirical_gaussian",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_2_split_predictive_separation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_2_tie_empirical_gaussian",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_2_tie_predictive_separation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "events_empty_3",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_3_near_empirical_gaussian",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_3_near_predictive_separation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "events_continue_3",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "reference_3",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "sequence_3_legacy",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "sequence_3_incremental",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_reference_3",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_3_far_empirical_gaussian",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "support_3_empirical_gaussian",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_3_far_predictive_separation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "support_3_predictive_separation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_3_split_empirical_gaussian",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_3_split_predictive_separation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_3_tie_empirical_gaussian",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_3_tie_predictive_separation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "events_division",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "choose_history",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "reference_division",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "sequence_history_legacy",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "sequence_history_incremental",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "merge_reference",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "merge_nochange",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "merge_invalid_merge",
+      "status": "passed",
+      "expected_error": {
+        "type": "ValueError",
+        "message": "Topology needs review: removed body has no accepted image comparison"
+      },
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "merge_invalid_source_ids",
+      "status": "passed",
+      "expected_error": {
+        "type": "ValueError",
+        "message": "Topology needs review: incomplete geometry merge evidence"
+      },
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "merge_invalid_registration_uncertainty",
+      "status": "passed",
+      "expected_error": {
+        "type": "TypeError",
+        "message": "ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''"
+      },
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "reference_invalid_duplicate_edge",
+      "status": "passed",
+      "expected_error": {
+        "type": "ValueError",
+        "message": "Topology needs review: a body has more than one incoming reference edge"
+      },
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "reference_invalid_incomplete_division",
+      "status": "passed",
+      "expected_error": {
+        "type": "ValueError",
+        "message": "Topology needs review: incomplete or invalid reference event"
+      },
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "reference_invalid_changed_geometry",
+      "status": "passed",
+      "expected_error": {
+        "type": "ValueError",
+        "message": "Topology needs review: reference geometry changed without updated evidence"
+      },
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "reference_invalid_missing_body",
+      "status": "passed",
+      "expected_error": {
+        "type": "ValueError",
+        "message": "Topology needs review: reference bodies were removed or replaced"
+      },
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "reference_invalid_containment",
+      "status": "passed",
+      "expected_error": {
+        "type": "ValueError",
+        "message": "Topology needs review: reference bodies are not geometrically feasible"
+      },
+      "differences": [],
+      "max_abs_error": 0.0
+    }
+  ]
+}

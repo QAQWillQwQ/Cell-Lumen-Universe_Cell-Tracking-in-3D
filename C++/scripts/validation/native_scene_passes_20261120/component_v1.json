@@ -1,0 +1,235 @@
+{
+  "status": "passed",
+  "binary": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/build/scene_component_driver",
+  "binary_sha256": "abcde8eb45a492afbd46611cce4ea068c5d1e942724f5f8ad66359d2148ff02b",
+  "passed": 20,
+  "total": 20,
+  "fixture_receipt": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/fixtures/component_v1/receipt.json",
+    "sha256": "2cb52dcaba4900ce3e601bb6a65bf8edd84d7bfef6073a429de63a23cdfb80e6"
+  },
+  "comparison_policy": "All returned keys, values, decisions, list order, reasons and floating values exact. No tolerance masks boundary decisions.",
+  "cases": [
+    {
+      "name": "ComponentTests_test_better_image_alone_cannot_override_worse_history_prior_0",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "b8258302b06faa68cb98f9449038bb091d132a1fa7554f0074d210c83aba5b32",
+      "expected_sha256": "ea41b342310d4a064ffada972b7e104eded371f1171d9003d3eb49b6f791ce03",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_better_image_alone_cannot_override_worse_history_prior_0.yaml",
+      "output_sha256": "79ae483b143e6878714d804a55cfada228ee6f231adf7a0dfabea27d6e6019db",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentTests_test_competing_restorations_stay_explicitly_unresolved_1",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "c7acde3b5cc5d304f3a75e95cd4eb8770f6ee4525eb0bf852cf827d3cd34ae94",
+      "expected_sha256": "bfe41cf226699d49f6b177b8524cdc4540f398d907d99ef2e70e40d620aa728c",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_competing_restorations_stay_explicitly_unresolved_1.yaml",
+      "output_sha256": "3a30e651d29af6264bccd204a7dbb84462d4059a12fd12f9fea95c53b7b10613",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentTests_test_current_original_options_are_not_mutated_2",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "e73708ce0a431d8ba245ceea73a368b157f97350dac8b4fca14f9b0f6d21ae4b",
+      "expected_sha256": "ed32be4b4443967b49142747cdcaaeea25d0fc06be25a5d4ec989157596a747c",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_current_original_options_are_not_mutated_2.yaml",
+      "output_sha256": "f5a0a010d9c62279569080bbc0b2ca41f8e6d99bee38a06ca4ad4568358002b2",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentTests_test_failed_model_or_fold_keeps_existing_scene_3",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "00bdf975dce50019a70a86259220a230b071daefc69ae9f0915fda7e3b5c9b91",
+      "expected_sha256": "2a889d6a0cc2dcda79d4ad1006426779d771fd295e529162954e06320b7c1cbe",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_failed_model_or_fold_keeps_existing_scene_3.yaml",
+      "output_sha256": "e34e9bf654f946360f23a09117375dfa00c8c62aebfae12ded645a31b5f0eb5e",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentTests_test_failed_model_or_fold_keeps_existing_scene_4",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "0e3f21242127040cc65875367816692d31bbd70f20247310b0c1bb160edce65b",
+      "expected_sha256": "1f7d8cb022bebf113d55048ea3be7143256672b940af27ce98d00889e818a882",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_failed_model_or_fold_keeps_existing_scene_4.yaml",
+      "output_sha256": "25d7cb7fc6f990a338eb75d68f780d47761111c4c7c0e1b6abc476e88cd0569a",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentTests_test_failed_model_or_fold_keeps_existing_scene_5",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "cc23836284e8126c715eae2b66048ecd15be649aeb0fc4dfbf2b4055c9ea6adf",
+      "expected_sha256": "2afe54dbea0875e9569722061e63586560cc996507382455835cfc759cbcd9fc",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_failed_model_or_fold_keeps_existing_scene_5.yaml",
+      "output_sha256": "c72bbc4c5256b27416819ede8d64adad3deb7647789761ac4927b004704ea70d",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentTests_test_failed_model_or_fold_keeps_existing_scene_6",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "dd78d7d5a6e745f3a8c168a4af1a159eb0ee836e8c2810576ee886f461eb96b9",
+      "expected_sha256": "958be4236dc6f8952965155a6ad933f40df38a708fabd4a0ca2eb7355614d68a",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_failed_model_or_fold_keeps_existing_scene_6.yaml",
+      "output_sha256": "b871f1acf44b635b3c89fc080d05cc3419b04163c11eceebaa47be2a5d627026",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentTests_test_failed_model_or_fold_keeps_existing_scene_7",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "a4eaf1583ac3d6ffd53c70b37d77c1d46188d5449c720183c9acc94467e1caaa",
+      "expected_sha256": "484942d000239c3216fcc419ce54569e40af1cb5d643049be233942dbbb81616",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_failed_model_or_fold_keeps_existing_scene_7.yaml",
+      "output_sha256": "7eb0811e521378f4ad5f055fd3550ebf934a959477855844e88c90780b13769e",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentTests_test_failed_model_or_fold_keeps_existing_scene_8",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "22bff88e21e8b030660aa80164341a674b2e226b2d3d885316e4a8a660831fa7",
+      "expected_sha256": "c48408e03bd61785bcf47a7c13ddc33049a475be3f7dda6070fc07b1e9360392",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_failed_model_or_fold_keeps_existing_scene_8.yaml",
+      "output_sha256": "c9db03b831c107f2bebd95aeee4d59db1429bf0b52fca089511fbbc117204f55",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentTests_test_global_component_releases_wrong_outside_assignments_9",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "6166fbb7c6deee1c0991d9b28a3abbc53aec0c886dff3ff22748ac7f80a38d80",
+      "expected_sha256": "b0e53b959b11846b885439907d8443ded66d1243549846f348f9d1ac3dc15dc8",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_global_component_releases_wrong_outside_assignments_9.yaml",
+      "output_sha256": "fd8c5b6b7be5f430f8e8f1ccaac95a36aea9ff162a99db295ee937aedfaee5e5",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentTests_test_input_order_does_not_choose_between_competing_identities_10",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "9e5a0a21c3aff1aef4b0d0f14a719f96cfb74ab30353e3d83bba958b7527ff5e",
+      "expected_sha256": "1767d1e6ae02e068fecacff7f77de749e4b5bac66761e3e43cb439e0c389043e",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_input_order_does_not_choose_between_competing_identities_10.yaml",
+      "output_sha256": "ff49f83c5a448dcf6ad72497b68d939eacea8e34aedb900c5e8f64720420a3e1",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentTests_test_input_order_does_not_choose_between_competing_identities_11",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "44e41ba870e60688847d7690331a6106956cabe73efbdae53ddefe29931e7a6a",
+      "expected_sha256": "5bcdc84812efd26228153981e2fb608f10190d7ee4d7c82e1231ea5425473b39",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_input_order_does_not_choose_between_competing_identities_11.yaml",
+      "output_sha256": "e65fb24161fedee828c205a10fa816e15b5f346346a60706acd77ee27f07c4f7",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentTests_test_locked_accepted_repair_is_not_silently_reverted_12",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "c4a853c90ce461f626c53f82d2d24712ca0ff92489f9994e9d328d2cfaa4a4ef",
+      "expected_sha256": "cc193a1ae149a9dd2a034a8a58d5671fe6fb394099b1d3b46baa718503d00339",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_locked_accepted_repair_is_not_silently_reverted_12.yaml",
+      "output_sha256": "412de83a3ee73f28337be38606cd14be88bd8ab3771ddbd33ced4911610397cf",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentTests_test_main_scene_review_invokes_complete_component_repair_13",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "334bd3d43ec87fc5d6c943e52a3784cc29210307f66dec7d10d51ec6eead496b",
+      "expected_sha256": "de036856643f3826d9f6dea8f75f11b62d94ae79288d289f4cd02e80d083e0af",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_main_scene_review_invokes_complete_component_repair_13.yaml",
+      "output_sha256": "80aae714926bca9ed0866df0d3194ff869234156d4886d768ea9466b8627da90",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentTests_test_numeric_solver_failure_is_not_a_valid_negative_result_14",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "b0d32b611495860a4251f9b3685b5357e8143ba239f78919b6879c680cebbcf8",
+      "expected_sha256": "dcfdbaf6aa1b172064c54299c6b90b1a12d39c0c5274abad6ec60643add0f042",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_numeric_solver_failure_is_not_a_valid_negative_result_14.yaml",
+      "output_sha256": "fcc784ca780b5e63cc2ef73611a19adfa015adba24bdd4ea591bf2e7b157959b",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentTests_test_unknown_history_cannot_protect_potential_oversegmentation_15",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "6992ba57f0585c54ca00ef943f39bfd9aa4fdd1f97b2df2e581a50cb86505a75",
+      "expected_sha256": "00f5e8e7184a3a920e66eb9b92b60c4573b2b015028164499d83667b440d2ee2",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentTests_test_unknown_history_cannot_protect_potential_oversegmentation_15.yaml",
+      "output_sha256": "1c3651906e5a83cc47fee6daa69e34d41d08da532802a342ca298cf78c3d8f16",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentScopeTests_test_existing_division_is_fixed_while_other_component_repairs_16",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "d6f90e5fb30e6e02250a9717659948a0c01b270f1ce3cc75a19562c458103831",
+      "expected_sha256": "0792f8a6c13c2352c84840cfb028e832b729ffeea811400bffd1833ad8118845",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentScopeTests_test_existing_division_is_fixed_while_other_component_repairs_16.yaml",
+      "output_sha256": "642d0d1077e6c63b7806e10ab0d72691a28ebd9ec72910fd68b0164158825329",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentScopeTests_test_existing_shared_pair_remains_whole_and_locked_17",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "18673b388e265513ea56514057ec8eb28d822bcf3f8291dd93a130ac3fb50b5f",
+      "expected_sha256": "97e75126fdf333657ce4b49d07433124eaf841463c67f67784961e9706f7b943",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentScopeTests_test_existing_shared_pair_remains_whole_and_locked_17.yaml",
+      "output_sha256": "56d1bfa5fa532723b88d420f197964e179a0ed190b9f8f7240783a8172b47f99",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentScopeTests_test_selected_disappearance_can_still_recover_observed_identity_18",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "ceba61cf557508a39704d0e4b166a651ec36950930f141f852d8699b86c06acc",
+      "expected_sha256": "c971ec22ec6b64c603c784e21f5e203d93f8b456ff105c0195d0299336447350",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentScopeTests_test_selected_disappearance_can_still_recover_observed_identity_18.yaml",
+      "output_sha256": "1019fdc3227f837e8c63175bfbfdd82549fdb61789cd5bdd403ad12d4c6c153e",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ComponentScopeTests_test_unaccepted_shared_group_cannot_poison_ordinary_component_19",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "bc18cc47d4ef17e7469ff0086d5aadda95d9755eee5f516dccb38e4a1a4a8a3f",
+      "expected_sha256": "4e64c9596c12cd69ac596e67c9b0dd9707a1c243943f01261502161ee20341b8",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/component_v1/ComponentScopeTests_test_unaccepted_shared_group_cannot_poison_ordinary_component_19.yaml",
+      "output_sha256": "23e585a850515c51d3672e533efef9e4ecf49a4195a427e64d36bb26917b02b9",
+      "stderr_bytes": 0
+    }
+  ],
+  "scope": "Pure contact continuity policy; no images scored, assignments solved or GT consulted."
+}

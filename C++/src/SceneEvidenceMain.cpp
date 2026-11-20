@@ -2,13 +2,21 @@
 #include "SceneImageIO.hpp"
 #include <algorithm>
 #include <chrono>
+#include <cerrno>
 #include <cstdint>
+#include <cstring>
 #include <filesystem>
+#include <fcntl.h>
 #include <fstream>
 #include <iostream>
 #include <limits>
 #include <regex>
 #include <stdexcept>
+#include <sys/stat.h>
+#include <unistd.h>
+#ifdef __APPLE__
+#include <sys/stdio.h>
+#endif
 
 extern "C" void openblas_set_num_threads(int);
 
@@ -102,6 +110,80 @@ int reportExitCode(const YAML::Node& result) {
         if (status == completed) return 0;
     return 1;
 }
+void writeTimingExclusive(const std::filesystem::path& target, const YAML::Node& audit) {
+    // The preflight check gives a clear diagnostic. Atomic publication below
+    // also rejects a target created by another writer after this check.
+    struct stat existing{};
+    if (lstat(target.c_str(), &existing) == 0)
+        throw std::invalid_argument("Timing output already exists");
+    if (errno != ENOENT) throw std::runtime_error("Could not inspect timing output: " + std::string(std::strerror(errno)));
+    YAML::Emitter output; output.SetDoublePrecision(17); output << audit;
+    if (!output.good()) throw std::runtime_error(output.GetLastError());
+    const std::string bytes = std::string(output.c_str()) + '\n';
+    // On filesystems without exclusive rename or hardlinks, this completed
+    // hidden file becomes the permanent data behind an atomically published
+    // relative symlink. It is deliberately not named as a disposable partial.
+    const auto partial = target.parent_path() /
+        ("." + target.filename().string() + "." + std::to_string(getpid()) + ".data");
+    int fd = open(partial.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0600);
+    if (fd < 0) throw std::runtime_error("Could not create timing audit temporary file: " + std::string(std::strerror(errno)));
+    struct stat created{};
+    const bool identified = fstat(fd, &created) == 0;
+    bool published = false;
+    try {
+        if (!identified) throw std::runtime_error("Could not identify timing audit temporary file");
+        std::size_t offset = 0;
+        while (offset < bytes.size()) {
+            const auto count = write(fd, bytes.data() + offset, bytes.size() - offset);
+            if (count < 0 && errno == EINTR) continue;
+            if (count <= 0) throw std::runtime_error("Could not write timing audit");
+            offset += static_cast<std::size_t>(count);
+        }
+        int flushed;
+        do { flushed = fsync(fd); } while (flushed < 0 && errno == EINTR);
+        if (flushed) throw std::runtime_error("Could not flush timing audit");
+        // Some external filesystems assign the durable inode only on flush.
+        // Retain that identity for errors after the descriptor is closed.
+        if (fstat(fd, &created)) throw std::runtime_error("Could not identify flushed timing audit");
+        const int closing = fd; fd = -1;
+        if (close(closing)) throw std::runtime_error("Could not close timing audit");
+        // No overwrite is allowed, including symlinks and names that appeared
+        // while scoring. A plain rename would silently replace those targets.
+#ifdef __APPLE__
+        const int publication = renamex_np(partial.c_str(), target.c_str(), RENAME_EXCL);
+#else
+        const int publication = link(partial.c_str(), target.c_str());
+#endif
+        if (publication == 0) {
+            published = true;
+#ifndef __APPLE__
+            if (unlink(partial.c_str()))
+                throw std::runtime_error("Could not remove published timing audit temporary name");
+#endif
+        } else {
+            const int error = errno;
+            if (error != ENOTSUP && error != EOPNOTSUPP && error != ENOSYS)
+                throw std::runtime_error("Could not publish timing audit without replacement: " + std::string(std::strerror(error)));
+            // symlink creation is atomic and fails with EEXIST even for a
+            // dangling existing target. Readers see only the fully fsynced data.
+            if (symlink(partial.filename().c_str(), target.c_str()))
+                throw std::runtime_error("Could not publish timing audit without replacement: " + std::string(std::strerror(errno)));
+            published = true;
+        }
+    } catch (...) {
+        // On a failed write, compare and unlink before close can change a
+        // temporary filesystem inode into its durable directory identity.
+        struct stat owned = created;
+        const bool ownerKnown = fd >= 0 ? fstat(fd, &owned) == 0 : identified;
+        struct stat current{};
+        if (!published && ownerKnown && lstat(partial.c_str(), &current) == 0 &&
+                current.st_dev == owned.st_dev && current.st_ino == owned.st_ino) {
+            std::error_code error; std::filesystem::remove(partial, error);
+        }
+        if (fd >= 0) close(fd);
+        throw;
+    }
+}
 }
 
 int main(int argc, char** argv) {
@@ -131,7 +213,6 @@ int main(int argc, char** argv) {
         if (input["timing_output"]) {
             std::filesystem::path target(input["timing_output"].as<std::string>());
             if (target.is_relative()) target = std::filesystem::absolute(argv[1]).parent_path() / target;
-            if (std::filesystem::exists(target)) throw std::invalid_argument("Timing output already exists");
             YAML::Node audit;
             audit["schema"] = "native_scene_timing_v1"; audit["operation"] = operation;
             audit["status"] = result["status"]; audit["image_read_seconds"] = real(imageSeconds);
@@ -145,11 +226,7 @@ int main(int argc, char** argv) {
                 audit["models"].push_back(row);
             }
             audit["scope"] = "Wall time; model times are included in algorithm time and must not be added twice. Output serialization is excluded.";
-            YAML::Emitter output; output.SetDoublePrecision(17); output << audit;
-            std::ofstream stream(target);
-            if (!stream || !(stream << output.c_str() << '\n')) throw std::runtime_error("Could not write timing audit");
-            stream.flush();
-            if (!stream) throw std::runtime_error("Could not flush timing audit");
+            writeTimingExclusive(target, audit);
         }
         emit(result); return reportExitCode(result);
     } catch (const std::length_error& error) {

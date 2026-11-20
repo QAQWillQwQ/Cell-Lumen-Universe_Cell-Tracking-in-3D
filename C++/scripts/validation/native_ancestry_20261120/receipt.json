@@ -1,0 +1,131 @@
+{
+  "schema": "celluniverse.native_ancestry_validation.v1",
+  "status": "passed",
+  "public_api": "celluniverse::history::ancestralBasinSeparation(lineage,frame,parents,indices,spacing,BasinEvidence)",
+  "production_entry": "history_review operation=ancestry uses the same bounded raw TIFF loader and native BasinEvidence; no callback value supplied by CLI",
+  "policy": {
+    "requests": 35,
+    "passed": 35,
+    "comparison": "All returned fields and numerical values exact, including smallest positive and negative binary64 around zero",
+    "receipt": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_ancestry_port/validation/policy_v1/receipt.json",
+      "sha256": "c82426503dbcd33685ab5cbb4e1f6f30c7d4a700ec3b58bac7ca7921b7390cd8"
+    }
+  },
+  "tiff_cli": {
+    "passed": 8,
+    "receipt": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_ancestry_port/validation/tiff_v1/receipt.json",
+      "sha256": "c338387631b74eb1b0ac9a5e34fc109baa7e6e5ccc5a262d41a500428b235ba3"
+    },
+    "comparison": "Structural outcomes exact; saddle rtol=2e-12 and atol=1e-14, strict positive sign identical"
+  },
+  "contract": {
+    "status": "passed",
+    "binary": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_ancestry_port/build/ancestry_contract_test",
+      "sha256": "db95d4ea9d5ff50ac0eb29d594f69f2ecac4b4f138406fb5b7206f100ff8ab16"
+    },
+    "ctest_log": {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_ancestry_port/build/Testing/Temporary/LastTest.log",
+      "sha256": "72f645ea223de8bb0b9d1730dc60b7c8e28561b61a74ad58b27dcbf897d9ee0d"
+    },
+    "checks": [
+      "No duplicate common mother image",
+      "Callback receives actual earlier ancestor bodies",
+      "Missing callback fails",
+      "Image IO error propagates",
+      "bad_alloc propagates",
+      "Budget length_error propagates",
+      "Zero valley never establishes separation",
+      "Caller evidence unchanged"
+    ]
+  },
+  "fixtures": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_ancestry_port/fixtures/v2/receipt.json",
+    "sha256": "b449ad52d3476db3aa9b7fee983adcede0bb2cce3d6a81f7fcf0396e11d7855a"
+  },
+  "reference": {
+    "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_ancestry.py",
+    "sha256": "791b109d81a50e8102a0c4c81dc0070dcc18a4b4f1a77193b0409f6403aec40d"
+  },
+  "binaries": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_ancestry_port/build/history_review",
+      "sha256": "eed30dbbabe5796274f4e479ce56ff51448f15203de32aa54cbec2a7bc87c28a"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_ancestry_port/build/ancestry_traversal_driver",
+      "sha256": "3cc125aa25d7f05e74db2e30430fd7f39b3052d05e0925024b0786ce3a584d49"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_ancestry_port/build/ancestry_contract_test",
+      "sha256": "db95d4ea9d5ff50ac0eb29d594f69f2ecac4b4f138406fb5b7206f100ff8ab16"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_pipeline_port/integrated_build_v1/libscene_history_core.a",
+      "sha256": "f237f0b467f86ebba9a08d3744f84e4fc1f810bc8130064d88d4e2a46a13a4c8"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_pipeline_port/integrated_build_v1/libspatial_assignment_core.a",
+      "sha256": "89658d2d38309449b83c082082f683d10d1c32d6b847a577b0e46198b6ef0410"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_pipeline_port/integrated_build_v1/libscene_evidence_core.a",
+      "sha256": "958c6f3c8a9030a093351738fe9cbd972f773486831ba364214f10be9e5d9786"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_pipeline_port/integrated_build_v1/lib/yaml-cpp/libyaml-cpp.a",
+      "sha256": "cf7e66bca45f43d2d1bf1434de14fb63b213b54626682d6610f6dd264180d09c"
+    }
+  ],
+  "promoted_sources": [
+    {
+      "relative_path": "includes/SceneAncestry.hpp",
+      "sha256": "e7f58e146ea974b5e86e7a4a7c971fe166967234dc3de20bf2c027c7cd2d7ffd",
+      "previous_sha256": null
+    },
+    {
+      "relative_path": "src/SceneAncestry.cpp",
+      "sha256": "d14f1c7923b56d4a4f3af9b2d3e4a968a0fd5b1f9075f2f1bcdbab78885446cd",
+      "previous_sha256": null
+    },
+    {
+      "relative_path": "src/HistoryMain.cpp",
+      "sha256": "7c36c0bf75e179e1518f78bec6580e84b208cc892191e531242657f1958a83ee",
+      "previous_sha256": "7194ddd623a0ebaf9895cc76a12de49f68d44ecb7c24e70592b297b81df71b56"
+    },
+    {
+      "relative_path": "tests/prepare_ancestry_fixtures.py",
+      "sha256": "9d7ab38c603f9cad383e9255e7209126ba270acf2256f4f99c0e23965438a2ec",
+      "previous_sha256": null
+    },
+    {
+      "relative_path": "tests/ancestry_cli_contract.py",
+      "sha256": "827835bf1c8c41d35b7ea16f9c29e84cc42bb43295887742eee73f36a075fa22",
+      "previous_sha256": null
+    },
+    {
+      "relative_path": "tests/AncestryTraversalDriver.cpp",
+      "sha256": "bebed8891cd03a0537e81e9eb939925e1ac253aef10f88f492375a9c09a2a3f3",
+      "previous_sha256": null
+    },
+    {
+      "relative_path": "tests/AncestryContract.cpp",
+      "sha256": "43472708982d141d0d09596aa94fca622f044b378318b0eb68cb57c9c7a02975",
+      "previous_sha256": null
+    }
+  ],
+  "test_runner": {
+    "path": "/Users/wangyiding/CellUniverse/C++/tests/contact_parity.py",
+    "sha256": "39be1668a258b6442f2d2ec7eca597ebd237be8a91df53627dd0c60fd14445e9"
+  },
+  "external_cmake": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_ancestry_port/CMakeLists.txt",
+    "sha256": "0d6dbc6c060da4827b7b902b6131150d746e278feada62039a8c36da67bd1d68"
+  },
+  "scope": "Independent ancestry module plus actual synthetic TIFF dispatch verified. No dataset GT used; no full sequence rerun, no active mixed pipeline replacement. Parent still needs to wire the new sources into repository CMake and perform integrated validation.",
+  "preserved_evidence": "Incomplete fixture v1 retained after a test generator shared-object renaming error; valid fixture set v2 is bound above. No algorithm adjustment was made to match data."
+}

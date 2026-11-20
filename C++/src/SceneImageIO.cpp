@@ -2,6 +2,9 @@
 
 #include <tiffio.h>
 #include <algorithm>
+#include <array>
+#include <cmath>
+#include <CommonCrypto/CommonDigest.h>
 #include <cstdarg>
 #include <cstdint>
 #include <cstdio>
@@ -199,7 +202,7 @@ double decode(const unsigned char* bytes, const Page& page) {
 }
 }  // namespace
 
-Volume loadTiff(const std::filesystem::path& path, std::size_t limitBytes) {
+static Volume loadTiffImpl(const std::filesystem::path& path, std::size_t limitBytes, std::string* dtype) {
     if (limitBytes < 4096) throw std::length_error("TIFF input memory limit is too small for metadata");
     const auto initialSize = std::filesystem::file_size(path);
     const auto initialTime = std::filesystem::last_write_time(path);
@@ -235,6 +238,12 @@ Volume loadTiff(const std::filesystem::path& path, std::size_t limitBytes) {
         checkWarnings(error);
     }
     checkDescription(description, pages.size(), pages[0].height, pages[0].width);
+    if (dtype) {
+        const std::uint16_t endian = 1;
+        const char order = *reinterpret_cast<const unsigned char*>(&endian) == 1 ? '<' : '>';
+        *dtype = std::string(1, pages[0].bits == 8 ? '|' : order)
+            + (pages[0].sampleFormat == SAMPLEFORMAT_UINT ? "u" : "f") + std::to_string(pages[0].bits / 8);
+    }
     const auto pixels = checkedMultiply(checkedMultiply(pages.size(), pages[0].height), pages[0].width);
     const auto outputBytes = checkedMultiply(pixels, sizeof(double));
     // Keep codec state and one directory allocation bounded by libtiff itself.
@@ -289,6 +298,41 @@ Volume loadTiff(const std::filesystem::path& path, std::size_t limitBytes) {
     }
     if (std::filesystem::file_size(path) != initialSize || std::filesystem::last_write_time(path) != initialTime)
         throw std::runtime_error("TIFF file changed during image loading");
+    return result;
+}
+
+Volume loadTiff(const std::filesystem::path& path, std::size_t limitBytes) {
+    return loadTiffImpl(path, limitBytes, nullptr);
+}
+TiffWithDigest loadTiffWithDigest(const std::filesystem::path& path, std::size_t limitBytes) {
+    constexpr std::size_t bufferBytes = 65536;
+    if (limitBytes <= bufferBytes) throw std::length_error("Typed TIFF digest buffer exceeds input memory limit");
+    TiffWithDigest result;
+    result.image = loadTiffImpl(path, limitBytes - bufferBytes, &result.dtype);
+    CC_SHA256_CTX context; CC_SHA256_Init(&context);
+    const auto& shape = result.image.shapeZYX;
+    const auto prefix = "((" + std::to_string(shape[0]) + ", " + std::to_string(shape[1]) + ", " + std::to_string(shape[2]) + "), '" + result.dtype + "')";
+    CC_SHA256_Update(&context, prefix.data(), static_cast<CC_LONG>(prefix.size()));
+    std::array<unsigned char, bufferBytes> bytes{};
+    std::size_t used = 0;
+    const auto append = [&](const auto value) {
+        if (used + sizeof value > bytes.size()) { CC_SHA256_Update(&context, bytes.data(), static_cast<CC_LONG>(used)); used = 0; }
+        std::memcpy(bytes.data()+used, &value, sizeof value); used += sizeof value;
+    };
+    for (const double value : result.image.values) {
+        // All supported finite uint32 and float32 values are exactly representable
+        // as double and convert back with their original bits, including -0.
+        // Never invent an original NaN payload after a floating conversion.
+        require(std::isfinite(value), "Nonfinite TIFF sample cannot be bound to a scientific review");
+        if (result.dtype.substr(1)=="u1") append(static_cast<std::uint8_t>(value));
+        else if (result.dtype.substr(1)=="u2") append(static_cast<std::uint16_t>(value));
+        else if (result.dtype.substr(1)=="u4") append(static_cast<std::uint32_t>(value));
+        else if (result.dtype.substr(1)=="f4") append(static_cast<float>(value));
+        else append(value);
+    }
+    if (used) CC_SHA256_Update(&context, bytes.data(), static_cast<CC_LONG>(used));
+    std::array<unsigned char, CC_SHA256_DIGEST_LENGTH> digest{}; CC_SHA256_Final(digest.data(), &context);
+    const char* hex="0123456789abcdef";for(unsigned char byte:digest){result.arraySha256+=hex[byte>>4];result.arraySha256+=hex[byte&15];}
     return result;
 }
 }

@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "reference_sources": [
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/scene_tracking.py",
+      "reference": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_tracking_port/reference/hayes_tracking/scene_tracking.py",
+      "sha256": "3f09c55e20328cf85fff6911677e69f9f7464165060e78667a03aac890409b5c",
+      "lines": 231
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/hierarchy.py",
+      "reference": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_tracking_port/reference/hayes_tracking/hierarchy.py",
+      "sha256": "db9cea7afd0228cea34b309d803bb26427bcd996b34873a58a4b7d6ee06cb035",
+      "lines": 61
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/proposals.py",
+      "reference": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_tracking_port/reference/hayes_tracking/proposals.py",
+      "sha256": "1120b77971aa3f36f5454357d487debafbc0a1884fa3b60c4fc95d00b5592c50",
+      "lines": 87
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/regions.py",
+      "reference": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_tracking_port/reference/hayes_tracking/regions.py",
+      "sha256": "27702000af3ac72c20005eb66ba89312ac82e27f63ecd31e7aa191812e1184e1",
+      "lines": 73
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/ellipsoid_contact.py",
+      "reference": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_tracking_port/reference/hayes_tracking/ellipsoid_contact.py",
+      "sha256": "173bf338a554512760507dba70393931d8e1a28ebf6b6aff6e450965153e8785",
+      "lines": 121
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_hierarchy_runtime.py",
+      "reference": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_tracking_port/reference/hayes_hierarchy_runtime.py",
+      "sha256": "32c656844259c9fd9f5cea0730230fa26fc095cb1cd7b23affee407035c63eae",
+      "lines": 732
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_scene_review_runtime.py",
+      "reference": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_tracking_port/reference/hayes_scene_review_runtime.py",
+      "sha256": "3de5943371e2e70ee1d7ac8f5cf164c7c9edbfa1585834268cfb31c09418e8d3",
+      "lines": 510
+    }
+  ],
+  "promoted_files": [
+    {
+      "path": "includes/SceneTracking.hpp",
+      "sha256": "5a8b4814413bc908be5456792fb07b8596aa599bf6772de639327344e99dcb2e"
+    },
+    {
+      "path": "src/EllipsoidContact.cpp",
+      "sha256": "9907f507848de1cf847ae67766f2e1c59d5aebd495c68ce372595057ca539388"
+    },
+    {
+      "path": "src/TrackingProposals.cpp",
+      "sha256": "1b2d584c5776d46988987eea542a41882e7589a2eb935238a78bff3d142f9822"
+    },
+    {
+      "path": "src/SceneTracking.cpp",
+      "sha256": "8a651febc60df7e690b6225c9ef8b9fb901bf5db3acd49adb8c04957c8910d08"
+    },
+    {
+      "path": "src/TrackingMain.cpp",
+      "sha256": "583f61d8d30530c153be200630683e7dc00f1ff40118873d88ede97706c1a3f8"
+    },
+    {
+      "path": "tests/prepare_tracking_fixtures.py",
+      "sha256": "4b51e671d47e6a7b6ecd05cb8fab1aa8edcc2c134d3d3349907f16f7771b4198"
+    },
+    {
+      "path": "tests/tracking_parity.py",
+      "sha256": "f6440cfc06f8dfe30eb7a3d6f00d9f84ec66a4304c26bbde73424f0db902858f"
+    },
+    {
+      "path": "tests/tracking_contract.cc",
+      "sha256": "fe2c2f72b8fc9b4a18176d6563791962245f8e19b27db443543808ab6e19590f"
+    }
+  ],
+  "reference_fixture_manifest": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_tracking_port/fixtures/v2/receipt.json",
+  "reference_fixture_manifest_sha256": "cd1ded2347169e40ea5aea0207c4ae18005885775d618d5aae430b699f536f1e",
+  "differential": {
+    "passed": 47,
+    "total": 47,
+    "receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_tracking_port/validation/v2/receipt.json",
+    "sha256": "90a7c9756777497e8edc22181ccc55ff8a77dd27f53af8ce76bccc72b2ca700c",
+    "binary_sha256": "a2ce46e9dd836b2b22bd3d12ac91d4a649cf8693ea83cc7e763906ceb589925d"
+  },
+  "contracts": {
+    "status": "passed",
+    "checks": 40,
+    "binary_sha256": "60346b36def50afd83a5018b208fef383f6ad11d8073b49d94bc561202703573"
+  },
+  "scope": "Full candidate coverage, 3D proposal families, hierarchy, ellipsoid physical contact, perturbation, initial global assignment, identities, lineage edges and raw traces. Native review callback is provided but full scene review and temporal postprocessing are separate modules. No GT answers or dataset special cases."
+}

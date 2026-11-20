@@ -1,0 +1,55 @@
+{
+  "schema": "native_owned_temp_cleanup_validation_v1",
+  "status": "passed",
+  "scope": "File error cleanup only; scientific scores and solver policy unchanged. Not a complete native pipeline validation.",
+  "root_cause": "T9 gives newly created files provisional inode values until flush/close. A snapshot taken at creation cannot identify the later persisted file.",
+  "fix": "When the owned descriptor remains open, fresh fstat and path lstat must agree before unlink; cleanup precedes close. After successful fsync, refresh the ownership snapshot for a later close/rename failure. Unknown or replaced paths are preserved.",
+  "original_source_sha256": {
+    "src/ResidualMain.cpp": "74d207f3a5e0540f49ec7f76cd44c6dd3d0df4d58872bdb161201e4aab5ee729",
+    "src/SpatialAssignment.cpp": "aade87819776f7db248240e3cb0ebecfda7f7e36535eb3fdfcbd1d64750cd2a7",
+    "tests/spatial_assignment_contract_test.cc": "bc30433130775d06b10861a4437f9a937ab648eef35ec45836d48b6258d46bbf"
+  },
+  "promoted": [
+    {
+      "path": "src/ResidualMain.cpp",
+      "sha256": "b73749eba35671d13536267383f72ed9135554936eabab5d83ba0b60c50c255b"
+    },
+    {
+      "path": "src/SpatialAssignment.cpp",
+      "sha256": "fe03c0c0d94a6f6ea8aebf2ae672bd625e6396dc413b3ebb90fef2e4d0f8a9c7"
+    },
+    {
+      "path": "tests/spatial_assignment_contract_test.cc",
+      "sha256": "e1e83db49c5b313d5e646521528f9c0d4be1fce26183919e3432c3633a13cc51"
+    },
+    {
+      "path": "tests/native_owned_temp_cleanup.py",
+      "sha256": "412071c8de0ae8ca751bd273f9e48b1e95a4431228e2cc1e002e096c2ead67a2"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_owned_temp_cleanup/before/receipt.json",
+      "sha256": "62eafb1f234699ed123355a3fdcb12d7531a45537c6eca69fc89fa026661f364",
+      "result": "Old binaries: all three targeted failure paths left owned unpublished files, while returning nonzero and preserving destinations."
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_owned_temp_cleanup/after/receipt.json",
+      "sha256": "d8a8b6949510ee0c3b23636a5c9d958882b2a73b235eff14fe0d04b7a5d2a95c",
+      "result": "Repaired binaries: 3/3 pass; no owned partial remains; earlier target file/directory preserved."
+    },
+    {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_owned_temp_cleanup/assignment_contract.log",
+      "sha256": "b714aaa6302adc5952f733119f221048fc021791ad38ef5b27e190de947b7325",
+      "result": "Native spatial contracts pass including post-fsync publication failure, checkpoint preservation, and pre-existing temporary collision."
+    }
+  ],
+  "build_commands": {
+    "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_owned_temp_cleanup/build_commands.json",
+    "sha256": "8d378fea61c2c7e0930b2ef508843d11bbb599c12aed8ba9bb07beb52208222f"
+  },
+  "filesystem_evidence": {
+    "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_scene_io_port/validation/fs_capabilities/inode_receipt.json"
+  },
+  "limitations": "Identity checks are conservative cleanup, not a security boundary against malicious concurrent directory mutation. Failed writes were simulated with a child-only 1-byte file limit; no disk filling."
+}

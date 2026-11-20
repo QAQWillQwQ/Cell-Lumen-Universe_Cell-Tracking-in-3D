@@ -1,5 +1,6 @@
 #include "ResidualPull.hpp"
 #include <cmath>
+#include <chrono>
 #include <memory>
 #include <stdexcept>
 
@@ -11,8 +12,17 @@ YAML::Node text(const std::string& value) {
     return node;
 }
 using Terms = std::shared_ptr<const YAML::Node>;
-Terms score(const Domain& domain, const Cells& cells, bool exact = false) {
-    return std::make_shared<const YAML::Node>(domain.score(cells, exact));
+Terms observedScore(const Domain& domain, const Cells& cells, bool exact, const ScoreObserver& observer) {
+    if (!observer) return std::make_shared<const YAML::Node>(domain.score(cells, exact));
+    const auto started = std::chrono::steady_clock::now();
+    Terms value;
+    try { value = std::make_shared<const YAML::Node>(domain.score(cells, exact)); }
+    catch (...) {
+        try { observer(cells, exact, nullptr, std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count()); } catch (...) {}
+        throw;
+    }
+    observer(cells, exact, value.get(), std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count());
+    return value;
 }
 double total(const Terms& value) {
     const double result = (*value)["total"].as<double>();
@@ -21,10 +31,11 @@ double total(const Terms& value) {
 }
 }
 
-PullResult pull(const Domain& domain, const Cells& seed, int frame,
+PullResult pullWithObserver(const Domain& domain, const Cells& seed, int frame,
                 const Cell& parent, const std::string& hypothesisId,
                 const YAML::Node& settings, const TraceSink& trace,
-                const CancellationCheck& cancelled) {
+                const CancellationCheck& cancelled, const ScoreObserver& observer) {
+    timing::Scope searchTimer(domain.timingRecorder(), timing::Stage::PerturbationSearch);
     const auto fractions = settings["step_fractions"];
     if (!fractions.IsSequence()) throw std::invalid_argument("step_fractions must be a sequence");
     std::vector<double> steps;
@@ -34,10 +45,12 @@ PullResult pull(const Domain& domain, const Cells& seed, int frame,
         steps.push_back(fraction);
     }
     PullResult result;
+    const auto score = [&](const Domain& scoringDomain, const Cells& cells, bool exact = false) { return observedScore(scoringDomain, cells, exact, observer); };
     Cells current = seed;
     auto best = score(domain, current);
     const auto seedExact = score(domain, current, true);
     const auto emit = [&](YAML::Node event) {
+        timing::Scope traceTimer(domain.timingRecorder(), timing::Stage::TraceEmission);
         if (cancelled) cancelled();
         event["frame"] = frame;
         event["cell_id"] = text(parent.id);
@@ -81,7 +94,7 @@ PullResult pull(const Domain& domain, const Cells& seed, int frame,
                         if (op == "translation") amount *= cellRadius(parent, domain.spacing);
                         else if (op == "rotation") amount *= pi / 2.;
                         Cells trial = current;
-                        trial[body] = perturb(trial[body], op, axis, amount, domain.spacing);
+                        trial[body] = perturb(trial[body], op, axis, amount, domain.spacing, domain.timingRecorder());
                         ++result.attempted;
                         YAML::Node event;
                         event["kind"] = "perturb";
@@ -140,5 +153,10 @@ PullResult pull(const Domain& domain, const Cells& seed, int frame,
     result.cells = std::move(current);
     result.score.reset(YAML::Clone(*exact));
     return result;
+}
+PullResult pull(const Domain& domain, const Cells& seed, int frame, const Cell& parent,
+                const std::string& hypothesisId, const YAML::Node& settings,
+                const TraceSink& trace, const CancellationCheck& cancelled) {
+    return pullWithObserver(domain, seed, frame, parent, hypothesisId, settings, trace, cancelled, {});
 }
 }

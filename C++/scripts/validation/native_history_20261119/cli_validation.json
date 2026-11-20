@@ -1,0 +1,121 @@
+{
+  "schema": "native_history_cli_contract_v1",
+  "status": "passed",
+  "passed": 16,
+  "cases": [
+    {
+      "name": "historical_walk",
+      "status": "passed",
+      "request_sha256": "faf324905ea68e96d0e97baaf80b17dcb68cd4e933f71e2d57194415f4e8073c",
+      "frames_read": [
+        2,
+        1
+      ],
+      "unused_frame_path_not_read": true
+    },
+    {
+      "name": "reviewed_contact",
+      "status": "passed",
+      "request_sha256": "9dc4c0f38f86efeae647638d32d8b349129e2c5dd8f39f84e03b8d9911fca7cb",
+      "frames_read": [
+        2,
+        1
+      ],
+      "unused_frame_path_not_read": true
+    },
+    {
+      "name": "invalid_limit_int_-1",
+      "status": "passed",
+      "request_sha256": "fcf4e70a8a78dfca354c8c75305d084d98be45b23cf89f985d92134bbce8f42d"
+    },
+    {
+      "name": "invalid_limit_int_0",
+      "status": "passed",
+      "request_sha256": "57c0467af9476aceeef490b3c22e10340932d7e5ef1707bdf7cc8bf2057f2aa8"
+    },
+    {
+      "name": "invalid_limit_float_1.5",
+      "status": "passed",
+      "request_sha256": "e935db657e209bd420326eb4c764825f73a77a1a2c7efb858824bc0aad994308"
+    },
+    {
+      "name": "invalid_limit_str_1000",
+      "status": "passed",
+      "request_sha256": "e8f3e59d27aaa01a7d9e56702ebb411df1c29d0a95320dbbee3906dc3a7a496b"
+    },
+    {
+      "name": "invalid_limit_bool_True",
+      "status": "passed",
+      "request_sha256": "ee48cade8b797f58f5e7387ee21246bdfd5ae1874fe6af10b0f6b9754b36b890"
+    },
+    {
+      "name": "too_small_limit",
+      "status": "passed",
+      "request_sha256": "5e8a7b8b669697a169e131b79b0d43b2e3b8864cdcff2cf956b720e4bddccb68"
+    },
+    {
+      "name": "missing_frame",
+      "status": "passed",
+      "request_sha256": "7a567a2c36efa38bed868317dd279cbb1bfc1540157ed35556457e54e4977a31"
+    },
+    {
+      "name": "missing_tiff",
+      "status": "passed",
+      "request_sha256": "6798fdf306a50c8b3ce869aa74c18fd58282f9415cf09b0671f61be3c458e2fb"
+    },
+    {
+      "name": "explicit_boolean_only",
+      "status": "passed",
+      "request_sha256": "5bb5af1029f6504c00964043be0e348ac599632e7702592a70eedb9b50ba73ed"
+    },
+    {
+      "name": "coefficient_count_no_overflow",
+      "status": "passed",
+      "request_sha256": "7f37b769c2cdf62c58a457c955b25e46a736df1dcc769a22e6c63c6bab0f8d22"
+    },
+    {
+      "name": "fold_count_no_overflow",
+      "status": "passed",
+      "request_sha256": "c665a443b4d9605356efe5caa2b40cd6a34901b7a0c44d00dcecee711fa3047e"
+    },
+    {
+      "name": "invalid_dimensions_0_1",
+      "status": "passed",
+      "request_sha256": "22304c1d8ee79e390c73b0badd4a5b65be31aa99441499e46c576063e1d472af"
+    },
+    {
+      "name": "invalid_dimensions_-1_-1",
+      "status": "passed",
+      "request_sha256": "06d90e01c6590ca5da9241c0a934c8a28c042d1f25dfd29f9d81157ae80d15df"
+    },
+    {
+      "name": "stdout_write_failure",
+      "status": "passed",
+      "mechanism": "Child RLIMIT_FSIZE=1"
+    }
+  ],
+  "binary": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_history_port/build/history_review",
+  "binary_sha256": "1ee8224d4cd8416c41d7dd0cf4dec0cd03c98779019335bdc82aa2982450ed70",
+  "test_sha256": "9a3ffbdba80450b096c1feab04a10cac77ae26ac2b871799070c649abaf4af28",
+  "image_sha256": {
+    "separated": "6e52128da38e31bdb42a5878784c9cce5d36401b9a64408c92e6c06a12c4c8c9",
+    "flat": "530c5e25cf4cfe792a91eacf813383605be5453b8bb8fba1c4f550c5b7af4e70"
+  },
+  "python_sources": {
+    "hayes_tracking/scene_persistence.py": "5e11ba12be1776f924c43700f98b916fe95a693865be064a7ad0a636fbd29520",
+    "hayes_joint/physical_evidence.py": "58f5e28309676060062d06c4e455d5e38095a56aff34b8cc4ac2181dc38c72c7"
+  },
+  "scope": "Real TIFF decoding and original history traversal plus basin scoring. No injected basin callbacks in native production CLI.",
+  "input_budget_scope": "Single decoded TIFF and loader workspace; basin workspace and process RSS are separate.",
+  "command": [
+    "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/\u2394Cell_Universe_Studio_App_Biuld/Required_Build_Resources/Python_3.12_Studio_And_Algorithms/bin/python",
+    "-B",
+    "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_history_port/tests/history_cli_contract.py",
+    "--binary",
+    "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_history_port/build/history_review",
+    "--scripts",
+    "/Users/wangyiding/CellUniverse/C++/scripts",
+    "--output",
+    "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_history_port/validation/cli_tiff_v2"
+  ]
+}

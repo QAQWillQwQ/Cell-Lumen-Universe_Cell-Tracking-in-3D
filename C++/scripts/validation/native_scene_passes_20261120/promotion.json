@@ -1,0 +1,20 @@
+{
+  "source": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261120/native_scene_review_port",
+  "scope": "Recorded comparison callbacks and policy parity, not full inference validation",
+  "files": {
+    "src/SceneSharedIdentity.cpp": "30b864d35386274e6a3659a25298cde9b87e2559ace7a899d06cc9575e69f915",
+    "includes/SceneSharedIdentity.hpp": "72aa714b92cad213e661c039b664d57f57e976f21509147b128469880522ba16",
+    "src/SceneComponent.cpp": "907d544ce39527802b2fc719e5c5a980522796f04123b3c6ada40eb7a2ad57fb",
+    "includes/SceneComponent.hpp": "6f6ace54bf06c22654a5c2887020b48f0f3b7b034c3718d86c8f6c9b2e1161f4",
+    "src/VolumeSignalReview.cpp": "40caf6f72b9423d111ef2f9fce774febb8af9759f14ae7c37fff1b3b681e9e25",
+    "includes/VolumeSignalReview.hpp": "b993d18905b63c669ce53caff99f16b4ee14f051a2c1d668bcdf458496725049",
+    "includes/SceneReviewCallbacks.hpp": "373b05cc3d31ea71a8b802b46e12eb40e25defb1e3474bf805ce82b2f15545e2",
+    "tests/SceneSharedIdentityDriver.cpp": "878dec9ae36ac83fcf92e3307eaaf293199080fef77dd1a18f9eb4f699d20c93",
+    "tests/SceneComponentDriver.cpp": "61750ec2934e6716d92c8b687663c53904ca174c55217c05b4999acddf9a9184",
+    "tests/VolumeSignalReviewDriver.cpp": "750bd2409345857a8d3fb755b8335dfc25fa47021382e1936f95fd32b0323580",
+    "tests/SceneReviewExceptionContract.cpp": "dced3b250b5b8a7b225b2d66a817a4d3b6bb1b3b2d8dfb42cc0cc3b4aaec397d",
+    "tests/prepare_shared_identity_fixtures.py": "41479299df27cdc72b90819d2867e2f84fa4a3206054b436cb63f69c8570e5b4",
+    "tests/prepare_scene_component_fixtures.py": "f3b07fc97a450a993d1ba95c6e2e047aa40d8300a54c1275e8ba3197b3068554",
+    "tests/prepare_volume_signal_fixtures.py": "a24daa2fc86c81cb8c70985d822efee17fd468661099389f0c6984b3fc1bb3d3"
+  }
+}

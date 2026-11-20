@@ -1,0 +1,37 @@
+Historical basin migration contract
+===================================
+Reference: hayes_joint.physical_evidence._local_patch, _bottleneck, _saddle.
+Inputs: real raw image in ZYX order; cell centers and shape matrices in raw voxel
+XYZ; physical spacing in XYZ. No GT labels or future desired result are inputs.
+
+The local ROI uses floor(min(center - 2*sqrt(diag(Q)))) and
+ceil(max(center + 2*sqrt(diag(Q)))) + 1, clipped to the image. Its radius is
+median((det(Q)*prod(spacing)^2)^(1/6)). Gaussian sigma is radius/(sqrt(5)*spacing).
+SciPy 1.13.1 reflect boundaries, truncate=4, axis order Z/Y/X and double storage
+are preserved. Kernel sums follow NumPy pairwise reduction order; convolution
+starts at the center and adds symmetric pairs from largest offset inward.
+The installed SciPy ARM64 correlation loop uses fused multiply-add; the native
+loop explicitly uses std::fma for that operation only. The retained diagnostic
+reproduces the unfused failure and verifies all six affected smooth voxels match
+SciPy exactly when fusion is used. No score tolerance is relaxed.
+
+Each cell seed uses ties-even rounding, then ascends to the first maximum in
+the 3 by 3 by 3 neighborhood only when strictly brighter. The saddle is the
+highest observed intensity at which all peaks remain 26-neighbor connected.
+Breadth-first connectivity computes the same predicate as labeling the entire
+superlevel set; no approximation or new intensity threshold is introduced.
+
+Result = clip((weakest_peak - saddle) /
+              max(weakest_peak - quantile(smoothed_ROI, .2), double_epsilon),0,1).
+Both the float value and the exact result > 0 decision are compared in tests.
+This score is not a calibrated probability and alone does not prove biological
+identity. Historical traversal decides whether independent old objects exist.
+
+Working storage is bounded explicitly at 512 MiB. Oversized ROI or kernel,
+invalid shape, or nonfinite ROI values fail rather than returning an invented
+score, reducing the ROI, or skipping part of the test. Input image memory is
+owned by the caller and is separate from this work budget.
+
+Source provenance: reference/receipt.json; SciPy copyright retained in the
+implementation and original reference sources. No existing Python source or
+running experimental snapshot is modified by these tests.

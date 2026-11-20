@@ -1,0 +1,80 @@
+{
+  "schema": "native_spatial_assignment_validation_v1",
+  "status": "passed",
+  "python_source": "scripts/hayes_tracking/assignment.py",
+  "python_source_sha256": "4a7ff08462d386c4a7bbef54d00f045f8f87666fe4cd6a909fad76337c18c189",
+  "binary_sha256": "8e873a8028e732b0d964023aa2e491d9700ad3803e4d77d584ab6ed2e09d0df3",
+  "differential_cases": 41,
+  "passed": 41,
+  "checkpoint_checks": {
+    "python_real_cut_then_callback_interrupt": true,
+    "python_to_native_resume": true,
+    "native_completed_checkpoint_resolved": true,
+    "native_to_python_resume": true,
+    "python_completed_checkpoint_milp_calls": 1
+  },
+  "native_contract": "Recovery, timeout rejection, IO failure, immutable inputs, output independence and temporary file protection passed",
+  "promoted_sources": [
+    {
+      "path": "includes/PythonJson.hpp",
+      "sha256": "7451091db1f5577e14ae9f4e9a772eea8dbba5560fc4719cb15685f2caf9f653",
+      "bytes": 531
+    },
+    {
+      "path": "includes/SpatialAssignment.hpp",
+      "sha256": "e2e49c70c8c7434ab89488657da0f6b1ecea5dd29fbc9eca11a467ef3e0c2c28",
+      "bytes": 1826
+    },
+    {
+      "path": "src/PythonJson.cpp",
+      "sha256": "8dc3a51cf38c5cbd03dd1d050b22f437bf0d5ef21056cf9d40028d5a414fa00e",
+      "bytes": 10899
+    },
+    {
+      "path": "src/SpatialAssignment.cpp",
+      "sha256": "aade87819776f7db248240e3cb0ebecfda7f7e36535eb3fdfcbd1d64750cd2a7",
+      "bytes": 25973
+    },
+    {
+      "path": "src/AssignmentMain.cpp",
+      "sha256": "6c9fe0e9dd6a748a299095d1e2b65160bd84bdbef3b28081baa0097a7cef7feb",
+      "bytes": 3753
+    },
+    {
+      "path": "src/HighsBackend.cpp",
+      "sha256": "7cdca9ea4f4eef233870bcdaf406493b171fb58c08fe3e96b9697d0cdb51b62b",
+      "bytes": 6421
+    },
+    {
+      "path": "tests/assignment_checkpoint_interop.py",
+      "sha256": "c2318db60574fc768d16c7dcf905fe4a488cca901973de005c1e2ba33912556b",
+      "bytes": 6246
+    },
+    {
+      "path": "tests/spatial_assignment_contract_test.cc",
+      "sha256": "ee255c756f80f816cab75c6277db89aea819b81228d67bdb95d4347b77364746",
+      "bytes": 8996
+    },
+    {
+      "path": "tests/assignment_parity.py",
+      "sha256": "9597191332b882f230b78cc023b266bf8457f143a86ace936b6b641deed8af6d",
+      "bytes": 8593
+    },
+    {
+      "path": "tests/prepare_assignment_fixtures.py",
+      "sha256": "a81c1f73371ea06d3ecb5ef91331480e728e7408a7068da78d6a662a85299df2",
+      "bytes": 14325
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_assignment_port/validation/full_v1/receipt.json",
+      "sha256": "49f387e2cd063468988ab4591f53dc8b649fe947206fadc47595a397e4bd6ca1"
+    },
+    {
+      "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_assignment_port/validation/checkpoint_interop_v1/receipt.json",
+      "sha256": "3c3a0172b937fedaf6374f7ba4680cfabdfc45de574a36aabdfce740abaabade"
+    }
+  ],
+  "scope": "Native spatial assignment only; mixed experiment runtime not replaced; no full sequence GT correctness or overall runtime guarantee claimed"
+}

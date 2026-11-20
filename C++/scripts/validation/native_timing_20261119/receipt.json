@@ -1,0 +1,38 @@
+{
+  "status": "component_contracts_passed",
+  "scope": "Native residual timing and IO contracts only; not complete native pipeline timing or dataset accuracy",
+  "source_sha256": {
+    "includes/NativeStageTiming.hpp": "ba8eae7ea1e97f364193d7ff93ac9fe3da32ee728530234dba1f631c9f07db0c",
+    "src/NativeStageTiming.cpp": "9de2520e6c7099a722a2605e104b28a952f4bff6a11b953568908ae79fb642df",
+    "includes/ResidualDomain.hpp": "34a46164ffda339711335cf54dd25a82318de3bd9358647e7d98ec1f9a0307f9",
+    "src/ResidualDomain.cpp": "9918aa1ced6d60d45f8c024c4173eb8eb539e54cffd5e18d302cdcbacf755f34",
+    "src/ResidualPull.cpp": "e9393d864894743dcf5b1be134b8a54b8762efd24aa81cdee078058b6ecd2f81",
+    "src/ResidualMain.cpp": "74d207f3a5e0540f49ec7f76cd44c6dd3d0df4d58872bdb161201e4aab5ee729",
+    "tests/native_stage_timing_test.cc": "f1e928845b1b73b6d54bb636026401258cfc51312d89da71dd5e34984fb7993a",
+    "tests/native_timing_cli_contract.py": "166b1a876810f2cf06103047a4b174b94bd4f14ed76566e10009347201b5d603"
+  },
+  "external_evidence": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_timing_port",
+  "cli_contracts": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_timing_port/cli_contract_005/receipt.json",
+    "sha256": "245b42c7b3a2994c4d30a1d8cc8286b05f46a3bd52dde46acaf09ee7e1f44b7f",
+    "cases": 9
+  },
+  "residual_math_regression": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_timing_port/parity_002/receipt.json",
+    "sha256": "ac5417b0d1a878e79dfa6c4e8f08caf02bb886f2e5d31744370f56ed9bd4bb2b",
+    "cases": 33,
+    "note": "After timing instrumentation, before final IO-only protection changes"
+  },
+  "native_contract": {
+    "status": "passed",
+    "name": "native_stage_timing_test",
+    "scope": "nested, concurrent, failure counters and actual residual pull call counts"
+  },
+  "limitations": [
+    "Snapshot completion is authoritative only after joining all workers",
+    "Concurrent work time is not elapsed wall time",
+    "Timing sidecar serialization and IO excluded",
+    "T9 hardlink and symlink coverage unavailable; canonical aliases and existing temporary input collision covered"
+  ],
+  "default_pipeline_changed": false
+}

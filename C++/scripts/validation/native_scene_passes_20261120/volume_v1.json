@@ -1,0 +1,191 @@
+{
+  "status": "passed",
+  "binary": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/build/volume_signal_driver",
+  "binary_sha256": "097e4f9eb17e293a234299af902f36cc43767eafce8ce8779283ba8c0f637f31",
+  "passed": 16,
+  "total": 16,
+  "fixture_receipt": {
+    "path": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/fixtures/volume_v1/receipt.json",
+    "sha256": "04d787b742a5006fb8e4b81a65490ea33de1c2a6a3fd064b0a7248c6e121b4cf"
+  },
+  "comparison_policy": "All returned keys, values, decisions, list order, reasons and floating values exact. No tolerance masks boundary decisions.",
+  "cases": [
+    {
+      "name": "test_actual_scene_repair_is_linked_by_explicit_reference",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "2596682c1962e9d783a2fbbee66c12001987c561b5905b3ad05c9c80c00a0532",
+      "expected_sha256": "35c008349718e8da82ffd6882b7e8b1aff42893c4abef9ce429427c85c6e4ce5",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_actual_scene_repair_is_linked_by_explicit_reference.yaml",
+      "output_sha256": "0e01111bdcf8e564004ce5992c26608bc471fefc1ad8b2aabd93f13cf7cac61f",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_actual_small_synthetic_six_model_comparison",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "88e9c727b24434bd88ec32911da972197786a6fbd83ac1a4ae2f990483464691",
+      "expected_sha256": "8f628431ac5b0e0ab7c9f81de3b218142317087c6f27f2b0396f0a55a5c239e0",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_actual_small_synthetic_six_model_comparison.yaml",
+      "output_sha256": "11dee9a6e946b064a5bca7cef959c558b8d27349a869e387b087b69c2d00f9b6",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_axis_information_does_not_invent_a_new_threshold",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "a542e6ae36ae18bd3312895ccacc27b50b04fbf820a53ba6234ee06ddfbddf21",
+      "expected_sha256": "835aef97a5c15c15fe2a931fda0c71912c63c38670021572154a1b28acbb9be7",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_axis_information_does_not_invent_a_new_threshold.yaml",
+      "output_sha256": "2da322bd2b864a0dd837657363e55f136b73d0eff81ab5989ce773ec4a0567a5",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_changed_target_neighbor_or_image_invalidates_cache",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "ed3364d35101218ac7ac582ba68c135ddc9bfda9916056c0d2bd752c84ff7d7c",
+      "expected_sha256": "5009304332c29ba88ceaf09584283fc66c37db3152fad656721ca1bb212843cb",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_changed_target_neighbor_or_image_invalidates_cache.yaml",
+      "output_sha256": "8e0872945b8089cb124d263771a6a00868b44cf7734359cfa06cbb1130c866c9",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_disabled_and_invalid_configuration",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "a9804c31560fdfff3197abbc9b0522c22edfcc6e9f5538d9008ed1035a446076",
+      "expected_sha256": "5373e600ca2e8e7e45156e974553dcfc862124959eb5e1213419f1c1b1b944fb",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_disabled_and_invalid_configuration.yaml",
+      "output_sha256": "ab8e7da9dbedf653e058a0ddc7fe4397b4e1f92ffd437c0e3903c9932d5f053d",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_division_is_not_a_continuation_growth_peer",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "1551529b878a69b4cc2ff05fdd9d1a4d3b80b0bebea7846cb0536452c2ae404c",
+      "expected_sha256": "3a7d6db406185aef284e5aa5436bb104424048c87e625f0552099f8f56f9db20",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_division_is_not_a_continuation_growth_peer.yaml",
+      "output_sha256": "55da81e4a7b2e04ab7121bedaefa4cdc136777903e77d6d99f8503e0c6eef064",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_flagged_birth_has_mandatory_evidence_without_prior_identity",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "bea5e62fc11232ebe3461e7e85673f7bb38f7a4a780ccf52466e06b2ee2e0379",
+      "expected_sha256": "8d0a524eef5efbdbc35762b3b5ce9935611ac535da1bc5a981c2d4279389608b",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_flagged_birth_has_mandatory_evidence_without_prior_identity.yaml",
+      "output_sha256": "defa1e52e958a5c90169ee320bf9bb59924d13f5cda23d70e061a9b5553303e9",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_initial_flags_link_later_replacement_without_claiming_correctness",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "a5d617e82e0a08affbad4aae4c24a16fb5b4369133a362cd0694bc2f29874004",
+      "expected_sha256": "4958876856402d19383cbc787fdb2d8417d8748a1f8971e9e5dac73dae0f4e62",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_initial_flags_link_later_replacement_without_claiming_correctness.yaml",
+      "output_sha256": "02ee820c50b1fb493d633b407f1c0644f32b9f9bde38934a23340f073c4793b4",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_insufficient_image_evidence_remains_explicitly_unresolved",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "25f6e5bd5b53803321a2ca2efa6730815ed35b36a0006afc4deabed45a415bf0",
+      "expected_sha256": "d0c74457ab4d27f5f4cb4f732dd9d62d74d5d06e9c02368cfa3fce5f53311d84",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_insufficient_image_evidence_remains_explicitly_unresolved.yaml",
+      "output_sha256": "439b658a9f49f46d4a39d3316be9210200ea99d0b5be9b7ee1a181b3b1380fb8",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_manual_labels_do_not_select_reference_or_outputs",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "2fbcc6738fe81e688e9470bfae42a608ab3971445713bbe8d6d64816d6a691ed",
+      "expected_sha256": "a55636d1e245360e0f9544ffad121db2371cc626e9c817ad7051b9638d867b0c",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_manual_labels_do_not_select_reference_or_outputs.yaml",
+      "output_sha256": "a2573eda76c2f85f23d73ab2b03f3595e338181f27dcec2a0f08d6d7815609a2",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_no_flags_does_not_hash_or_score_image",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "3b33ec47b63813d6185feeb52a2a4fbd6c00dcf8861447a5a4befdf8171373e5",
+      "expected_sha256": "4f9746a392df1017653df6f96b5ea353b7b35bf14972be54fb10204601a1802c",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_no_flags_does_not_hash_or_score_image.yaml",
+      "output_sha256": "573596b0b89f4e7701aef91c8f1899ce6981108b129bb803a3b7e0b481fd2102",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_resource_fit_invalid_or_missing_model_are_fatal",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "fa53db17d6b14d654f864b00be47f865c417d2df9753939a1550f5fd826a9d11",
+      "expected_sha256": "c631b9dad05f911879bce1b9fb4f8b60235e9dc1b493ff4438b40afbcfe4edd8",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_resource_fit_invalid_or_missing_model_are_fatal.yaml",
+      "output_sha256": "f71538cd1e4b1cca856eae46f2970c6074069e3548f6745d2c66a3a479db252e",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_sparse_peers_do_not_disable_an_actual_empirical_ratio_alarm",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "b17d96e2b20afb514c41282fd728097afff83b8b64bde65b4e8d67759a242273",
+      "expected_sha256": "9738130ae05f2713b7500a3c39175db24fcaa015067ea34cc1674e4ff16e63b1",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_sparse_peers_do_not_disable_an_actual_empirical_ratio_alarm.yaml",
+      "output_sha256": "5835fa2b019bbbc241f1fa321f38c780f31c51ca409134d79d4bbee54840d42f",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_standard_median_is_arithmetic_for_even_count",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "9d65b37b5db1faf384dc96d1eeb1d193e75d71596c001e44f2f5a18a6e76783d",
+      "expected_sha256": "257d527bfb4f65ac53741c504240d1795c7029af160519ebf8ecba4c2ad70594",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_standard_median_is_arithmetic_for_even_count.yaml",
+      "output_sha256": "8f59285e3328aea21ef579f6025d7a4c32c50cad23414810eac26971a66fa19a",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_supported_large_body_is_not_certified_as_correct_boundary",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "7033cca57eb91251d4311c4c50d9099c4bba8e33daa2bfdfb3c9ea1485524a52",
+      "expected_sha256": "ab1508f9a0a7366caf4eb36c4c3e1e2f77a3b2d743b84d31db200999333dbf8e",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_supported_large_body_is_not_certified_as_correct_boundary.yaml",
+      "output_sha256": "244e812878adc488e16e9106911f24b6416681b50c66f2970047a2fa5e224920",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "test_uniform_growth_uses_calibrated_temporal_limits",
+      "passed": true,
+      "differences": [],
+      "difference_count": 0,
+      "request_sha256": "a786e849cf07f4260405a3a907e03e10771130c48c1112633495bd3d415ad7c2",
+      "expected_sha256": "e34b6ce204fb2454376c886643f5b665da63a25418f0893cf4123c135db189b3",
+      "output": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_scene_review_port/validation/volume_v1/test_uniform_growth_uses_calibrated_temporal_limits.yaml",
+      "output_sha256": "81f32c6dae4313ab855497c2e7fdcff24a57630d325ad4d8d9a0df23c9ad5b42",
+      "stderr_bytes": 0
+    }
+  ],
+  "scope": "Pure contact continuity policy; no images scored, assignments solved or GT consulted."
+}

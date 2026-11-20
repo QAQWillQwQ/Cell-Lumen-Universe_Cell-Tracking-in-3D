@@ -1,0 +1,87 @@
+{
+  "schema": "native_scene_timing_io_v1",
+  "status": "passed",
+  "passed": 11,
+  "cases": [
+    {
+      "name": "completed",
+      "status": "passed",
+      "audit_sha256": "e75485af158aafa6f19cc689da504798caed736a6e16b6ee317c51ea68bf6808",
+      "symlink_fallback": true,
+      "permanent_backing": ".completed.yaml.92442.data"
+    },
+    {
+      "name": "unchanged_scoring",
+      "status": "passed",
+      "baseline_sha256": "961b856ef09e585e0cc753c5311970141c5c51445d029aab62ca4a1a3e08cd8d"
+    },
+    {
+      "name": "existing_target",
+      "status": "passed",
+      "preserved_sha256": "87200d577fc76dec0892a6191541909022cca56c88954f452e3d8cfaa97592d5"
+    },
+    {
+      "name": "dangling_target",
+      "status": "passed",
+      "link_target": "nonexistent_original_target"
+    },
+    {
+      "name": "request_overlap",
+      "status": "passed",
+      "input_sha256": "fc28d62e70bee12367554efe51c43e2e41d30354d2d4b63053f15186b8a724d8"
+    },
+    {
+      "name": "image_overlap",
+      "status": "passed",
+      "input_sha256": "0de96850a61ed97c7b43a5823e78e8dcd92fee70955e686d57e8c4401246baa2"
+    },
+    {
+      "name": "partial_write_failure",
+      "status": "passed",
+      "final_name_absent": true,
+      "owned_partial_removed": true,
+      "mechanism": "Child RLIMIT_FSIZE=1; stdout remains a pipe"
+    },
+    {
+      "name": "temporary_request_collision",
+      "status": "passed",
+      "preserved_sha256": "1786f2589ff286d014371e37b5184bd13311526152b55df7b27cab8c07bce183"
+    },
+    {
+      "name": "existing_partial",
+      "status": "passed",
+      "preserved_sha256": "d96a980985e0fd6f7eaaa1bf3c007bb81db48b3b491dbc255384ab704905d966"
+    },
+    {
+      "name": "concurrent_publish",
+      "status": "passed",
+      "successful_writers": 1,
+      "rejected_writers": 3,
+      "final_sha256": "e63928300b8c0bc6c420938d7c8b62b869a0595551d2fbbd561eeae85e613c7a"
+    },
+    {
+      "name": "stdout_failure",
+      "status": "passed",
+      "exit_code": -13,
+      "completed_sidecar_sha256": "cf89050fe3b5c6c95e09e347606a790f43cf297a26149ca414a2e0c85869943a",
+      "mechanism": "Pipe reader closed"
+    }
+  ],
+  "binary": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_scene_io_port/build/scene_evidence_review",
+  "binary_sha256": "db51726ff395f2f12c8a2e858352584f9daf81b2636ea343cd06cb8ada2621f3",
+  "test_sha256": "43b2166b0f527b6b152b0494ebc2a3cd8e1aca5ff290d55bb0c4a6e2a56a97e0",
+  "image_sha256": "0de96850a61ed97c7b43a5823e78e8dcd92fee70955e686d57e8c4401246baa2",
+  "scope": "Timing publication only. Scene scoring formulas and selection policies unchanged.",
+  "archive_scope": "If a final timing file is a symlink, its hidden .data backing is permanent log data. Copy with dereference or preserve both link and data; do not remove the backing as a temporary file.",
+  "command": [
+    "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/\u2394Cell_Universe_Studio_App_Biuld/Required_Build_Resources/Python_3.12_Studio_And_Algorithms/bin/python",
+    "-B",
+    "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_scene_io_port/tests/scene_timing_io_contract.py",
+    "--binary",
+    "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_scene_io_port/build/scene_evidence_review",
+    "--output",
+    "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_scene_io_port/validation/atomic_v4",
+    "--baseline",
+    "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_scene_port/integrated_build/scene_evidence_review"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "source_scipy_commit": "44e4ebaac992fde33f04638b99629d23973cb9b2",
+  "source_tag": "v1.13.1",
+  "files": [
+    {
+      "file": "rectangular_lsap.cpp",
+      "git_blob_sha1": "8b9157e328158465346c10d5e8db7892ae1fc8b7",
+      "sha256": "73d78155990732311a116bc04f7f64d874c0f3793172e9aab12a476cb3d15c2c",
+      "bytes": 7837
+    },
+    {
+      "file": "rectangular_lsap.h",
+      "git_blob_sha1": "d37801b8d5ebbfeea7d8ca5f141a2518680d0b71",
+      "sha256": "12127316115bb13a2927e84f532d09428a86a5cbf8f41e9773f0c3e0e1293197",
+      "bytes": 1920
+    }
+  ]
+}

@@ -1,0 +1,644 @@
+{
+  "status": "passed",
+  "total": 88,
+  "passed": 88,
+  "max_abs_error": 1.0635936575909e-13,
+  "binary_sha256": "08bea35e72f4de4d668084a22cda611ee327b1fe69686b34aceca11dd2087877",
+  "python_sha256": "bfd43ec134c8b416cf65da909568c6f8afe3f669dc62fa74f7ad902bdfb3732c",
+  "cases": [
+    {
+      "name": "window_0",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 4.163336342344337e-17
+    },
+    {
+      "name": "texture_0_False",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 7.589415207398531e-19
+    },
+    {
+      "name": "texture_0_True",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 6.938893903907228e-18
+    },
+    {
+      "name": "window_1",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 1.0408340855860843e-17
+    },
+    {
+      "name": "texture_1_False",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 1.0408340855860843e-17
+    },
+    {
+      "name": "texture_1_True",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 3.049318610115481e-20
+    },
+    {
+      "name": "window_2",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 8.673617379884035e-18
+    },
+    {
+      "name": "texture_2_False",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 6.505213034913027e-19
+    },
+    {
+      "name": "texture_2_True",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    {
+      "name": "window_3",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 5.551115123125783e-17
+    },
+    {
+      "name": "texture_3_False",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 3.469446951953614e-18
+    },
+    {
+      "name": "texture_3_True",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 5.293955920339377e-22
+    },
+    {
+      "name": "window_4",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    {
+      "name": "texture_4_False",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 3.2526065174565133e-19
+    },
+    {
+      "name": "texture_4_True",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 3.3306690738754696e-16
+    },
+    {
+      "name": "window_5",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 5.551115123125783e-17
+    },
+    {
+      "name": "texture_5_False",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 7.589415207398531e-19
+    },
+    {
+      "name": "texture_5_True",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    {
+      "name": "window_6",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 1.0408340855860843e-17
+    },
+    {
+      "name": "texture_6_False",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 5.551115123125783e-17
+    },
+    {
+      "name": "texture_6_True",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 5.551115123125783e-17
+    },
+    {
+      "name": "window_7",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 5.551115123125783e-17
+    },
+    {
+      "name": "texture_7_False",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 2.168404344971009e-19
+    },
+    {
+      "name": "texture_7_True",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 5.551115123125783e-17
+    },
+    {
+      "name": "nnls_0_random",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "score_0_random",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "nnls_0_constant",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "score_0_constant",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "nnls_0_correlated",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "score_0_correlated",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "nnls_1_random",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 7.806255641895632e-18
+    },
+    {
+      "name": "score_1_random",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 4.440892098500626e-16
+    },
+    {
+      "name": "nnls_1_constant",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "score_1_constant",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "nnls_1_correlated",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 1.249000902703301e-16
+    },
+    {
+      "name": "score_1_correlated",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 3.3306690738754696e-16
+    },
+    {
+      "name": "nnls_2_random",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 1.5612511283791264e-17
+    },
+    {
+      "name": "score_2_random",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 4.440892098500626e-16
+    },
+    {
+      "name": "nnls_2_constant",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "score_2_constant",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "nnls_2_correlated",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 6.661338147750939e-16
+    },
+    {
+      "name": "score_2_correlated",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 1.199040866595169e-14
+    },
+    {
+      "name": "nnls_5_random",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 2.42861286636753e-17
+    },
+    {
+      "name": "score_5_random",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 4.440892098500626e-16
+    },
+    {
+      "name": "nnls_5_constant",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "score_5_constant",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "nnls_5_correlated",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 4.884981308350689e-15
+    },
+    {
+      "name": "score_5_correlated",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 1.0635936575909e-13
+    },
+    {
+      "name": "nnls_10_random",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 6.591949208711867e-17
+    },
+    {
+      "name": "score_10_random",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 4.440892098500626e-16
+    },
+    {
+      "name": "nnls_10_constant",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "score_10_constant",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "nnls_10_correlated",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 4.440892098500626e-15
+    },
+    {
+      "name": "score_10_correlated",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 4.8183679268731794e-14
+    },
+    {
+      "name": "evidence_0",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "evidence_1",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "evidence_2",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "evidence_3",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "evidence_4",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "evidence_5",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "evidence_6",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "acceptance_complete",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "acceptance_selected_mother",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "acceptance_incomplete",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "acceptance_ruled_out",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "acceptance_fatal",
+      "status": "passed",
+      "expected_error": {
+        "type": "RuntimeError",
+        "message": "Timing scene review did not finish; event changes cannot be certified"
+      },
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "acceptance_model_fatal",
+      "status": "passed",
+      "expected_error": {
+        "type": "RuntimeError",
+        "message": "Timing scene review did not finish; event changes cannot be certified"
+      },
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "acceptance_missing",
+      "status": "passed",
+      "expected_error": {
+        "type": "ValueError",
+        "message": "A timing change lacks its required current-body scene review"
+      },
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "pairs_normal",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "pairs_partial",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "pairs_conflict",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "pairs_absent",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "retime_accepted",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "retime_accepted_review",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "retime_weak",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "retime_unsupported",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "retime_twice",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "retime_review_rejected",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "retime_review_missing",
+      "status": "passed",
+      "expected_error": {
+        "type": "ValueError",
+        "message": "A timing change lacks its required current-body scene review"
+      },
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "retime_review_fatal",
+      "status": "passed",
+      "expected_error": {
+        "type": "RuntimeError",
+        "message": "Timing scene review did not finish; event changes cannot be certified"
+      },
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "retime_no_continuation",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "family_normal",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 3.375077994860476e-14
+    },
+    {
+      "name": "family_no_prior",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "family_different_prior",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "family_budget",
+      "status": "passed",
+      "expected_error": {
+        "type": "ValueError",
+        "message": "Explicit native memory budget rejected before allocation"
+      },
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "review_not_requested",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "review_weak",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "review_complete",
+      "status": "passed",
+      "expected_error": null,
+      "differences": [],
+      "max_abs_error": 8.526512829121202e-14
+    }
+  ]
+}

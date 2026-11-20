@@ -1,0 +1,291 @@
+{
+  "schema": "native_run_io_parity_v1",
+  "passed": 66,
+  "total": 66,
+  "cases": [
+    {
+      "name": "empty",
+      "passed": true
+    },
+    {
+      "name": "scored",
+      "passed": true
+    },
+    {
+      "name": "cached",
+      "passed": true
+    },
+    {
+      "name": "cache_key_last",
+      "passed": true
+    },
+    {
+      "name": "missing_cached_evidence",
+      "passed": true
+    },
+    {
+      "name": "unknown_cache",
+      "passed": true
+    },
+    {
+      "name": "missing_cached_model",
+      "passed": true
+    },
+    {
+      "name": "duplicate_cached_model",
+      "passed": true
+    },
+    {
+      "name": "cached_rejection",
+      "passed": true
+    },
+    {
+      "name": "rejection",
+      "passed": true
+    },
+    {
+      "name": "unknown_model",
+      "passed": true
+    },
+    {
+      "name": "strings_not_statuses",
+      "passed": true
+    },
+    {
+      "name": "unicode_and_escapes",
+      "passed": true
+    },
+    {
+      "name": "nested_cache",
+      "passed": true
+    },
+    {
+      "name": "long_irrelevant_payload",
+      "passed": true
+    },
+    {
+      "name": "status_resource_limit",
+      "passed": true
+    },
+    {
+      "name": "cache_resource_limit",
+      "passed": true
+    },
+    {
+      "name": "status_fit_failed",
+      "passed": true
+    },
+    {
+      "name": "cache_fit_failed",
+      "passed": true
+    },
+    {
+      "name": "status_invalid_input",
+      "passed": true
+    },
+    {
+      "name": "cache_invalid_input",
+      "passed": true
+    },
+    {
+      "name": "status_failed",
+      "passed": true
+    },
+    {
+      "name": "cache_failed",
+      "passed": true
+    },
+    {
+      "name": "status_cancelled",
+      "passed": true
+    },
+    {
+      "name": "cache_cancelled",
+      "passed": true
+    },
+    {
+      "name": "status_incomplete",
+      "passed": true
+    },
+    {
+      "name": "cache_incomplete",
+      "passed": true
+    },
+    {
+      "name": "status_flat_image",
+      "passed": true
+    },
+    {
+      "name": "cache_flat_image",
+      "passed": true
+    },
+    {
+      "name": "status_insufficient_blocks",
+      "passed": true
+    },
+    {
+      "name": "cache_insufficient_blocks",
+      "passed": true
+    },
+    {
+      "name": "status_outside_image",
+      "passed": true
+    },
+    {
+      "name": "cache_outside_image",
+      "passed": true
+    },
+    {
+      "name": "escaped_status_key",
+      "passed": true
+    },
+    {
+      "name": "gzip_scan",
+      "passed": true
+    },
+    {
+      "name": "malformed_0",
+      "passed": true
+    },
+    {
+      "name": "malformed_1",
+      "passed": true
+    },
+    {
+      "name": "malformed_2",
+      "passed": true
+    },
+    {
+      "name": "malformed_3",
+      "passed": true
+    },
+    {
+      "name": "malformed_4",
+      "passed": true
+    },
+    {
+      "name": "malformed_5",
+      "passed": true
+    },
+    {
+      "name": "malformed_6",
+      "passed": true
+    },
+    {
+      "name": "malformed_7",
+      "passed": true
+    },
+    {
+      "name": "malformed_8",
+      "passed": true
+    },
+    {
+      "name": "malformed_9",
+      "passed": true
+    },
+    {
+      "name": "malformed_10",
+      "passed": true
+    },
+    {
+      "name": "malformed_11",
+      "passed": true
+    },
+    {
+      "name": "truncated_gzip",
+      "passed": true
+    },
+    {
+      "name": "explicit_token_budget",
+      "passed": true
+    },
+    {
+      "name": "explicit_depth_budget",
+      "passed": true
+    },
+    {
+      "name": "stage_gate_ordinary",
+      "passed": true
+    },
+    {
+      "name": "stage_gate_temporal",
+      "passed": true
+    },
+    {
+      "name": "stage_gate_ownership",
+      "passed": true
+    },
+    {
+      "name": "pipeline_gate",
+      "passed": true
+    },
+    {
+      "name": "failed_stage_blocks_final",
+      "passed": true
+    },
+    {
+      "name": "unrecorded_evidence_rejected",
+      "passed": true
+    },
+    {
+      "name": "tampered_evidence_rejected",
+      "passed": true
+    },
+    {
+      "name": "tampered_before_export_rejected",
+      "passed": true
+    },
+    {
+      "name": "python_record_reused_by_native",
+      "passed": true
+    },
+    {
+      "name": "native_record_reused_by_python",
+      "passed": true
+    },
+    {
+      "name": "changed_source_rejected",
+      "passed": true
+    },
+    {
+      "name": "corrupt_record_rejected",
+      "passed": true
+    },
+    {
+      "name": "computation_error_not_published",
+      "passed": true
+    },
+    {
+      "name": "disk_write_failure_preserves_existing",
+      "passed": true
+    },
+    {
+      "name": "json_memory_limit",
+      "passed": true
+    },
+    {
+      "name": "streamed_sha",
+      "passed": true
+    }
+  ],
+  "binary": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261120/native_run_io_port/build/run_io_review",
+  "binary_sha256": "508ed1f9eb888cec8795e96873171c3bba233cee84e6da22742d51c0e4f403c0",
+  "test_sha256": "c4d18bb5844dce1fa0256bf4dc055443f643925843be8fc18e441286017a59df",
+  "references": {
+    "full_pipeline_quality.py": "a8ed7099bd32bee8b512eeefe3d2a37388c088ef96fb48a551ac6d3e6aa47814",
+    "hayes_temporal_runtime.py": "908f5bdae33283d2ae0e39eee6abe3b922cc7506db57822e6803ee3fcd8a622d"
+  },
+  "scope": "Stage integrity and IO only. This is not a complete native algorithm run or GT accuracy result.",
+  "promoted_sources_sha256": {
+    "includes/NativeRunIO.hpp": "1bf49f42b272210d06cc6bf7238c1d423e1796eedbaa41405c13a85f0ac756bb",
+    "includes/PipelineQuality.hpp": "270dcb74f604eb374f362076cd2f6d3ff334ad962d7eea655cca41323ae23c09",
+    "src/NativeRunIO.cpp": "c0e6344adcbe5a619b324d1a456c9503c439923d7e8f2afe5222317dc6139b1b",
+    "src/PipelineQuality.cpp": "f9af7edab0ed45b08b375cd5e1ecaffaeca1f7dacdd22844f15d276feeb1083e",
+    "src/RunIOReview.cpp": "9951538de9b3a0646db44a2eed7013909ee4c54d8a84062d21e98c17493729c8",
+    "tests/RunIOContract.cpp": "28b3b4f4e8388d7dba2cac4a6c1092c554e7d72c66f8ced33a1d7f0f1883310c",
+    "tests/run_io_parity.py": "c4d18bb5844dce1fa0256bf4dc055443f643925843be8fc18e441286017a59df"
+  },
+  "native_contract_stdout_sha256": "81231f8f8469aa3dba43c7723dece54b2bec2cfd6209361b3fca591c2535d7b8",
+  "evidence_directory": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261120/native_run_io_port/validation",
+  "compatibility_note": "Stage payloads and canonical hashes are compatible. Native outer JSON uses compact sorted encoding; complete file hashes are freshly sealed, never assumed byte-identical to Python pretty printed files."
+}

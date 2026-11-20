@@ -1,0 +1,130 @@
+{
+  "schema": "celluniverse_native_migration_status_v1",
+  "full_native_pipeline_complete": false,
+  "full_native_dataset_regression_completed": false,
+  "stable_full_native_yaml_published": false,
+  "active_experiments_switched": false,
+  "current_dispatch": {
+    "yaml": "config/experimental/Cell_illuminate_ReviewedBoundaryRuns_20261119.2117.yaml",
+    "runner": "scripts/run_cell_universe_pipeline.py",
+    "baseline": "scripts/hayes_scene_review_runtime.py",
+    "language": "existing_mixed_cpp_python"
+  },
+  "existing_native_in_use": [
+    "CellLumen detection core"
+  ],
+  "verified_native_components_not_yet_controlling_full_runs": [
+    {
+      "part": "volume trigger and native image review loop; runnable development entry only",
+      "source": "src/VolumeSanityReview.cpp",
+      "receipt": "scripts/validation/native_volume_20261119/receipt.json"
+    },
+    {
+      "part": "six model image comparison",
+      "source": "src/SceneComparison.cpp",
+      "receipt": "scripts/validation/native_scene_20261119/receipt.json"
+    },
+    {
+      "part": "residual scoring and geometric perturbation",
+      "source": "src/ResidualDomain.cpp",
+      "receipt": "scripts/validation/native_residual_20261119/receipt.json"
+    },
+    {
+      "part": "ordered spatial assignment and checkpoint compatibility",
+      "source": "src/SpatialAssignment.cpp",
+      "receipt": "scripts/validation/native_assignment_20261119/receipt.json"
+    },
+    {
+      "part": "contact decisions and historical independent identities",
+      "source": "src/HistoricalBasinTraversal.cpp",
+      "receipt": "scripts/validation/native_history_20261119/receipt.json"
+    },
+    {
+      "part": "raw image historical basin evidence",
+      "source": "src/BasinEvidence.cpp",
+      "receipt": "scripts/validation/native_basin_20261119/receipt.json"
+    },
+    {
+      "part": "aggregate native residual stage timing",
+      "source": "src/NativeStageTiming.cpp",
+      "receipt": "scripts/validation/native_timing_20261119/receipt.json"
+    },
+    {
+      "part": "ancestral independent body history",
+      "source": "src/SceneAncestry.cpp",
+      "receipt": "scripts/validation/native_ancestry_20261120/receipt.json"
+    }
+  ],
+  "remaining_required_work": [
+    {
+      "part": "candidate and hypothesis construction",
+      "entry": [
+        "scripts/hayes_tracking/scene_tracking.py::track_frame",
+        "scripts/hayes_tracking/hierarchy.py::extra_seeds",
+        "scripts/hayes_tracking/proposals.py::extra_seeds",
+        "scripts/hayes_tracking/regions.py::regions"
+      ],
+      "scope": "candidate search coverage, watershed hierarchy, division and merge seeds, hypothesis IDs and frame identity construction"
+    },
+    {
+      "part": "scene review orchestration",
+      "entry": [
+        "scripts/hayes_tracking/scene_assignment.py::review_assignment",
+        "scripts/hayes_tracking/scene_component.py::review_components",
+        "scripts/hayes_tracking/scene_identity.py::review_fixed_geometry_identities",
+        "scripts/hayes_tracking/scene_borrowed.py::review_borrowed_geometry",
+        "scripts/hayes_tracking/scene_division.py::review_divisions",
+        "scripts/hayes_tracking/scene_shared_identity.py::review_shared_fixed_identities",
+        "scripts/hayes_tracking/scene_contact_proposals.py::shared_observation_hypotheses"
+      ],
+      "scope": "construct alternatives, structural priors, competing identities, ordered reviews and audit integration; volume_sanity image review loop and legacy volume_flags audit"
+    },
+    {
+      "part": "eight downstream stages",
+      "entry": [
+        "scripts/hayes_temporal_runtime.py::run",
+        "scripts/hayes_joint_runtime.py::refine",
+        "scripts/hayes_texture_runtime.py::refine",
+        "scripts/hayes_family_pose_runtime.py::refine",
+        "scripts/hayes_transient_runtime.py::refine",
+        "scripts/hayes_supported_center_runtime.py::refine",
+        "scripts/hayes_ownership_runtime.py::refine",
+        "scripts/hayes_evidence_runtime.py::refine"
+      ],
+      "scope": "including their temporal registration, linkage, timing, appearance, body presence and endpoint completion dependencies"
+    },
+    {
+      "part": "final volume review adapter",
+      "entry": [
+        "scripts/final_volume_review.py::run_final_volume_review"
+      ],
+      "scope": "frame iteration, bounded IO, completion and coverage checks, sealed audit files"
+    },
+    {
+      "part": "full run coordination and recovery",
+      "entry": [
+        "scripts/run_cell_universe_pipeline.py",
+        "scripts/hayes_reviewed_baseline_runtime.py",
+        "scripts/hayes_reviewed_boundary_runtime.py"
+      ],
+      "scope": "freeze parameters and native bindings, frame checkpoints, trace archives, partial failure recovery, reviewed boundary integration and completion gates"
+    },
+    {
+      "part": "complete output and validation",
+      "entry": [
+        "scripts/export_hayes_studio_review.py",
+        "scripts/export_reviewed_extension.py",
+        "scripts/full_pipeline_quality.py"
+      ],
+      "scope": "Studio CSV, timing coverage, all algorithm stages verified complete, end to end native vs mixed regression"
+    }
+  ],
+  "interpretation": "Component parity is not GT accuracy, and source promotion is not proof that the running full pipeline uses the native implementation. No migration percentage is inferred from file count.",
+  "native_development_entry": {
+    "runnable": true,
+    "source": "src/NativePipelineMain.cpp",
+    "receipt": "scripts/validation/native_pipeline_entry_20261120/receipt.json",
+    "yaml": "/Users/wangyiding/CellUniverse/C++/config/experimental/Cell_illuminate_NativePipelineDevelopment_20261120.0202.yaml",
+    "legacy_postprocessing_equivalent": false
+  }
+}

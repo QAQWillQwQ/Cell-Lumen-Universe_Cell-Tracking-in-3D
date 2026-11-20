@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "source_sha256": {
+    "includes/ResidualPull.hpp": "e28c8244637ad2292ac14983f243a2cf210f17a13965f0828250abb335d5931a",
+    "includes/PerturbationAudit.hpp": "0c49a6840c9e349e2977b8eabc08103dba840abe0d6d1205c79a25ae86c9d2af",
+    "src/ResidualPull.cpp": "549391a33c19f2cf2f5c60434dbe1342be90041ef538871e465317641dc11848",
+    "src/PerturbationAudit.cpp": "4fbd89eb0412a77e510e3aef20accce5530593eca0b3deffc5cb383d420fac3f",
+    "src/PerturbAuditMain.cpp": "b5720d7ee658e276cfa64652b489032eb8d11dc841ae443e72de4ed85fc45a36",
+    "tests/PerturbAuditContract.cpp": "d11c0526aca1682ccc8d37af9b0250eec907b47c6898b7ce416efd3317074b57",
+    "tests/perturb_audit_parity.py": "d8b6b136d9839fb269e74e10035908c394ffece04de10589ce7937fb8a1d13c0"
+  },
+  "parity": {
+    "status": "passed",
+    "checks": [
+      {
+        "name": "no_steps_keeps_metadata",
+        "status": "passed"
+      },
+      {
+        "name": "no_steps_keeps_metadata_unobserved",
+        "status": "passed"
+      },
+      {
+        "name": "zero_steps_no_accept_keeps_metadata",
+        "status": "passed"
+      },
+      {
+        "name": "zero_steps_no_accept_keeps_metadata_unobserved",
+        "status": "passed"
+      },
+      {
+        "name": "normal_improvement",
+        "status": "passed"
+      },
+      {
+        "name": "normal_improvement_unobserved",
+        "status": "passed"
+      },
+      {
+        "name": "two_bodies_trace_order",
+        "status": "passed"
+      },
+      {
+        "name": "two_bodies_trace_order_unobserved",
+        "status": "passed"
+      },
+      {
+        "name": "invalid_trials_do_not_score",
+        "status": "passed"
+      },
+      {
+        "name": "invalid_trials_do_not_score_unobserved",
+        "status": "passed"
+      },
+      {
+        "name": "empty_seed",
+        "status": "passed"
+      },
+      {
+        "name": "empty_seed_unobserved",
+        "status": "passed"
+      },
+      {
+        "name": "pull_threshold_below",
+        "status": "passed"
+      },
+      {
+        "name": "pull_threshold_below_unobserved",
+        "status": "passed"
+      },
+      {
+        "name": "pull_threshold_above",
+        "status": "passed"
+      },
+      {
+        "name": "pull_threshold_above_unobserved",
+        "status": "passed"
+      },
+      {
+        "name": "exact_seed_fallback",
+        "status": "passed"
+      },
+      {
+        "name": "exact_seed_fallback_unobserved",
+        "status": "passed"
+      },
+      {
+        "name": "selection_0",
+        "status": "passed"
+      },
+      {
+        "name": "selection_1",
+        "status": "passed"
+      },
+      {
+        "name": "selection_2",
+        "status": "passed"
+      },
+      {
+        "name": "selection_3",
+        "status": "passed"
+      },
+      {
+        "name": "selection_failed",
+        "status": "passed"
+      },
+      {
+        "name": "selection_mixed_frames_rejected",
+        "status": "passed"
+      }
+    ],
+    "count": 24,
+    "maximum_numeric_difference": 8.881784197001252e-16,
+    "binary_sha256": "2d2afc6786b5d192e1a35c4509ebe94cd65b662aa7fa1ce2bb6f8130d1d2ba55",
+    "reference": {
+      "/Users/wangyiding/CellUniverse/C++/scripts/hayes_hierarchy_runtime.py": "32c656844259c9fd9f5cea0730230fa26fc095cb1cd7b23affee407035c63eae",
+      "/Users/wangyiding/CellUniverse/C++/scripts/hayes_tracking/perturb_audit.py": "eed319a3056d4d15254f4d7b5e492f70b176f8e70ab43c1fa70ab0cf70b55fac"
+    },
+    "scope": "Nine original bounded perturbation fixtures with complete observation events, unchanged geometry and selection summaries; clocks checked finite nonnegative only. Not full pipeline validation."
+  },
+  "native_contracts": {
+    "passed": 8,
+    "stdout": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261120/native_perturb_audit_port/validation/contract002.stdout",
+    "stdout_sha256": "80d065c952b733adf5eb82e26331d0184d45631ddf95eea4e59471e57e254279"
+  },
+  "scope": "Diagnostic wrapper around unchanged native pull; no extra scientific scores, old pull ABI retained. Full pipeline not yet native."
+}

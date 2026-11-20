@@ -1,0 +1,54 @@
+{
+  "schema": "native_residual_dimension_guard_v1",
+  "baseline_source_sha256": "9918aa1ced6d60d45f8c024c4173eb8eb539e54cffd5e18d302cdcbacf755f34",
+  "promoted_files": [
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/src/ResidualDomain.cpp",
+      "sha256": "a765003cd151270102b7c8321c1906130ce7beece66fc0bc9d39cc7c0b0a1efa",
+      "bytes": 20238
+    },
+    {
+      "path": "/Users/wangyiding/CellUniverse/C++/tests/residual_dimension_contract_test.cc",
+      "sha256": "8ac3dc7367d74acb8da7dc77b66fdec7a653463c5f9ef2fc15bf3068a2a1f0c4",
+      "bytes": 2703
+    }
+  ],
+  "failure_before": {
+    "exit": 134,
+    "sanitizer": "undefined,float-cast-overflow",
+    "stderr": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_residual_dimension_guard/before.stderr.txt",
+      "sha256": "2bdbb2f029d5839330fa1ecca9bc05a64780187a4caae57d52e78a0e932c163f",
+      "bytes": 4302
+    },
+    "source": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_residual_dimension_guard/src/ResidualDomain.before.cpp",
+      "sha256": "9918aa1ced6d60d45f8c024c4173eb8eb539e54cffd5e18d302cdcbacf755f34",
+      "bytes": 19709
+    },
+    "binary": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_residual_dimension_guard/build/residual_dimension_before",
+      "sha256": "4d9fd84c4a9094ac9cffc3aa9d4bbbb93cb49610a7644e2b71c86cbee8a9a888",
+      "bytes": 1133960
+    },
+    "observed": "9.22337e+18 outside representable long long range before backing-vector size validation"
+  },
+  "after": {
+    "exit": 0,
+    "invalid_cases": 10,
+    "normal_roi_and_zero_score_preserved": true,
+    "sanitizer_stderr_empty": true,
+    "stdout": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_residual_dimension_guard/after.stdout.txt",
+      "sha256": "23185741a0a76b8ceba403d81aaf8be1778b35e9e912cbafb4e297751858dfb8",
+      "bytes": 86
+    },
+    "binary": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261119/native_residual_dimension_guard/build/residual_dimension_after",
+      "sha256": "7959ca7dbfc299b5b4b3b266cdbcf7c8bd7139388970bb901824b2e78f8bfd6d",
+      "bytes": 1133976
+    }
+  },
+  "change": "Validate all positive image dimensions, checked product and backing vector size before ROI arithmetic; require nonnegative endpoints strictly below 2^63 before casts.",
+  "scope": "Input safety only. Normal residual parity remains for final integration verification."
+}

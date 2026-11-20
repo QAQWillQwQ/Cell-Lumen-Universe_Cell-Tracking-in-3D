@@ -1,0 +1,77 @@
+{
+  "schema": "native_history_promotion_v1",
+  "status": "external_validation_passed_repo_integration_pending",
+  "files": [
+    {
+      "path": "includes/SceneContact.hpp",
+      "sha256": "a7053c266bdc98dc22bdcd46e0588016d98511059775c5f0b82a2a872df6039c"
+    },
+    {
+      "path": "includes/ScenePersistence.hpp",
+      "sha256": "8d5ad94031d30c4dcb6d46cc38931bfe2d7421c2e991fffb1065b083ef9166f4"
+    },
+    {
+      "path": "src/SceneContact.cpp",
+      "sha256": "7b7e4b5708b13e211fccaf6856c787db8b840d9df13e482a69c84b7503700dbd"
+    },
+    {
+      "path": "src/ScenePersistence.cpp",
+      "sha256": "130a9ad9c67908a8cca8faf6c3ad5a78f6038c9e104801e06930fb7663f4ff3c"
+    },
+    {
+      "path": "src/HistoricalBasinTraversal.cpp",
+      "sha256": "8860ec96748bc84857788c02a7b3d3bf85daf28c30c24bf7202e2561a933f2c3"
+    },
+    {
+      "path": "src/HistoryMain.cpp",
+      "sha256": "7194ddd623a0ebaf9895cc76a12de49f68d44ecb7c24e70592b297b81df71b56"
+    },
+    {
+      "path": "tests/prepare_contact_fixtures.py",
+      "sha256": "7d33df75a02855d3cca81ab0ad1ce6242ff2553a58d0fa860570f4ec97a88645"
+    },
+    {
+      "path": "tests/prepare_persistence_fixtures.py",
+      "sha256": "663ce1d1ac9245aa1e5102352322d3fcb9efe707b5807418e38d0ad76a561943"
+    },
+    {
+      "path": "tests/contact_parity.py",
+      "sha256": "39be1668a258b6442f2d2ec7eca597ebd237be8a91df53627dd0c60fd14445e9"
+    },
+    {
+      "path": "tests/HistoryTraversalDriver.cpp",
+      "sha256": "54c458bdd0e371e4aacf2cd5d6d4ee41026770df02879f807bd8ca16a64b2145"
+    },
+    {
+      "path": "tests/HistoryTraversalContract.cpp",
+      "sha256": "7858af4013438385d98e230bbd20f8ec2dc2c3b62e7e3b524d377fe681c3200e"
+    },
+    {
+      "path": "tests/history_cli_contract.py",
+      "sha256": "9a3ffbdba80450b096c1feab04a10cac77ae26ac2b871799070c649abaf4af28"
+    }
+  ],
+  "reference_sources": [
+    {
+      "path": "scripts/hayes_tracking/scene_contact.py",
+      "sha256": "a3e19b0c68753edaedcc15310300b72d676f92080dc2e47a1eebe9959bedcbc0"
+    },
+    {
+      "path": "scripts/hayes_tracking/scene_persistence.py",
+      "sha256": "5e11ba12be1776f924c43700f98b916fe95a693865be064a7ad0a636fbd29520"
+    },
+    {
+      "path": "scripts/hayes_tracking/scene_component.py",
+      "sha256": "53ebe6b33735791e690dc5025033172f3c200d26f0043dd92a061f47c7df7012"
+    },
+    {
+      "path": "scripts/hayes_joint/physical_evidence.py",
+      "sha256": "58f5e28309676060062d06c4e455d5e38095a56aff34b8cc4ac2181dc38c72c7"
+    }
+  ],
+  "policy_receipt_sha256": "18bd5e5c20ad5d148c28906e957f1131f30af931568d9f08183ffba785d7853f",
+  "cli_receipt_sha256": "e4d37380155756b6fd398d6735f19e66eb30e6dfb329765638a44bc3fb0b627a",
+  "scope": "Native contact and persistence policies, historical traversal, and production CLI using actual TIFF images. Full original frame scheduler and scene construction are not replaced.",
+  "test_scope": "113 original policy and traversal requests exactly matched; native resource and IO exception contracts passed; 16 actual TIFF and CLI contracts passed. Final int64 count guards preserve normal mathematics and are awaiting integrated 113-case repetition. Basin kernel has independent receipt.",
+  "budget_scope": "The CLI input budget bounds one TIFF loader and decoded volume, not basin working memory or whole process RSS."
+}

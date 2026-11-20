@@ -1,0 +1,447 @@
+{
+  "status": "passed",
+  "full_native_pipeline_complete": false,
+  "source_sha256": {
+    "includes/NativeRunIO.hpp": "a2528df7a4234b257db818215eb62fa8871edf51d7a78fb265c3af749a1f930b",
+    "includes/PipelineQuality.hpp": "c8f374d359f643c72fc8e87d24b174ec8d95d6992abcd81b21351b7deb9336a0",
+    "includes/StudioCsv.hpp": "3586d11f647727c640863db335727a1d9efa88def4514277f27036d4c8b23c30",
+    "src/NativeRunIO.cpp": "0bdc7dfd8975d8eb2432cca89fd2bb8166b76d5ac15c4110c2f10f1a95c8e297",
+    "src/PipelineQuality.cpp": "4a449f9892795fb4ce6393a6ef04ffcb57746659239a66607d541c81958e5bcf",
+    "src/StudioCsv.cpp": "5f566e8cf1e608f82991996737e25b31141b91271271e967715e41c874e4214c",
+    "src/ReviewedCsv.cpp": "4c99fb54025066f04833b81fa4b8a2e059f8afb8147c10475ee6ab2e0edc62ed",
+    "src/RunIOReview.cpp": "b84c2e79bdead50b85ad4891d6ae7fdac52c5937b36ddd2ac6d8d289e5e2e2f9",
+    "tests/run_io_parity.py": "f6976d2d1b000385154d81064d1cf74c472f77e632f2199965baa0d0f82d665d",
+    "tests/studio_csv_parity.py": "9189ad2496784865b427345c1059577f960ecd2958c21dce51a316e55c8d19ec",
+    "tests/reviewed_csv_parity.py": "63bf71324d04b764fba8773acf397f0fe6c4ada8180a212f646d7b05c8acff56"
+  },
+  "evidence": {
+    "storage_quality": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261120/native_run_io_port/validation/io_v3/receipt.json",
+      "sha256": "b85f345d9ee287f5202cf801ea57c09b34c4e34bee9f330e52553c983c9b19ab",
+      "result": {
+        "schema": "native_run_io_parity_v1",
+        "passed": 68,
+        "total": 68,
+        "cases": [
+          {
+            "name": "empty",
+            "passed": true
+          },
+          {
+            "name": "scored",
+            "passed": true
+          },
+          {
+            "name": "cached",
+            "passed": true
+          },
+          {
+            "name": "cache_key_last",
+            "passed": true
+          },
+          {
+            "name": "missing_cached_evidence",
+            "passed": true
+          },
+          {
+            "name": "unknown_cache",
+            "passed": true
+          },
+          {
+            "name": "missing_cached_model",
+            "passed": true
+          },
+          {
+            "name": "duplicate_cached_model",
+            "passed": true
+          },
+          {
+            "name": "cached_rejection",
+            "passed": true
+          },
+          {
+            "name": "rejection",
+            "passed": true
+          },
+          {
+            "name": "unknown_model",
+            "passed": true
+          },
+          {
+            "name": "strings_not_statuses",
+            "passed": true
+          },
+          {
+            "name": "unicode_and_escapes",
+            "passed": true
+          },
+          {
+            "name": "nested_cache",
+            "passed": true
+          },
+          {
+            "name": "long_irrelevant_payload",
+            "passed": true
+          },
+          {
+            "name": "status_resource_limit",
+            "passed": true
+          },
+          {
+            "name": "cache_resource_limit",
+            "passed": true
+          },
+          {
+            "name": "status_fit_failed",
+            "passed": true
+          },
+          {
+            "name": "cache_fit_failed",
+            "passed": true
+          },
+          {
+            "name": "status_invalid_input",
+            "passed": true
+          },
+          {
+            "name": "cache_invalid_input",
+            "passed": true
+          },
+          {
+            "name": "status_failed",
+            "passed": true
+          },
+          {
+            "name": "cache_failed",
+            "passed": true
+          },
+          {
+            "name": "status_cancelled",
+            "passed": true
+          },
+          {
+            "name": "cache_cancelled",
+            "passed": true
+          },
+          {
+            "name": "status_incomplete",
+            "passed": true
+          },
+          {
+            "name": "cache_incomplete",
+            "passed": true
+          },
+          {
+            "name": "status_flat_image",
+            "passed": true
+          },
+          {
+            "name": "cache_flat_image",
+            "passed": true
+          },
+          {
+            "name": "status_insufficient_blocks",
+            "passed": true
+          },
+          {
+            "name": "cache_insufficient_blocks",
+            "passed": true
+          },
+          {
+            "name": "status_outside_image",
+            "passed": true
+          },
+          {
+            "name": "cache_outside_image",
+            "passed": true
+          },
+          {
+            "name": "escaped_status_key",
+            "passed": true
+          },
+          {
+            "name": "gzip_scan",
+            "passed": true
+          },
+          {
+            "name": "malformed_0",
+            "passed": true
+          },
+          {
+            "name": "malformed_1",
+            "passed": true
+          },
+          {
+            "name": "malformed_2",
+            "passed": true
+          },
+          {
+            "name": "malformed_3",
+            "passed": true
+          },
+          {
+            "name": "malformed_4",
+            "passed": true
+          },
+          {
+            "name": "malformed_5",
+            "passed": true
+          },
+          {
+            "name": "malformed_6",
+            "passed": true
+          },
+          {
+            "name": "malformed_7",
+            "passed": true
+          },
+          {
+            "name": "malformed_8",
+            "passed": true
+          },
+          {
+            "name": "malformed_9",
+            "passed": true
+          },
+          {
+            "name": "malformed_10",
+            "passed": true
+          },
+          {
+            "name": "malformed_11",
+            "passed": true
+          },
+          {
+            "name": "truncated_gzip",
+            "passed": true
+          },
+          {
+            "name": "explicit_token_budget",
+            "passed": true
+          },
+          {
+            "name": "explicit_depth_budget",
+            "passed": true
+          },
+          {
+            "name": "explicit_record_budget",
+            "passed": true
+          },
+          {
+            "name": "explicit_metadata_budget",
+            "passed": true
+          },
+          {
+            "name": "stage_gate_ordinary",
+            "passed": true
+          },
+          {
+            "name": "stage_gate_temporal",
+            "passed": true
+          },
+          {
+            "name": "stage_gate_ownership",
+            "passed": true
+          },
+          {
+            "name": "pipeline_gate",
+            "passed": true
+          },
+          {
+            "name": "failed_stage_blocks_final",
+            "passed": true
+          },
+          {
+            "name": "unrecorded_evidence_rejected",
+            "passed": true
+          },
+          {
+            "name": "tampered_evidence_rejected",
+            "passed": true
+          },
+          {
+            "name": "tampered_before_export_rejected",
+            "passed": true
+          },
+          {
+            "name": "python_record_reused_by_native",
+            "passed": true
+          },
+          {
+            "name": "native_record_reused_by_python",
+            "passed": true
+          },
+          {
+            "name": "changed_source_rejected",
+            "passed": true
+          },
+          {
+            "name": "corrupt_record_rejected",
+            "passed": true
+          },
+          {
+            "name": "computation_error_not_published",
+            "passed": true
+          },
+          {
+            "name": "disk_write_failure_preserves_existing",
+            "passed": true
+          },
+          {
+            "name": "json_memory_limit",
+            "passed": true
+          },
+          {
+            "name": "streamed_sha",
+            "passed": true
+          }
+        ],
+        "binary": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261120/native_run_io_port/build/run_io_review",
+        "binary_sha256": "c8f0c79a6e2f450da88e32c73b9fa59736238cde128c15b3bf29b0b7924ea932",
+        "test_sha256": "f6976d2d1b000385154d81064d1cf74c472f77e632f2199965baa0d0f82d665d",
+        "references": {
+          "full_pipeline_quality.py": "a8ed7099bd32bee8b512eeefe3d2a37388c088ef96fb48a551ac6d3e6aa47814",
+          "hayes_temporal_runtime.py": "908f5bdae33283d2ae0e39eee6abe3b922cc7506db57822e6803ee3fcd8a622d"
+        },
+        "scope": "Stage integrity and IO only. This is not a complete native algorithm run or GT accuracy result."
+      }
+    },
+    "prediction_csv": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261120/native_run_io_port/validation/csv_v3/receipt.json",
+      "sha256": "4660dd96e9c6989224380d3f3aa38c1549fc81491481d8f30fca9d2e5a84d90d",
+      "result": {
+        "schema": "native_studio_csv_parity_v1",
+        "passed": 14,
+        "cases": [
+          {
+            "name": "ordinary",
+            "passed": true,
+            "rows": 10,
+            "max_numeric_difference": 0.0,
+            "installed_reader": [
+              {
+                "display": 2.5,
+                "max_relative_tensor_error": 5.927191915242942e-16
+              },
+              {
+                "display": 4.0,
+                "max_relative_tensor_error": 1.5510746374896509e-15
+              }
+            ]
+          },
+          {
+            "name": "minimal_schema_installed_reader",
+            "passed": true
+          },
+          {
+            "name": "volume_evidence_linked",
+            "passed": true
+          },
+          {
+            "name": "incomplete_volume_models_blocked",
+            "passed": true
+          },
+          {
+            "name": "ordinary_no_overwrite",
+            "passed": true
+          },
+          {
+            "name": "ordinary_missing_edge_rejected",
+            "passed": true
+          },
+          {
+            "name": "review_boundary",
+            "passed": true,
+            "rows": 10,
+            "max_numeric_difference": 0.0,
+            "installed_reader": [
+              {
+                "display": 4.0,
+                "max_relative_tensor_error": 4.394747731669016e-15
+              }
+            ]
+          },
+          {
+            "name": "review_boundary_no_overwrite",
+            "passed": true
+          },
+          {
+            "name": "review_boundary_missing_edge_rejected",
+            "passed": true
+          },
+          {
+            "name": "isotropic",
+            "passed": true,
+            "rows": 10,
+            "max_numeric_difference": 0.0,
+            "installed_reader": [
+              {
+                "display": 1.0,
+                "max_relative_tensor_error": 4.2689566889537887e-16
+              },
+              {
+                "display": 4.0,
+                "max_relative_tensor_error": 7.685544265396606e-15
+              }
+            ]
+          },
+          {
+            "name": "isotropic_no_overwrite",
+            "passed": true
+          },
+          {
+            "name": "isotropic_missing_edge_rejected",
+            "passed": true
+          },
+          {
+            "name": "exclusive_failed_write_not_published",
+            "passed": true
+          },
+          {
+            "name": "dangling_output_preserved",
+            "passed": true
+          }
+        ],
+        "binary_sha256": "c8f0c79a6e2f450da88e32c73b9fa59736238cde128c15b3bf29b0b7924ea932",
+        "test_sha256": "9189ad2496784865b427345c1059577f960ecd2958c21dce51a316e55c8d19ec",
+        "scope": "Prediction export with installed Studio import. Reviewed prefix joining and final volume links are separate checks."
+      }
+    },
+    "reviewed_extension": {
+      "path": "/Volumes/T9/\ud83e\udda0Cell Universe/\ud83d\udfe3Output/1\ufe0f\u20e3\ud83e\uddeaExperiment\ud83d\udd2c/goal_20261120/native_run_io_port/validation/reviewed_csv_v1/receipt.json",
+      "sha256": "6c762ec92251126c2ee8709b9312795c754e30cec96e8e4ae92e59d3ff8e1336",
+      "result": {
+        "status": "passed",
+        "checks": [
+          {
+            "case": "family_color",
+            "rows": 10,
+            "prefix": 6,
+            "future": 4,
+            "status": "passed"
+          },
+          {
+            "case": "family_color_moved_boundary_rejected",
+            "status": "passed"
+          },
+          {
+            "case": "empty_family_color",
+            "rows": 10,
+            "prefix": 6,
+            "future": 4,
+            "status": "passed"
+          },
+          {
+            "case": "empty_family_color_moved_boundary_rejected",
+            "status": "passed"
+          }
+        ],
+        "binary_sha256": "c8f0c79a6e2f450da88e32c73b9fa59736238cde128c15b3bf29b0b7924ea932",
+        "test_sha256": "63bf71324d04b764fba8773acf397f0fe6c4ada8180a212f646d7b05c8acff56",
+        "scope": "Synthetic reviewed boundary with actual original Python exporter and installed Studio import; no GT accuracy claim."
+      }
+    }
+  },
+  "scope": "Native quality gates and prediction plus reviewed-prefix CSV export; installed Studio reader tested. No new full native biological run or GT accuracy claim.",
+  "external_storage": "On filesystems without exclusive rename, final files can be relative symbolic links to complete same-directory hidden .data files retaining original extension. These backing files are permanent evidence, not disposable caches."
+}

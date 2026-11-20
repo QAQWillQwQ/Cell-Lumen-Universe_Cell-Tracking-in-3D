@@ -1,0 +1,332 @@
+{
+  "status": "passed",
+  "total": 46,
+  "passed": 46,
+  "max_abs_error": 0.0,
+  "binary_sha256": "af591dfc13a0f3524675154343dc43b50a935a8287ebba2f393ea04f5f1cda1d",
+  "python_sha256": "cd83c999231488e37ba4d9cfed11104713fdb6e6ad6400a094065b1e75ac2c55",
+  "cases": [
+    {
+      "name": "assignment_1_1_random",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_1_1_flat",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_1_1_integer",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_1_1_tiny",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_1_7_random",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_1_7_flat",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_1_7_integer",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_1_7_tiny",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_7_1_random",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_7_1_flat",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_7_1_integer",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_7_1_tiny",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_3_4_random",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_3_4_flat",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_3_4_integer",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_3_4_tiny",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_4_3_random",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_4_3_flat",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_4_3_integer",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_4_3_tiny",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_7_7_random",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_7_7_flat",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_7_7_integer",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_7_7_tiny",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_21_19_random",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_21_19_flat",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_21_19_integer",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_21_19_tiny",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_19_21_random",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_19_21_flat",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_19_21_integer",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_19_21_tiny",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "correspondence_0_2",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "correspondence_2_0",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "correspondence_1_1",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "correspondence_2_2",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "correspondence_3_5",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "correspondence_5_3",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "correspondence_12_12",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "support_all",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "support_ignore_division",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "support_multiple_outgoing",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "correspondence_tie",
+      "status": "passed",
+      "differences": [],
+      "expected_error": null,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "correspondence_singular",
+      "status": "passed",
+      "differences": [],
+      "expected_error": "Singular matrix",
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "assignment_budget",
+      "status": "passed",
+      "differences": [],
+      "expected_error": "Explicit native memory budget",
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "correspondence_budget",
+      "status": "passed",
+      "differences": [],
+      "expected_error": "Explicit native memory budget",
+      "max_abs_error": 0.0
+    }
+  ]
+}

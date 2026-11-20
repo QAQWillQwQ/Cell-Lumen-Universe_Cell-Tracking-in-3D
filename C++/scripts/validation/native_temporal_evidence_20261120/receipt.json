@@ -1,0 +1,48 @@
+{
+  "schema": "native_temporal_evidence_validation_v1",
+  "status": "passed",
+  "algorithm_scope": "temporal_evidence primitives only; registration, linkage, timing and remaining downstream stages are separate pending migrations",
+  "source_sha256": {
+    "includes/TemporalEvidence.hpp": "0f9c1816af20b625a98a5d81c7db1733e54892ffb1dc68a69eb862147a7c3b74",
+    "src/TemporalEvidence.cpp": "01d2dac3fc70827b78380c5ffd904567d6e784caff60d3f06c1efbf1b60ff9ad",
+    "tests/temporal_evidence_probe.cpp": "fec68156cb1b653d54e7f467f06f3a1ff02b3520005a5261b30dec3a25347082",
+    "tests/temporal_evidence_parity.py": "4ccfc33fa26a665e66f0e0c8da388587efe3e841ec98dfc9b35da336fbb59c73",
+    "tests/temporal_evidence_contract.cpp": "2c0cd5ea03b96d3f29ecf98476d579ae0e97d7f577417bfa3dd081ebd1d24dd8"
+  },
+  "python_reference": {
+    "path": "scripts/hayes_tracking/temporal_evidence.py",
+    "sha256": "cddbad7c3a98954975a6da0f0719b63e9a85a4ea7e5e25dd4e627edf4d4e432c"
+  },
+  "differential": {
+    "passed": 107,
+    "total": 107,
+    "max_abs_error": 2.5579538487363607e-13,
+    "relative_tolerance": 2e-12,
+    "absolute_tolerance": 1e-12,
+    "record_keys_types_and_sequence_order": "exact"
+  },
+  "contracts": {
+    "status": "passed",
+    "assertions": 17
+  },
+  "external_evidence": {
+    "root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_temporal_port",
+    "differential_receipt_sha256": "f098aaccdaee2af47609cd7b47e2124a4ef40d56885f3baadbef61d29b402a77",
+    "contract_receipt_sha256": "5c1ffd7d25571de69de9b2262754d67e284baa30b332f2bcf146ba03a7892ed5",
+    "binary_sha256": "37edfb93bcfce2e4f1488f923fda906574a2162612b34f7aaf1d2ea4d594d514"
+  },
+  "scientific_methods": "XYZ ellipsoid normalization, SciPy order1 nearest sampling, neighbor ownership weights, fitted texture affinity, Student t appearance and motion models. No GT and no distance gate.",
+  "limits": "Native whole-grid memory budget fails explicitly; no ROI truncation or sampling reduction. Complete production workflow remains mixed until all stages pass native equivalence.",
+  "sampling_order_repair": {
+    "reason": "SciPy ni_splines.c order 1 computes w0=1-fraction then w1=1-w0. ni_interpolation.c nearest mode retains raw coordinate fraction and independently clamps integer lookup indices. Both details are required for finite-difference registration parity.",
+    "threshold_or_tolerance_changed": false,
+    "coefficient_nextafter_cases": 3,
+    "coefficient_outputs_bitwise_equal": 18,
+    "original_receipt_retained": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_temporal_port/validation_001/receipt.json",
+    "coefficient_and_boundary_outputs_bitwise_equal": 42,
+    "original_receipts_retained": [
+      "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_temporal_port/validation_001/receipt.json",
+      "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261120/native_temporal_port/validation_002/receipt.json"
+    ]
+  }
+}
