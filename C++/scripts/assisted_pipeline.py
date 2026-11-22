@@ -293,11 +293,17 @@ def prepare(config_path, cpp):
         raise ValueError('Mode must be assisted or automatic')
     if type(cfg['start']) is not int or type(cfg['end']) is not int or not 1 <= cfg['start'] <= cfg['end']:
         raise ValueError('Invalid frame range')
+    dataset = cfg.get('dataset')
+    if not isinstance(dataset, str) or not dataset.strip():
+        raise ValueError('Dataset name is required. Drop a continuation CSV into Sync View for automatic setup, or enter a name such as Pos0 in the Dataset field.')
+    cfg['dataset'] = dataset.strip()
     if not re.fullmatch(r'[A-Za-z0-9_]+', cfg['dataset']):
         raise ValueError('Dataset name must contain letters, digits or underscores')
     root = Path(cfg['output_root']).resolve()
     check_storage(root)
-    if root.exists() and any(p.resolve() != config_path.resolve() for p in root.iterdir()):
+    if root.exists() and any(p.resolve() != config_path.resolve()
+                             and not p.name.startswith('._') and p.name != '.DS_Store'
+                             for p in root.iterdir()):
         raise FileExistsError('Choose an empty session output directory')
     if Path(cfg['delivery_csv']).exists():
         raise FileExistsError('Delivery CSV already exists; original results are preserved')
@@ -315,7 +321,12 @@ def prepare(config_path, cpp):
     engine['execution'].update(max_parallel=1, trace_level='decisions')
     engine['temporal_reference_policy'] = 'incremental'
     if cfg.get('reviewed_csv'):
+        expected = cfg.get('reviewed_csv_sha256')
+        if expected and sha(cfg['reviewed_csv']) != expected:
+            raise ValueError('Start CSV changed after selection. Drop or select it again.')
         fields, rows = csv_rows(cfg['reviewed_csv'])
+        if expected and sha(cfg['reviewed_csv']) != expected:
+            raise ValueError('Start CSV changed while reading. Drop or select it again.')
         rows = [r for r in rows if frame_of(r) <= cfg['start']]
         if not any(frame_of(r) == cfg['start'] and active(r) for r in rows):
             raise ValueError('Reviewed CSV has no cells at start frame')

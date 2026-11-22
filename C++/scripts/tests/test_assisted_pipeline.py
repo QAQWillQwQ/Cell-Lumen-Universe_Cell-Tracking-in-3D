@@ -38,11 +38,51 @@ class AssistedProtocol(unittest.TestCase):
         ap.save_csv(path,FIELDS,rows)
         return path
 
+    def test_missing_dataset_has_actionable_error_before_creating_run(self):
+        for value in (None, '', '   '):
+            output = self.root/'run'
+            cfg = dict(schema=ap.SCHEMA, output_root=str(output), input_dir=str(self.root), start=30, end=36)
+            if value is not None:
+                cfg['dataset'] = value
+            path = self.root/'input.json'; path.write_text(json.dumps(cfg))
+            with self.assertRaisesRegex(ValueError, 'Dataset name is required'):
+                ap.prepare(path, self.root)
+            self.assertFalse(output.exists())
+
     def test_direct_full_engine_profile(self):
         profile=self.root/'engine.yaml';profile.write_text('schema: cell_universe_full_pipeline_v1\n')
         engine,defaults=ap.load_engine_profile(str(profile),self.root)
         self.assertEqual(engine['schema'],'cell_universe_full_pipeline_v1')
         self.assertEqual(defaults,{})
+
+    def test_macos_metadata_is_not_a_previous_run(self):
+        output = self.root/'run'; output.mkdir()
+        cfg = dict(schema=ap.SCHEMA, dataset='Pos0', output_root=str(output),
+                   input_dir=str(self.root), start=30, end=31)
+        path = output/'studio_session_input.json'; path.write_text(json.dumps(cfg))
+        (output/'._studio_session_input.json').write_bytes(b'AppleDouble')
+        (output/'.DS_Store').write_bytes(b'Finder')
+        # Reach profile loading, without launching the expensive pipeline.
+        with patch.object(ap, 'check_storage'), patch.object(ap, 'load_engine_profile', side_effect=RuntimeError('profile reached')):
+            with self.assertRaisesRegex(RuntimeError, 'profile reached'):
+                ap.prepare(path, self.root)
+            (output/'accepted.csv').write_text('unique evidence')
+            with self.assertRaisesRegex(FileExistsError, 'empty session'):
+                ap.prepare(path, self.root)
+        self.assertEqual((output/'accepted.csv').read_text(), 'unique evidence')
+
+    def test_changed_start_csv_is_rejected_before_reading_geometry(self):
+        source = self.csv('seed.csv', [cell()])
+        digest = ap.sha(source)
+        source.write_text(source.read_text(encoding='utf-8-sig') + '\n', encoding='utf-8-sig')
+        cfg = dict(schema=ap.SCHEMA, dataset='Pos0', output_root=str(self.root/'run'),
+                   input_dir=str(self.root), start=1, end=2,
+                   reviewed_csv=str(source), reviewed_csv_sha256=digest)
+        path = self.root/'input.json'; path.write_text(json.dumps(cfg))
+        with patch.object(ap, 'check_storage'), patch.object(ap, 'load_engine_profile', return_value=({'export':{}, 'execution':{}}, {})):
+            with self.assertRaisesRegex(ValueError, 'Start CSV changed'):
+                ap.prepare(path, self.root)
+        self.assertFalse((self.root/'run/accepted').exists())
 
     def test_assisted_profile_unwraps_engine_and_review_defaults(self):
         profile=self.root/'engine.yaml';profile.write_text('schema: cell_universe_full_pipeline_v1\n')
