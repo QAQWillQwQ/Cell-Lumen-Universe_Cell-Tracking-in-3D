@@ -1,8 +1,34 @@
 # CellUniverse Pipeline (Current)
 
+## Production direction, 2026-11-21
+
+Maintain one complete scientific implementation: the Python orchestration,
+perturbation, tracking and review stages in `C++/scripts`, with the pinned C++
+Cell Lumen detector. Scientific code and configuration are maintained in this
+repository; Studio imports a hashed release copy with its
+`scripts/vendor_full_pipeline.py`. Do not manually maintain a second algorithm
+inside Studio's generated `algorithms/FullPipeline/engine` directory.
+
+The all-C++ `celluniverse_pipeline` migration is preserved research code, not a
+second production implementation to keep in sync. Its development preset and
+validation receipts explicitly report incomplete equivalence of the eight
+downstream stages. Component comparisons do not establish a complete migration.
+No source or experimental evidence is deleted by this maintenance decision.
+
+Studio Monitor uses the incremental mixed workflow: complete processing of each
+transition, accepted past frames available for evidence, and no silent rewrite of
+accepted history. This differs from historical offline batch refinement. The
+Studio `algorithms/FullPipeline/README.md` and `FILE_MAP.md` describe the current
+modules, stage order and source ownership. Python plus C++ can be distributed
+together; independent runtime packaging, signing and platform permissions are
+separate release work.
+
+The diagram below is retained as historical documentation of the April native
+single-frame implementation, not the current complete Monitor stage sequence.
+
 **Last updated:** 2026-04-16 (evening) — adaptive mask + position refinement + soft Voronoi + asymK threshold + neighbor-bridging gate + z-skip render
 
-This is the authoritative end-to-end pipeline for a single frame. Per-fix rationale lives in `docs/changelogs/changelogv7.md`.
+This records the single-frame pipeline at that date. Per-fix rationale lives in `docs/changelogs/changelogv7.md`.
 
 ---
 
@@ -500,3 +526,10 @@ Hardcoded constants (not in YAML):
 - `docs/session-summary-2026-04-16.md` — session narrative
 - `.claude/rules/gotchas.md` — critical invariants
 - `.claude/rules/codebase.md` — file-by-file roles
+
+
+## YAML organization (2026-11-26)
+
+Canonical single-frame presets now live under `config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation`. Complete workflow presets live under `config/Algorithm_Yaml/Cell_Universe_Full_Pipline`. The maintained `ReviewedBoundaryRuns_20261119.2117` dispatch and assisted-session template are in `Current_Best`, with their dependencies in `Current_Best/Profiles`; historical and native development configurations are in `Old_Version`.
+
+This is a byte-preserving directory reorganization, not a new scientific release or universal GT certification. Legacy configuration paths remain relative compatibility links so current loaders, frozen-run creation and Studio's generated package keep resolving the same files. See `config/Algorithm_Yaml/RELOCATION_MAP.json` and `scripts/validation/yaml_layout_20261126/receipt.json` for the map and validation scope. The installed Studio package retains its own unchanged release files.

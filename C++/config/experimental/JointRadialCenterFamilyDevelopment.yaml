@@ -1,3 +1,1 @@
-schema: celluniverse_family_pose_v1
-texture_profile: celluniverse://config/experimental/JointRadialCenterTextureDevelopment.yaml
-texture_profile_sha256: 33500cdf2baab1350bffc690b909d2a569e446cb96071833a1f821b4f5025333
+../Algorithm_Yaml/Cell_Universe_Full_Pipline/Old_Version/Development_Profiles/JointRadialCenterFamilyDevelopment.yaml

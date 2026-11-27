@@ -1,0 +1,310 @@
+{
+  "schema": "targeted_yaml_relocation_v1",
+  "created": "2026-11-26T16:13:43.558521-08:00",
+  "scope": "7 FineTopology YAMLs and 1 legacy fine shape smoke YAML only",
+  "inference_runs": 0,
+  "loader": "Cell_Universe_Studio/src/celluniverse_napari_app/algorithms/biohub_best_runtime.py:load_merged_yaml",
+  "moves": [
+    {
+      "source": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyAdaptiveEvidenceController_EXPERIMENTAL_v1.yaml",
+      "destination": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyAdaptiveEvidenceController_EXPERIMENTAL_v1.yaml",
+      "sha256": "6ae329887b169408259dcf875feac52165a71f709ba29d0161db967b96b2445a",
+      "before": {
+        "status": "resolved",
+        "effective_sha256": "21946ea03b86b51f16b1021447a0b638e216163633e607197fe8611c6e6618a7"
+      },
+      "before_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyAdaptiveEvidenceController_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_DensityAuto_Best.yaml"
+        ]
+      },
+      "after_new": {
+        "status": "resolved",
+        "effective_sha256": "21946ea03b86b51f16b1021447a0b638e216163633e607197fe8611c6e6618a7"
+      },
+      "after_old": {
+        "status": "resolved",
+        "effective_sha256": "21946ea03b86b51f16b1021447a0b638e216163633e607197fe8611c6e6618a7"
+      },
+      "after_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyAdaptiveEvidenceController_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_DensityAuto_Best.yaml"
+        ]
+      },
+      "old_path_compatibility_symlink": true,
+      "bytes_preserved": true
+    },
+    {
+      "source": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyAdaptiveEvidenceGrouped_EXPERIMENTAL_v2.yaml",
+      "destination": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyAdaptiveEvidenceGrouped_EXPERIMENTAL_v2.yaml",
+      "sha256": "294c2cfe6a236b26bd1b63ea962fe4db13f78b21195c5d0da5b45dd5462a9f49",
+      "before": {
+        "status": "resolved",
+        "effective_sha256": "5d34f79574bffd9b5bbd61be04133023550ac933b692a1090c75e2520d6fe815"
+      },
+      "before_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyAdaptiveEvidenceGrouped_EXPERIMENTAL_v2.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyAdaptiveEvidenceController_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_DensityAuto_Best.yaml"
+        ]
+      },
+      "after_new": {
+        "status": "resolved",
+        "effective_sha256": "5d34f79574bffd9b5bbd61be04133023550ac933b692a1090c75e2520d6fe815"
+      },
+      "after_old": {
+        "status": "resolved",
+        "effective_sha256": "5d34f79574bffd9b5bbd61be04133023550ac933b692a1090c75e2520d6fe815"
+      },
+      "after_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyAdaptiveEvidenceGrouped_EXPERIMENTAL_v2.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyAdaptiveEvidenceController_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_DensityAuto_Best.yaml"
+        ]
+      },
+      "old_path_compatibility_symlink": true,
+      "bytes_preserved": true
+    },
+    {
+      "source": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyHalfMaxBoundaryAxialTaper_EXPERIMENTAL_v5.yaml",
+      "destination": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyHalfMaxBoundaryAxialTaper_EXPERIMENTAL_v5.yaml",
+      "sha256": "3c8f4dd92c3957bee89ab422dd040c1a5e86733a6292a532a38fff2afb2a8020",
+      "before": {
+        "status": "resolved",
+        "effective_sha256": "2fa3d719e8cc72349674aaf4c2252993d8acae233556043004d05c1da7cde2dc"
+      },
+      "before_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyHalfMaxBoundaryAxialTaper_EXPERIMENTAL_v5.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyRawIntensityCompletionAxialTailTrim_EXPERIMENTAL_v4.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyRawIntensityCompletion_EXPERIMENTAL_v3.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyAdaptiveEvidenceGrouped_EXPERIMENTAL_v2.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyAdaptiveEvidenceController_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_DensityAuto_Best.yaml"
+        ]
+      },
+      "after_new": {
+        "status": "resolved",
+        "effective_sha256": "2fa3d719e8cc72349674aaf4c2252993d8acae233556043004d05c1da7cde2dc"
+      },
+      "after_old": {
+        "status": "resolved",
+        "effective_sha256": "2fa3d719e8cc72349674aaf4c2252993d8acae233556043004d05c1da7cde2dc"
+      },
+      "after_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyHalfMaxBoundaryAxialTaper_EXPERIMENTAL_v5.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyRawIntensityCompletionAxialTailTrim_EXPERIMENTAL_v4.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyRawIntensityCompletion_EXPERIMENTAL_v3.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyAdaptiveEvidenceGrouped_EXPERIMENTAL_v2.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyAdaptiveEvidenceController_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_DensityAuto_Best.yaml"
+        ]
+      },
+      "old_path_compatibility_symlink": true,
+      "bytes_preserved": true
+    },
+    {
+      "source": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyRawIntensityCompletionAxialTailTrim_EXPERIMENTAL_v4.yaml",
+      "destination": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyRawIntensityCompletionAxialTailTrim_EXPERIMENTAL_v4.yaml",
+      "sha256": "8e1a252d94c177daadb3475650985955dd80988fba8467464a9eb0408a4b08ee",
+      "before": {
+        "status": "resolved",
+        "effective_sha256": "9304d141498b868e0bdf0e841b65aecae8f2d22bc41ac4d25c74e949f958de0e"
+      },
+      "before_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyRawIntensityCompletionAxialTailTrim_EXPERIMENTAL_v4.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyRawIntensityCompletion_EXPERIMENTAL_v3.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyAdaptiveEvidenceGrouped_EXPERIMENTAL_v2.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyAdaptiveEvidenceController_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_DensityAuto_Best.yaml"
+        ]
+      },
+      "after_new": {
+        "status": "resolved",
+        "effective_sha256": "9304d141498b868e0bdf0e841b65aecae8f2d22bc41ac4d25c74e949f958de0e"
+      },
+      "after_old": {
+        "status": "resolved",
+        "effective_sha256": "9304d141498b868e0bdf0e841b65aecae8f2d22bc41ac4d25c74e949f958de0e"
+      },
+      "after_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyRawIntensityCompletionAxialTailTrim_EXPERIMENTAL_v4.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyRawIntensityCompletion_EXPERIMENTAL_v3.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyAdaptiveEvidenceGrouped_EXPERIMENTAL_v2.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyAdaptiveEvidenceController_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_DensityAuto_Best.yaml"
+        ]
+      },
+      "old_path_compatibility_symlink": true,
+      "bytes_preserved": true
+    },
+    {
+      "source": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyRawIntensityCompletion_EXPERIMENTAL_v3.yaml",
+      "destination": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyRawIntensityCompletion_EXPERIMENTAL_v3.yaml",
+      "sha256": "82245902be87895bbae63a0d8bf14123290f8037626bdfe262ecc48f41e46ebc",
+      "before": {
+        "status": "resolved",
+        "effective_sha256": "afc06efb876d61732299900655947c9f5ed8f44ae7463bf68a106a7d07ecec14"
+      },
+      "before_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyRawIntensityCompletion_EXPERIMENTAL_v3.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyAdaptiveEvidenceGrouped_EXPERIMENTAL_v2.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyAdaptiveEvidenceController_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_DensityAuto_Best.yaml"
+        ]
+      },
+      "after_new": {
+        "status": "resolved",
+        "effective_sha256": "afc06efb876d61732299900655947c9f5ed8f44ae7463bf68a106a7d07ecec14"
+      },
+      "after_old": {
+        "status": "resolved",
+        "effective_sha256": "afc06efb876d61732299900655947c9f5ed8f44ae7463bf68a106a7d07ecec14"
+      },
+      "after_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyRawIntensityCompletion_EXPERIMENTAL_v3.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyAdaptiveEvidenceGrouped_EXPERIMENTAL_v2.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyAdaptiveEvidenceController_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_DensityAuto_Best.yaml"
+        ]
+      },
+      "old_path_compatibility_symlink": true,
+      "bytes_preserved": true
+    },
+    {
+      "source": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+      "destination": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+      "sha256": "8a416356bf1e16de04c392d7c60d3fbc64a315b22e1a0a26a139ee909815b2d7",
+      "before": {
+        "status": "resolved",
+        "effective_sha256": "e54da03fb969012471d7dee906b8a536bac9e46008cc109077f9869e124ac2e0"
+      },
+      "before_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_DensityAuto_Best.yaml"
+        ]
+      },
+      "after_new": {
+        "status": "resolved",
+        "effective_sha256": "e54da03fb969012471d7dee906b8a536bac9e46008cc109077f9869e124ac2e0"
+      },
+      "after_old": {
+        "status": "resolved",
+        "effective_sha256": "e54da03fb969012471d7dee906b8a536bac9e46008cc109077f9869e124ac2e0"
+      },
+      "after_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_DensityAuto_Best.yaml"
+        ]
+      },
+      "old_path_compatibility_symlink": true,
+      "bytes_preserved": true
+    },
+    {
+      "source": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyStandaloneProfileSelector_EXPERIMENTAL_v1.yaml",
+      "destination": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyStandaloneProfileSelector_EXPERIMENTAL_v1.yaml",
+      "sha256": "3d4a0d15421d8e0795d212ebc4bd924e6b9afb951f888cdac3815961431cdd9c",
+      "before": {
+        "status": "resolved",
+        "effective_sha256": "3f471f1b10a8a96dcc53d71d691ce17466951fbbfcfbaeb81f229bf993f2fc0d"
+      },
+      "before_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologyStandaloneProfileSelector_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_DensityAuto_Best.yaml"
+        ]
+      },
+      "after_new": {
+        "status": "resolved",
+        "effective_sha256": "3f471f1b10a8a96dcc53d71d691ce17466951fbbfcfbaeb81f229bf993f2fc0d"
+      },
+      "after_old": {
+        "status": "resolved",
+        "effective_sha256": "3f471f1b10a8a96dcc53d71d691ce17466951fbbfcfbaeb81f229bf993f2fc0d"
+      },
+      "after_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologyStandaloneProfileSelector_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_FineTopologySafeGeometryFallback_EXPERIMENTAL_v1.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_DensityAuto_Best.yaml"
+        ]
+      },
+      "old_path_compatibility_symlink": true,
+      "bytes_preserved": true
+    },
+    {
+      "source": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cellLumen_Tuning_C.elegan/02_EXPERIMENTAL_OR_SMOKE_CONFIGS/SMOKE_FINE_SHAPE_EXPORT_20260627.yaml",
+      "destination": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/Legacy_Smoke/SMOKE_FINE_SHAPE_EXPORT_20260627.yaml",
+      "sha256": "ac3417c71c4c2269c55f3b19da9e3825ce9c689dbc12bb61ab5413117cb5032c",
+      "before": {
+        "status": "incomplete_chain",
+        "error": "Config file does not exist: /Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/C.elegans developing embryo/Best_until_now/config_embryo.yaml"
+      },
+      "before_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cellLumen_Tuning_C.elegan/02_EXPERIMENTAL_OR_SMOKE_CONFIGS/SMOKE_FINE_SHAPE_EXPORT_20260627.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cellLumen_Tuning_C.elegan/00_FINAL_ACTIVE_RUNTIME_CONFIGS/FINAL_STANDALONE_CLEAN__config_cell_lumen_embryo_standalone_clean.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/C.elegans developing embryo/Best_until_now/config_embryo.yaml"
+        ],
+        "missing": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/C.elegans developing embryo/Best_until_now/config_embryo.yaml"
+      },
+      "after_new": {
+        "status": "incomplete_chain",
+        "error": "Config file does not exist: /Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/C.elegans developing embryo/Best_until_now/config_embryo.yaml"
+      },
+      "after_old": {
+        "status": "incomplete_chain",
+        "error": "Config file does not exist: /Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/C.elegans developing embryo/Best_until_now/config_embryo.yaml"
+      },
+      "after_chain": {
+        "paths": [
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/Legacy_Smoke/SMOKE_FINE_SHAPE_EXPORT_20260627.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cellLumen_Tuning_C.elegan/00_FINAL_ACTIVE_RUNTIME_CONFIGS/FINAL_STANDALONE_CLEAN__config_cell_lumen_embryo_standalone_clean.yaml",
+          "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/C.elegans developing embryo/Best_until_now/config_embryo.yaml"
+        ],
+        "missing": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/C.elegans developing embryo/Best_until_now/config_embryo.yaml"
+      },
+      "old_path_compatibility_symlink": true,
+      "bytes_preserved": true
+    }
+  ],
+  "dependency_symlinks": [
+    {
+      "link": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/C_elegans/C_elegans_DensityAuto_Best.yaml",
+      "target": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cell_Luminate_BestYaml/C_elegans_DensityAuto_Best.yaml"
+    },
+    {
+      "link": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Irregular_Shape/00_FINAL_ACTIVE_RUNTIME_CONFIGS/FINAL_STANDALONE_CLEAN__config_cell_lumen_embryo_standalone_clean.yaml",
+      "target": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cellLumen_Tuning_C.elegan/00_FINAL_ACTIVE_RUNTIME_CONFIGS/FINAL_STANDALONE_CLEAN__config_cell_lumen_embryo_standalone_clean.yaml"
+    }
+  ],
+  "summary": {
+    "moved": 8,
+    "byte_identical": 8,
+    "old_paths_preserved": 8,
+    "complete_inheritance_chains": 7,
+    "preexisting_incomplete_chains": 1
+  }
+}

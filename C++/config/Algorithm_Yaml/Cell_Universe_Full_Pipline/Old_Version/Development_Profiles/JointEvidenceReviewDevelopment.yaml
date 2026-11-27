@@ -1,0 +1,9 @@
+# Development control, not a stable or fully correct release.
+# Same image and lineage model for every dataset; no GT during inference.
+schema: cell_lumen_evidence_review_v1
+upstream:
+  path: celluniverse://config/experimental/JointTemporalOwnershipDevelopment.yaml
+  sha256: 24cd89b41a4fff137caa992d15195766813964fbcae2532e4b2f4af52b282685
+body_evidence: quadratic_background_spatial_blocks
+rejection: unsupported_unbranched_endpoints
+connections: motion_mixture_unoccupied_endpoints

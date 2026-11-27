@@ -1,7 +1,1 @@
-schema: cell_lumen_supported_final_center_v1
-upstream:
-  path: celluniverse://config/experimental/JointFamilyArtifactDevelopment.yaml
-  sha256: 8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92
-artifact_review:
-  method: corroborated_fixed_fluorescence
-  source_sha256: 3a3c9c5580b1a00e294859e9ee20841892c7a8e1949a04c46c16efb4523183aa
+../Algorithm_Yaml/Cell_Universe_Full_Pipline/Old_Version/Development_Profiles/JointRecurringLightDevelopment.yaml

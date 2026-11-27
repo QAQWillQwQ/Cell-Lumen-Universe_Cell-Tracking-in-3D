@@ -1,11 +1,1 @@
-# Late dense CellLumen tuning candidate.
-# Combines stronger geometry weighted centers with lighter final local refine.
-# This checks whether the default final refine is pulling centers back toward
-# bright subregions in late noisy frames.
-base_config: ../01_positive_reference_configs_not_final/config_embryo_late_dense_minvox1000_count100.yaml
-
-cell_lumen:
-  geometricCenterBlend: 0.50
-  finalWeakSatelliteFilterEnabled: false
-  finalLocalRefineBlend: 0.25
-
+../../../../../../Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cellLumen_Tuning_C.elegan/BackUp_TuningHistory_CellLumen/05_late_dense_tuning/01_positive_reference_configs_not_final/config_embryo_late_dense_count100_geom50_refine025_no_weak.yaml

@@ -1,17 +1,1 @@
-# Standalone native numerical request; not a complete algorithm preset.
-# Build volume_sanity_review with CELLUNIVERSE_BUILD_NATIVE_VOLUME=ON, then run
-# volume_sanity_review THIS_FILE.yaml. Replace parents/chosen with recorded
-# inference geometry to inspect that frame. The empty example returns [].
-schema: native_volume_trigger_request_v1
-release_status: development_partial_native_port
-scope: numerical_volume_triggers_only
-full_pipeline_enabled: false
-settings:
-  volume_sanity_review:
-    schema: volume_sanity_review_v1
-    same_frame_volume_ratio: [0.1, 3.5]
-    continuation_volume_ratio: [0.25, 2.5]
-    calibration_sha256: 56c6dec9e1864cd525e2dda86e96c4b26771de3f87bbbb2fc9d58c7988ba4622
-spacing: [1.0, 1.0, 1.0]
-parents: []
-chosen: []
+../Algorithm_Yaml/Cell_Universe_Full_Pipline/Old_Version/Development_Profiles/NativeVolumeTriggersDevelopment_20261119.yaml

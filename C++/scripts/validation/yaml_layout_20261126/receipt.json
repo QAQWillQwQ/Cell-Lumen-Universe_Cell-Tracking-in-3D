@@ -1,0 +1,44 @@
+{
+  "schema": "algorithm_yaml_layout_validation_v1",
+  "status": "passed",
+  "canonical_yaml_count": 425,
+  "relocated_file_count": 66,
+  "legacy_detector_alias_count": 13,
+  "unchanged_dependency_inventory": 100,
+  "layout_manifest_sha256": "0048a06084b4a699331604db417bd3f5e4281bfa1f395386de1ddf6af777df88",
+  "yaml_bytes_unchanged": true,
+  "legacy_aliases_valid": true,
+  "canonical_and_legacy_dispatch_equal": true,
+  "renamed_dispatch_equal": true,
+  "snapshot_includes_required_yaml_resources": true,
+  "frozen_regular_file_resources": {
+    "active_baseline_pins": "passed",
+    "upstream_yaml_pins": "passed",
+    "profile_count": 7
+  },
+  "source_profile_validation": {
+    "active_baseline_pins": "passed",
+    "upstream_yaml_pins": "passed",
+    "profile_count": 7
+  },
+  "studio_payload_validation": {
+    "status": "passed",
+    "files": 100,
+    "checks": {
+      "active_baseline_pins": "passed",
+      "upstream_yaml_pins": "passed",
+      "profile_count": 7
+    }
+  },
+  "studio_canonical_and_legacy_engine_selection_equal": true,
+  "installed_default_bytes_equal": true,
+  "vendor_unit_tests": 6,
+  "validation_wall_seconds": 3.244276291996357,
+  "earlier_parallel_binding_check_wall_seconds": 1.6,
+  "inference_runs": 0,
+  "app_rebuilt": false,
+  "parameters_changed": false,
+  "scope": "Relocation, frozen-resource and packaging validation only; no new biological accuracy claim.",
+  "validation_script": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/yaml_layout_20261126/verify_layout.py",
+  "reproducible_frozen_copy_removed": true
+}

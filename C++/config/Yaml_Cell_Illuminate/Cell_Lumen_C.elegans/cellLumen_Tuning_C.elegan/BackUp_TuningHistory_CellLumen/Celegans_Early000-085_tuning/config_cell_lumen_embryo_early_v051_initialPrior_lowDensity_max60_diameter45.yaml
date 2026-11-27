@@ -1,8 +1,1 @@
-base_config: config_cell_lumen_embryo_early_v050_initialPrior_lowDensity_max60.yaml
-
-cell_lumen:
-  # v051 adds a safety guard for single-link collapse chains. If one candidate
-  # group is wider than this diameter, it may contain two real nearby cells
-  # connected by brightness fragments, so we keep the original candidates rather
-  # than making one midpoint-like miss.
-  initialPriorClusterCollapseMaxGroupDiameter: 45.0
+../../../../../Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cellLumen_Tuning_C.elegan/BackUp_TuningHistory_CellLumen/Celegans_Early000-085_tuning/config_cell_lumen_embryo_early_v051_initialPrior_lowDensity_max60_diameter45.yaml

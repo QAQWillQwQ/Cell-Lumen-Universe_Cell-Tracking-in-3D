@@ -1,9 +1,1 @@
-base_config: config_embryo_CellLumenFusion_deterministicSplit_allFrames_temporalRepair.yaml
-
-# Same algorithmic profile, with disk-heavy image export disabled for long
-# validation runs. Cells, logs, candidate graphs, and GT compare CSVs remain
-# the authoritative debugging outputs.
-
-simulation:
-  export_frame_png: false
-  export_frame_tiff: false
+../../../../Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cellLumen_Tuning_C.elegan/Best_until_now/config_embryo_CellLumenFusion_deterministicSplit_allFrames_temporalRepair_noExport.yaml

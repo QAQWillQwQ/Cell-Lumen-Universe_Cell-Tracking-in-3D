@@ -1,0 +1,145 @@
+# Development component fixture only; not a stable Studio preset.
+{
+  "operation": "pull",
+  "image": {
+    "shape_zyx": [
+      5,
+      7,
+      9
+    ],
+    "raw_f64": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/native_residual_port/pull_fixtures_v3/normal_improvement/image.f64"
+  },
+  "parent": {
+    "cell_id": "parent",
+    "center_xyz": [
+      4.0,
+      3.0,
+      2.0
+    ],
+    "shape_matrix": [
+      [
+        4.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        2.25,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "candidates": [
+    {
+      "cell_id": "parent",
+      "center_xyz": [
+        4.0,
+        3.0,
+        2.0
+      ],
+      "shape_matrix": [
+        [
+          4.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.25,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_candidate_ids": [
+        "detector_A"
+      ],
+      "note": "retain only when original seed remains",
+      "custom_payload": {
+        "sequence": [
+          1,
+          2
+        ],
+        "truth": "false",
+        "number": "0012"
+      }
+    }
+  ],
+  "seed": [
+    {
+      "cell_id": "parent",
+      "center_xyz": [
+        4.0,
+        3.0,
+        2.0
+      ],
+      "shape_matrix": [
+        [
+          4.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.25,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_candidate_ids": [
+        "detector_A"
+      ],
+      "note": "retain only when original seed remains",
+      "custom_payload": {
+        "sequence": [
+          1,
+          2
+        ],
+        "truth": "false",
+        "number": "0012"
+      }
+    }
+  ],
+  "settings": {
+    "roi_extent_multiplier": 1.5,
+    "screen_voxels": 4096,
+    "extra_body_penalty": 0.03,
+    "motion_weight": 0.01,
+    "volume_weight": 0.01,
+    "minimum_axis": 0.5,
+    "step_fractions": [
+      0.2,
+      0.08
+    ]
+  },
+  "spacing_xyz": [
+    1.0,
+    1.0,
+    4.0
+  ],
+  "frame": 4,
+  "hypothesis_id": "fixture_hypothesis",
+  "development_scope": {
+    "status": "component_only_not_a_full_pipeline_release",
+    "operation": "native residual pull on a small synthetic image",
+    "native_target": "residual_review",
+    "build_option": "CELLUNIVERSE_BUILD_NATIVE_RESIDUAL",
+    "does_not_replace_frozen_experiments": true,
+    "uses_gt": false
+  },
+  "image_input_limit_bytes": 536870912,
+  "memory_budget_bytes": 536870912,
+  "trace_memory_limit_bytes": 67108864
+}

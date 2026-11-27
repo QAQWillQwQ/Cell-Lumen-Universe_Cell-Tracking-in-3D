@@ -1,9 +1,1 @@
-base_config: ../01_positive_reference_configs_not_final/config_embryo_late_dense_minvox1000_count100.yaml
-
-# Probe: keep late dense recovery but disable final near duplicate and weak
-# satellite cleanup. The 170 to 194 frames contain true daughters that can be
-# very close; this checks whether the final cleanup is removing true centers.
-cell_lumen:
-  finalDuplicateMergeDistance: -1.0
-  finalWeakSatelliteFilterEnabled: false
-  finalPostRefineDuplicateMergeDistance: -1.0
+../../../../../../Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cellLumen_Tuning_C.elegan/BackUp_TuningHistory_CellLumen/05_late_dense_tuning/02_controls_or_not_selected_configs/config_embryo_late_dense_count100_no_final_filters.yaml

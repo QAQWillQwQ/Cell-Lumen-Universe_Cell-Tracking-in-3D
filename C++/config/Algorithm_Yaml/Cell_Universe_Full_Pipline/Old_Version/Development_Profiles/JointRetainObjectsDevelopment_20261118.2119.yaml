@@ -1,0 +1,5 @@
+schema: cell_lumen_supported_final_center_v1
+upstream:
+  path: celluniverse://config/experimental/JointFamilyArtifactDevelopment_20261118.2119.yaml
+  sha256: db58b348dd52f7c339df1e5f00c6142ba2dfcf3b35be01517eea6446a4231ba5
+classification_policy: retain_unconfirmed_artifact_proposals

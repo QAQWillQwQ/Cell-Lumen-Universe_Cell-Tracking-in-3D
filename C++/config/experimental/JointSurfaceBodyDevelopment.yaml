@@ -1,6 +1,1 @@
-schema: cell_lumen_joint_body_v1
-base_profile: celluniverse://config/experimental/BasinHierarchySurfaceDevelopment.yaml
-base_profile_sha256: bd4b0c0db69d2ddbe16535260bccc40b748788619be4ab3018c7089700fd467d
-division_model: predictive_separation
-center_refinement: bracketed_native
-persistence_evidence: hierarchy_continuation
+../Algorithm_Yaml/Cell_Universe_Full_Pipline/Old_Version/Development_Profiles/JointSurfaceBodyDevelopment.yaml

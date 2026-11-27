@@ -1,9 +1,1 @@
-# Late dense CellLumen tuning candidate.
-# Conservative duplicate merge just below the old 5 px setting.
-base_config: ../00_SELECTED_final_configs/FINAL_CLEAN_OUTPUT__config_embryo_late_dense_count100_minvox800_no_weak.yaml
-
-cell_lumen:
-  finalDuplicateMergeDistance: 4.0
-  finalPostRefineDuplicateMergeDistance: 4.0
-  finalWeakSatelliteFilterEnabled: false
-
+../../../../../../Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cellLumen_Tuning_C.elegan/BackUp_TuningHistory_CellLumen/05_late_dense_tuning/01_positive_reference_configs_not_final/config_embryo_late_dense_count100_minvox800_merge4_no_weak.yaml

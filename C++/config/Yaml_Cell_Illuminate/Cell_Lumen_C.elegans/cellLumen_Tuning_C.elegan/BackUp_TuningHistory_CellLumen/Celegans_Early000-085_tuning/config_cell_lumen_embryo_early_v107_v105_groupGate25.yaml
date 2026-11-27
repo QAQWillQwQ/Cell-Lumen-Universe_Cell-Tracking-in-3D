@@ -1,8 +1,1 @@
-base_config: config_cell_lumen_embryo_early_v105_v104_diameterBridgeGate.yaml
-
-cell_lumen:
-  # v107 targets the remaining f047 miss. Its linked group count is 26, while
-  # f028-f032 early over-split frames remain at about 19-23 groups and should
-  # still collapse. This lowers the group-count high-recall switch without
-  # using frame number or GT.
-  initialPriorClusterCollapseSkipAboveGroupCount: 25
+../../../../../Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cellLumen_Tuning_C.elegan/BackUp_TuningHistory_CellLumen/Celegans_Early000-085_tuning/config_cell_lumen_embryo_early_v107_v105_groupGate25.yaml

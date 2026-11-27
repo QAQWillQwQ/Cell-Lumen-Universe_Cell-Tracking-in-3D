@@ -1,8 +1,1 @@
-base_config: config_embryo_CellLumenFusion_deterministicSplit_allFrames_earlyLargeSplitRescue.yaml
-
-# Same algorithmic settings as the early-large-split rescue wrapper, but with
-# image export disabled so long validation runs can always write cells.csv
-# before disk-heavy TIFF visualization is generated separately.
-simulation:
-  export_frame_png: false
-  export_frame_tiff: false
+../../../../Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cellLumen_Tuning_C.elegan/Old_Experiment 06102026/config_embryo_CellLumenFusion_deterministicSplit_allFrames_earlyLargeSplitRescue_noExport.yaml

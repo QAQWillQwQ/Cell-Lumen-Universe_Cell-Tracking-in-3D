@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "canonical_yaml_count": 426,
+  "all_existing_yaml_hashes_preserved": true,
+  "legacy_paths_resolve": true,
+  "disabled_neural_controller_sections": 10,
+  "manual_prior_paths_empty": true,
+  "studio_backend_selection_original_and_renamed": "passed",
+  "full_pipeline_profile_validation": {
+    "active_baseline_pins": "passed",
+    "upstream_yaml_pins": "passed",
+    "profile_count": 7
+  },
+  "native_detection": {
+    "returncode": 0,
+    "wall_seconds": 11.350668874991243,
+    "command": [
+      "/Volumes/T9/🦠Cell Universe/🟣Output/⎔Cell_Universe_Studio_App_Biuld/Required_Build_Resources/Python_3.12_Studio_And_Algorithms/bin/python",
+      "-B",
+      "/Users/wangyiding/CellUniverse/C++/scripts/hayes_native_brightness_retry.py",
+      "--cell-lumen",
+      "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos4/SPIMA/SPIMA_t031.tif",
+      "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/yaml_segmentation_20261126/native_f31",
+      "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/yaml_segmentation_20261126/renamed_detector.yaml",
+      "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/yaml_segmentation_20261126/native_f31/cells.csv"
+    ],
+    "raw_tiff": "/Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos4/SPIMA/SPIMA_t031.tif",
+    "inference": "one native segmentation frame only; no tracking or GT input",
+    "csv_sha256": "63bd1ad96a2244591d305895b6521e055c5db795910218792b1081200b3842aa",
+    "historical_csv_sha256": "63bd1ad96a2244591d305895b6521e055c5db795910218792b1081200b3842aa",
+    "csv_bytes_match_completed_run": true
+  },
+  "irregular_validation_receipt": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/yaml_segmentation_20261126/irregular_relocation.json",
+  "static_validation_wall_seconds": 1.9768563339894172,
+  "no_new_algorithm_parameters": true,
+  "full_pipeline_still_derives_from_source": true,
+  "known_limit": "Legacy smoke preset retains its pre-existing missing ancestor; not declared runnable."
+}

@@ -1,7 +1,1 @@
-schema: celluniverse_texture_center_v1
-upstream:
-  path: celluniverse://config/experimental/JointRouteRecoveryDevelopment_20261118.2119.yaml
-  sha256: 0663bf6fc67070de30588a57def0879cfba4593a4b8f123acc7b8dc0fdb988ff
-compatible_primary:
-  path: celluniverse://config/experimental/JointObservedContinuationDevelopment.yaml
-  sha256: 6700c56f5040de5bca102a955d7a37b4a3b1c037aedf0ff4204131d01fc77b41
+../Algorithm_Yaml/Cell_Universe_Full_Pipline/Old_Version/Development_Profiles/JointTextureCenterDevelopment_20261118.2119.yaml

@@ -1,18 +1,1 @@
-# Studio replaces dataset paths and frame range when preparing a new session.
-# This is a development workflow, not a newly certified stable detection preset.
-schema: cell_universe_assisted_v1
-release_status: development
-engine_yaml: celluniverse://config/experimental/Cell_illuminate_ReviewedBoundaryRuns_20261119.2117.yaml
-mode: assisted
-dataset: Pos3
-input_dir: /Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos3/SPIMA
-output_root: /Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/studio_assisted_runs/Pos3_new_session
-delivery_csv: /Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos3/Pos3_Assisted_NeedsReview.csv
-start: 1
-end: 3
-ambiguity:
-  peer_large: 3.5
-  peer_small: 0.1
-  growth_large: 2.5
-  growth_small: 0.25
-  topology_cost_gap: 0.03
+../Algorithm_Yaml/Cell_Universe_Full_Pipline/Current_Best/Cell_illuminate_AssistedFrameReview_20261120.yaml

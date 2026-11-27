@@ -1,0 +1,6 @@
+schema: cell_lumen_joint_body_v1
+base_profile: celluniverse://config/experimental/BasinHierarchyRadialCenterDevelopment.yaml
+base_profile_sha256: d87db0fa0a9d92673245cdc08da0362ffeefd314f847cf97f96de17d50016265
+division_model: predictive_separation
+center_refinement: bracketed_native
+persistence_evidence: hierarchy_continuation

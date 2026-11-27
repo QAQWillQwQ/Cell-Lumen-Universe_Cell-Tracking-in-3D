@@ -1,0 +1,33 @@
+{
+  "status": "derived_from_current_full_pipeline",
+  "yaml": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Current_Best/Cell_illuminate_FullPipelineNativeBrightness_20261126.1613.yaml",
+  "yaml_sha256": "0bbedf33c19a537c0fae798f2dede0eb8391d9252785dd7d8af9dd47c23b4655",
+  "source_yaml": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Machine_Learning/Cell_illuminate_G2GeometrySelectionRelation_20261004.1522.yaml",
+  "source_sha256": "7f99b2b9ed19bb5c9f013bfef84a8849e67af3d75fa5cf988183fea86be1e1e7",
+  "generator": "/Users/wangyiding/CellUniverse/C++/scripts/hayes_hierarchy_runtime.py",
+  "generator_sha256": "32c656844259c9fd9f5cea0730230fa26fc095cb1cd7b23affee407035c63eae",
+  "matches_completed_run_bytes": true,
+  "completed_run_config": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/studio_pos4_gt30_to60_20261121.211632/transitions/f0031/Pos4/baseline/brightness_config.yaml",
+  "native_binary": "/Users/wangyiding/CellUniverse/C++/runtime/cell_lumen_g2_expanded108_s300r300/native/celluniverse",
+  "ml_enabled": false,
+  "new_scientific_parameters": false,
+  "is_pipeline_generated_config_snapshot": true,
+  "pipeline_still_derives_from_pinned_source": true,
+  "moved_ml_files": [
+    {
+      "old_path": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/🧬Cell_illuminate_StageReview_Clean300_20261001_001826.yaml",
+      "new_path": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Machine_Learning/🧬Cell_illuminate_StageReview_Clean300_20261001_001826.yaml",
+      "sha256": "b45d628c3315d409f5e7227999d83fcd40376eb329c4bbc461478488a609d835"
+    },
+    {
+      "old_path": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/🧬Cell_illuminate_Ultimate_20260930_113145.yaml",
+      "new_path": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Machine_Learning/🧬Cell_illuminate_Ultimate_20260930_113145.yaml",
+      "sha256": "db85fb66269aebf2346675329e8a54b01588f2dc4aafe9465c5b9267055b1e92"
+    },
+    {
+      "old_path": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/cell_lumen_neural_stage_release.json",
+      "new_path": "/Users/wangyiding/CellUniverse/C++/config/Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Machine_Learning/cell_lumen_neural_stage_release.json",
+      "sha256": "4763b5e7bb1202f5ed287b363e7dd5e57f92a1491f804f3abe0d5ca13fc1f204"
+    }
+  ]
+}

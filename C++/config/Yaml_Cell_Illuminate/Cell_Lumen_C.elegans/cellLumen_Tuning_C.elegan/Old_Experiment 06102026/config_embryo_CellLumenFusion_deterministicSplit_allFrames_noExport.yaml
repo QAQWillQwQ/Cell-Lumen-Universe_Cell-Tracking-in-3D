@@ -1,5 +1,1 @@
-base_config: ../Best_until_now/config_embryo_CellLumenFusion_deterministicSplit_allFrames.yaml
-
-simulation:
-  export_frame_png: false
-  export_frame_tiff: false
+../../../../Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cellLumen_Tuning_C.elegan/Old_Experiment 06102026/config_embryo_CellLumenFusion_deterministicSplit_allFrames_noExport.yaml

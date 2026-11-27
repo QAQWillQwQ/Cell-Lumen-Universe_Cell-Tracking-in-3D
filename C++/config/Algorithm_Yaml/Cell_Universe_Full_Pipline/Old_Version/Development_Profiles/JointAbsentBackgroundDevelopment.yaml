@@ -1,0 +1,12 @@
+schema: cell_lumen_supported_final_center_v1
+upstream:
+  path: celluniverse://config/experimental/JointFamilyArtifactDevelopment.yaml
+  sha256: 8001a66ea869d79a393b4cfe3845f61f6261c02f3b4c4193a30a0df126059c92
+artifact_review:
+  method: corroborated_fixed_fluorescence
+  source_sha256: 3a3c9c5580b1a00e294859e9ee20841892c7a8e1949a04c46c16efb4523183aa
+absent_background_review:
+  method: fixed_location_during_absence
+  max_reference_frames: 7
+  source_sha256: a51900d96a0a20bcba3b70ea1c02fa87fe3309325a45dd91093218b98c787693
+  template_source_sha256: 3a3c9c5580b1a00e294859e9ee20841892c7a8e1949a04c46c16efb4523183aa

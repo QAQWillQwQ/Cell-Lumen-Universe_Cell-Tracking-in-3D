@@ -1,0 +1,70 @@
+# Development dispatch. One parameter chain; GT evaluation never chooses inference outputs.
+schema: cell_universe_full_pipeline_v1
+release_status: development_not_verified_stable
+runner: celluniverse://scripts/run_cell_universe_pipeline.py
+baseline_runner: celluniverse://scripts/hayes_scene_review_runtime.py
+baseline_profile: celluniverse://config/experimental/BasinHierarchyEmptyRouteDevelopment.yaml
+final_profile: celluniverse://config/experimental/JointEvidenceReviewDevelopment.yaml
+temporal_reference_policy: incremental
+python: /Volumes/T9/🦠Cell Universe/🟣Output/⎔Cell_Universe_Studio_App_Biuld/Required_Build_Resources/Python_3.12_Studio_And_Algorithms/bin/python
+output_root: /Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261118/unified_gt_validation_20261118.1924
+run_tag: '20261118.1924'
+initialization: automatic
+execution:
+  max_parallel: 1
+  trace_level: decisions
+  solver_seconds: 120.0
+export:
+  schema_csv: /Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261113/Pos7_full80/export_schema.csv
+  studio_source: /Users/wangyiding/CellUniverse/Cell_Universe_Studio/Dist/Cell Universe
+    Studio.app/Contents/Resources/app/src
+jobs:
+- name: Pos8
+  dataset: Pos8
+  input_dir: /Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos8/SPIMA
+  start: 1
+  end: 25
+  delivery_dir: /Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's
+    Datasets/Pos8
+  reuse_detections: /Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos8_through80_recovery/Pos8/baseline
+  evaluation:
+    gt_csv: /Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's
+      Datasets/Pos8/🎞️f1~25✅pos8_Lineage_11182026.1712.csv
+- name: Pos7
+  dataset: Pos7
+  input_dir: /Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos7/SPIMA
+  start: 1
+  end: 60
+  delivery_dir: /Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's
+    Datasets/Pos7
+  reuse_detections: /Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261115/pos7_through88_recovery/Pos7/baseline
+  evaluation:
+    gt_csv: /Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's
+      Datasets/Pos7/🎞️f1~60✅pos7_Lineage_11182026.1844.csv
+- name: Pos3
+  dataset: Pos3
+  input_dir: /Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos3/SPIMA
+  start: 1
+  end: 91
+  delivery_dir: /Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's
+    Datasets/Pos3
+  reuse_detections: /Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261112/main_source_full80/baseline
+  evaluation:
+    gt_csv: /Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's
+      Datasets/Pos3/🎞️f1~91✅pos3_Lineage_11182026.1732.csv
+- name: Pos3_extension
+  dataset: Pos3
+  initialization: reviewed_boundary
+  reviewed_boundary:
+    frame: 91
+    csv: /Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's
+      Datasets/Pos3/🎞️f1~91✅pos3_Lineage_11182026.1732.csv
+  requires_validation:
+  - Pos8
+  - Pos7
+  - Pos3
+  input_dir: /Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos3/SPIMA
+  start: 91
+  end: 100
+  delivery_dir: /Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's
+    Datasets/Pos3

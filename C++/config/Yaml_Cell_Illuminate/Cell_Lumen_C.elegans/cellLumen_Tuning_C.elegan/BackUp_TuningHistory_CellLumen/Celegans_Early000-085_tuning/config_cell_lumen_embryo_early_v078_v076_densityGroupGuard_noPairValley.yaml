@@ -1,12 +1,1 @@
-base_config: config_cell_lumen_embryo_early_v077_v076_densityAwareCollapse.yaml
-
-cell_lumen:
-  # v077 proved that pairwise valley blocking is too conservative for early
-  # large cells: internal texture can look valley-like before we see the whole
-  # brightness body. v078 lets groups form first, then uses the group-level
-  # density projection to protect true two-lobe cells.
-  initialPriorClusterCollapseValleyGuardEnabled: false
-  initialPriorClusterCollapseDensityShapeEnabled: true
-  initialPriorClusterCollapseDensityCentroidEnabled: true
-  initialPriorClusterCollapseDensityTwoLobeGuardEnabled: true
-  initialPriorClusterCollapseMaxGroupDiameter: 64.0
+../../../../../Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cellLumen_Tuning_C.elegan/BackUp_TuningHistory_CellLumen/Celegans_Early000-085_tuning/config_cell_lumen_embryo_early_v078_v076_densityGroupGuard_noPairValley.yaml

@@ -1,9 +1,1 @@
-base_config: config_embryo_CellLumenFusion_deterministicSplit_allFrames_temporalRepair_noExport.yaml
-
-# Diagnostic strict temporal-repair profile that keeps the verified
-# pre-pass fallback path enabled, but makes temporal repair less eager.
-
-cell_lumen:
-  fusionSplitPriorTemporalRepairMinParentDistanceBalance: 0.28
-  fusionSplitPriorTemporalRepairMinNearParentDistance: 10.0
-  fusionSplitPriorTemporalRepairSelectionBonus: 70.0
+../../../../Algorithm_Yaml/Cell_Illuminate_3D Segmentation/Dataset_Specific/Cell_Lumen_C.elegans/cellLumen_Tuning_C.elegan/Best_until_now/config_embryo_CellLumenFusion_deterministicSplit_allFrames_temporalRepair_strict_noExport.yaml

@@ -1,0 +1,10 @@
+# Experimental replacement for the body evidence model, not a stable release.
+# Same policy for every sequence. Existing divisions are not reopened.
+# Conditional BIC assumes fixed shapes; shape fitting itself used these pixels.
+schema: cell_lumen_evidence_review_v1
+upstream:
+  path: celluniverse://config/experimental/JointTemporalOwnershipDevelopment.yaml
+  sha256: 24cd89b41a4fff137caa992d15195766813964fbcae2532e4b2f4af52b282685
+body_evidence: conditional_block_bic
+rejection: unsupported_unbranched_endpoints
+connections: motion_mixture_unoccupied_endpoints
