@@ -1,0 +1,65 @@
+{
+  "scope": "Local numerical replay on a historical reviewed boundary. The native detections are hash verified. No new Studio export or complete T9 run.",
+  "updated": "2026-12-01T22:32:09.989Z",
+  "gt_sha256": "ae9c442d478fe0cdb5e3022e82015fcfccea477ac9e48b5a1ffe47a81cd2f694",
+  "f33": {
+    "baseline": "sealed archived f32 to f33, final merge reviewer made zero changes; two source combinations abstained",
+    "merge_review_sha256": "8b92b3b74bdd136f9ee7b0840a216fdf14d34c4dc7658dc0a8aed4109f9c9eba",
+    "downstream": "All eight numerical stages and reviewed boundary finalization executed. Evidence settings used old upstream bindings with the candidate recenter option enabled.",
+    "corrected_id": "cell_00021",
+    "gt_id": "Detached_f9_2_11",
+    "center_xyz": [
+      279,
+      147,
+      24
+    ],
+    "before": {
+      "gt": 27,
+      "matched": 26,
+      "miss": 1,
+      "extra": 0,
+      "correct_edges": 26,
+      "gt_edges": 27,
+      "multi_center": 0
+    },
+    "after": {
+      "gt": 27,
+      "matched": 27,
+      "miss": 0,
+      "extra": 0,
+      "correct_edges": 27,
+      "gt_edges": 27,
+      "multi_center": 0
+    }
+  },
+  "f34": {
+    "scope": "Completed initial baseline numerical replay, prior to final source hash confirmation. f33 observations directly seed f34. Foreground numerical run used the archived native detections and actual two-frame images. No volume audit seal or delivery.",
+    "hypotheses": 934,
+    "perturbation_events": 44820,
+    "corrected_id": "cell_00021",
+    "center_xyz": [
+      278,
+      149.40431088705935,
+      23.84838341735274
+    ],
+    "kind": "continuation",
+    "before": {
+      "gt": 27,
+      "matched": 26,
+      "miss": 1,
+      "extra": 0,
+      "correct_edges": 26,
+      "gt_edges": 27,
+      "multi_center": 1
+    },
+    "after_baseline": {
+      "gt": 27,
+      "matched": 27,
+      "miss": 0,
+      "extra": 0,
+      "correct_edges": 27,
+      "gt_edges": 27,
+      "multi_center": 0
+    }
+  }
+}

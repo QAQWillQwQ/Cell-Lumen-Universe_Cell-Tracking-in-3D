@@ -50,6 +50,20 @@ YAML::Node exportReviewedExtension(const Path& source,const Path& manifest,const
     need(seed["source_csv_sha256"].as<std::string>()==bindings.at(gt),"Reviewed prefix changed since initialization");
     auto receiptPath=target;receiptPath.replace_extension(".review.json");
     need(!std::filesystem::exists(target)&&!std::filesystem::is_symlink(target)&&!std::filesystem::exists(receiptPath)&&!std::filesystem::is_symlink(receiptPath),"Use a new reviewed CSV output name");
+    const auto gtTable = readCsv(gt);
+    std::vector<Row> prefix;
+    const auto folder = datasetTiffFolder(readJson(manifest, options));
+    const auto bindDataset = [&](Row& row) {
+        const auto name = orValue(row, "datasetName", "");
+        const auto savedFolder = orValue(row, "datasetTiffFolder", "");
+        need(!dataset.empty() && (name.empty() || name == dataset), "CSV dataset name conflicts with the requested dataset");
+        need(savedFolder.empty() || std::filesystem::weakly_canonical(std::filesystem::absolute(savedFolder)) == folder,
+             "CSV TIFF folder conflicts with the requested dataset");
+        row["datasetName"] = dataset;
+        row["datasetTiffFolder"] = folder.string();
+    };
+    for(auto row:maps(gtTable))if(frameOf(row)<=anchor){bindDataset(row);prefix.push_back(std::move(row));}
+    need(!prefix.empty(),"Reviewed prefix is empty");
     const auto tmp=target.parent_path()/(target.stem().string()+"_prediction_only.csv");
     auto tmpReceipt=tmp;tmpReceipt.replace_extension(".review.json");
     if(!std::filesystem::exists(tmp))exportStudioCsv(source,manifest,gt,tmp,dataset,{},options,volumeAudit);
@@ -61,10 +75,10 @@ YAML::Node exportReviewedExtension(const Path& source,const Path& manifest,const
         need(value(pr["final_volume_audit"]["sha256"])==value(volumeAudit["sha256"])&&value(pr["final_volume_audit"]["path"])==value(volumeAudit["path"])&&
             shaFile(volumeAudit["path"].as<std::string>(),options)==volumeAudit["sha256"].as<std::string>(),"Prediction CSV has different final volume audit");
     else need(!pr["final_volume_audit"].IsDefined()||pr["final_volume_audit"].IsNull(),"Unexpected final volume audit");
-    const auto gtTable=readCsv(gt),predTable=readCsv(tmp);std::vector<Row> prefix;
-    for(const auto& row:maps(gtTable))if(frameOf(row)<=anchor)prefix.push_back(row);
-    need(!prefix.empty(),"Reviewed prefix is empty");
+    const auto predTable = readCsv(tmp);
     CsvTable combined;combined.fields=gtTable.fields;for(const auto& f:predTable.fields)if(std::find(combined.fields.begin(),combined.fields.end(),f)==combined.fields.end())combined.fields.push_back(f);
+    for(const auto* field : {"datasetName", "datasetTiffFolder"})
+        if(std::find(combined.fields.begin(),combined.fields.end(),field)==combined.fields.end())combined.fields.emplace_back(field);
     std::string lower=dataset;for(char& c:lower)c=std::tolower(static_cast<unsigned char>(c));const auto pre=lower+"_prediction_";
     std::map<std::string,std::string> names;std::map<std::string,Row> original,seedroot;
     for(const auto& entry:identities){const auto id=entry.first.as<std::string>();auto row=rowNode(entry.second["row"]);const auto name=orValue(row,"nodeId",entry.second["identity"].as<std::string>());
@@ -81,6 +95,7 @@ YAML::Node exportReviewedExtension(const Path& source,const Path& manifest,const
         occupied.insert(name);names.emplace(cid,name);}
     std::vector<Row> future;
     for(auto row:pred){const int f=frameOf(row);if(f<=anchor)continue;
+        bindDataset(row);
         const auto oldid=row.at("nodeId"),oldparent=row.at("parentId"),oldroot=row.at("lineageRoot");
         row["nodeId"]=row["name"]=names.at(oldid);row["parentId"]=names.count(oldparent)?names.at(oldparent):"";
         const auto ancestor=seedroot.find(oldroot);

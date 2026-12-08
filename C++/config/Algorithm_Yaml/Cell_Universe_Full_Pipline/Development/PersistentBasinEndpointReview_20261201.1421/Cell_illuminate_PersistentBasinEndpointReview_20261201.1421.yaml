@@ -1,0 +1,37 @@
+# Run and evaluation commands: C++/scripts/validation/pos4_overcontainment_20261201/RUN.md
+schema: cell_universe_full_pipeline_v1
+release_status: development_not_verified_stable
+runner: celluniverse://scripts/run_cell_universe_pipeline.py
+baseline_runner: celluniverse://scripts/hayes_scene_review_runtime.py
+baseline_profile: celluniverse://config/Algorithm_Yaml/Cell_Universe_Full_Pipline/Development/PersistentBasinEndpointReview_20261201.1421/Profiles/BasinHierarchy.yaml
+final_profile: celluniverse://config/Algorithm_Yaml/Cell_Universe_Full_Pipline/Development/PersistentBasinEndpointReview_20261201.1421/Profiles/FinalEvidence.yaml
+temporal_reference_policy: incremental
+python: /Volumes/T9/🦠Cell Universe/🟣Output/⎔Cell_Universe_Studio_App_Biuld/Required_Build_Resources/Python_3.12_Studio_And_Algorithms/bin/python
+output_root: /Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos4_overcontainment_20261201.1421
+run_tag: '20261201.1421'
+initialization: automatic
+execution:
+  max_parallel: 1
+  trace_level: decisions
+  solver_seconds: 120.0
+export:
+  schema_csv: /Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261113/Pos7_full80/export_schema.csv
+  studio_source: /Users/wangyiding/CellUniverse/Cell_Universe_Studio/Dist/Cell Universe Studio.app/Contents/Resources/app/src
+jobs:
+- name: Pos4
+  dataset: Pos4
+  initialization: reviewed_boundary
+  reviewed_boundary:
+    frame: 1
+    csv: /Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/Human_Annotation_pos4/single_frame/1✅6 Cells 3 Abnormal pos4 11192026.2007.csv
+    csv_sha256: a6abb51a146decb8e0b866ca6c0c45fe83f904c7a56f9010a2af8193626e733f
+  input_dir: /Volumes/T9/🦠Cell Universe/💿Data/PAVAK_2026/Pos4/SPIMA
+  start: 1
+  end: 37
+  delivery_dir: /Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/pos4_overcontainment_20261201.1421/delivery
+  evaluation:
+    gt_csv: /Users/wangyiding/CellUniverse/C++/config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/1~38✅39-60⚠️Pos4_11292026.1532.csv
+    gt_sha256: ae9c442d478fe0cdb5e3022e82015fcfccea477ac9e48b5a1ffe47a81cd2f694
+volume_review_calibration:
+  path: celluniverse://scripts/validation/volume_review_20261118/calibration_policy.json
+  sha256: 56c6dec9e1864cd525e2dda86e96c4b26771de3f87bbbb2fc9d58c7988ba4622

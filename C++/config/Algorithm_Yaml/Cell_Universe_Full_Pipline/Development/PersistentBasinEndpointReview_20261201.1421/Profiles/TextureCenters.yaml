@@ -1,0 +1,7 @@
+schema: celluniverse_texture_center_v1
+upstream:
+  path: celluniverse://config/Algorithm_Yaml/Cell_Universe_Full_Pipline/Development/PersistentBasinEndpointReview_20261201.1421/Profiles/JointGeometry.yaml
+  sha256: a1337f0e7a787292a0e85d1a9cc7e06023ce5cb6679a846176050f8ea5daab8f
+compatible_primary:
+  path: celluniverse://config/experimental/JointObservedContinuationDevelopment.yaml
+  sha256: 6700c56f5040de5bca102a955d7a37b4a3b1c037aedf0ff4204131d01fc77b41

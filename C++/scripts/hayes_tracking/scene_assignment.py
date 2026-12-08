@@ -314,7 +314,7 @@ def _record_solver_selection(report, original, chosen):
 
 def review_assignment(image, parents, candidates, hypotheses, chosen, solver,
                       settings, spacing, compare_scenes, *, score_option=None, historical_separation=None,
-                      contact_proposals=None, component_solve=None, ancestral_separation=None):
+                      contact_proposals=None, component_solve=None, ancestral_separation=None, previous_image=None):
     original = list(chosen); chosen = list(chosen)
     from hayes_tracking.volume_sanity_review import (
         review_volume_sanity, link_actual_scene_repairs, collect_volume_triggers)
@@ -573,6 +573,17 @@ def review_assignment(image, parents, candidates, hypotheses, chosen, solver,
     existing_ids = {o['hypothesis_id'] for o in hypotheses}
     fresh = [o for o in generated if o['hypothesis_id'] not in existing_ids]
     hypotheses.extend(fresh); options.extend(fresh); identity_options.extend(fresh)
+    source_review = None
+    if settings.get('merge_source_review') is not None:
+        from hayes_tracking.scene_source_review import review_source_basins
+        protected += [hid for review in shared_identity_review.get('reviews', [])
+                      if review.get('changed') for hid in review['selected_after']]
+        with span('merge_source_review'):
+            chosen, generated, source_review = review_source_basins(
+                image, parents, candidates, chosen, settings, spacing, compare_scenes,
+                score_option, previous_image, protected_hypotheses=protected)
+        hypotheses.extend(generated)
+        identity_options.extend(generated)
     report = deepcopy(solver)
     if identity_options and 'alternatives' in report:
         report['alternatives'].extend(dict(
@@ -594,6 +605,8 @@ def review_assignment(image, parents, candidates, hypotheses, chosen, solver,
                      'Two-identity restoration conditions may reassign complete affected components; unsupported or conflicting components remain for review',
                      'Conditional identity review can retain unverified geometry; it compares explicit structural priors only between identical rendered bodies',
                      'A volume flag never forces a split or declares an abnormal cell'])
+    if source_review is not None:
+        report['scene_review']['merge_source_review'] = source_review
     final_volume_audit = review_volume_sanity(
         image, parents, chosen, settings, spacing, compare_scenes,
         phase='final_scene', cache=volume_cache, related_scene_review=report['scene_review'])

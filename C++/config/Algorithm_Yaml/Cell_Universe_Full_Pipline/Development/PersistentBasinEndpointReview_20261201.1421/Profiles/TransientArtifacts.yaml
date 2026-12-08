@@ -1,0 +1,4 @@
+schema: celluniverse_transient_division_v1
+family_profile: celluniverse://config/Algorithm_Yaml/Cell_Universe_Full_Pipline/Development/PersistentBasinEndpointReview_20261201.1421/Profiles/FamilyPose.yaml
+family_profile_sha256: 83ea5b609ca9c02ebf903a908b025c3578df570985ab1749d6c284fe26205922
+artifact_policy: independent_motion_and_division_review

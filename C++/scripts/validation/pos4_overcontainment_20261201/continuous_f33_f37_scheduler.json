@@ -1,0 +1,8 @@
+{
+  "schema": "pos4_continuous_replay_supervisor_v1",
+  "pid": 33956,
+  "state": "running_corrected_worker",
+  "utc": "2026-12-01T22:37:22.082589+00:00",
+  "purpose": "Run corrected accepted-boundary numerical adapter serially after existing worker releases its lock",
+  "worker_status": "/Users/wangyiding/CellUniverse/C++/scripts/validation/pos4_overcontainment_20261201/continuous_f33_f37_status.json"
+}

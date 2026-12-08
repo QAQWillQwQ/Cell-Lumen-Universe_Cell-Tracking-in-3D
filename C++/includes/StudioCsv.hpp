@@ -10,6 +10,7 @@ struct CsvTable {
 };
 CsvTable readCsv(const Path&, std::size_t limitBytes = 128ULL * 1024 * 1024);
 std::string encodeCsv(const CsvTable&, bool bom = true);
+Path datasetTiffFolder(const YAML::Node& manifest);
 using FrameIdentity = std::pair<int, std::string>;
 struct CsvPrediction {
     CsvTable csv;

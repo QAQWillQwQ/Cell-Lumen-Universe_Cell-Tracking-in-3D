@@ -30,7 +30,7 @@ def main():
             row['lineageColor']='#224466' if case=='family_color' else ''
             row['cellAge']='9' if row['file'].endswith('002.tif') else '8'
         write(gt,fields,rows) # Contains later rows, which must never replace prediction.
-        seed=dict(frame=2,cells=source_data['frames'][0]['cells'],source_csv_sha256=sha(gt));(boundary/'seed.json').write_text(json.dumps(seed))
+        seed=dict(frame=2,cells=copy.deepcopy(source_data['frames'][0]['cells']),source_csv_sha256=sha(gt));(boundary/'seed.json').write_text(json.dumps(seed))
         by_name={r['nodeId']:r for r in rows if r['file'].endswith('002.tif')}
         mapping={c['cell_id']:dict(identity='posfixture_prediction_'+c['cell_id'],row=by_name['posfixture_prediction_'+c['cell_id']]) for c in seed['cells']}
         (boundary/'export_identity_mapping.json').write_text(json.dumps(mapping))
@@ -41,6 +41,8 @@ def main():
         proc=subprocess.run([str(a.binary),str(request)],capture_output=True,text=True);(folder/'stdout').write_text(proc.stdout);(folder/'stderr').write_text(proc.stderr)
         assert proc.returncode==0,proc.stderr
         of,orr=read(old);nf,nrr=read(new);assert of==nf and len(orr)==len(nrr)
+        raw = Path(manifest_data['frames'][0]['image_path']).parent.resolve()
+        assert {(r['datasetName'], r['datasetTiffFolder']) for r in nrr} == {('PosFixture', str(raw))}
         for index,(o,n) in enumerate(zip(orr,nrr)):
             if index<6:assert o==n # Whole prefix strings unchanged.
             else:
@@ -61,6 +63,16 @@ def main():
         proc=subprocess.run([str(a.binary),str(request)],capture_output=True,text=True)
         assert proc.returncode!=0 and not Path(req['target']).exists()
         checks.append(dict(case=case+'_moved_boundary_rejected',status='passed'))
+        seed['cells'] = source_data['frames'][0]['cells']
+        rows[0]['datasetName'] = 'Another dataset'
+        write(gt, list(dict.fromkeys([*fields, 'datasetName'])), rows)
+        seed['source_csv_sha256'] = sha(gt)
+        (boundary/'seed.json').write_text(json.dumps(seed))
+        req['target'] = str(folder/'conflict.csv')
+        request.write_text(json.dumps(req))
+        proc = subprocess.run([str(a.binary), str(request)], capture_output=True, text=True)
+        assert proc.returncode and 'dataset name conflicts' in proc.stderr and not Path(req['target']).exists()
+        checks.append(dict(case=case+'_conflicting_dataset_rejected',status='passed'))
     receipt=dict(status='passed',checks=checks,binary_sha256=sha(a.binary),test_sha256=sha(__file__),scope='Synthetic reviewed boundary with actual original Python exporter and installed Studio import; no GT accuracy claim.')
     (a.output/'receipt.json').write_text(json.dumps(receipt,indent=2));print(json.dumps(dict(passed=len(checks))))
 if __name__=='__main__':main()

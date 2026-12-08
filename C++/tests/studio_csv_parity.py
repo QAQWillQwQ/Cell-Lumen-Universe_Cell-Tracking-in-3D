@@ -91,6 +91,7 @@ def main():
         receipt = invoke(request)
         old_fields, old_rows = read(original); new_fields, new_rows = read(native)
         assert old_fields == new_fields and len(old_rows) == len(new_rows)
+        assert {(row["datasetName"], row["datasetTiffFolder"]) for row in new_rows} == {("PosFixture", str(folder.resolve()))}
         numeric = {'x', 'y', 'z', 'displayZ', 'aRadius', 'bRadius', 'cRadius', 'displayCRadius', 'theta_x', 'theta_y', 'theta_z', 'voxel_size_x', 'voxel_size_y', 'voxel_size_z'}
         json_fields = {'annotationGeometrySchema', 'cellLabels', 'autoLineageEvidence'}
         max_numeric = 0.

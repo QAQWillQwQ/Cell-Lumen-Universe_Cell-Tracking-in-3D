@@ -28,4 +28,31 @@ class ExportTests(unittest.TestCase):
   with patch.object(exporter,'export') as export:
    with self.assertRaises(ValueError):self.call()
   export.assert_not_called();self.assertFalse((self.root/'out.csv').exists())
+
+ def test_conflicting_prefix_or_frame_folders_rejected_before_any_export(self):
+  raw=self.root/'Pos3';other=self.root/'Pos4'
+  manifest=self.root/'manifest.json'
+  for csv_name,csv_folder,second_folder in [('Pos4',raw,raw),('Pos3',other,raw),('Pos3',raw,other)]:
+   with self.subTest(dataset=csv_name,prefix=csv_folder,second=second_folder):
+    manifest.write_text(json.dumps({'input_directory':str(raw),'frames':[
+        {'frame':1,'image_path':str(raw/'SPIMA_t001.tif')},
+        {'frame':2,'image_path':str(second_folder/'SPIMA_t002.tif')}]}))
+    self.gt.write_text(f'file,name,datasetName,datasetTiffFolder\nSPIMA_t001.tif,A,{csv_name},{csv_folder}\n')
+    seed_path=self.boundary/'seed.json'
+    seed=json.loads(seed_path.read_text());seed['source_csv_sha256']=exporter.sha(self.gt)
+    seed_path.write_text(json.dumps(seed))
+    with patch.object(exporter,'export') as export, self.assertRaises(ValueError):
+     self.call()
+    export.assert_not_called()
+    self.assertFalse((self.root/'out.csv').exists())
+    self.assertFalse((self.root/'out_prediction_only.csv').exists())
+
+ def test_matching_and_legacy_rows_preserve_values_and_acquire_missing_binding(self):
+  raw=self.root.resolve(); legacy={'name':'A'}
+  bound={'name':'B','datasetName':'Pos3','datasetTiffFolder':str(raw/'subdir'/'..')}
+  original=bound.copy()
+  exporter.bind_export_rows([bound,legacy], 'Pos3', raw)
+  self.assertEqual(bound,original)
+  self.assertEqual(legacy,{'name':'A','datasetName':'Pos3','datasetTiffFolder':str(raw)})
+
 if __name__=='__main__':unittest.main()

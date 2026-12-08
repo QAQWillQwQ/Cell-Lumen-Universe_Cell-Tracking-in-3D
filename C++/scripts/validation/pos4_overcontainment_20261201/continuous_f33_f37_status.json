@@ -1,0 +1,23 @@
+{
+  "schema": "pos4_continuous_numerical_replay_progress_v1",
+  "status": "running",
+  "pid": 33956,
+  "started_utc": "2026-12-01T22:37:22.355221+00:00",
+  "scored_frames": [
+    33,
+    37
+  ],
+  "initialization": "Historical reviewed Pos4 prefix through frame 30; archived predictions through frame 32; frame 33 has the independently verified endpoint recovery",
+  "source_digest_sha256": "ace4cb45228925043778f246cbc121e4852225329251e20e1bfb47cc353bf105",
+  "merge_review_sha256": "8b92b3b74bdd136f9ee7b0840a216fdf14d34c4dc7658dc0a8aed4109f9c9eba",
+  "gt_evaluation_sha256": "ae9c442d478fe0cdb5e3022e82015fcfccea477ac9e48b5a1ffe47a81cd2f694",
+  "completed_frames": [
+    33,
+    34
+  ],
+  "frame": 35,
+  "stage": "eight_downstream_stages_and_boundary_integration",
+  "updated_utc": "2026-12-01T22:41:43.419228+00:00",
+  "child_pid": 38237,
+  "progress": "STAGE_START family"
+}

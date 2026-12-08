@@ -1,0 +1,533 @@
+{
+  "schema": "pos4_archived_geometry_audit_v1",
+  "gt": "config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/1~38✅39-60⚠️Pos4_11292026.1532.csv",
+  "gt_sha256": "ae9c442d478fe0cdb5e3022e82015fcfccea477ac9e48b5a1ffe47a81cd2f694",
+  "gt_range": [
+    1,
+    37
+  ],
+  "distinct_gt_ids": 63,
+  "gt_frame_records": 613,
+  "gt_frame_categories": {
+    "explicit_abnormal": 109,
+    "unlabeled_other": 504
+  },
+  "method": "Independent historical runs. Compare only their automatic intervals. GT is reviewed output lineage, so matches can include unchanged algorithm proposals. No independent test cohort or lineage accuracy claim.",
+  "segments": [
+    {
+      "archived_run_status": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos4/run_state.json",
+      "archived_run_status_sha256": "344c623207029747325a47af610124da161c000b7070384bce9f6e74e6b3fb14",
+      "prediction_path": "config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/Human_Annotation_pos4/old_backup/Pos4_f1_30_FullPipeline_NeedsReview_20261119.2117.csv",
+      "audit": {
+        "schema": "studio_overcontainment_v1",
+        "prediction": {
+          "file": "Pos4_f1_30_FullPipeline_NeedsReview_20261119.2117.csv",
+          "sha256": "54769ff8914950f2dd39d89b6e02cb23fc92974ffdef1a3aa0b7d4fcc008e888",
+          "excluded_trash": 0,
+          "distinct_ids": 51
+        },
+        "ground_truth": {
+          "file": "1~38✅39-60⚠️Pos4_11292026.1532.csv",
+          "sha256": "ae9c442d478fe0cdb5e3022e82015fcfccea477ac9e48b5a1ffe47a81cd2f694",
+          "excluded_trash": 0,
+          "distinct_ids": 58
+        },
+        "reviewed_through": 1,
+        "scored_frames": [
+          2,
+          30
+        ],
+        "scope": "Scored CSV rows only. Reviewed prefix is declared by caller. GT Unknown rows excluded. Abnormal labels apply per frame. Missing prediction frames count as zero detections.",
+        "gt_categories": {
+          "explicit_abnormal": 85,
+          "unlabeled_other": 330
+        },
+        "gt_center_matches_by_category": {
+          "unlabeled_other": 328,
+          "explicit_abnormal": 71
+        },
+        "center_matches": {
+          "gt_ellipsoid": {
+            "known_gt": 415,
+            "unknown_gt_excluded": 0,
+            "predictions": 401,
+            "matched": 399,
+            "missing": 16,
+            "extra": 2,
+            "ignored_prediction_count": 0
+          },
+          "fixed18": {
+            "known_gt": 415,
+            "unknown_gt_excluded": 0,
+            "predictions": 401,
+            "matched": 400,
+            "missing": 15,
+            "extra": 1,
+            "ignored_prediction_count": 0
+          },
+          "neighbor": {
+            "known_gt": 415,
+            "unknown_gt_excluded": 0,
+            "predictions": 401,
+            "matched": 397,
+            "missing": 18,
+            "extra": 4,
+            "ignored_prediction_count": 0
+          }
+        },
+        "shape": {
+          "matched_records": 399,
+          "median_iou": 0.9999999973932566,
+          "p10_iou": 0.6497870999782426,
+          "largest_volume_ratio": {
+            "frame": 22,
+            "prediction_id": "pos4_extension_f5d3ef8f21bb_cell_00015",
+            "gt_id": "pos4_extension_f5d3ef8f21bb_cell_00015",
+            "category": "unlabeled_other",
+            "volume_ratio": 7.293452615272302,
+            "estimated_iou": 0.1371092749551873
+          },
+          "method": "4096 fixed Sobol samples in the smaller ellipsoid, GT-ellipsoid center matched pairs"
+        },
+        "containment_rule": "One oriented ellipsoid includes at least two known reference centers (squared normalized radius <= 1 + 1e-7).",
+        "prediction_multi_center": [
+          {
+            "frame": 5,
+            "body_id": "pos4_extension_f5d3ef8f21bb_cell_00010",
+            "contained": [
+              {
+                "gt_id": "pos4_extension_f5d3ef8f21bb_cell_00010",
+                "category": "unlabeled_other",
+                "normalized_radius": 0.39343
+              },
+              {
+                "gt_id": "Manual_f5_3_1",
+                "category": "explicit_abnormal",
+                "normalized_radius": 0.60098
+              },
+              {
+                "gt_id": "Manual_f5_9_1",
+                "category": "explicit_abnormal",
+                "normalized_radius": 0.77816
+              }
+            ]
+          },
+          {
+            "frame": 6,
+            "body_id": "pos4_extension_f5d3ef8f21bb_cell_00010",
+            "contained": [
+              {
+                "gt_id": "pos4_extension_f5d3ef8f21bb_cell_00010",
+                "category": "unlabeled_other",
+                "normalized_radius": 0.37148
+              },
+              {
+                "gt_id": "Manual_f6_11_1",
+                "category": "explicit_abnormal",
+                "normalized_radius": 0.57285
+              },
+              {
+                "gt_id": "Manual_f6_13_1",
+                "category": "explicit_abnormal",
+                "normalized_radius": 0.67055
+              }
+            ]
+          },
+          {
+            "frame": 7,
+            "body_id": "pos4_extension_f5d3ef8f21bb_cell_00010",
+            "contained": [
+              {
+                "gt_id": "pos4_extension_f5d3ef8f21bb_cell_00010",
+                "category": "unlabeled_other",
+                "normalized_radius": 0.37232
+              },
+              {
+                "gt_id": "Manual_f7_5_1",
+                "category": "explicit_abnormal",
+                "normalized_radius": 0.75699
+              },
+              {
+                "gt_id": "Manual_f7_7_1",
+                "category": "explicit_abnormal",
+                "normalized_radius": 0.72168
+              }
+            ]
+          },
+          {
+            "frame": 8,
+            "body_id": "pos4_extension_f5d3ef8f21bb_cell_00010",
+            "contained": [
+              {
+                "gt_id": "pos4_extension_f5d3ef8f21bb_cell_00010",
+                "category": "unlabeled_other",
+                "normalized_radius": 0.43555
+              },
+              {
+                "gt_id": "Manual_f8_3_1",
+                "category": "explicit_abnormal",
+                "normalized_radius": 0.82018
+              },
+              {
+                "gt_id": "Manual_f8_5_1",
+                "category": "explicit_abnormal",
+                "normalized_radius": 0.48382
+              }
+            ]
+          },
+          {
+            "frame": 9,
+            "body_id": "pos4_extension_f5d3ef8f21bb_cell_00017",
+            "contained": [
+              {
+                "gt_id": "Detached_f9_2_1",
+                "category": "explicit_abnormal",
+                "normalized_radius": 0.24855
+              },
+              {
+                "gt_id": "Manual_f9_7_1",
+                "category": "explicit_abnormal",
+                "normalized_radius": 0.70853
+              }
+            ]
+          },
+          {
+            "frame": 26,
+            "body_id": "pos4_extension_f5d3ef8f21bb_cell_00020",
+            "contained": [
+              {
+                "gt_id": "pos4_extension_f5d3ef8f21bb_cell_000101",
+                "category": "unlabeled_other",
+                "normalized_radius": 0.41595
+              },
+              {
+                "gt_id": "Detached_f9_2_11",
+                "category": "explicit_abnormal",
+                "normalized_radius": 0.73172
+              }
+            ]
+          },
+          {
+            "frame": 27,
+            "body_id": "pos4_extension_f5d3ef8f21bb_cell_00020",
+            "contained": [
+              {
+                "gt_id": "pos4_extension_f5d3ef8f21bb_cell_000101",
+                "category": "unlabeled_other",
+                "normalized_radius": 0.17221
+              },
+              {
+                "gt_id": "Detached_f9_2_11",
+                "category": "explicit_abnormal",
+                "normalized_radius": 0.8002
+              }
+            ]
+          },
+          {
+            "frame": 28,
+            "body_id": "pos4_extension_f5d3ef8f21bb_cell_00020",
+            "contained": [
+              {
+                "gt_id": "pos4_extension_f5d3ef8f21bb_cell_000101",
+                "category": "unlabeled_other",
+                "normalized_radius": 0.22947
+              },
+              {
+                "gt_id": "Detached_f9_2_11",
+                "category": "explicit_abnormal",
+                "normalized_radius": 0.61473
+              }
+            ]
+          }
+        ],
+        "reference_multi_center": []
+      }
+    },
+    {
+      "archived_run_status": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/studio_pos4_gt30_to60_20261121.211632/status.json",
+      "archived_run_status_sha256": "39774e686d5943dbd7060e0804530fb69316312981f34b139944f37e057ac7da",
+      "prediction_path": "config/Cell_Datasets_Ground_Truth/Dr.Pavac's Datasets/Pos4/Pos4_f1_60_StudioFullPipeline_FromGT30_20261121.211632.csv",
+      "audit": {
+        "schema": "studio_overcontainment_v1",
+        "prediction": {
+          "file": "Pos4_f1_60_StudioFullPipeline_FromGT30_20261121.211632.csv",
+          "sha256": "d795aa4ba61589aa6aa895c4ea30f60e91f11d72808548e56ce6e96b0b160740",
+          "excluded_trash": 0,
+          "distinct_ids": 29
+        },
+        "ground_truth": {
+          "file": "1~38✅39-60⚠️Pos4_11292026.1532.csv",
+          "sha256": "ae9c442d478fe0cdb5e3022e82015fcfccea477ac9e48b5a1ffe47a81cd2f694",
+          "excluded_trash": 0,
+          "distinct_ids": 29
+        },
+        "reviewed_through": 30,
+        "scored_frames": [
+          31,
+          37
+        ],
+        "scope": "Scored CSV rows only. Reviewed prefix is declared by caller. GT Unknown rows excluded. Abnormal labels apply per frame. Missing prediction frames count as zero detections.",
+        "gt_categories": {
+          "explicit_abnormal": 21,
+          "unlabeled_other": 168
+        },
+        "gt_center_matches_by_category": {
+          "explicit_abnormal": 17,
+          "unlabeled_other": 165
+        },
+        "center_matches": {
+          "gt_ellipsoid": {
+            "known_gt": 189,
+            "unknown_gt_excluded": 0,
+            "predictions": 185,
+            "matched": 182,
+            "missing": 7,
+            "extra": 3,
+            "ignored_prediction_count": 0
+          },
+          "fixed18": {
+            "known_gt": 189,
+            "unknown_gt_excluded": 0,
+            "predictions": 185,
+            "matched": 185,
+            "missing": 4,
+            "extra": 0,
+            "ignored_prediction_count": 0
+          },
+          "neighbor": {
+            "known_gt": 189,
+            "unknown_gt_excluded": 0,
+            "predictions": 185,
+            "matched": 184,
+            "missing": 5,
+            "extra": 1,
+            "ignored_prediction_count": 0
+          }
+        },
+        "shape": {
+          "matched_records": 182,
+          "median_iou": 0.9999999974646857,
+          "p10_iou": 0.7259323548733679,
+          "largest_volume_ratio": {
+            "frame": 37,
+            "prediction_id": "pos4_extension_f5d3ef8f21bb_cell_00042",
+            "gt_id": "pos4_extension_f5d3ef8f21bb_cell_00042",
+            "category": "explicit_abnormal",
+            "volume_ratio": 7.193701254578017,
+            "estimated_iou": 0.1355036457111803
+          },
+          "method": "4096 fixed Sobol samples in the smaller ellipsoid, GT-ellipsoid center matched pairs"
+        },
+        "containment_rule": "One oriented ellipsoid includes at least two known reference centers (squared normalized radius <= 1 + 1e-7).",
+        "prediction_multi_center": [
+          {
+            "frame": 34,
+            "body_id": "pos4_extension_f5d3ef8f21bb_cell_00051",
+            "contained": [
+              {
+                "gt_id": "Detached_f30_2_1",
+                "category": "unlabeled_other",
+                "normalized_radius": 0.36831
+              },
+              {
+                "gt_id": "Detached_f9_2_11",
+                "category": "explicit_abnormal",
+                "normalized_radius": 0.60046
+              }
+            ]
+          },
+          {
+            "frame": 36,
+            "body_id": "pos4_extension_f5d3ef8f21bb_cell_00042",
+            "contained": [
+              {
+                "gt_id": "pos4_extension_f5d3ef8f21bb_cell_00042",
+                "category": "unlabeled_other",
+                "normalized_radius": 0.97712
+              },
+              {
+                "gt_id": "Detached_f9_2_11",
+                "category": "explicit_abnormal",
+                "normalized_radius": 0.38956
+              }
+            ]
+          }
+        ],
+        "reference_multi_center": []
+      }
+    }
+  ],
+  "stage_comparison": {
+    "archive_root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬",
+    "batch_job": "goal_20261119/reviewed_boundary_runs_20261119.2117/Pos4",
+    "incremental_job": "studio_pos4_gt30_to60_20261121.211632/transitions/f{frame:04d}/Pos4",
+    "source_files": [
+      "baseline/segmentation/f{frame:04d}/detections.json",
+      "{stage}/lineage.json"
+    ],
+    "confirmed_stages": [
+      "baseline",
+      "temporal",
+      "joint",
+      "texture",
+      "family",
+      "transient",
+      "supported",
+      "ownership",
+      "evidence",
+      "anchored_final"
+    ],
+    "method": "The same set of GT centers was inside one predicted ellipsoid in every listed stage. Native coverage evaluates only baseline-selected source candidates against those GT ellipsoids, before any tracking. It measures center coverage only.",
+    "cases": [
+      {
+        "frame": 5,
+        "exported_id": "pos4_extension_f5d3ef8f21bb_cell_00010",
+        "baseline_id": "cell_00006",
+        "baseline_event": "merge_correction",
+        "baseline_hypothesis": "f0005_cell_00006_0070_merge_correction",
+        "native_sources": [
+          "d0005_0005",
+          "d0005_0006",
+          "d0005_0007"
+        ],
+        "native_sources_center_matched": 1,
+        "contained_reference_count": 3,
+        "native_multi_center": []
+      },
+      {
+        "frame": 6,
+        "exported_id": "pos4_extension_f5d3ef8f21bb_cell_00010",
+        "baseline_id": "cell_00006",
+        "baseline_event": "merge_correction",
+        "baseline_hypothesis": "f0006_cell_00006_0019_merge_correction",
+        "native_sources": [
+          "d0006_0005",
+          "d0006_0006",
+          "d0006_0007"
+        ],
+        "native_sources_center_matched": 2,
+        "contained_reference_count": 3,
+        "native_multi_center": []
+      },
+      {
+        "frame": 7,
+        "exported_id": "pos4_extension_f5d3ef8f21bb_cell_00010",
+        "baseline_id": "cell_00006",
+        "baseline_event": "merge_correction",
+        "baseline_hypothesis": "f0007_cell_00006_0035_merge_correction",
+        "native_sources": [
+          "d0007_0007",
+          "d0007_0008",
+          "d0007_0009",
+          "d0007_0011"
+        ],
+        "native_sources_center_matched": 2,
+        "contained_reference_count": 3,
+        "native_multi_center": []
+      },
+      {
+        "frame": 8,
+        "exported_id": "pos4_extension_f5d3ef8f21bb_cell_00010",
+        "baseline_id": "cell_00006",
+        "baseline_event": "merge_correction",
+        "baseline_hypothesis": "f0008_cell_00006_0026_merge_correction",
+        "native_sources": [
+          "d0008_0005",
+          "d0008_0006",
+          "d0008_0008"
+        ],
+        "native_sources_center_matched": 3,
+        "contained_reference_count": 3,
+        "native_multi_center": []
+      },
+      {
+        "frame": 9,
+        "exported_id": "pos4_extension_f5d3ef8f21bb_cell_00017",
+        "baseline_id": "cell_00017",
+        "baseline_event": "division",
+        "baseline_hypothesis": "f0009_cell_00006_0036_division",
+        "native_sources": [
+          "d0009_0006",
+          "d0009_0007",
+          "d0009_0009",
+          "d0009_0010"
+        ],
+        "native_sources_center_matched": 1,
+        "contained_reference_count": 2,
+        "native_multi_center": [
+          "d0009_0006"
+        ]
+      },
+      {
+        "frame": 26,
+        "exported_id": "pos4_extension_f5d3ef8f21bb_cell_00020",
+        "baseline_id": "cell_00031",
+        "baseline_event": "merge_correction",
+        "baseline_hypothesis": "f0026_cell_00031_0005_merge_correction",
+        "native_sources": [
+          "d0026_0007",
+          "d0026_0012"
+        ],
+        "native_sources_center_matched": 2,
+        "contained_reference_count": 2,
+        "native_multi_center": []
+      },
+      {
+        "frame": 27,
+        "exported_id": "pos4_extension_f5d3ef8f21bb_cell_00020",
+        "baseline_id": "cell_00031",
+        "baseline_event": "merge_correction",
+        "baseline_hypothesis": "f0027_cell_00031_0009_merge_correction",
+        "native_sources": [
+          "d0027_0007",
+          "d0027_0012"
+        ],
+        "native_sources_center_matched": 2,
+        "contained_reference_count": 2,
+        "native_multi_center": []
+      },
+      {
+        "frame": 28,
+        "exported_id": "pos4_extension_f5d3ef8f21bb_cell_00020",
+        "baseline_id": "cell_00031",
+        "baseline_event": "merge_correction",
+        "baseline_hypothesis": "f0028_cell_00031_0015_merge_correction",
+        "native_sources": [
+          "d0028_0008",
+          "d0028_0013"
+        ],
+        "native_sources_center_matched": 2,
+        "contained_reference_count": 2,
+        "native_multi_center": []
+      },
+      {
+        "frame": 34,
+        "exported_id": "pos4_extension_f5d3ef8f21bb_cell_00051",
+        "baseline_id": "cell_00021",
+        "baseline_event": "merge_correction",
+        "baseline_hypothesis": "f0034_cell_00021_0007_merge_correction",
+        "native_sources": [
+          "d0034_0013",
+          "d0034_0017"
+        ],
+        "native_sources_center_matched": 1,
+        "contained_reference_count": 2,
+        "native_multi_center": []
+      },
+      {
+        "frame": 36,
+        "exported_id": "pos4_extension_f5d3ef8f21bb_cell_00042",
+        "baseline_id": "cell_00006",
+        "baseline_event": "merge_correction",
+        "baseline_hypothesis": "f0036_cell_00006_0017_merge_correction",
+        "native_sources": [
+          "d0036_0008",
+          "d0036_0012"
+        ],
+        "native_sources_center_matched": 2,
+        "contained_reference_count": 2,
+        "native_multi_center": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,423 @@
+{
+  "schema": "archived_source_review_controls_v1",
+  "scope": "Independent replays of the source basin review from sealed per-transition parents and selected options. Prior manual initialization was already incorporated into the archived state. The endpoint change, subsequent stages, and new continuous predictions are outside this replay. Pos2 and Pos3 measure preservation only.",
+  "reproduction": "Import no_gt_replay.py and call replay(baseline, frame) on each recorded frame. Compare old and new tuples of observations and edges for exact Python value equality when no change was reported. Pos4 row-level categories use the reviewed CSV only after both predictions were frozen.",
+  "input_guard": "During replay, the Python open audit hook raises on any file path containing Ground_Truth, /reviewed_inputs/, .csv, or /evaluation/ (case insensitive). No blocked access occurred. Input seals, lineage/manifest bytes, selected decisions, native detections and TIFF hashes are checked in the replay runner. Raw immutable inputs are identified by the manifest and seal hashes.",
+  "source_sha256": {
+    "validation/pos4_overcontainment_20261201/no_gt_replay.py": "85ca884256ff1726c47751b98ede531b14d136eb532dc938dead4013dd14cdf6",
+    "hayes_tracking/scene_source_review.py": "47c5b9790613411740b00b8f293c0ceace878134ac01db5b32be2c578c85e300",
+    "hayes_tracking/scene_source_basins.py": "75d9a1d0fd111a071e0468df4e9c9fa34b4884dbc398049364c7eef9ae19d13a",
+    "hayes_tracking/scene_evidence.py": "3e37369eedcbc678e82370dccfdc9e7968a8ec0536f082b480686fede8ab7668",
+    "hayes_tracking/temporal_registration.py": "dfa6b68e221c036f44c8dff49d0cadbb7a7d1b3678e63d9bf7ca5299b5aad036",
+    "hayes_tracking/assignment.py": "4a7ff08462d386c4a7bbef54d00f045f8f87666fe4cd6a909fad76337c18c189",
+    "hayes_tracking/scene_component.py": "53ebe6b33735791e690dc5025033172f3c200d26f0043dd92a061f47c7df7012",
+    "hayes_tracking/scene_completion.py": "256d7b056ca16710446bd7a52fde5847fe3b0f5df3ddef89c817bcce69f8b96a",
+    "hayes_tracking/final_contact.py": "1f65cad73cb17fa5fea3195b810b7942a620af59770b92759a3a9221231f435d",
+    "hayes_tracking/ellipsoid_contact.py": "173bf338a554512760507dba70393931d8e1a28ebf6b6aff6e450965153e8785",
+    "hayes_hierarchy_runtime.py": "32c656844259c9fd9f5cea0730230fa26fc095cb1cd7b23affee407035c63eae"
+  },
+  "per_frame_columns": [
+    "frame",
+    "selected_merge_count",
+    "eligible_merge_count",
+    "changed_groups",
+    "old_frame_records",
+    "new_frame_records"
+  ],
+  "runs": [
+    {
+      "dataset": "Pos2",
+      "baseline": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos2/baseline",
+      "first_manual_frame": 23,
+      "prediction_seal_sha256": "7b64d719e823806caff16f4e08376c24e8cccaafd1e86f15358a921ed4e53b31",
+      "manifest_sha256": "97af078ec1d3c13e41a0502a7809b20fab3d973f59ecda8cd071b4822f0b3934",
+      "lineage_sha256": "c2a2980aa409aadd9af7c8bff74f0c010ae057ed33543f26a5169d96d876e579",
+      "no_blocked_gt_access": true,
+      "inputs_opened": 88,
+      "archived_future_gt_reads": 0,
+      "selected_merges": 49,
+      "reviewed": 44,
+      "changed": 0,
+      "geometry_count_before": 324,
+      "geometry_count_after": 324,
+      "unchanged_observations_and_links_checked_exactly": true,
+      "abstentions": {
+        "Distinct local image peaks unavailable": 36,
+        "Six models did not independently support the complete replacement": 3,
+        "Refitted bodies contain each other's centers": 4,
+        "Refitted body intersects another selected observation": 1
+      },
+      "per_frame": [
+        [
+          24,
+          4,
+          3,
+          0,
+          14,
+          14
+        ],
+        [
+          25,
+          1,
+          1,
+          0,
+          15,
+          15
+        ],
+        [
+          26,
+          3,
+          3,
+          0,
+          16,
+          16
+        ],
+        [
+          27,
+          3,
+          3,
+          0,
+          16,
+          16
+        ],
+        [
+          28,
+          5,
+          4,
+          0,
+          16,
+          16
+        ],
+        [
+          29,
+          3,
+          3,
+          0,
+          17,
+          17
+        ],
+        [
+          30,
+          1,
+          1,
+          0,
+          17,
+          17
+        ],
+        [
+          31,
+          2,
+          2,
+          0,
+          17,
+          17
+        ],
+        [
+          32,
+          2,
+          2,
+          0,
+          17,
+          17
+        ],
+        [
+          33,
+          5,
+          5,
+          0,
+          17,
+          17
+        ],
+        [
+          34,
+          4,
+          3,
+          0,
+          17,
+          17
+        ],
+        [
+          35,
+          4,
+          3,
+          0,
+          18,
+          18
+        ],
+        [
+          36,
+          2,
+          2,
+          0,
+          25,
+          25
+        ],
+        [
+          37,
+          2,
+          2,
+          0,
+          25,
+          25
+        ],
+        [
+          38,
+          3,
+          3,
+          0,
+          25,
+          25
+        ],
+        [
+          39,
+          2,
+          2,
+          0,
+          26,
+          26
+        ],
+        [
+          40,
+          3,
+          2,
+          0,
+          26,
+          26
+        ]
+      ]
+    },
+    {
+      "dataset": "Pos3",
+      "baseline": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline",
+      "first_manual_frame": 91,
+      "prediction_seal_sha256": "8c1e27046bee1b9842149da80c1061475b79378e444b00cfad8f190018095390",
+      "manifest_sha256": "461770724ba17a3ceb232b568308d70c6685905df300fc17e1b879d311a21d03",
+      "lineage_sha256": "0616bc8a6c9379a2a68a2a497c1a7dfcdf800ca835c5e0ea3fdeaba28fb24d0c",
+      "no_blocked_gt_access": true,
+      "inputs_opened": 23,
+      "archived_future_gt_reads": 0,
+      "selected_merges": 35,
+      "reviewed": 31,
+      "changed": 0,
+      "geometry_count_before": 227,
+      "geometry_count_after": 227,
+      "unchanged_observations_and_links_checked_exactly": true,
+      "abstentions": {
+        "Distinct local image peaks unavailable": 26,
+        "Distinct prior image components could not be registered and remeasured": 1,
+        "Refitted bodies contain each other's centers": 2,
+        "Six models did not independently support the complete replacement": 1,
+        "Refitted body intersects another selected observation": 1
+      },
+      "per_frame": [
+        [
+          92,
+          5,
+          3,
+          0,
+          55,
+          55
+        ],
+        [
+          93,
+          7,
+          7,
+          0,
+          55,
+          55
+        ],
+        [
+          94,
+          7,
+          6,
+          0,
+          59,
+          59
+        ],
+        [
+          95,
+          16,
+          15,
+          0,
+          58,
+          58
+        ]
+      ]
+    },
+    {
+      "dataset": "Pos4",
+      "baseline": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos4/baseline",
+      "first_manual_frame": 1,
+      "prediction_seal_sha256": "104b59331d396345bfa03f40fb8113ed3def2ce7ec56259cf29f59f67a0d1ef1",
+      "manifest_sha256": "d1ec9c214a330dbbd12550904cbfb82d8434fccb2dda202f87698171bdfc0a19",
+      "lineage_sha256": "60fc27045f89f799403e6061d235af372c0f895e4d4f699c1a5790abee129525",
+      "no_blocked_gt_access": true,
+      "inputs_opened": 13,
+      "archived_future_gt_reads": 0,
+      "selected_merges": 9,
+      "reviewed": 8,
+      "changed": 0,
+      "geometry_count_before": 34,
+      "geometry_count_after": 34,
+      "posthoc_gt_sha256": "ae9c442d478fe0cdb5e3022e82015fcfccea477ac9e48b5a1ffe47a81cd2f694",
+      "control_posthoc": [
+        {
+          "frame": 23,
+          "baseline_hypothesis": "f0023_cell_00001_0035_merge_correction",
+          "candidate_ids": [
+            "d0023_0000",
+            "d0023_0001"
+          ],
+          "gt_centers_in_original": [
+            {
+              "gt_id": "selected_candidate_170",
+              "category": "explicit_abnormal"
+            }
+          ],
+          "changed": false,
+          "reason": "Distinct local image peaks unavailable"
+        },
+        {
+          "frame": 23,
+          "baseline_hypothesis": "f0023_cell_00015_0015_merge_correction",
+          "candidate_ids": [
+            "d0023_0005",
+            "d0023_0006"
+          ],
+          "gt_centers_in_original": [
+            {
+              "gt_id": "pos4_extension_f5d3ef8f21bb_cell_00015",
+              "category": "unlabeled_other"
+            }
+          ],
+          "changed": false,
+          "reason": "Distinct local image peaks unavailable"
+        },
+        {
+          "frame": 23,
+          "baseline_hypothesis": "f0023_cell_00027_0021_merge_correction",
+          "candidate_ids": [
+            "d0023_0017",
+            "d0023_0018"
+          ],
+          "gt_centers_in_original": [
+            {
+              "gt_id": "pos4_extension_f5d3ef8f21bb_cell_000100",
+              "category": "unlabeled_other"
+            }
+          ],
+          "changed": false,
+          "reason": "Distinct local image peaks unavailable"
+        },
+        {
+          "frame": 28,
+          "baseline_hypothesis": "f0028_cell_00001_0013_merge_correction",
+          "candidate_ids": [
+            "d0028_0000",
+            "d0028_0001"
+          ],
+          "gt_centers_in_original": [
+            {
+              "gt_id": "selected_candidate_170",
+              "category": "explicit_abnormal"
+            }
+          ],
+          "changed": false,
+          "reason": "Distinct local image peaks unavailable"
+        },
+        {
+          "frame": 28,
+          "baseline_hypothesis": "f0028_cell_00024_0007_merge_correction",
+          "candidate_ids": [
+            "d0028_0002",
+            "d0028_0004"
+          ],
+          "gt_centers_in_original": [
+            {
+              "gt_id": "pos4_extension_f5d3ef8f21bb_cell_00022",
+              "category": "unlabeled_other"
+            }
+          ],
+          "changed": false,
+          "reason": "Distinct local image peaks unavailable"
+        },
+        {
+          "frame": 28,
+          "baseline_hypothesis": "f0028_cell_00026_0005_merge_correction",
+          "candidate_ids": [
+            "d0028_0007",
+            "d0028_0012"
+          ],
+          "gt_centers_in_original": [
+            {
+              "gt_id": "pos4_extension_f5d3ef8f21bb_cell_00024",
+              "category": "unlabeled_other"
+            }
+          ],
+          "changed": false,
+          "reason": "Refitted bodies contain each other's centers"
+        },
+        {
+          "frame": 28,
+          "baseline_hypothesis": "f0028_cell_00037_0039_merge_correction",
+          "candidate_ids": [
+            "d0028_0020",
+            "d0028_0021"
+          ],
+          "gt_centers_in_original": [
+            {
+              "gt_id": "pos4_extension_f5d3ef8f21bb_cell_00033",
+              "category": "unlabeled_other"
+            }
+          ],
+          "changed": false,
+          "reason": "Distinct local image peaks unavailable"
+        },
+        {
+          "frame": 28,
+          "baseline_hypothesis": "f0028_cell_00031_0015_merge_correction",
+          "candidate_ids": [
+            "d0028_0008",
+            "d0028_0013"
+          ],
+          "gt_centers_in_original": [
+            {
+              "gt_id": "pos4_extension_f5d3ef8f21bb_cell_000101",
+              "category": "unlabeled_other"
+            },
+            {
+              "gt_id": "Detached_f9_2_11",
+              "category": "explicit_abnormal"
+            }
+          ],
+          "changed": false,
+          "reason": "Six models did not independently support the complete replacement"
+        }
+      ],
+      "unchanged_observations_and_links_checked_exactly": true,
+      "abstentions": {
+        "Distinct local image peaks unavailable": 6,
+        "Refitted bodies contain each other's centers": 1,
+        "Six models did not independently support the complete replacement": 1
+      },
+      "per_frame": [
+        [
+          23,
+          3,
+          3,
+          0,
+          17,
+          17
+        ],
+        [
+          28,
+          6,
+          5,
+          0,
+          17,
+          17
+        ]
+      ]
+    }
+  ]
+}

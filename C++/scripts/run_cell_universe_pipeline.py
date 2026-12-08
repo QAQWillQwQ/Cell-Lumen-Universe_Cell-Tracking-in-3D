@@ -14,7 +14,7 @@ from full_pipeline_review import (validate_jobs, freeze_profile_chain, prepare_j
 from full_pipeline_quality import stage_quality_gate, pipeline_quality_report, scan_statuses
 SCHEMA='cell_universe_full_pipeline_v1'
 STAGES=('temporal','joint','texture','family','transient','supported','ownership','evidence')
-EXPERIMENTS=Path('/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬')
+EXPERIMENTS=Path(os.environ.get('CELLUNIVERSE_STUDIO_SESSION_DIR') or '/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬')
 CHILD=None
 
 def sha(path):
@@ -23,15 +23,24 @@ def sha(path):
         for block in iter(lambda:f.read(1024*1024),b''):h.update(block)
     return h.hexdigest()
 
-def mounted():
+def mounted(destination=None):
+    # Check the actual volume before creating output directories. A detached
+    # external drive must never silently redirect writes to the system disk.
+    destination = destination or os.environ.get('CELLUNIVERSE_STUDIO_SESSION_DIR') or '/Volumes/T9'
+    parts = Path(destination).resolve().parts
+    if parts[:2] != ('/', 'Volumes'):
+        return
+    if len(parts) < 3:
+        raise ValueError('Choose a folder on a volume')
+    volume = Path(*parts[:3])
     for delay in (0,1,2,4,8):
         if delay:time.sleep(delay)
-        if Path('/Volumes/T9').is_mount():return
-    raise OSError('T9 unavailable; no system disk fallback')
+        if volume.is_mount():return
+    raise OSError(f'{volume.name} is unavailable. Reconnect the selected volume.')
 
 def write(path,value):
     path=Path(path)
-    if path.is_relative_to('/Volumes/T9'):mounted()
+    if path.is_relative_to('/Volumes'):mounted(path)
     path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_name(path.name+'.partial')
     tmp.write_text(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
@@ -55,7 +64,7 @@ def read_config(path,cpp):
     for key in ('runner','baseline_runner','baseline_profile','final_profile'):resolve(config[key],cpp)
     if resolve(config['runner'],cpp).name!=Path(__file__).name:raise ValueError('YAML runner binding mismatch')
     output=Path(config['output_root'])
-    if not output.is_absolute() or EXPERIMENTS.resolve() not in output.resolve().parents:raise ValueError('Outputs must stay under external experiment storage')
+    if not output.is_absolute() or EXPERIMENTS.resolve() not in output.resolve().parents:raise ValueError('Outputs must stay under the selected run storage')
     if not re.fullmatch(r'[A-Za-z0-9_.]+',str(config['run_tag'])):raise ValueError('Unsafe run tag')
     names=[]
     for job in config['jobs']:
@@ -81,10 +90,27 @@ def discover(job, selection_audit=None):
     if missing:raise ValueError('Missing TIFF frames: '+str(sorted(missing)))
     return [(f,files[f]) for f in wanted]
 
-def snapshot_files(cpp):
+def snapshot_files(cpp, config=None):
     """Collect code and resources, excluding macOS AppleDouble metadata."""
     cpp=Path(cpp)
     files=list((cpp/'scripts').rglob('*.py'))+list((cpp/'config/experimental').glob('*.yaml'))+list((cpp/'config/Yaml_Cell_Illuminate').glob('*.yaml'))+list((cpp/'runtime/cell_lumen_g2_expanded108_s300r300/native').glob('*'))
+    # Historical profiles use the compatibility directories above. New profiles
+    # can bind canonical YAMLs directly, even when nested several stages deep.
+    canonical_profiles = set()
+    pending = [config]
+    while pending:
+        value = pending.pop()
+        if isinstance(value, dict):
+            pending.extend(value.values())
+        elif isinstance(value, list):
+            pending.extend(value)
+        elif (isinstance(value, str) and value.startswith('celluniverse://config/Algorithm_Yaml/')
+              and value.endswith('.yaml')):
+            profile = resolve(value, cpp)
+            if profile not in canonical_profiles:
+                canonical_profiles.add(profile)
+                pending.append(yaml.safe_load(profile.read_text()))
+    files.extend(canonical_profiles)
     return [src for src in sorted(set(files)) if src.is_file() and '__pycache__' not in src.parts
             and not any(part.startswith('._') for part in src.relative_to(cpp).parts)]
 
@@ -93,7 +119,7 @@ def prepare(config_path,cpp):
     if (root/'source_receipt.json').exists() or (root/'run_state.json').exists():raise FileExistsError('Already prepared or started; choose a new output root')
     root.mkdir(parents=True,exist_ok=True);frozen=root/'source_snapshot/C++'
     records={}
-    for src in snapshot_files(cpp):
+    for src in snapshot_files(cpp, cfg):
         dest=frozen/src.relative_to(cpp);before=sha(src)
         dest.parent.mkdir(parents=True,exist_ok=True)
         if dest.exists():raise FileExistsError(dest)
@@ -256,7 +282,7 @@ def prepare_baseline_resume(root,job,plan):
     """
     root=Path(root).resolve();loc=root/job['name'];base=loc/'baseline'
     if EXPERIMENTS.resolve() not in root.parents:
-        raise ValueError('Recovery output must stay under external experiment storage')
+        raise ValueError('Recovery output must stay under the selected run storage')
     mounted();verify_snapshot(root,job)
     previous=json.loads((loc/'run_state.json').read_text())
     if previous.get('status')!='failed':raise ValueError('Only a failed, stopped job can resume its baseline')
@@ -435,9 +461,14 @@ def algorithm_process_environment():
     return env
 
 
+def in_assisted_frame_group():
+    return os.environ.get('CELLUNIVERSE_ASSISTED_FRAME_GROUP') == str(os.getpgrp())
+
+
 def run_baseline_process(cmd,state):
     global CHILD
-    CHILD=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1,start_new_session=True,
+    CHILD=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1,
+                           start_new_session=not in_assisted_frame_group(),
                            env=algorithm_process_environment())
     for line in CHILD.stdout:
         print(line,end='',flush=True)
@@ -498,10 +529,15 @@ def stop_child():
     if CHILD is not None and CHILD.poll() is None:
         # Only groups created by this runner are signalled. Waiting prevents a
         # failed dataset from continuing to consume memory beside the next job.
-        os.killpg(CHILD.pid,signal.SIGTERM)
-        try:CHILD.wait(timeout=60)
-        except subprocess.TimeoutExpired:
-            os.killpg(CHILD.pid,signal.SIGKILL);CHILD.wait()
+        if in_assisted_frame_group():
+            # The frame supervisor owns the group, including grandchildren.
+            CHILD.kill()
+            CHILD.wait()
+        else:
+            os.killpg(CHILD.pid,signal.SIGTERM)
+            try:CHILD.wait(timeout=60)
+            except subprocess.TimeoutExpired:
+                os.killpg(CHILD.pid,signal.SIGKILL);CHILD.wait()
     CHILD=None
 
 def cancel(signum,_):

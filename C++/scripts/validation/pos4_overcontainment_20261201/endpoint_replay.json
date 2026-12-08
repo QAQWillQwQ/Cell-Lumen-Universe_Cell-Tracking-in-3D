@@ -1,0 +1,399 @@
+{
+  "scope": "Shared endpoint review on sealed historical inputs. f32 to f33 evidence and anchor also recomputed in RAM on original upstream states. No future GT or full continuous rerun.",
+  "sources_sha256": {
+    "hayes_evidence_runtime.py": "f853a64aeee04695fb5cfc67c1de060386fe5c147af0fffe3588d92afef891e7",
+    "hayes_reviewed_boundary_runtime.py": "be04b07ee34dc5c94ddeaa7f494d6b3bd63091dbdf7539b4575c5156c0c45e85",
+    "hayes_tracking/shared_endpoint.py": "158415691fe625af006e0d69f93a6edcb7c657cd87596243234c4ebe37619320",
+    "hayes_tracking/body_presence.py": "879875b1b677c4fb035465b3066676c151445dac03ac1ffafd7f169869b48976",
+    "hayes_tracking/block_presence.py": "0dbf1c5555e607ce11c45033adb3f9bf79ee569f3f720eb09f7987537fd4e39c",
+    "hayes_tracking/body_rejection.py": "e0bfb1eb2976f52204a489e701027531531024aedcb28b4c319c980be929b571",
+    "hayes_tracking/ellipsoid_contact.py": "173bf338a554512760507dba70393931d8e1a28ebf6b6aff6e450965153e8785",
+    "validation/pos4_overcontainment_20261201/endpoint_replay.py": "40b866017cbda0d034c04a20629bf71e8b2b62d649cc7f59ac9576a1698b53fa"
+  },
+  "comparisons": [
+    {
+      "root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos4",
+      "frames": [
+        1,
+        30
+      ],
+      "input_sha256": {
+        "manifest": "d1ec9c214a330dbbd12550904cbfb82d8434fccb2dda202f87698171bdfc0a19",
+        "baseline": "60fc27045f89f799403e6061d235af372c0f895e4d4f699c1a5790abee129525",
+        "ownership": "fda2e7b8d70b386b3f30e0387ab6fd4f790349309cc887c87f6178c160194501",
+        "trim": "6c7bff3c74772c07207335be60bea34ce692a5f3d3bc641ca2938056c94c4cde"
+      },
+      "tiff_hashes_read": {
+        "2": "f48cc0aa2b59833c86e76a1f178081303326d3c1a741a6eb4c6cda77f308ed90"
+      },
+      "original_proposals": [
+        [
+          2,
+          "cell_00008"
+        ],
+        [
+          2,
+          "cell_00009"
+        ],
+        [
+          4,
+          "cell_00006"
+        ]
+      ],
+      "original_removals": [
+        [
+          2,
+          "cell_00008"
+        ],
+        [
+          2,
+          "cell_00009"
+        ]
+      ],
+      "result": {
+        "shifts": [],
+        "reviews": [
+          {
+            "frame": 2,
+            "cell_id": "cell_00009",
+            "center_before": [
+              226.86811665854597,
+              141.6405965087096,
+              26.169275832080498
+            ],
+            "baseline_id": "cell_00009",
+            "baseline_parent_id": "cell_00009",
+            "shared_group": "shared_f0002_cell_00007_cell_00009_4",
+            "source_candidate_ids": [
+              "d0002_0004"
+            ],
+            "status": "no_unique_peak"
+          }
+        ],
+        "gt_access": false
+      }
+    },
+    {
+      "root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos2",
+      "frames": [
+        23,
+        40
+      ],
+      "input_sha256": {
+        "manifest": "97af078ec1d3c13e41a0502a7809b20fab3d973f59ecda8cd071b4822f0b3934",
+        "baseline": "c2a2980aa409aadd9af7c8bff74f0c010ae057ed33543f26a5169d96d876e579",
+        "ownership": "3eaf9ba4845b5528b3a94536b0ce7e40941c408a629b2ae3918c8582e224ded6",
+        "trim": "bb5678de3d924a4e52de2bded233c0869656742ab838097cfdb2b95ebcc20406"
+      },
+      "tiff_hashes_read": {},
+      "original_proposals": [
+        [
+          30,
+          "cell_00002"
+        ],
+        [
+          39,
+          "cell_00037"
+        ],
+        [
+          40,
+          "cell_00037"
+        ]
+      ],
+      "original_removals": [],
+      "result": {
+        "shifts": [],
+        "reviews": [],
+        "gt_access": false
+      }
+    },
+    {
+      "root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3",
+      "frames": [
+        91,
+        95
+      ],
+      "input_sha256": {
+        "manifest": "461770724ba17a3ceb232b568308d70c6685905df300fc17e1b879d311a21d03",
+        "baseline": "0616bc8a6c9379a2a68a2a497c1a7dfcdf800ca835c5e0ea3fdeaba28fb24d0c",
+        "ownership": "ba5951d9e48755d1bd77122cda937417f5b0811fe1fdef245fa418a89aa52e49",
+        "trim": "50356d5094816cfed0d49f9bcdf02c78c027f6943c24e8bf0ce7ce420045e0d3"
+      },
+      "tiff_hashes_read": {},
+      "original_proposals": [
+        [
+          94,
+          "cell_00068"
+        ],
+        [
+          95,
+          "cell_00068"
+        ]
+      ],
+      "original_removals": [],
+      "result": {
+        "shifts": [],
+        "reviews": [],
+        "gt_access": false
+      }
+    },
+    {
+      "root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/studio_pos4_gt30_to60_20261121.211632/transitions/f0031/Pos4",
+      "frames": [
+        30,
+        31
+      ],
+      "input_sha256": {
+        "manifest": "5cffea1088485f35e60da2c9449aac14d8af420cf45ca4b36865d7439aec55df",
+        "baseline": "a0c6de4dacd67f8803bdadf8439102b08a1e9fdc31d83412a8e3377dff90d741",
+        "ownership": "aa239b83e3de4fc23924d7c3e73c2a17eb6f26ba208c26f91a7c02db5a502a62",
+        "trim": "8340b537f32edd79df6aa7d8785ab4c8a92d61b03d6179db9a1ad168f975ce1e"
+      },
+      "tiff_hashes_read": {},
+      "original_proposals": [],
+      "original_removals": [],
+      "result": {
+        "shifts": [],
+        "reviews": [],
+        "gt_access": false
+      }
+    },
+    {
+      "root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/studio_pos4_gt30_to60_20261121.211632/transitions/f0032/Pos4",
+      "frames": [
+        31,
+        32
+      ],
+      "input_sha256": {
+        "manifest": "4c05a3a34f381e4168eca9b96dfd81b10d67efe43332f7cbc3e1697250197775",
+        "baseline": "33fee397d6befb4e5c02a7d8e5d1f19601732b6edc9adc6e63164b6fd1813f4f",
+        "ownership": "11b268772e67246f95e4333b745fd1ae5c7eaad12123ba2a9876cbf6f0421fdd",
+        "trim": "0fc2306c9456a767dbdf8d2a9cf7503daea06787e895f4a20728f21cd7e7a1e9"
+      },
+      "tiff_hashes_read": {},
+      "original_proposals": [],
+      "original_removals": [],
+      "result": {
+        "shifts": [],
+        "reviews": [],
+        "gt_access": false
+      }
+    },
+    {
+      "root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/studio_pos4_gt30_to60_20261121.211632/transitions/f0033/Pos4",
+      "frames": [
+        32,
+        33
+      ],
+      "input_sha256": {
+        "manifest": "8505d796c7bfb3d6173517a40551dad09f94c59e2e6d9eb98cc7519a8fdb5df0",
+        "baseline": "af6e0f6686c0a8cd49f9cdca38b839216699fa9d26057860ad06db6d3e8b430e",
+        "ownership": "f1bf25b1d9f12c844ecb88051962573c8564f85d9d30b5244f66a070abf040b7",
+        "trim": "cc2329369db8efcc5cea2e6506e768ebda17f4f9a6140a348292caae7163bbad"
+      },
+      "tiff_hashes_read": {
+        "33": "eb34a6f57f50e638e5a35c68e0f4e0c8c58ed8945213a549b82239f1d82c98bd"
+      },
+      "original_proposals": [
+        [
+          33,
+          "cell_00021"
+        ]
+      ],
+      "original_removals": [
+        [
+          33,
+          "cell_00021"
+        ]
+      ],
+      "result": {
+        "shifts": [
+          {
+            "frame": 33,
+            "cell_id": "cell_00021",
+            "center_xyz": [
+              279,
+              147,
+              24
+            ]
+          }
+        ],
+        "reviews": [
+          {
+            "frame": 33,
+            "cell_id": "cell_00021",
+            "center_before": [
+              275.60307712083625,
+              150.39692287916375,
+              25.0
+            ],
+            "baseline_id": "cell_00021",
+            "baseline_parent_id": "cell_00021",
+            "shared_group": "shared_f0033_cell_00022_cell_00021_17",
+            "source_candidate_ids": [
+              "d0033_0017"
+            ],
+            "peak_xyz": [
+              279,
+              147,
+              24
+            ],
+            "status": "recentered",
+            "evidence": {
+              "cv_gain": 4558.466180573176,
+              "block_gain_mean": 0.3293690775523903,
+              "block_gain_se": 0.06459813543788402,
+              "fitted_center_log_evidence": 5.817573439717582
+            }
+          }
+        ],
+        "gt_access": false
+      }
+    },
+    {
+      "root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/studio_pos4_gt30_to60_20261121.211632/transitions/f0034/Pos4",
+      "frames": [
+        33,
+        34
+      ],
+      "input_sha256": {
+        "manifest": "2e447fa20e0eaee95a4e96174776361852938998737e33e82b985dab1c00b660",
+        "baseline": "7d4316f5a1974d4b450b16651ee8539a600999b4f00dc335b9d8f4dbdc4bba52",
+        "ownership": "908603e8ee74ff2bb2bb11e6c47f7aa47c74a9543f0d3b104abfc3551a77e33c",
+        "trim": "fcb00b661d9d3dfc99292b57cef0783b8b784261516ac1aa2156d8f176747fbb"
+      },
+      "tiff_hashes_read": {},
+      "original_proposals": [],
+      "original_removals": [],
+      "result": {
+        "shifts": [],
+        "reviews": [],
+        "gt_access": false
+      }
+    },
+    {
+      "root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/studio_pos4_gt30_to60_20261121.211632/transitions/f0035/Pos4",
+      "frames": [
+        34,
+        35
+      ],
+      "input_sha256": {
+        "manifest": "116a9c4541ebfc907b7b347083f004868ec2841f6eb4c26adc4fc899e849b145",
+        "baseline": "2e7ed76d0456ccc28f984fed34532c269d0b9f6d300129e6e72deecc8e555152",
+        "ownership": "cf1673ac45d808a1b566a301bf4b0a83b8a56ccab28465906c61fe4fdc76d9b5",
+        "trim": "a52e5e5acd3bbfffbb23aa90ca994b723642f02bd70a5ee94514090839c5e07e"
+      },
+      "tiff_hashes_read": {},
+      "original_proposals": [],
+      "original_removals": [],
+      "result": {
+        "shifts": [],
+        "reviews": [],
+        "gt_access": false
+      }
+    },
+    {
+      "root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/studio_pos4_gt30_to60_20261121.211632/transitions/f0036/Pos4",
+      "frames": [
+        35,
+        36
+      ],
+      "input_sha256": {
+        "manifest": "eca3320d6684d6e7b473495c2eef3eb3c7a2fd519b014f864049cf3e2aa1ce68",
+        "baseline": "d6e36cdd9bb255860b4272ee19caf0c37756547da7e85b1c9cc0bd07377ca06b",
+        "ownership": "f130629c448bde84c319993c0f95e07ecd2e5faafd2913b099124e4c113ddd5b",
+        "trim": "e12b28288a45b4831466e541aec78ed3ba9013f48b3d4d03f6faf1e96b811d53"
+      },
+      "tiff_hashes_read": {},
+      "original_proposals": [],
+      "original_removals": [],
+      "result": {
+        "shifts": [],
+        "reviews": [],
+        "gt_access": false
+      }
+    },
+    {
+      "root": "/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬/studio_pos4_gt30_to60_20261121.211632/transitions/f0037/Pos4",
+      "frames": [
+        36,
+        37
+      ],
+      "input_sha256": {
+        "manifest": "03d53b9ff7a40227aeafc43e7b71cacae0717dfe4c41b193071e11585c87e8cc",
+        "baseline": "65d10d8d8efaf83c0024860ee78f73972259302d757c70685401bb0cc3bd49a3",
+        "ownership": "e7bbcc58321021b5de146916bc8392b767b1921b95636acaa5ef99cf0ee78c12",
+        "trim": "a5fde3fa51e898cd5b2d497ca8352acda21c1304d9d0748a3417be2bff062ef5"
+      },
+      "tiff_hashes_read": {},
+      "original_proposals": [],
+      "original_removals": [],
+      "result": {
+        "shifts": [],
+        "reviews": [],
+        "gt_access": false
+      }
+    }
+  ],
+  "finalization": {
+    "old_profile_sha256": "3a5faf7708fc0d4287b127f8aa07ab9d3ceaea5adf186bcc94691b53d539c82f",
+    "new_profile_sha256": "c8997daf1d6061da534f2448ab6d3b1cfffa087fea69e188086757cd10cb3b29",
+    "seed_sha256": "627dc694397132d27fb3a24f51bc119a0fc368767780ff4de730a2ac1e16acbe",
+    "history_sha256": "ccda70da61b601def35afb59b5a26bb2208d21e9fc38772b12d0b5fb9f8f0971",
+    "identity_mapping_sha256": "019e7d6b16a2bc8cfb131ce29a9500ee84eed8a1bbaf5c3014aa648b8ec09963",
+    "tiff_hashes_read": {
+      "32": "18cb31ef210f8ff06286720bd4e10ce17581967a1ba105c79c5f1da9629e999a",
+      "33": "eb34a6f57f50e638e5a35c68e0f4e0c8c58ed8945213a549b82239f1d82c98bd"
+    },
+    "old_count": 26,
+    "new_count": 27,
+    "archive_identity": "pos4_extension_f5d3ef8f21bb_cell_00050",
+    "frame": 33,
+    "corrected_id": "cell_00021",
+    "labels": [
+      "Abnormal Spheroid"
+    ],
+    "center": [
+      279,
+      147,
+      24
+    ],
+    "incoming": [
+      {
+        "from_frame": 32,
+        "from_cell_id": "cell_00021",
+        "to_frame": 33,
+        "to_cell_id": "cell_00021",
+        "kind": "continuation"
+      }
+    ],
+    "provenance": {
+      "frame": 33,
+      "cell_id": "cell_00021",
+      "center_before": [
+        275.60307712083625,
+        150.39692287916375,
+        25.0
+      ],
+      "baseline_id": "cell_00021",
+      "baseline_parent_id": "cell_00021",
+      "shared_group": "shared_f0033_cell_00022_cell_00021_17",
+      "source_candidate_ids": [
+        "d0033_0017"
+      ],
+      "peak_xyz": [
+        279,
+        147,
+        24
+      ],
+      "status": "recentered",
+      "evidence": {
+        "cv_gain": 4558.466180573176,
+        "block_gain_mean": 0.3293690775523903,
+        "block_gain_se": 0.06459813543788402,
+        "fitted_center_log_evidence": 5.817573439717582
+      }
+    },
+    "boundary_mode": "restored_boundary_and_relinked_future"
+  }
+}

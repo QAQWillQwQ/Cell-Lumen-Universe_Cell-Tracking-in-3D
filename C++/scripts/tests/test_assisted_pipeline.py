@@ -2,11 +2,15 @@
 import csv
 from copy import deepcopy
 import json
+import os
+import subprocess
+import threading
+import time
 from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch,Mock
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import assisted_pipeline as ap
@@ -29,6 +33,7 @@ class AssistedProtocol(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(dir=ROOT)
         self.root = Path(self.temp.name)
+        self.enterContext(patch.object(ap, "EXPERIMENTS", self.root))
 
     def tearDown(self):
         self.temp.cleanup()
@@ -37,6 +42,13 @@ class AssistedProtocol(unittest.TestCase):
         path = self.root/name
         ap.save_csv(path,FIELDS,rows)
         return path
+
+    def test_prepare_is_interrupted_when_its_studio_owner_exits(self):
+        with patch.dict(os.environ, {'CELLUNIVERSE_STUDIO_OWNER_PID': str(os.getppid())}):
+            with self.assertRaisesRegex(InterruptedError, 'Studio closed'):
+                with ap.watch_studio_command():
+                    with patch.object(ap.os, 'getppid', return_value=1):
+                        time.sleep(1)
 
     def test_missing_dataset_has_actionable_error_before_creating_run(self):
         for value in (None, '', '   '):
@@ -54,6 +66,14 @@ class AssistedProtocol(unittest.TestCase):
         engine,defaults=ap.load_engine_profile(str(profile),self.root)
         self.assertEqual(engine['schema'],'cell_universe_full_pipeline_v1')
         self.assertEqual(defaults,{})
+
+    def test_explicit_studio_destination_outside_experiment_storage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            chosen = Path(tmp) / 'my output'
+            with patch.dict(os.environ, {'CELLUNIVERSE_STUDIO_SESSION_DIR': str(chosen)}):
+                ap.check_storage(chosen)
+                with self.assertRaisesRegex(ValueError, 'differs from the selected'):
+                    ap.check_storage(self.root / 'other')
 
     def test_macos_metadata_is_not_a_previous_run(self):
         output = self.root/'run'; output.mkdir()
@@ -84,6 +104,49 @@ class AssistedProtocol(unittest.TestCase):
                 ap.prepare(path, self.root)
         self.assertFalse((self.root/'run/accepted').exists())
 
+    def test_supervisor_upgrade_preserves_machine_seed_provenance(self):
+        import run_cell_universe_pipeline as full
+        source = self.csv('accepted.csv', [cell(1, 'A', abnormal=True)])
+        old = self.root/'old'
+        ledger = dict(accepted_csv=str(source), accepted_sha256=ap.sha(source), accepted_frame=1,
+                      revisions=[dict(frame=1, method='automatic')], confirmed_categories={}, initial_source='human')
+        ap.write(old/'ledger.json', ledger)
+        run = self.root/'new'
+        cfg = dict(schema=ap.SCHEMA, dataset='Test', start=1, end=2, output_root=str(run),
+                   input_dir=str(self.root), reviewed_csv=str(source), reviewed_csv_sha256=ap.sha(source),
+                   resume_from_session=str(old))
+        ap.write(self.root/'input.json', cfg)
+        with patch.object(ap, 'check_storage'), patch.object(ap, 'load_engine_profile', return_value=(
+                {'export':{},'execution':{}}, {})), patch.object(full, 'prepare', side_effect=lambda *_:
+                ap.write(run/'engine/source_receipt.json', {})):
+            ap.prepare(self.root/'input.json', self.root)
+        current = ap.read(run/'ledger.json')
+        self.assertEqual((current['initial_source'], current['confirmed_categories']), ('automatic', {}))
+        self.assertTrue(ap.read(run/'session.json')['studio_supervised_frames'])
+
+    def test_readable_job_paths_preserve_unicode_dataset_in_csv(self):
+        import run_cell_universe_pipeline as full
+        dataset = "细胞样本 / A"
+        source = self.csv("seed.csv", [cell()])
+        run = self.root / "run"
+        run.mkdir()
+        cfg = dict(schema=ap.SCHEMA, dataset=dataset, start=1, end=2, output_root=str(run),
+                   input_dir=str(self.root), reviewed_csv=str(source), reviewed_csv_sha256=ap.sha(source))
+        launch = run / "Run setup.json"
+        ap.write(launch, cfg)
+        def freeze(dispatch, _cpp):
+            job = ap.yaml.safe_load(dispatch.read_text())["jobs"][0]
+            self.assertEqual(job["dataset"], dataset)
+            self.assertRegex(job["name"], "^[A-Za-z0-9_]+$")
+            ap.write(ap.run_path(run, "engine") / "source_receipt.json", {})
+        with patch.object(ap, "check_storage"), patch.object(ap, "load_engine_profile",
+                return_value=({"export": {}, "execution": {}}, {})), patch.object(full, "prepare", side_effect=freeze):
+            ap.prepare(launch, self.root)
+        prefix = Path(ap.read(ap.run_path(run, "ledger.json"))["accepted_csv"])
+        self.assertEqual(prefix.parent, ap.run_path(run, "accepted"))
+        self.assertEqual(ap.csv_rows(prefix)[1][0]["datasetName"], dataset)
+        self.assertEqual(ap.csv_rows(prefix)[1][0]["datasetTiffFolder"], str(self.root))
+
     def test_assisted_profile_unwraps_engine_and_review_defaults(self):
         profile=self.root/'engine.yaml';profile.write_text('schema: cell_universe_full_pipeline_v1\n')
         preset=self.root/'assisted.yaml'
@@ -95,6 +158,22 @@ class AssistedProtocol(unittest.TestCase):
         config=dict(review_every_frame=False)
         for key,value in defaults.items():config.setdefault(key,value)
         self.assertFalse(config['review_every_frame'])
+
+    def test_standalone_reads_moved_parameters_with_bundled_engine(self):
+        bundle = self.root / 'bundle'; bundle.mkdir()
+        profile = bundle / 'full.yaml'
+        profile.write_text('schema: cell_universe_full_pipeline_v1\n')
+        moved = self.root / 'my parameters.yml'
+        moved.write_text('schema: cell_universe_assisted_v1\nengine_yaml: celluniverse://full.yaml\nreview_every_frame: true\n')
+        with patch.object(ap.sys, 'frozen', True, create=True):
+            result, defaults = ap.load_engine_profile(str(moved), bundle)
+            self.assertEqual(result['schema'], 'cell_universe_full_pipeline_v1')
+            self.assertEqual(defaults, {'review_every_frame': True})
+            other = self.root / 'other.yaml'
+            other.write_text(profile.read_text())
+            moved.write_text('schema: cell_universe_assisted_v1\nengine_yaml: ' + str(other) + '\n')
+            with self.assertRaisesRegex(ValueError, 'Referenced engine YAML'):
+                ap.load_engine_profile(str(moved), bundle)
 
     def test_assisted_profile_cycle_rejected(self):
         profile=self.root/'cycle.yaml'
@@ -191,12 +270,28 @@ class AssistedProtocol(unittest.TestCase):
         # C has an earlier manual classification, even though it is not in the immediately preceding frame.
         issues=ap.collect_issues(draft,2,prefix,confirmed_categories={'A':False,'C':True})
         self.assertTrue(any(i.get('blocking') for i in issues))
+        with patch.object(ap, 'geometry_rows', side_effect=AssertionError('Automatic mode scanned geometry')):
+            issues = ap.collect_issues(draft, 2, prefix, confirmed_categories={'A':False,'C':True},
+                                       review_uncertainty=False)
+        self.assertEqual([i['reason'] for i in issues], ['confirmed_category_conflict'])
 
     def test_actual_near_cost_log_triggers_review(self):
         draft=self.csv('draft.csv',[cell()])
         log=self.root/'scene.json'
         ap.write(log,dict(status='unchanged',close_legacy_costs=True,legacy_cost_gap=.001))
         self.assertEqual(ap.collect_issues(draft,1,evidence_paths=[log])[0]['reason'],'near_tied_topology')
+
+    def test_appledouble_is_ignored_and_corrupt_real_evidence_names_its_file(self):
+        draft = self.csv('draft.csv', [cell()])
+        evidence = self.root / 'f0061.json'
+        metadata = self.root / '._f0061.json'
+        metadata.write_bytes(b'\x00\x05\x16\x07' + bytes(33) + b'\xb0')
+        ap.write(evidence, dict(close_legacy_costs=True))
+        self.assertEqual([issue['reason'] for issue in
+                          ap.collect_issues(draft, 1, evidence_paths=[metadata, evidence])], ['near_tied_topology'])
+        evidence.write_bytes(b'\xb0')
+        with self.assertRaisesRegex(ValueError, 'Cannot read review evidence .*f0061.json'):
+            ap.collect_issues(draft, 1, evidence_paths=[evidence])
 
     def test_volume_evidence_targets_only_containing_body(self):
         draft=self.csv('draft.csv',[cell(1,'A'),cell(1,'B',x=40)])
@@ -221,19 +316,6 @@ class AssistedProtocol(unittest.TestCase):
         draft=self.csv('draft.csv',[cell(1,'A'),cell(1,'B',x=40)]);log=self.root/'scene.json'
         ap.write(log,[dict(status='needs_review',parent_id='A'),dict(status='needs_review',parent_id='B')])
         self.assertEqual([i['cell_ids'] for i in ap.collect_issues(draft,1,evidence_paths=[log])],[['A'],['B']])
-
-    def test_stop_waits_for_owned_worker(self):
-        process=Mock(pid=12345);process.poll.return_value=None
-        with patch.object(ap.os,'killpg') as kill:
-            ap.stop_owned_process(process)
-        kill.assert_called_once_with(12345,ap.signal.SIGTERM)
-        process.wait.assert_called_once_with(timeout=70)
-
-    def test_completed_worker_is_not_signalled(self):
-        process=Mock();process.poll.return_value=0
-        with patch.object(ap.os,'killpg') as kill:
-            ap.stop_owned_process(process)
-        kill.assert_not_called()
 
     def test_cli_forwards_to_bound_session_version(self):
         engine=self.root/'engine';frozen=engine/'source_snapshot/C++/scripts/assisted_pipeline.py'
@@ -263,7 +345,7 @@ class AssistedProtocol(unittest.TestCase):
                                              revisions=[],initial_source='automatic'))
         ap.write(self.root/'status.json',dict(state='ready'))
         frames=[]
-        def transition(root,sess,ledger,frame):
+        def transition(root,sess,frame,guard_fds):
             frames.append(frame)
             loc=root/f'transition{frame}'
             loc.mkdir(exist_ok=True)
@@ -274,9 +356,122 @@ class AssistedProtocol(unittest.TestCase):
             return loc
         return session,frames,transition
 
+    def prepare_slow_frame(self):
+        session, frames, finish_frame = self.setup_session()
+        seed = self.csv('seed.csv', [cell(1)])
+        ledger = dict(accepted_frame=1, accepted_csv=str(seed), accepted_sha256=ap.sha(seed),
+                      initial_source='human', revisions=[])
+        ap.write(self.root/'ledger.json', ledger)
+        engine = self.root/'engine'
+        loc = self.root/'transitions/f0002'
+        scripts = engine/'source_snapshot/C++/scripts'
+        scripts.mkdir(parents=True)
+        child = ("import os,signal,time; from pathlib import Path; "
+                 "signal.signal(signal.SIGTERM,signal.SIG_IGN); "
+                 f"Path({str(self.root/'native_pid')!r}).write_text(str(os.getpid()) + ' ' + str(os.getpgrp())); "
+                 "time.sleep(60)")
+        baseline = ("import subprocess,sys; "
+                    f"subprocess.run([sys.executable,'-c',{child!r}],check=True)")
+        worker = scripts/'run_cell_universe_pipeline.py'
+        worker.write_text("import sys\n"
+                          f"sys.path.insert(0,{str(Path(ap.__file__).parent)!r})\n"
+                          "from run_cell_universe_pipeline import run_baseline_process\n"
+                          f"run_baseline_process([sys.executable,'-c',{baseline!r}],lambda **values:None)\n")
+        ap.write(engine/'plan.json', dict(cpp_root=str(scripts.parent)))
+        (engine/'inputs').mkdir()
+        (engine/'inputs/export_calibration.csv').write_text('fixture')
+        (engine/'dispatch.yaml').write_text('fixture')
+        ap.write(engine/'source_receipt.json', dict(files={}, resources={},
+                 config_sha256=ap.sha(engine/'dispatch.yaml'), plan_sha256=ap.sha(engine/'plan.json'),
+                 export_calibration_sha256=ap.sha(engine/'inputs/export_calibration.csv')))
+        session.update(engine_root=str(engine), engine_source_sha256=ap.sha(engine/'source_receipt.json'))
+        session['config'].update(mode='automatic', review_every_frame=False)
+        ap.write(self.root/'session.json', session)
+        ap.write(loc/'source_receipt.json', {})
+        ap.write(loc/'transition_binding.json', dict(frame=2, accepted_sha256=ledger['accepted_sha256']))
+        ap.write(loc/'plan.json', dict(cpp_root=str(scripts.parent)))
+        return seed, ledger, loc, frames, finish_frame
+
+    def test_pause_kills_live_frame_descendants_and_recomputes_from_seed(self):
+        seed, ledger, loc, frames, finish_frame = self.prepare_slow_frame()
+        request_times = []
+
+        def click_pause():
+            deadline = time.monotonic() + 8
+            while not (self.root/'native_pid').exists() and time.monotonic() < deadline:
+                time.sleep(0.02)
+            request_times.append(time.monotonic())
+            ap.write(self.root/'pause_requested.json', dict(requested_unix=time.time()))
+
+        click = threading.Thread(target=click_pause)
+        click.start()
+        try:
+            with patch.object(ap, 'check_storage'):
+                self.assertEqual(ap.run(self.root), 0)
+        finally:
+            click.join()
+        self.assertLess(time.monotonic() - request_times[0], 2)
+        native, group = map(int,(self.root/'native_pid').read_text().split())
+        self.assertNotEqual(native, group)
+        for _ in range(100):
+            try:
+                os.killpg(group, 0)
+            except ProcessLookupError:
+                break
+            time.sleep(.02)
+        else:
+            self.fail('Cancelled algorithm process group is still alive')
+        self.assertEqual(ap.read(self.root/'ledger.json'), ledger)
+        status = ap.read(self.root/'status.json')
+        self.assertEqual((status['state'], status['frame'], status['accepted_csv']), ('paused', 1, str(seed)))
+        self.assertFalse(loc.exists())
+        self.assertFalse((self.root/'request.json').exists())
+        with patch.object(ap, 'check_storage'), patch.object(ap, 'run_frame', side_effect=finish_frame):
+            self.assertEqual(ap.run(self.root), 0)
+        self.assertEqual(frames, [2])
+        self.assertEqual(ap.read(self.root/'ledger.json')['accepted_frame'], 2)
+
+    def test_studio_exit_stops_worker_tree_without_a_heartbeat(self):
+        seed, ledger, loc, _, _ = self.prepare_slow_frame()
+        supervisor = ("import sys; from pathlib import Path; "
+                      f"sys.path.insert(0,{str(Path(ap.__file__).parent)!r}); import assisted_pipeline as ap; "
+                      f"root=Path({str(self.root)!r}); ap.EXPERIMENTS=root.parent; "
+                      "sys.exit(ap.run(root))")
+        owner_code = ("import sys,os,time,subprocess; "
+                      "env=dict(os.environ,CELLUNIVERSE_STUDIO_OWNER_PID=str(os.getpid())); "
+                      f"subprocess.Popen([sys.executable,'-B','-c',{supervisor!r}],env=env,start_new_session=True); "
+                      "time.sleep(60)")
+        with (self.root/'owner.log').open('w') as stream:
+            owner = subprocess.Popen([sys.executable,'-B','-c',owner_code], stdout=stream,
+                                     stderr=subprocess.STDOUT)
+        try:
+            deadline = time.monotonic() + 8
+            while not (self.root/'native_pid').exists() and time.monotonic() < deadline:
+                time.sleep(.02)
+            self.assertTrue((self.root/'native_pid').exists(), (self.root/'owner.log').read_text())
+            native, group = map(int, (self.root/'native_pid').read_text().split())
+            # A stalled event loop is still a live owner.
+            owner.send_signal(ap.signal.SIGSTOP)
+            time.sleep(.3)
+            os.kill(native, 0)
+            self.assertEqual(ap.read(self.root/'status.json')['state'], 'running')
+        finally:
+            owner.kill()
+            owner.wait(timeout=2)
+        deadline = time.monotonic() + 3
+        while ap.read(self.root/'status.json')['state'] != 'paused' and time.monotonic() < deadline:
+            time.sleep(.02)
+        status = ap.read(self.root/'status.json')
+        self.assertEqual((status['state'], status['stage']), ('paused', 'studio_exited_at_checkpoint'))
+        self.assertEqual((status['frame'], status['accepted_csv']), (1, str(seed)))
+        self.assertEqual(ap.read(self.root/'ledger.json'), ledger)
+        self.assertFalse(loc.exists())
+        with self.assertRaises(ProcessLookupError):
+            os.killpg(group, 0)
+
     def test_pause_approve_resume_never_computes_future_early(self):
         _,frames,transition=self.setup_session()
-        with patch.object(ap,'check_storage'),patch.object(ap,'prepare_transition',side_effect=transition):
+        with patch.object(ap,'check_storage'),patch.object(ap,'run_frame',side_effect=transition):
             self.assertEqual(ap.run(self.root),42)
             self.assertEqual(frames,[1])
             # Invoking run again while waiting is idempotent.
@@ -284,6 +479,8 @@ class AssistedProtocol(unittest.TestCase):
             self.assertEqual(frames,[1])
             req=ap.read(self.root/'request.json')
             ap.approve(self.root,req['request_id'],req['source_sha256'],req['draft_csv'])
+            revision = ap.read(self.root/'ledger.json')['revisions'][-1]
+            self.assertEqual(revision['edited_csv'], str(Path(req['draft_csv']).resolve()))
             self.assertEqual(ap.run(self.root),42)
             self.assertEqual(frames,[1,2])
             req=ap.read(self.root/'request.json')
@@ -300,7 +497,7 @@ class AssistedProtocol(unittest.TestCase):
         def record(root,state,**values):
             observed.append((state,values.get('stage')))
             return real_status(root,state,**values)
-        with patch.object(ap,'check_storage'),patch.object(ap,'prepare_transition',side_effect=transition), \
+        with patch.object(ap,'check_storage'),patch.object(ap,'run_frame',side_effect=transition), \
              patch.object(ap,'status',side_effect=record):
             self.assertEqual(ap.run(self.root),0)
         self.assertEqual(frames,[1,2])
@@ -310,7 +507,7 @@ class AssistedProtocol(unittest.TestCase):
     def test_initialization_only_receipt_does_not_claim_temporal_stages(self):
         session,_,transition=self.setup_session();session['config']['end']=1
         ap.write(self.root/'session.json',session)
-        with patch.object(ap,'check_storage'),patch.object(ap,'prepare_transition',side_effect=transition):
+        with patch.object(ap,'check_storage'),patch.object(ap,'run_frame',side_effect=transition):
             ap.run(self.root);req=ap.read(self.root/'request.json')
             ap.approve(self.root,req['request_id'],req['source_sha256'],req['draft_csv'])
             ap.run(self.root)
@@ -321,7 +518,7 @@ class AssistedProtocol(unittest.TestCase):
 
     def test_stale_approval_rejected(self):
         _,_,transition=self.setup_session()
-        with patch.object(ap,'check_storage'),patch.object(ap,'prepare_transition',side_effect=transition):
+        with patch.object(ap,'check_storage'),patch.object(ap,'run_frame',side_effect=transition):
             ap.run(self.root)
             req=ap.read(self.root/'request.json')
             with self.assertRaisesRegex(ValueError,'Stale review'):
@@ -330,7 +527,7 @@ class AssistedProtocol(unittest.TestCase):
 
     def test_modified_accepted_prefix_rejected(self):
         _,_,transition=self.setup_session()
-        with patch.object(ap,'check_storage'),patch.object(ap,'prepare_transition',side_effect=transition):
+        with patch.object(ap,'check_storage'),patch.object(ap,'run_frame',side_effect=transition):
             ap.run(self.root);req=ap.read(self.root/'request.json')
             ap.approve(self.root,req['request_id'],req['source_sha256'],req['draft_csv'])
             ap.run(self.root);req=ap.read(self.root/'request.json')
@@ -341,7 +538,7 @@ class AssistedProtocol(unittest.TestCase):
 
     def test_recovers_crash_after_ledger_commit(self):
         _,_,transition=self.setup_session()
-        with patch.object(ap,'check_storage'),patch.object(ap,'prepare_transition',side_effect=transition):
+        with patch.object(ap,'check_storage'),patch.object(ap,'run_frame',side_effect=transition):
             ap.run(self.root);req=ap.read(self.root/'request.json')
             real_status=ap.status
             def interrupted_status(root,state,**values):
@@ -371,7 +568,7 @@ class AssistedProtocol(unittest.TestCase):
             state=ap.read(loc/'Test/run_state.json');state['full_algorithm_stages_completed']=False
             ap.write(loc/'Test/run_state.json',state)
             return loc
-        with patch.object(ap,'check_storage'),patch.object(ap,'prepare_transition',side_effect=incomplete):
+        with patch.object(ap,'check_storage'),patch.object(ap,'run_frame',side_effect=incomplete):
             with self.assertRaisesRegex(RuntimeError,'Incomplete transition'):
                 ap.run(self.root)
         self.assertFalse((self.root/'request.json').exists())

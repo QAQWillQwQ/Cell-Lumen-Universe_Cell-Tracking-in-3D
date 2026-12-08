@@ -7,6 +7,7 @@ checkpoint or reviewed seed. All later observations are inferred from TIFF.
 from pathlib import Path
 import argparse
 from copy import deepcopy
+from functools import lru_cache
 import json
 import math
 import tifffile
@@ -305,6 +306,14 @@ def _run(args):
                     return read_history_with_policy(prior_lineage, frame, previous,
                         indices, spacing, image_loader, settings,
                         use_distinct_ancestors=use_distinct_ancestors)
+            @lru_cache(maxsize=1)
+            def previous_image():
+                manifest = json.loads((args.output/'manifest.json').read_text())
+                record = next(row for row in manifest['frames'] if row['frame'] == frame - 1)
+                path = Path(record['image_path'])
+                if timed_sha(path) != record['image_sha256']:
+                    raise ValueError('Previous TIFF changed during merge source review')
+                return tifffile.imread(path)
             def timed_compare(*a, **kw):
                 with span('scene_image_comparison', frame=frame):
                     evidence = compare_scenes(*a, **kw)
@@ -330,7 +339,8 @@ def _run(args):
                     chosen, original, settings, spacing, timed_compare,
                     score_option=score_fixed_identity, historical_separation=historical_separation,
                     contact_proposals=contact_proposals, component_solve=solve_component,
-                    ancestral_separation=lambda indices: historical_separation(indices, use_distinct_ancestors=True))
+                    ancestral_separation=lambda indices: historical_separation(indices, use_distinct_ancestors=True),
+                    previous_image=previous_image)
             review_report = report['scene_review']
             audit_path = args.output/'scene_reviews'/f'f{frame:04}.json'
             audit_path.parent.mkdir(exist_ok=True)
@@ -343,7 +353,8 @@ def _run(args):
                     or compact.get('component_review', {}).get('changed')
                     or compact.get('division_review', {}).get('changed')
                     or compact.get('borrowed_geometry_review', {}).get('changed')
-                    or compact.get('shared_fixed_identity_review', {}).get('changed')):
+                    or compact.get('shared_fixed_identity_review', {}).get('changed')
+                    or compact.get('merge_source_review', {}).get('changed')):
                 report['status'] = 'Legacy optimum revised by experimental scene and identity review'
                 report['mip_gap'] = None
             return selected, report
@@ -424,10 +435,11 @@ def _run(args):
         division_reviews = (review_report or {}).get('division_review', {}).get('reviews', [])
         borrowed_reviews = (review_report or {}).get('borrowed_geometry_review', {}).get('reviews', [])
         shared_identity_reviews = (review_report or {}).get('shared_fixed_identity_review', {}).get('reviews', [])
+        source_reviews = (review_report or {}).get('merge_source_review', {}).get('reviews', [])
         print(json.dumps(dict(stage='scene_review', frame=frame,
             changed=sum(r['changed'] for r in (review_report or {}).get('reviews', []))
-                + sum(r['changed'] for r in component_reviews) + sum(r['changed'] for r in division_reviews) + sum(r['changed'] for r in borrowed_reviews) + sum(r['changed'] for r in shared_identity_reviews),
-            reviews=len((review_report or {}).get('reviews', [])) + len(component_reviews) + len(division_reviews) + len(borrowed_reviews) + len(shared_identity_reviews))), flush=True)
+                + sum(r['changed'] for r in component_reviews) + sum(r['changed'] for r in division_reviews) + sum(r['changed'] for r in borrowed_reviews) + sum(r['changed'] for r in shared_identity_reviews) + sum(r['changed'] for r in source_reviews),
+            reviews=len((review_report or {}).get('reviews', [])) + len(component_reviews) + len(division_reviews) + len(borrowed_reviews) + len(shared_identity_reviews) + len(source_reviews))), flush=True)
         return cells, edges, serial, decision
 
     rt.track_frame = frame_track

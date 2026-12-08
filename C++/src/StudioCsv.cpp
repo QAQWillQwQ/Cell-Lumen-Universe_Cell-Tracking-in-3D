@@ -171,6 +171,19 @@ std::string encodeCsv(const CsvTable& csv, bool bom) {
     emit(csv.fields); for (const auto& row : csv.rows) { require(row.size() == csv.fields.size(), "Invalid CSV output row width"); emit(row); } return result;
 }
 
+Path datasetTiffFolder(const YAML::Node& manifest) {
+    Path folder;
+    for (const auto& frame : manifest["frames"]) {
+        const Path image = frame["image_path"].as<std::string>();
+        require(!image.empty(), "Missing TIFF path in export manifest");
+        const auto parent = std::filesystem::weakly_canonical(std::filesystem::absolute(image).parent_path());
+        require(folder.empty() || parent == folder, "A Studio CSV must refer to one TIFF dataset folder");
+        folder = parent;
+    }
+    require(!folder.empty(), "No TIFF dataset folder in export manifest");
+    return folder;
+}
+
 CsvPrediction predictionCsv(const YAML::Node& lineage, const YAML::Node& manifest, const CsvTable& schema,
                             const std::string& dataset, const std::string& description,
                             const std::map<FrameIdentity, YAML::Node>& volumeLinks) {
@@ -179,6 +192,8 @@ CsvPrediction predictionCsv(const YAML::Node& lineage, const YAML::Node& manifes
     const Vec3 voxel(parseNumber(rowValue(schema, 0, "voxel_size_x")), parseNumber(rowValue(schema, 0, "voxel_size_y")), parseNumber(rowValue(schema, 0, "voxel_size_z")));
     require(voxel.minCoeff() > 0 && voxel[0] == voxel[1], "Invalid CSV calibration"); const double scale = voxel[2] / voxel[0];
     const Mat3 scaling = Vec3(1, 1, scale).asDiagonal();
+    require(!dataset.empty(), "Missing dataset name for Studio CSV");
+    const auto tiffFolder = datasetTiffFolder(manifest).string();
     std::map<int, Path> volumes;
     for (const auto& row : manifest["frames"]) require(volumes.emplace(row["frame"].as<int>(), row["image_path"].as<std::string>()).second, "Duplicate TIFF manifest frame");
     std::map<FrameIdentity, YAML::Node> observations, incoming;
@@ -234,6 +249,8 @@ CsvPrediction predictionCsv(const YAML::Node& lineage, const YAML::Node& manifes
     // A calibration-only template must therefore describe the generated full
     // row, rather than its original header that has no radii or angles.
     YAML::Node schemaFields(YAML::NodeType::Sequence); for (const auto& field : output.csv.fields) schemaFields.push_back(text(field));
+    appendField(output.csv, "datasetName");
+    appendField(output.csv, "datasetTiffFolder");
     double maximumTensorError = 0;
     for (const auto& key : order) {
         const auto& cell = observations.at(key); const auto body = residual::cellFromNode(cell);
@@ -249,6 +266,8 @@ CsvPrediction predictionCsv(const YAML::Node& lineage, const YAML::Node& manifes
         if (volumeLinks.count(key)) evidence["final_volume_review"] = immutableCopy(volumeLinks.at(key));
         for (const char* field : {"abnormal_review", "abnormal_fragment_review", "spatial_background_review", "classification_review"}) if (cell[field].IsDefined()) evidence[field] = immutableCopy(cell[field]);
         Row row;
+        row["datasetName"] = dataset;
+        row["datasetTiffFolder"] = tiffFolder;
         row["file"] = volumes.at(key.first).filename().string(); row["name"] = name(key.second); row["cellType"] = "Mature cell";
         row["x"] = decimal(body.center[0]); row["y"] = decimal(body.center[1]); row["z"] = decimal(body.center[2] * scale); row["displayZ"] = decimal(body.center[2]);
         row["aRadius"] = decimal(radius[0]); row["bRadius"] = decimal(radius[1]); row["cRadius"] = decimal(radius[2]); row["displayCRadius"] = decimal(radius[2] / scale);

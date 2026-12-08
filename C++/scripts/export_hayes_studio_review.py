@@ -17,7 +17,7 @@ import time
 from types import SimpleNamespace, MethodType
 
 REPO = Path(__file__).resolve().parents[2]
-EXPERIMENTS = Path('/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬')
+EXPERIMENTS = Path(os.environ.get('CELLUNIVERSE_STUDIO_SESSION_DIR') or '/Volumes/T9/🦠Cell Universe/🟣Output/1️⃣🧪Experiment🔬')
 INSTALLED_SOURCE = REPO / 'Cell_Universe_Studio/Dist/Cell Universe Studio.app/Contents/Resources/app/src'
 
 
@@ -68,7 +68,7 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
     if target.exists() or receipt_path.exists():
         raise FileExistsError('Use a new output name; existing CSV and review evidence will not be replaced')
     if EXPERIMENTS.resolve() not in target.resolve().parents:
-        raise ValueError('Prediction review outputs belong in the external experiment root')
+        raise ValueError('Prediction review output must be inside the run storage')
     schema_hash, manifest_hash = sha(schema_csv), sha(manifest_path)
     os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
     os.environ.setdefault('CELL_GENESIS_USE_TMP_NAPARI_DIRS', '1')
@@ -145,7 +145,8 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
         if not isinstance(labels, list) or not all(isinstance(label, str) for label in labels):
             raise ValueError(f'Expected a list of predicted labels for frame {f}, cell {cid}')
         row = dict.fromkeys(fields, '')
-        row.update(file=volume_by_frame[f].name, name=name(cid), cellType='Mature cell',
+        row.update(file=volume_by_frame[f].name, datasetName=dataset,
+                   datasetTiffFolder=str(volume_by_frame[f].parent.resolve()), name=name(cid), cellType='Mature cell',
                    x=x, y=y, z=z*scale, displayZ=z, aRadius=a, bRadius=b,
                    cRadius=c*scale, displayCRadius=c, theta_x=angles[0], theta_y=angles[1],
                    theta_z=angles[2], finalized='0', isTrash='0', cellAge=f-starts[cid]+1,
@@ -159,7 +160,8 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
                                                   'incoming_edge':incoming.get((f,cid)),
                                                   **({'final_volume_review':volume_links[f,cid]} if (f,cid) in volume_links else {}),
                                                   **{k:cell[k] for k in ('abnormal_review','abnormal_fragment_review',
-                                                                        'spatial_background_review','classification_review')
+                                                                        'spatial_background_review','classification_review',
+                                                                        'shared_endpoint_recenter')
                                                      if k in cell}},separators=(',',':')),
                    notes='Algorithm prediction, not human GT. Cell type is generic; biological stage not inferred.',
                    description=f'{dataset} predicted geometry and lineage; manual review required.')
@@ -197,7 +199,8 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
                 evidence = json.loads(row['autoLineageEvidence'])
                 if evidence.get('final_volume_review') != volume_links.get((f, cid)):
                     raise AssertionError('Studio import lost the final volume audit link')
-                for key in ('abnormal_review', 'abnormal_fragment_review', 'spatial_background_review', 'classification_review'):
+                for key in ('abnormal_review', 'abnormal_fragment_review', 'spatial_background_review',
+                            'classification_review', 'shared_endpoint_recenter'):
                     if evidence.get(key) != original.get(key):
                         raise AssertionError('Studio import lost the provisional classification evidence')
                 center_error = max(center_error, float(np.max(np.abs(np.asarray([cell.x,cell.y,cell.z])-original['center_xyz']))))

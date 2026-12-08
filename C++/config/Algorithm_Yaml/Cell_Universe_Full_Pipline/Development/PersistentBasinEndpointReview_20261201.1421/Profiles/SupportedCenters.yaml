@@ -1,0 +1,5 @@
+schema: cell_lumen_supported_final_center_v1
+upstream:
+  path: celluniverse://config/Algorithm_Yaml/Cell_Universe_Full_Pipline/Development/PersistentBasinEndpointReview_20261201.1421/Profiles/TransientArtifacts.yaml
+  sha256: 6c0d7c6a9a87dae1a4ffb678dc4d4e34f4c40581b5bd9ebcd7236bf33fe626cd
+classification_policy: retain_unconfirmed_artifact_proposals
