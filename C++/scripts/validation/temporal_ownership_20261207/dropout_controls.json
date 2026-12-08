@@ -1,0 +1,212 @@
+{
+  "schema": "temporal_dropout_archived_controls_v1",
+  "scope": "Independent review of archived baseline choices before downstream stages. Overlapping frame numbers occur in different sessions.",
+  "gt_files_read_by_inference": 0,
+  "source_sha256": {
+    "scene_dropout.py": "dd94abfdef605e9746e30a449bc9633695645af12c31d5141b81f22d35783b98",
+    "scene_source_review.py": "8b92b3b74bdd136f9ee7b0840a216fdf14d34c4dc7658dc0a8aed4109f9c9eba",
+    "scene_evidence.py": "3e37369eedcbc678e82370dccfdc9e7968a8ec0536f082b480686fede8ab7668",
+    "scene_persistence.py": "5e11ba12be1776f924c43700f98b916fe95a693865be064a7ad0a636fbd29520"
+  },
+  "records": 128,
+  "changed_records": 1,
+  "datasets": {
+    "Pos4": {
+      "records": 106,
+      "frame_range": [
+        2,
+        82
+      ],
+      "original_output_bodies_per_frame": [
+        7,
+        79
+      ]
+    },
+    "Pos3": {
+      "records": 5,
+      "frame_range": [
+        92,
+        96
+      ],
+      "original_output_bodies_per_frame": [
+        55,
+        63
+      ]
+    },
+    "Pos2": {
+      "records": 17,
+      "frame_range": [
+        24,
+        40
+      ],
+      "original_output_bodies_per_frame": [
+        14,
+        26
+      ]
+    }
+  },
+  "reviews": [
+    {
+      "run": "studio_assisted_runs/session_20261206_195732_Pos4_f24ddcd5_a42000b2c8/transitions/f0050/Pos4/baseline",
+      "frame": 50,
+      "selected_before": [
+        "f0050_cell_00020_0000_continuation",
+        "cell_00018_disappearance"
+      ],
+      "parent_indices": [
+        19,
+        17
+      ],
+      "selected_after": [
+        "f0050_cell_00020_0000_continuation_registered_history",
+        "cell_00018_disappearance_registered_history"
+      ],
+      "changed": true,
+      "reason": "One observed and one registered independent continuation",
+      "registered_center_xyz": [
+        244.0303516676503,
+        131.12687522206227,
+        18.679581458114946
+      ],
+      "registration": {
+        "success": true,
+        "message": "`ftol` termination condition is satisfied.",
+        "before": {
+          "weighted_mse": 0.6453596516661952,
+          "normalized_mse": 0.5574100738688205,
+          "gain": 0.7158371946665466,
+          "offset": 0.1022684186728783,
+          "weighted_target_variance": 1.1577825409342548
+        },
+        "after": {
+          "weighted_mse": 0.36255848416432274,
+          "normalized_mse": 0.4077052095232803,
+          "gain": 0.7257463532360496,
+          "offset": 0.14697131241456687,
+          "weighted_target_variance": 0.8892662533997423
+        }
+      },
+      "historical_basins": [
+        {
+          "frame": 49,
+          "cell_ids": [
+            "cell_00020",
+            "cell_00018"
+          ],
+          "saddle": 0.0,
+          "reviewed_boundary": false,
+          "division_endpoint": false,
+          "observed_division_endpoint": false,
+          "center_containment_squared_radii": [
+            5.309739323985204,
+            3.5125398174763762
+          ],
+          "common_parent": false
+        },
+        {
+          "frame": 48,
+          "cell_ids": [
+            "cell_00020",
+            "cell_00018"
+          ],
+          "saddle": 0.07432215244577259,
+          "reviewed_boundary": false,
+          "division_endpoint": false,
+          "observed_division_endpoint": false,
+          "center_containment_squared_radii": [
+            6.763773106534565,
+            4.052100821260638
+          ],
+          "common_parent": false
+        }
+      ],
+      "all_models_positive": true,
+      "generated": [
+        {
+          "parent_index": 17,
+          "kind": "continuation",
+          "center_xyz": [
+            255.0,
+            119.4051699569954,
+            23.819682474913975
+          ],
+          "source_indices": [
+            7
+          ]
+        },
+        {
+          "parent_index": 19,
+          "kind": "unobserved_continuation",
+          "center_xyz": [
+            244.0303516676503,
+            131.12687522206227,
+            18.679581458114946
+          ],
+          "source_indices": []
+        }
+      ]
+    },
+    {
+      "run": "goal_20261119/reviewed_boundary_runs_20261119.2117/Pos3/baseline",
+      "frame": 94,
+      "selected_before": [
+        "f0094_cell_00047_0001_continuation",
+        "cell_00046_disappearance"
+      ],
+      "parent_indices": [
+        49,
+        48
+      ],
+      "selected_after": [],
+      "changed": false,
+      "reason": "Registered track center conflicts with another selected body",
+      "registered_center_xyz": [
+        175.8272471827931,
+        148.76694228986645,
+        24.052729963853547
+      ],
+      "registration": {
+        "success": true,
+        "message": "`ftol` termination condition is satisfied.",
+        "before": {
+          "weighted_mse": 0.40753873902432913,
+          "normalized_mse": 0.3875024856842765,
+          "gain": 0.8026003921817861,
+          "offset": -0.023183546678357838,
+          "weighted_target_variance": 1.0517061285546825
+        },
+        "after": {
+          "weighted_mse": 0.21283174924082865,
+          "normalized_mse": 0.22908744179962906,
+          "gain": 0.8462917869442231,
+          "offset": 0.05316263334476305,
+          "weighted_target_variance": 0.9290415378900772
+        }
+      },
+      "historical_basins": [
+        {
+          "frame": 93,
+          "cell_ids": [
+            "cell_00047",
+            "cell_00046"
+          ],
+          "saddle": 0.19114973642942137,
+          "reviewed_boundary": false,
+          "division_endpoint": false,
+          "observed_division_endpoint": false,
+          "center_containment_squared_radii": [
+            5.06964972135221,
+            4.599964774855881
+          ],
+          "common_parent": false
+        }
+      ],
+      "all_models_positive": null,
+      "generated": []
+    }
+  ],
+  "external_evidence": {
+    "temporal_image_recovery_20261207/extended.py": "693c4f94e8320d91c5eca67d47c43bbe3de91eebbde7037dbfe19ae6f3e07be2",
+    "temporal_image_recovery_20261207/extended.json": "ca1132436828de685ace916e441b45a3b1d0b20f29019b313513aba8c6fb8651"
+  }
+}

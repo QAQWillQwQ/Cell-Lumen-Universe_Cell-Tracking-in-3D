@@ -1,0 +1,178 @@
+{
+  "scope": "Continuous automatic tracking from an unedited archived Pos4 frame 49 prediction. Only prior accepted annotations and TIFFs supplied during inference. Geometry and reported links scored after delivery. Frames 50 to 55 are a diagnosed case, not an independent estimate of population accuracy.",
+  "initial_csv_sha256": "1ca08a9683e36172eb5d748cb076ef883593e3a81f940fd99c9e9af911d92e66",
+  "original_frame58_csv_sha256": "24cf838c60d0da32dffb87f67a30b039e2d4c430c2b515ddf7c4c1cc438c2e23",
+  "reviewed_gt_sha256": "08107125d4a65e8d889f1e50a0499708c6d3406a3eb51a4b81f14ce4f19a5732",
+  "final_csv_sha256": "c2f725c5c1eb50b737523d8b3e98272a6aff116f0f27eb93d70654819a2f08a1",
+  "frames": [
+    {
+      "frame": 50,
+      "reference_centers": 31,
+      "archived": {
+        "output": 30,
+        "matched": 30,
+        "missed": 1,
+        "extra": 0,
+        "enclosing_multiple_reference_centers": 0
+      },
+      "candidate": {
+        "output": 31,
+        "matched": 31,
+        "missed": 0,
+        "extra": 0,
+        "enclosing_multiple_reference_centers": 0
+      }
+    },
+    {
+      "frame": 51,
+      "reference_centers": 33,
+      "archived": {
+        "output": 32,
+        "matched": 32,
+        "missed": 1,
+        "extra": 0,
+        "enclosing_multiple_reference_centers": 1
+      },
+      "candidate": {
+        "output": 33,
+        "matched": 33,
+        "missed": 0,
+        "extra": 0,
+        "enclosing_multiple_reference_centers": 0
+      }
+    },
+    {
+      "frame": 52,
+      "reference_centers": 41,
+      "archived": {
+        "output": 39,
+        "matched": 38,
+        "missed": 3,
+        "extra": 1,
+        "enclosing_multiple_reference_centers": 1
+      },
+      "candidate": {
+        "output": 40,
+        "matched": 40,
+        "missed": 1,
+        "extra": 0,
+        "enclosing_multiple_reference_centers": 0
+      }
+    },
+    {
+      "frame": 53,
+      "reference_centers": 46,
+      "archived": {
+        "output": 44,
+        "matched": 43,
+        "missed": 3,
+        "extra": 1,
+        "enclosing_multiple_reference_centers": 1
+      },
+      "candidate": {
+        "output": 46,
+        "matched": 46,
+        "missed": 0,
+        "extra": 0,
+        "enclosing_multiple_reference_centers": 0
+      }
+    },
+    {
+      "frame": 54,
+      "reference_centers": 46,
+      "archived": {
+        "output": 45,
+        "matched": 44,
+        "missed": 2,
+        "extra": 1,
+        "enclosing_multiple_reference_centers": 1
+      },
+      "candidate": {
+        "output": 46,
+        "matched": 46,
+        "missed": 0,
+        "extra": 0,
+        "enclosing_multiple_reference_centers": 0
+      }
+    },
+    {
+      "frame": 55,
+      "reference_centers": 46,
+      "archived": {
+        "output": 46,
+        "matched": 45,
+        "missed": 1,
+        "extra": 1,
+        "enclosing_multiple_reference_centers": 1
+      },
+      "candidate": {
+        "output": 46,
+        "matched": 46,
+        "missed": 0,
+        "extra": 0,
+        "enclosing_multiple_reference_centers": 0
+      }
+    }
+  ],
+  "normal_gt_edges": {
+    "archived": {
+      "continuation": {
+        "gt": 195,
+        "both_endpoints_and_kind": 185,
+        "both_endpoints": 185
+      },
+      "parent": {
+        "gt": 33,
+        "both_endpoints_and_kind": 31,
+        "both_endpoints": 31
+      }
+    },
+    "candidate": {
+      "continuation": {
+        "gt": 195,
+        "both_endpoints_and_kind": 195,
+        "both_endpoints": 195
+      },
+      "parent": {
+        "gt": 33,
+        "both_endpoints_and_kind": 32,
+        "both_endpoints": 33
+      }
+    }
+  },
+  "unmatched_candidate_refs": {
+    "50": [],
+    "51": [],
+    "52": [
+      {
+        "id": "Manual_f52_7_1",
+        "category": "explicit_abnormal",
+        "center": [
+          273.106535,
+          158.072289,
+          26.861718
+        ]
+      }
+    ],
+    "53": [],
+    "54": [],
+    "55": []
+  },
+  "target_shapes_f52": [
+    {
+      "gt_id": "pos4_extension_9bf07be24cf5_cell_00027",
+      "gt_volume": 25.561,
+      "estimated_volume": 31.115,
+      "estimated_iou": 0.663
+    },
+    {
+      "gt_id": "pos4_extension_bb4e5dc6c127_cell_00031",
+      "gt_volume": 24.995,
+      "estimated_volume": 53.004,
+      "estimated_iou": 0.472
+    }
+  ],
+  "volume_units": "um^3",
+  "reference_lineage_note": "One surviving successor of the former false division at f55 retains a different child ID in the edited CSV; endpoints agree but the new algorithm classifies it as continuation.",
+  "evidence_folder": "temporal_volume_validation_20261207"
+}

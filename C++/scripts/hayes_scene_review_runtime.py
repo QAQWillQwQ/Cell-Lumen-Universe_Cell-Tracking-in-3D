@@ -289,7 +289,8 @@ def _run(args):
                 support = [detections[i] for i in allowed] + list(bodies)
                 domain = rt.Domain(volume, previous[parent_index], support, settings, spacing)
                 if not domain.valid(bodies):
-                    raise ValueError('Borrowed scene geometry is outside valid image support')
+                    from hayes_tracking.scene_dropout import GeometryOutsideImage
+                    raise GeometryOutsideImage('Borrowed scene geometry is outside valid image support')
                 with span('identity_residual_score', frame=frame):
                     return domain.score(bodies, exact=True), domain.description
             def historical_separation(indices, *, use_distinct_ancestors=False):
@@ -354,7 +355,8 @@ def _run(args):
                     or compact.get('division_review', {}).get('changed')
                     or compact.get('borrowed_geometry_review', {}).get('changed')
                     or compact.get('shared_fixed_identity_review', {}).get('changed')
-                    or compact.get('merge_source_review', {}).get('changed')):
+                    or compact.get('merge_source_review', {}).get('changed')
+                    or compact.get('temporal_dropout_review', {}).get('changed')):
                 report['status'] = 'Legacy optimum revised by experimental scene and identity review'
                 report['mip_gap'] = None
             return selected, report
@@ -421,6 +423,15 @@ def _run(args):
                     reason=r.get('reason', 'No supported division change'),
                     review_path=f'scene_reviews/f{frame:04}.json', division_review_index=index,
                     identity_plan=[hid], old_local_cost_is_not_common_scene_cost=True)
+            for index, r in enumerate(review_report.get('division_review', {}).get('flank_reviews', [])):
+                hid = r['selected_after']
+                selected = [c for c in cells if c.get('hypothesis_id') == hid]
+                trace.emit(frame=frame, cell_id=selected[0]['cell_id'], kind='scene_division_flank_review',
+                    hypothesis_id=hid, previous=[], proposed=selected, accepted=selected,
+                    cost_before=None, cost_after=None, terms={}, decision='corrected',
+                    reason='The proposed daughter belongs to the same neighboring basin in both images',
+                    review_path=f'scene_reviews/f{frame:04}.json', flank_review_index=index,
+                    previous_hypothesis=r['selected_before'])
             for index, r in enumerate(review_report.get('shared_fixed_identity_review', {}).get('reviews', [])):
                 ids = r.get('selected_after', r['selected_before'])
                 selected = [c for c in cells if c.get('hypothesis_id') in ids]
@@ -431,15 +442,15 @@ def _run(args):
                     review_path=f'scene_reviews/f{frame:04}.json', shared_identity_review_index=index,
                     parent_ids=r['parent_ids'], identity_plan=ids, geometry_changed=False,
                     old_local_cost_is_not_common_scene_cost=True)
-        component_reviews = (review_report or {}).get('component_review', {}).get('components', [])
-        division_reviews = (review_report or {}).get('division_review', {}).get('reviews', [])
-        borrowed_reviews = (review_report or {}).get('borrowed_geometry_review', {}).get('reviews', [])
-        shared_identity_reviews = (review_report or {}).get('shared_fixed_identity_review', {}).get('reviews', [])
-        source_reviews = (review_report or {}).get('merge_source_review', {}).get('reviews', [])
+        details = review_report or {}
+        reviews = list(details.get('reviews', []))
+        reviews.extend(details.get('component_review', {}).get('components', []))
+        reviews.extend(details.get('division_review', {}).get('flank_reviews', []))
+        for section in ('division_review', 'borrowed_geometry_review', 'shared_fixed_identity_review',
+                        'merge_source_review', 'temporal_dropout_review'):
+            reviews.extend(details.get(section, {}).get('reviews', []))
         print(json.dumps(dict(stage='scene_review', frame=frame,
-            changed=sum(r['changed'] for r in (review_report or {}).get('reviews', []))
-                + sum(r['changed'] for r in component_reviews) + sum(r['changed'] for r in division_reviews) + sum(r['changed'] for r in borrowed_reviews) + sum(r['changed'] for r in shared_identity_reviews) + sum(r['changed'] for r in source_reviews),
-            reviews=len((review_report or {}).get('reviews', [])) + len(component_reviews) + len(division_reviews) + len(borrowed_reviews) + len(shared_identity_reviews) + len(source_reviews))), flush=True)
+                              changed=sum(r['changed'] for r in reviews), reviews=len(reviews))), flush=True)
         return cells, edges, serial, decision
 
     rt.track_frame = frame_track

@@ -1,0 +1,178 @@
+{
+  "scope": "Independent replay of persistent_flank on archived predicted geometry and offline human-reviewed division geometry with the actual current and previous TIFF volumes.",
+  "helper": "C++/scripts/hayes_tracking/scene_division_flank.py",
+  "sha256": "82a65dcc59e45249a94574032f060686cb52330f770ce3e0fb5143a194559091",
+  "aggregates": {
+    "gt_divisions": 268,
+    "gt_removed": 0,
+    "archived_scenes": 1165,
+    "archive_triggers": 1
+  },
+  "counts_by_dataset": {
+    "Pos0": {
+      "gt_divisions": 10,
+      "gt_removed": 0,
+      "archived_scenes": 103,
+      "archive_triggers": 0
+    },
+    "Pos1": {
+      "gt_divisions": 0,
+      "gt_removed": 0,
+      "archived_scenes": 192,
+      "archive_triggers": 0
+    },
+    "Pos2": {
+      "gt_divisions": 19,
+      "gt_removed": 0,
+      "archived_scenes": 37,
+      "archive_triggers": 0
+    },
+    "Pos3": {
+      "gt_divisions": 52,
+      "gt_removed": 0,
+      "archived_scenes": 178,
+      "archive_triggers": 0
+    },
+    "Pos4": {
+      "gt_divisions": 38,
+      "gt_removed": 0,
+      "archived_scenes": 147,
+      "archive_triggers": 1
+    },
+    "Pos5": {
+      "gt_divisions": 45,
+      "gt_removed": 0,
+      "archived_scenes": 137,
+      "archive_triggers": 0
+    },
+    "Pos6": {
+      "gt_divisions": 58,
+      "gt_removed": 0,
+      "archived_scenes": 111,
+      "archive_triggers": 0
+    },
+    "Pos7": {
+      "gt_divisions": 40,
+      "gt_removed": 0,
+      "archived_scenes": 132,
+      "archive_triggers": 0
+    },
+    "Pos8": {
+      "gt_divisions": 6,
+      "gt_removed": 0,
+      "archived_scenes": 128,
+      "archive_triggers": 0
+    }
+  },
+  "counts_by_total_frame_objects": {
+    "<16": {
+      "gt_divisions": 70,
+      "gt_removed": 0,
+      "archived_scenes": 219,
+      "archive_triggers": 0
+    },
+    "16-31": {
+      "gt_divisions": 98,
+      "gt_removed": 0,
+      "archived_scenes": 351,
+      "archive_triggers": 0
+    },
+    ">=32": {
+      "gt_divisions": 100,
+      "gt_removed": 0,
+      "archived_scenes": 595,
+      "archive_triggers": 1
+    }
+  },
+  "gt_definition": {
+    "trusted_through": {
+      "Pos0": 30,
+      "Pos2": 40,
+      "Pos3": 93,
+      "Pos4": 55,
+      "Pos5": 73,
+      "Pos6": 78,
+      "Pos7": 60,
+      "Pos8": 25
+    },
+    "event": "One final mother record in the previous frame; exactly two distinct new IDs in the next frame explicitly linked to that mother. Ordinary lineage continuations supply neighbors. Pos1 has archive predictions only.",
+    "category": "Exclude labeled abnormal and unknown events and flagged geometry. Pos3 and Pos4 use the normal division event list from the accompanying volume audit, which also excludes IDs with mixed normal and abnormal labels.",
+    "usage": "Ground truth provides control inputs and offline evaluation; the production decision uses current/previous image evidence and tracked neighbors."
+  },
+  "coordinate_system": {
+    "geometry": "Raw TIFF coordinates XYZ; volume arrays ZYX. GT rotation and ellipsoid axes were transformed using the saved voxel calibration before sampling.",
+    "gt_spacing_um": {
+      "Pos0": [
+        0.163,
+        0.163,
+        0.65
+      ],
+      "others": [
+        0.1625,
+        0.1625,
+        0.65
+      ]
+    },
+    "archive_spacing": "XYZ [0.1625, 0.1625, 0.65], equivalent axis ratios to the archived relative [1,1,4].",
+    "image_folders": "PAVAK_2026/Pos0/CleanData_pos0_2.45G; other positions use PosN/SPIMA."
+  },
+  "archive_scope": {
+    "baseline_files_discovered": 169,
+    "recognized_real_files": 142,
+    "excluded": 27,
+    "read_failures": 0,
+    "deduplication": "Same position, frame, parent, daughters and continuation neighbors with coordinates and matrices rounded to six decimals."
+  },
+  "archive_gate_counts": {
+    "origin_gate": 451,
+    "present_peakless": 9,
+    "present_peakless_plus_single": 2,
+    "prior_peakless_plus_single": 1,
+    "changed": 1
+  },
+  "archived_geometry_matched_to_gt": {
+    "scenes": 406,
+    "distinct_division_families": 248,
+    "removed": 0,
+    "match": "Same frame, mother and both daughters mutually enclose the counterpart center with one unique family and daughter permutation."
+  },
+  "gt_peakless_control": {
+    "all_events_measured": 268,
+    "at_least_one_daughter_peakless_at_both_scales": 1,
+    "dataset": "Pos3",
+    "frame": 92,
+    "parent": "pos3_prediction_cell_0003200",
+    "daughters": [
+      "pos3_extension_20261115_cell_00071",
+      "pos3_extension_20261115_cell_00072"
+    ],
+    "smaller_larger_volume_ratio": 0.477824,
+    "removed": false
+  },
+  "sole_archive_trigger": {
+    "dataset": "Pos4",
+    "frame": 55,
+    "stage": "baseline",
+    "mother": "cell_00018",
+    "retained": "cell_00046",
+    "neighbor": "cell_00019",
+    "removed": "cell_00047",
+    "removed_center_xyz": [
+      169.366607,
+      194.704147,
+      28.0
+    ]
+  },
+  "limitations": [
+    "Historical predictions are correlated across runs. The counts do not establish an error rate for unseen microscopes, stages or datasets.",
+    "Archived baseline replay tests the flank decision on saved geometry. Later ownership and anchoring can change identities and geometry. This is not full automatic retracking or standalone application verification."
+  ],
+  "evidence_directory": "pos3_pos4_trusted_volume_audit_20261207",
+  "evidence_sha256": {
+    "flank_controls.py": "2df853081079eddcc43a22ace98e1104bfe4b59258cf5c89fbf900900ad5fed6",
+    "flank_report.py": "8aba95bf313e56ec906efeaa07f02605347c3a941d0790200cd4530e72787d47",
+    "archive_baseline_paths.txt": "8169110cdce7f2740c36dcd9de8b157d6e119231aabdf6ddd3cd5a9039c708d2",
+    "flank_all_events.csv": "38455aeb12e4e53b0ccb14c021ac2cb015d5fcfd6d1d76e0b5d7f85d87c729cf",
+    "archived_divisions_matched_to_gt.csv": "11cb3f1580c0c119a6c31639ab4e64b266ac4b274a766155afb1f7d8c9a9dd93"
+  }
+}
