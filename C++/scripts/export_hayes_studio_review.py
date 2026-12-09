@@ -94,13 +94,16 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
         reader = csv.DictReader(handle)
         fields = list(reader.fieldnames)
         template = next(reader)
-        voxel = [float(template['voxel_size_' + axis]) for axis in 'xyz']
-    if len(fields) != len(set(fields)) or min(voxel) <= 0 or not np.all(np.isfinite(voxel)) or voxel[0] != voxel[1]:
+        from pipeline_voxel_calibration import csv_geometry_metric
+        voxel = csv_geometry_metric(template)
+    if len(fields) != len(set(fields)):
         raise ValueError('Invalid CSV header or unsupported saved calibration')
     for field in ('lineageColorMode', 'cellLabels'):
         if field not in fields:
             fields.append(field)
-    scale = voxel[2] / voxel[0]
+    # Annotation geometry uses Studio's display Z scale. The individual X
+    # and Y acquisition pitches are preserved separately for physical distances.
+    scale = voxel[2] / (.5 * (voxel[0] + voxel[1]))
     S = np.diag([1., 1., scale])
     parents, starts, roots, observations, incoming = {}, {}, {}, {}, {}
     for edge in data['edges']:
@@ -165,8 +168,14 @@ def export(source, manifest_path, schema_csv, target, *, seal_path=None,
                                                      if k in cell}},separators=(',',':')),
                    notes='Algorithm prediction, not human GT. Cell type is generic; biological stage not inferred.',
                    description=f'{dataset} predicted geometry and lineage; manual review required.')
-        for axis, value in zip('xyz', voxel):
-            row['voxel_size_'+axis] = repr(value)
+        if template.get('voxelCalibrationSource') in ('relative','preset'):
+            row['voxelDisplayRatioXYZ'] = template['voxelDisplayRatioXYZ']
+        else:
+            for axis, value in zip('xyz', voxel):
+                row['voxel_size_'+axis] = repr(value)
+        row['annotationZScale'] = repr(scale)
+        if template.get('voxelCalibrationSource'):
+            row['voxelCalibrationSource'] = template['voxelCalibrationSource']
         rows.append(row)
     buf = io.StringIO(newline='')
     # Single-frame annotation templates can lack every lineage column. Each

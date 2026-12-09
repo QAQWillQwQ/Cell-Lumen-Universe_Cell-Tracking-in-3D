@@ -26,6 +26,16 @@ def evidence(image,plans,neighbors,spacing,**kwargs):
     dom[name].append(dict(other=other,background=b,template=t,passes=name!='selected' and bi==0,cv_improvement=.1 if bi==0 else -.01,paired_improvement=.1 if bi==0 else -.01))
  return dict(status='needs_review',geometry_groups=groups,dominance=dom,model_reports=[dict(background=b,template=t,status='scored',plans={n:dict(body_count=2,target_weights=[1.]*(2 if t=='mask' else 4),cv_fits=[dict(body_weights=[1.]*(2 if t=='mask' else 4)) for _ in range(2)]) for n in representatives}) for b,t in MODELS])
 class BorrowedTests(unittest.TestCase):
+ def test_outside_image_does_not_abort_scene_review(self):
+  from hayes_tracking.scene_dropout import GeometryOutsideImage
+  def outside(*args):
+   raise GeometryOutsideImage("No image support")
+  selected,generated,audit=self.run_review(scorer=outside)
+  self.assertFalse(audit['changed'])
+  self.assertEqual(generated,[])
+  self.assertEqual([o['hypothesis_id'] for o in selected],['A_wrong','B_wrong'])
+  self.assertTrue(audit['reviews'][0]['donors'][0]['outside_image_assignments'])
+
  def run_review(self,compare=evidence,history_fn=history,scorer=score,**kwargs):
   p,c,o,s,k=fixture();return review_borrowed_geometry(np.zeros((30,30,50)),p,c,o,s,k,[1.,1.,1.],compare,history_fn,scorer,**kwargs)
  def test_reuses_complete_geometry_without_changing_identities_or_sources(self):

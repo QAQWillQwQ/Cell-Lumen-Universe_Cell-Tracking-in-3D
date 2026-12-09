@@ -15,7 +15,7 @@ from export_hayes_studio_review import EXPERIMENTS
 
 class AnnotationFrameTests(unittest.TestCase):
     def test_supported_complete_names(self):
-        for name, expected in [('t001.tif', 1), ('frame023.tiff', 23),
+        for name, expected in [('t000.tif', 0), ('t001.tif', 1), ('frame023.tiff', 23),
                                ('SPIMA_t091.tif', 91), ('sample_frame040.TIF', 40),
                                ('image0001.tif', 1), ('001.tif', 1),
                                ('sample_timepoint010_z4.tiff', 10),
@@ -26,7 +26,7 @@ class AnnotationFrameTests(unittest.TestCase):
                 self.assertEqual(frame_of({'file': name}), expected)
 
     def test_partial_invalid_and_metadata_names_are_rejected(self):
-        for name in ['t000.tif', 't-1.tif', 't001junk.tif', 't001junk003.tif', 't001c1junk.tif', 't001.txt',
+        for name in ['t-1.tif', 't001junk.tif', 't001junk003.tif', 't001c1junk.tif', 't001.txt',
                      'unindexed.tif', '._SPIMA_t001.tif', '-001.tif', 't.tif']:
             with self.subTest(name=name), self.assertRaises(ValueError):
                 annotation_frame(name)
