@@ -16,7 +16,7 @@ import re
 import shutil
 import subprocess
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Iterable
 
@@ -808,7 +808,6 @@ def make_wire_rings(
 
 def draw_panel_header(panel: np.ndarray, title: str, frame: int, last_frame: int) -> None:
     h, w = panel.shape[:2]
-    cv2.rectangle(panel, (0, 0), (w - 1, h - 1), (7, 7, 7), -1)
     cv2.rectangle(panel, (0, 0), (w - 1, h - 1), (74, 74, 74), 1, cv2.LINE_AA)
     cv2.rectangle(panel, (1, 1), (w - 2, 38), (18, 18, 18), -1)
     cv2.putText(panel, title, (14, 27), cv2.FONT_HERSHEY_SIMPLEX, 0.62, (235, 235, 235), 1, cv2.LINE_AA)
@@ -832,7 +831,7 @@ def paste_fit(panel: np.ndarray, image_bgr: np.ndarray, content_rect: Rect) -> N
 
 
 def render_image_panel(image_bgr: np.ndarray, title: str, frame: int, last_frame: int, width: int, height: int) -> np.ndarray:
-    panel = np.zeros((height, width, 3), dtype=np.uint8)
+    panel = np.full((height, width, 3), 7, dtype=np.uint8)
     draw_panel_header(panel, title, frame, last_frame)
     paste_fit(panel, image_bgr, Rect(10, 48, width - 20, height - 60))
     return panel
@@ -892,11 +891,13 @@ def draw_time_rings(
     current_frame: int,
     zoom_scale: float,
 ) -> None:
-    for frame in range(layout.first_frame, layout.last_frame + 1):
+    step = max(1, (layout.last_frame - layout.first_frame) // 12)
+    ticks = {current_frame, layout.last_frame, *range(layout.first_frame, layout.last_frame, step)}
+    for frame in sorted(ticks):
         radius = int(round(display_radius(frame_radius(layout, frame), zoom_scale)))
         if radius > layout.outer_radius + 1:
             continue
-        color = (48, 48, 48) if frame in {layout.first_frame, layout.last_frame} or frame % 20 == 0 else (19, 19, 19)
+        color = (40, 40, 40)
         if frame == current_frame:
             color = (68, 68, 68)
         cv2.circle(panel, layout.center, radius, color, 1, cv2.LINE_AA)
@@ -922,7 +923,6 @@ def draw_lineage_edge(
     arc = arc_points(layout.center, child_radius, parent_node.angle, child_node.angle)
     pts = np.array([p0, elbow, *arc[1:]], dtype=np.int32)
     cv2.polylines(panel, [pts], False, color, thickness, cv2.LINE_AA)
-    cv2.circle(panel, point(layout.center, child_radius, child_node.angle), max(2, thickness), color, -1, cv2.LINE_AA)
 
 
 def draw_active_life_lines(
@@ -936,16 +936,22 @@ def draw_active_life_lines(
     zoom_scale: float,
 ) -> None:
     current_radius = display_radius(frame_radius(layout, current_frame), zoom_scale)
-    for name in sorted(active_names, key=natural_key):
-        if name not in nodes:
-            continue
+    # Leave a gap between adjacent tips even in the densest root sectors.
+    visible = sorted((nodes[name].angle % math.tau, name) for name in active_names if name in nodes)
+    for i, (angle, name) in enumerate(visible):
+        prev_angle = visible[i - 1][0]
+        next_angle = visible[(i + 1) % len(visible)][0]
+        spacing = current_radius * min((angle - prev_angle) % math.tau, (next_angle - angle) % math.tau)
+        tip = max(2, thickness * 2)
+        if len(visible) > 1:
+            tip = max(thickness, min(tip, round(.36 * spacing)))
         node = nodes[name]
         color = root_color(nodes, root_order, name)
         node_radius = display_radius(node.radius, zoom_scale)
         p0 = point(layout.center, min(node_radius, current_radius), node.angle)
         p1 = point(layout.center, current_radius, node.angle)
         cv2.line(panel, p0, p1, color, thickness, cv2.LINE_AA)
-        cv2.circle(panel, p1, max(3, thickness + 1), color, -1, cv2.LINE_AA)
+        cv2.circle(panel, p1, tip, color, -1, cv2.LINE_AA)
 
 
 def family_stats_rows(nodes: dict[str, Node], root_order: dict[str, int], birth_frames: dict[str, int], active_names: set[str], current_frame: int, first_frame: int) -> list[tuple[tuple[int, int, int], str]]:
@@ -1109,16 +1115,21 @@ def render_lineage_tree_panel(
     max_zoom: float,
     stats_scale: float,
 ) -> np.ndarray:
-    panel = np.zeros((height, width, 3), dtype=np.uint8)
-    draw_panel_header(panel, "Lineage Tree", frame, last_frame)
+    # Work on a larger surface until the rays, circular junctions and tips
+    # are complete. Keep the source layout untouched for the next frame.
+    ss = 2 if width >= 1200 else 3
+    panel = np.full((height * ss, width * ss, 3), 7, dtype=np.uint8)
     root_order = {root: index for index, root in enumerate(sorted_roots(nodes))}
-    thickness = max(1, min(width, height) // 360)
+    thickness = max(1, round(layout.outer_radius * ss / 285))
     zoom_scale = tree_zoom_scale(
         layout,
         frame,
         min_current_radius_fraction,
         max_zoom,
     )
+    layout = replace(layout, center=(layout.center[0] * ss, layout.center[1] * ss),
+                     inner_radius=layout.inner_radius * ss, outer_radius=layout.outer_radius * ss)
+    nodes = {name: replace(node, radius=node.radius * ss) for name, node in nodes.items()}
     draw_time_rings(panel, layout, frame, zoom_scale)
     for name in sorted(nodes, key=lambda n: (birth_frames.get(n, 10**9), natural_key(lineage_code(n)))):
         node = nodes[name]
@@ -1138,6 +1149,8 @@ def render_lineage_tree_panel(
             -1,
             cv2.LINE_AA,
         )
+    panel = cv2.resize(panel, (width, height), interpolation=cv2.INTER_AREA)
+    draw_panel_header(panel, "Lineage Tree", frame, last_frame)
     draw_text_box(panel, [f"Live cells  {len(active_names)}"], (width - 14, 52), align_right=True)
     rows = family_stats_rows(nodes, root_order, birth_frames, active_names, frame, layout.first_frame)
     stats_h = int(round(38 * max(0.35, min(1.0, stats_scale)))) + max(13, int(round(22 * max(0.35, min(1.0, stats_scale))))) * len(rows) + int(round(10 * max(0.35, min(1.0, stats_scale))))

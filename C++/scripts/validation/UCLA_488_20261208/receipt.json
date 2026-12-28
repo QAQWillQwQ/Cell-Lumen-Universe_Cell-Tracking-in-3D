@@ -1,0 +1,517 @@
+{
+  "checkpoint": "UCLA_488_20261208",
+  "main": "245856c558d14de5be3ca6b796b11a0f1ea63d39",
+  "studio": "196472f9ee8445eb5a03e2ac9eb0d8a12c11bc0f",
+  "entry": "config/experimental/Cell_illuminate_TemporalOwnershipReview_20261207.1939.yaml",
+  "original_seed_sha256": "855eebdaada8d10666233b415095da1f438a4064d48db8f5a9598415f5d9ea41",
+  "prepared_seed_sha256": "95a05fb57a0485360143bc14086c5b0cf34132c658d727e15889d3a32e3163fa",
+  "boundary_frame_6_sha256": "9bfbcd2a6bfadab99a8f00bbd9e591fa4a905f2bed37afab345a749366290914",
+  "review_1_53_original_sha256": "bc70d8791880c8a82879e688bcece0c462c757493a36f58b95afea420f36c190",
+  "review_1_53_relinked_sha256": "3aa5fb6add4104a0994e9f61e0863bb888c2fcf80b02ca20671b35256127a95c",
+  "archive_sha256": "b6aaba486e1aee48d474725d0538873509bc0b8255b472c45fb8225e38cdea38",
+  "snapshot_receipts": [
+    "49053c4187e0fa3ab9ec5412fec3f2d1cf5bf226da993d61b110124ca356d588",
+    "95aee327bf888668ccbf2df3c0ed74bc97cfce44e8919efc746ab511e9041f0b"
+  ],
+  "status": "paused_at_checkpoint",
+  "accepted_frame": 54,
+  "target": 80,
+  "accuracy_verified": false,
+  "algorithm_variant": "incremental_full_mixed",
+  "voxel_ratio_xyz": [
+    1.0,
+    1.0,
+    6.46
+  ],
+  "execution": {
+    "max_parallel": 1,
+    "trace_level": "decisions",
+    "solver_seconds": 120.0
+  },
+  "optimization": {
+    "roi_extent_multiplier": 1.5,
+    "screen_voxels": 4096,
+    "step_fractions": [
+      0.2,
+      0.08
+    ],
+    "minimum_axis": 0.5,
+    "search_radius_multiplier": 2.5,
+    "extra_body_penalty": 0.03,
+    "motion_weight": 0.01,
+    "volume_weight": 0.01,
+    "birth_cost": 0.6,
+    "disappearance_cost": 1.05,
+    "unobserved_penalty": 0.15,
+    "nearest_supplement_pair_scope": "physical_support",
+    "observed_division_endpoints": true,
+    "temporal_dropout_review": "registered_independent_tracks",
+    "split_peak_review": "persistent_unimodal_flank",
+    "volume_sanity_review": {
+      "schema": "volume_sanity_review_v1",
+      "same_frame_volume_ratio": [
+        0.1,
+        3.5
+      ],
+      "continuation_volume_ratio": [
+        0.25,
+        2.5
+      ],
+      "calibration_sha256": "56c6dec9e1864cd525e2dda86e96c4b26771de3f87bbbb2fc9d58c7988ba4622"
+    }
+  },
+  "baseline_detector": "native_brightness_only",
+  "temporal_reference_policy": "incremental",
+  "original_files": {
+    "config/Yaml_Cell_Illuminate/Cell_illuminate_BasinHierarchyLineage_20261024.1935.yaml": "fce02a8f677f96f121f2448ee4ffa8bbe76014575ad24bbc1a8d46e4cfbf843a",
+    "config/Yaml_Cell_Illuminate/Cell_illuminate_G2GeometrySelectionRelation_20261004.1522.yaml": "7f99b2b9ed19bb5c9f013bfef84a8849e67af3d75fa5cf988183fea86be1e1e7",
+    "config/experimental/BasinHierarchyEmptyRouteDevelopment_20261119.2117.yaml": "ec9e9f3fde3ab01008a6044f9af069857ab64a8b2b0669024d010fc9a7a5f9eb",
+    "config/experimental/Cell_illuminate_ReviewedBoundaryRuns_20261119.2117.yaml": "843f0af9674a00e88a6eced9fe777c802f114a79a2a577afa7f77c8cd2e786d4",
+    "config/experimental/Cell_illuminate_TemporalOwnershipReview_20261207.1939.yaml": "106e792e7a8b9c19a9eff9cd557542cf4ee92aba90797b34a642d36ce89faa67",
+    "config/experimental/JointEvidenceReviewDevelopment_20261119.2117.yaml": "3a5faf7708fc0d4287b127f8aa07ab9d3ceaea5adf186bcc94691b53d539c82f",
+    "config/experimental/JointEvidenceReviewDevelopment_20261207.1939.yaml": "9e8c47562e00e347fe9e1bffa8e81a38188cade3f67ac60caecfe79f21ec6412",
+    "config/experimental/JointFamilyArtifactDevelopment_20261119.2117.yaml": "1864578a265aa9d2e8943840a88f9c46367846dfeb2429e317edfa12dac59e24",
+    "config/experimental/JointFamilyArtifactDevelopment_20261207.1939.yaml": "31d8b3b1f52fa47be6db3c62a8b33c2c44dfc5e7076d5d01e3909f2e3dff1f3c",
+    "config/experimental/JointFamilyPoseDevelopment_20261119.2117.yaml": "7244f874bf94b73014f5a8a39dc79a643e6d3e5e1fd4fb679bf4d881738c1253",
+    "config/experimental/JointFamilyPoseDevelopment_20261207.1939.yaml": "5555eed5dbf29f261dc8bdd3233fd5316ee892f012f4db74a6a324fda42aad0b",
+    "config/experimental/JointObservedContinuationDevelopment.yaml": "6700c56f5040de5bca102a955d7a37b4a3b1c037aedf0ff4204131d01fc77b41",
+    "config/experimental/JointRetainObjectsDevelopment_20261119.2117.yaml": "987a7bd1154789fc06b8ffce94901f22c38cd11c57c8cc3c94035c10b40d72f1",
+    "config/experimental/JointRetainObjectsDevelopment_20261207.1939.yaml": "9763f22a7710ed63bff0449129b1ec85f00d5a16f9c3e458b406e0eb54982ce7",
+    "config/experimental/JointRouteRecoveryDevelopment_20261119.2117.yaml": "4984b46cf3bb52ba06fbe818f4a5a153764df70d2c2f5801d9adacdf223f8b63",
+    "config/experimental/JointRouteRecoveryDevelopment_20261207.1939.yaml": "7b0ed64f3a025ee1c141fe27c952cb0347e4b1115c5540a1730434e3009ed4d9",
+    "config/experimental/JointTemporalOwnershipDevelopment_20261119.2117.yaml": "713ac6d910789c54a62d326c57af81cdaee08252e2c368922d47571ae30bc7ea",
+    "config/experimental/JointTemporalOwnershipDevelopment_20261207.1939.yaml": "399174f74563ff0243933fcbdfad3b3dbdad13a93345ad6d243a6088af90e72c",
+    "config/experimental/JointTextureCenterDevelopment_20261119.2117.yaml": "c32297edc9d4d9b46e17aedba7fb5d58e4e8b7884079548e41400a3d5367c3ba",
+    "config/experimental/JointTextureCenterDevelopment_20261207.1939.yaml": "a7ab34d9ad5510dd1022fb93c681f15ccc32d95b52caf36c983521b709269d17",
+    "config/experimental/TemporalOwnershipReview_20261207.1939.yaml": "441fb1a67adaca2aa69edc9acbff37a79e840b09d29ba649f6b09a8181b9c580",
+    "runtime/cell_lumen_g2_expanded108_s300r300/native/celluniverse": "82d8c28684b0331fdfc4e12bb092e4b92d957348b1093f3cc23341b7b27f241c",
+    "runtime/cell_lumen_g2_expanded108_s300r300/native/standalone_candidate_ledger_audit": "84be4bc05750c0241c9db6dc542bf46abbdb01e6c661544c467eec1c89fa964c",
+    "scripts/acquisition_native_detector.py": "970b04670863c3b7e036841348f181d0f6be40cd2ab91428814ee1a881133a73",
+    "scripts/assisted_pipeline.py": "312a70632b4f4c110f830670636b93cf1f752741dbe308147c6d0c1357c82c73",
+    "scripts/assisted_pipeline_scene.py": "06c2ae7ffa78157a90c33bdccf4ab8a7f533df788b74377281e224c958d2bd90",
+    "scripts/assisted_pipeline_timing.py": "c765d1d4892f8037cf858cd324152fca3942509a730c788e9e0e838286aa3092",
+    "scripts/assisted_run_layout.py": "499021462dd548fb7079912bedeefe7b6e3c0ab236c607342cfae77c4fc143b3",
+    "scripts/cell_lumen_radial_center_detector.py": "ab35655b74b46ef611ed71f9adaad163d704ae18b59e8d27aab7df6e04a2e59f",
+    "scripts/cell_lumen_surface_detector.py": "73b360034ba87000d1a22370063c483cc59c8f5d221ea5db264eec0c37f2b860",
+    "scripts/evaluate_hayes_demo.py": "9c8ae4db230a52fadf64426853b9a53e61e32e1ec0ddae4c2146e72e8cec2771",
+    "scripts/evaluate_joint_lineage.py": "5c2fb7c63b93a872bd3056dd1662d84dc5aeb2f6de54d7352991cb9fb6f7e3a6",
+    "scripts/export_hayes_studio_review.py": "97e1e60d52cbcbb42479f7b016be7aaabbadf4da1f07de43558fbd42a751d41c",
+    "scripts/export_reviewed_extension.py": "1cdc74ce32135744cf413bf837441c072452ba546cf887b450f686b56767b0e2",
+    "scripts/final_volume_review.py": "a4a7ed2a066d8cc37912424cb86557610a1e97ab322987a112415093835682ef",
+    "scripts/full_pipeline_quality.py": "a8ed7099bd32bee8b512eeefe3d2a37388c088ef96fb48a551ac6d3e6aa47814",
+    "scripts/full_pipeline_review.py": "290a1fa9a1b5c201521b2f889b586cb55817964480ec992b1fe58fa46d86c9ea",
+    "scripts/hayes_decision_recording.py": "38a3c2769bdb2184ac7f7161110d603c0a82da30192a4a55bc15a981d2f8a054",
+    "scripts/hayes_evidence_runtime.py": "f853a64aeee04695fb5cfc67c1de060386fe5c147af0fffe3588d92afef891e7",
+    "scripts/hayes_family_pose_runtime.py": "4115d0438a9d6434e39ccb70d750db262971ca8616dcf2a17f496bd5d66c14b9",
+    "scripts/hayes_hierarchy_runtime.py": "32c656844259c9fd9f5cea0730230fa26fc095cb1cd7b23affee407035c63eae",
+    "scripts/hayes_joint/__init__.py": "4d65e8ed3421e0ed270ef65c0d6c54aa1eb0d25f7b30abea3eaae20807b7007b",
+    "scripts/hayes_joint/absent_background.py": "a51900d96a0a20bcba3b70ea1c02fa87fe3309325a45dd91093218b98c787693",
+    "scripts/hayes_joint/artifacts.py": "a737e8cce2e591d55bac783263b4057c328af48773ef7b3b3bd7689a0d31aea5",
+    "scripts/hayes_joint/birth_shape.py": "927590332193ebd35a84184ef6069d184ad9734044aa23b81a3abcca5159f085",
+    "scripts/hayes_joint/center_anchors.py": "b940d93b2bb13137e9d9f2152d164c4dd16cf3b842d68f038ecc142a06b8e104",
+    "scripts/hayes_joint/classification_review.py": "c8e26329451401e9ae2f079bbbdb45db2543b9674e4d03a0bfb31baa08020c55",
+    "scripts/hayes_joint/continuation.py": "cd83c999231488e37ba4d9cfed11104713fdb6e6ad6400a094065b1e75ac2c55",
+    "scripts/hayes_joint/fragment_texture.py": "3a3c9c5580b1a00e294859e9ee20841892c7a8e1949a04c46c16efb4523183aa",
+    "scripts/hayes_joint/physical_evidence.py": "58f5e28309676060062d06c4e455d5e38095a56aff34b8cc4ac2181dc38c72c7",
+    "scripts/hayes_joint/pose.py": "2eda32e92bf11a0ce75216d7178fddbc79fb56a84ae8ac95bf012b7291246e9c",
+    "scripts/hayes_joint/temporal_ownership.py": "4c4301909d19e0dd18d5911fdbdab4143d215e822a9522e4e0e3bfdcc7abbfd6",
+    "scripts/hayes_joint_runtime.py": "58279fbb4c0bec0601557951fa50bb347ab66780bbbea903813c397a8218d121",
+    "scripts/hayes_native_brightness_retry.py": "d9881b919667a6d85e60af41950b0cc59a4e26e2a33b96e6e19f0b2d1b7c4966",
+    "scripts/hayes_ownership_runtime.py": "dd4ad4fb7193b8d2cc4ba742b4c15f382b03514d2f062f4ee5041da3d366e747",
+    "scripts/hayes_reviewed_baseline_runtime.py": "fe8e081102e5e7b22c3a1b1512546c0c2ec497e4df209ca5d25b27a9e19992f0",
+    "scripts/hayes_reviewed_boundary_runtime.py": "be04b07ee34dc5c94ddeaa7f494d6b3bd63091dbdf7539b4575c5156c0c45e85",
+    "scripts/hayes_scene_review_runtime.py": "01488d8cf513db60f4500b1dfc9d23c85630ff8d1a1133d44cc3aea5a7561e28",
+    "scripts/hayes_supported_center_runtime.py": "e83265789940f59bf7e3d4ce9c9070e451c142fdd18f41586856a3c9955dd055",
+    "scripts/hayes_temporal_runtime.py": "908f5bdae33283d2ae0e39eee6abe3b922cc7506db57822e6803ee3fcd8a622d",
+    "scripts/hayes_texture_runtime.py": "cf79fc9f97e3219f9a4a0f57e0f1b4bafbb5b50f4c08a677ed4bc07263c713e4",
+    "scripts/hayes_tracking/__init__.py": "54d9ff0b310890721f0548eee4bdb74851a348868f5df05066fa69ce552505d3",
+    "scripts/hayes_tracking/assignment.py": "4a7ff08462d386c4a7bbef54d00f045f8f87666fe4cd6a909fad76337c18c189",
+    "scripts/hayes_tracking/block_presence.py": "0dbf1c5555e607ce11c45033adb3f9bf79ee569f3f720eb09f7987537fd4e39c",
+    "scripts/hayes_tracking/body_presence.py": "879875b1b677c4fb035465b3066676c151445dac03ac1ffafd7f169869b48976",
+    "scripts/hayes_tracking/body_rejection.py": "e0bfb1eb2976f52204a489e701027531531024aedcb28b4c319c980be929b571",
+    "scripts/hayes_tracking/candidate_contact.py": "4587c202910067834ad90a9a2aea89768c96a92c462a3d8043df5d2c8de030a6",
+    "scripts/hayes_tracking/contact_configurations.py": "1139d62faf398f822694dd1a101ef60579f577f7ca8485253b1e820de28fdd11",
+    "scripts/hayes_tracking/contact_refinement.py": "c6ded6d3804c7b6c2ebcbb66e872cd24f3ea8e4bf32b3bdd4ae4a2b6094bfa2e",
+    "scripts/hayes_tracking/discrete_configurations.py": "7546e14fbc78c75e72678d6d16bd5c6f00b7b332ee348cfdcee642275e0475b5",
+    "scripts/hayes_tracking/ellipsoid_contact.py": "173bf338a554512760507dba70393931d8e1a28ebf6b6aff6e450965153e8785",
+    "scripts/hayes_tracking/endpoint_completion.py": "496683c0ad3860e39bd2c2331b04863ba168cc0d951e414f9875b95d9d91e90b",
+    "scripts/hayes_tracking/final_contact.py": "1f65cad73cb17fa5fea3195b810b7942a620af59770b92759a3a9221231f435d",
+    "scripts/hayes_tracking/hierarchy.py": "db9cea7afd0228cea34b309d803bb26427bcd996b34873a58a4b7d6ee06cb035",
+    "scripts/hayes_tracking/perturb_audit.py": "eed319a3056d4d15254f4d7b5e492f70b176f8e70ab43c1fa70ab0cf70b55fac",
+    "scripts/hayes_tracking/proposals.py": "1120b77971aa3f36f5454357d487debafbc0a1884fa3b60c4fc95d00b5592c50",
+    "scripts/hayes_tracking/regions.py": "27702000af3ac72c20005eb66ba89312ac82e27f63ecd31e7aa191812e1184e1",
+    "scripts/hayes_tracking/run_timing.py": "ee75b9693392103c14f736df58d85dadfa5daf2bd07e94289350e333f4f243c0",
+    "scripts/hayes_tracking/scene_ancestry.py": "791b109d81a50e8102a0c4c81dc0070dcc18a4b4f1a77193b0409f6403aec40d",
+    "scripts/hayes_tracking/scene_assignment.py": "45073e2ba7eb00de688e469cdf10a1cf786fa296ec46f61c28e49519931dcdcb",
+    "scripts/hayes_tracking/scene_borrowed.py": "0e6c5cbbf503b5e03d90bdab9478af723ebeef4ba7ca7bb0baba68a231188f19",
+    "scripts/hayes_tracking/scene_completion.py": "256d7b056ca16710446bd7a52fde5847fe3b0f5df3ddef89c817bcce69f8b96a",
+    "scripts/hayes_tracking/scene_component.py": "53ebe6b33735791e690dc5025033172f3c200d26f0043dd92a061f47c7df7012",
+    "scripts/hayes_tracking/scene_contact.py": "a3e19b0c68753edaedcc15310300b72d676f92080dc2e47a1eebe9959bedcbc0",
+    "scripts/hayes_tracking/scene_contact_proposals.py": "e8d5e2fd6eaa513a1eb6f471920efba77b7c8e300184cbd089db78eafa706032",
+    "scripts/hayes_tracking/scene_division.py": "e5a59a457b359bcd6a759812f7145d459320c0fd5cc2ed60e94fad91131d59aa",
+    "scripts/hayes_tracking/scene_division_flank.py": "82a65dcc59e45249a94574032f060686cb52330f770ce3e0fb5143a194559091",
+    "scripts/hayes_tracking/scene_dropout.py": "dd94abfdef605e9746e30a449bc9633695645af12c31d5141b81f22d35783b98",
+    "scripts/hayes_tracking/scene_evidence.py": "3e37369eedcbc678e82370dccfdc9e7968a8ec0536f082b480686fede8ab7668",
+    "scripts/hayes_tracking/scene_identity.py": "dff9a6992706264e58715c16bc5305474a88e90a1a13a5caf1639a51c1100cbb",
+    "scripts/hayes_tracking/scene_persistence.py": "5e11ba12be1776f924c43700f98b916fe95a693865be064a7ad0a636fbd29520",
+    "scripts/hayes_tracking/scene_shared_identity.py": "b8923806cbcb43e04601b44f67c909fa7cc0a9398df5e2ca3b1b802288dcf459",
+    "scripts/hayes_tracking/scene_source_basins.py": "75d9a1d0fd111a071e0468df4e9c9fa34b4884dbc398049364c7eef9ae19d13a",
+    "scripts/hayes_tracking/scene_source_review.py": "8b92b3b74bdd136f9ee7b0840a216fdf14d34c4dc7658dc0a8aed4109f9c9eba",
+    "scripts/hayes_tracking/scene_tracking.py": "3f09c55e20328cf85fff6911677e69f9f7464165060e78667a03aac890409b5c",
+    "scripts/hayes_tracking/scene_whole_basins.py": "a00eeb7d8b4078afbd48b39416e9a1da88b37d8c9d743cff4c45c7b8e163fbd4",
+    "scripts/hayes_tracking/shared_endpoint.py": "158415691fe625af006e0d69f93a6edcb7c657cd87596243234c4ebe37619320",
+    "scripts/hayes_tracking/temporal_evidence.py": "cddbad7c3a98954975a6da0f0719b63e9a85a4ea7e5e25dd4e627edf4d4e432c",
+    "scripts/hayes_tracking/temporal_linkage.py": "b250ee6898d0cb87845be73194029ce85b04a0637a57bcf1416f8571206952fc",
+    "scripts/hayes_tracking/temporal_registration.py": "dfa6b68e221c036f44c8dff49d0cadbb7a7d1b3678e63d9bf7ca5299b5aad036",
+    "scripts/hayes_tracking/temporal_survival.py": "1c0079677130d2c5b786e26e451701fa64680056d31310bd54f539ea3eb1fdde",
+    "scripts/hayes_tracking/temporal_timing.py": "bfd43ec134c8b416cf65da909568c6f8afe3f669dc62fa74f7ad902bdfb3732c",
+    "scripts/hayes_tracking/timing_completion.py": "d8f09675ec1d999757ebb263070e01c4aef627f67f69fa4fc19b47a52231b81e",
+    "scripts/hayes_tracking/volume_sanity_review.py": "ceda43e2076b007be7fa212e66f3a27b509ade35005068dda6874d8f64457d79",
+    "scripts/hayes_transient_runtime.py": "41e4e09f7d303a6e0978fd20612f1876826d5050a65ecc930f6fcb601325fc61",
+    "scripts/pipeline_voxel_calibration.py": "39ce7d12efb6efdeda42fed322154e3fbe83ed32b49a4653bce5020fe4cb4bae",
+    "scripts/prepare_reviewed_boundary.py": "01759996eb262911abad42738f8d4d04998216494ff8d7da2d8629a34b207476",
+    "scripts/run_cell_universe_pipeline.py": "012ea7028858ec5f23eef76d4f94c4a4f71b5067d5353e0b04cd50c5c299b01a",
+    "scripts/tiff_sequence_inputs.py": "87dce43025dd2d64e3620b1b1cc6d2a36a84ec194f0a3cacc6afb474e8c5a6d9"
+  },
+  "generated_files": {
+    "config/experimental/dispatch/JointRouteRecoveryDevelopment_20261207.1939.yaml": "5b40c99b57991a85b19224e83bd385d3ce743ba96481a09f98eedb78ef263c96",
+    "config/experimental/dispatch/JointTextureCenterDevelopment_20261207.1939.yaml": "1fe3bb1ced13528907e66d855256da99471ffde919e5512850de07abdd2b6e6c",
+    "config/experimental/dispatch/JointFamilyPoseDevelopment_20261207.1939.yaml": "d906ff66c90801c2a16004369bbfecd3f20e7042bc57a4d7f5ab530cebf2cf6b",
+    "config/experimental/dispatch/JointFamilyArtifactDevelopment_20261207.1939.yaml": "e404b614063f881197dd33b80de1dbfec5e72f2d5bcc7e115fce600d3955f76b",
+    "config/experimental/dispatch/JointRetainObjectsDevelopment_20261207.1939.yaml": "0575875ad24e7387a80c5211b113d12b31ff65956077ed0831b9d009636b7485",
+    "config/experimental/dispatch/JointTemporalOwnershipDevelopment_20261207.1939.yaml": "58c3aee93275ecf9d432f54ce8d4166411cdcfadc8c222d3b5573e292e107496",
+    "config/experimental/dispatch/JointEvidenceReviewDevelopment_20261207.1939.yaml": "ff0a6bad698fcbb00831fffc5dcc54c9c76a7e3769c6b133c4fb7031ddbcfd84",
+    "config/experimental/acquisition/native.yaml": "ec029ec90d9725d99422d6509d471dc4284508c389bcea004c4d6c5f9f61619e",
+    "config/experimental/acquisition/baseline.yaml": "b83fc3a2016ff294518baacbbcc9def4f0d47cb1984b2eebf66e436e282c1ae9"
+  },
+  "seed_run_only": {
+    "commit_for_single_file": "1d2611471679f0fe9ff9ff817c2804cb65217bb4",
+    "path": "scripts/hayes_tracking/scene_borrowed.py",
+    "sha256": "62177454596ce0801c737def39889c581c56aa11b66e24c8d0a7b7c85a77f5a3"
+  },
+  "volume_calibration_sha256": "56c6dec9e1864cd525e2dda86e96c4b26771de3f87bbbb2fc9d58c7988ba4622",
+  "brightness_config_sha256": "c76a806042827f5f61f7cce8830cff3b2fe235850833e2c39392a71faef76386",
+  "tiff_sha256": {
+    "SPIMA_488_t1.tif": "e3348f0bc60a1f2f8b924968c96f213c0402c804d4e432decf03a46c0cd3695a",
+    "SPIMA_488_t2.tif": "278f44f9f224b54896b0ba731d9d6a1ddfbb71b95f3f8bc38cc714bc1a9955db",
+    "SPIMA_488_t3.tif": "c378d659df115be5df37af38540e6c73a0310a013fecec0b8d06b843ef16d333",
+    "SPIMA_488_t4.tif": "30fd0b08ee6ccf2dc87abe431f7f5fe7a32d80d312eb09147ea8dec224105aa5",
+    "SPIMA_488_t5.tif": "81d507b33739c83bdc1a2a05e35a57cba5cedd0fe077857d49d3eeb29b48795f",
+    "SPIMA_488_t6.tif": "2163fa3538f9a507086d6fc415e2805813c1f83a2b9c0e8cdaa947a68096012d",
+    "SPIMA_488_t7.tif": "ec77c584dcb6117d6ba927415a876ad9f36a320c90fdb96aee49b4923b09b0d5",
+    "SPIMA_488_t8.tif": "e20c034109e0f34282185d7906f32bdcc2159f1a56a7f83fd7cb2a5094ae3a7b",
+    "SPIMA_488_t9.tif": "acf47825968b85cf0af7ea2993aac7e935d998021005fba31fe1cfd2561cd8f2",
+    "SPIMA_488_t10.tif": "43acf6bdacda9c0f93846c1c437cc255d70b403add45d2cd421b7e66ce17f40c",
+    "SPIMA_488_t11.tif": "2436cdae3bac195badd5ebc16d1a1ae7cb10aa2b8b0d1c7bfae11ddb50fd6da6",
+    "SPIMA_488_t12.tif": "65b1ed044831b3537bf49dc77a12ad79aceabde996aa055070e8417a3a70add3",
+    "SPIMA_488_t13.tif": "d9bdb7b27f4b47693286d1dd564d8b3154b53d4d0e5f397c20ba8f7043d44958",
+    "SPIMA_488_t14.tif": "67349971f32cb69c11b77c0c22331ea354e9ca26cdbac12f81ba11133f334bfc",
+    "SPIMA_488_t15.tif": "2527295e050cb10abd57f7c288e3d1ca56257606d12151f00c561eb4c82dc64b",
+    "SPIMA_488_t16.tif": "54b92175641daf2c07bc4ed23deaf0ca3b0193aa7fe9d1a20c4d13fd51a9da91",
+    "SPIMA_488_t17.tif": "f658974376d5d3a512d590b126379dfea39eb184d2657f75f7b027733f82866c",
+    "SPIMA_488_t18.tif": "368736dcaf38ee8d25a05459525d6e108b8d162fddc804b861749c6ffc857967",
+    "SPIMA_488_t19.tif": "f1a23fedc19e16b6526b334f3616961d28789661cef8c75609ed995237b9c923",
+    "SPIMA_488_t20.tif": "4970be816bfc8d99a19cdf25d0e268f1f3def58d0156db7e1ca81bc8329e8e61",
+    "SPIMA_488_t21.tif": "505dacdbc05e1c2b6ea3ba3886c597884bf0f0771082e49e336edf3eebe17b26",
+    "SPIMA_488_t22.tif": "175e37c8e544e24bc5e995d5e311b71a04ed5703acafb4dc992b679fe55d3ded",
+    "SPIMA_488_t23.tif": "43673b7cddc232cbc702485ba511367aa151d3732260ca22020d2186453afcf0",
+    "SPIMA_488_t24.tif": "308ec5b58d180c02625e3b28d417399b8694d53d28f44695479d7906e5b3652f",
+    "SPIMA_488_t25.tif": "c8d8eaefc3757a77a5865a29eb7f6cbd706a84b7e0ffc52676bce7cc3e5d74a9",
+    "SPIMA_488_t26.tif": "df7e82b408b639f719e80f9d2b2611c674b35c63b3097b6da43992934114562b",
+    "SPIMA_488_t27.tif": "6d8c88928af30e73575139dbb796fcae39efc71df6a026709d83f06906423eec",
+    "SPIMA_488_t28.tif": "5e84e421ac75b87b8f2358fb4e3e073010033b9a4a7c91e44d790ea39530589e",
+    "SPIMA_488_t29.tif": "d4118601ac038daf351c3bd13a2f1ac11f9b219dc6272077e66ca8e684bb560c",
+    "SPIMA_488_t30.tif": "1addefa005b9bf7d8c11740057b490efb663116fdc795d21a51e974cd9ebb3c3",
+    "SPIMA_488_t31.tif": "ddb328010534636c4d72524e3e763b60d197d52123f75ba2af60419972944ba5",
+    "SPIMA_488_t32.tif": "f4f22403940976a37cfc1a3ed10dc38dab5da71578be0fe79f3e301e9d01cbe4",
+    "SPIMA_488_t33.tif": "c489beac8da2622b4f0ff645ba2440b6c8cb71987e7289639875d2339368a705",
+    "SPIMA_488_t34.tif": "f84b5e0443de54898414b276a503922a75fb1dffa590d123e23a9840e50e1fc2",
+    "SPIMA_488_t35.tif": "ba0dcfd5fc0c90d078e3de9f65ed85c14af6542c52610902c8810442382b9a86",
+    "SPIMA_488_t36.tif": "dacfe52dc3f19f98993433b14928bf1624ac2417a274e5323dbef2d2919f5f2d",
+    "SPIMA_488_t37.tif": "649579267c6103038a546f4029d13b64515340220e972430274f8371eec9111a",
+    "SPIMA_488_t38.tif": "4e6d2c7e96ecf03762271ccb794a775a63660bead3393223cfd65825c3c2a3b1",
+    "SPIMA_488_t39.tif": "34a30220b3bba4a943fc0d2d6bc50b48b7881e62507f975bb9e6bb068d94580d",
+    "SPIMA_488_t40.tif": "975d532c525406d17fb86482ff5f7767dd1012beed3659822f165d2ee4a7624e",
+    "SPIMA_488_t41.tif": "e8b60aae1a805affb341cc57ffbd1285fa78f27b23740626320671809aae5b57",
+    "SPIMA_488_t42.tif": "46276c5db908054049bcc23546b317d205ca455e32ca2a87cce7054ad6f89fb1",
+    "SPIMA_488_t43.tif": "318fb9387b383d0180ef06873167f5e29d29458d73370b7103a8fa2608af5cb8",
+    "SPIMA_488_t44.tif": "a91229dab075d6d2f656b12ef39e075adeca90c99349918a5d4589d4d711ed7f",
+    "SPIMA_488_t45.tif": "7428862869f62f06e493a167b5b4f88241023ed9953dd0c0cb14d79a1af21d0e",
+    "SPIMA_488_t46.tif": "521bc5c2170c10f28ade30fa04145101488b664c3161cc8f39d6e776825a98ca",
+    "SPIMA_488_t47.tif": "18bb2228ce20ecb22e1d3580eb3b3b3e4e34882a0c1ea7e6908b25931c2a05fb",
+    "SPIMA_488_t48.tif": "424f6bfc4f4c93b925873b1a83314bf725a11d891b0760da41e0bd5911fcdbf1",
+    "SPIMA_488_t49.tif": "46a98c20060b4152fe6207aa20b6bb813af298cd49331b1ecbcdf814333d7518",
+    "SPIMA_488_t50.tif": "99734c287939b1dd15c6f9f7b9fb283f878aa1cda00319c16726c1f8b887a57f",
+    "SPIMA_488_t51.tif": "848f548a9828bc6b5ee98d10bda9c96061357e60771a9e65d2199f52c594ebb3",
+    "SPIMA_488_t52.tif": "730218a369bb99b28a0fc415350cf651eb9ba8d0375b878faa0fb0de568fb1a5",
+    "SPIMA_488_t53.tif": "3457c890d2d5a5bcb7668ba6a6b19d6465e793e605f1fd8d48b6add9888cc18d",
+    "SPIMA_488_t54.tif": "7c2b92a5a5587c6ac7f04e2269ce986b3bd91e19f0a73da1736f59afa2919d41"
+  },
+  "transitions": [
+    {
+      "frame": 2,
+      "csv_sha256": "06ea6e9c7787ffa04af7fa1039a230d43a5e779a98e338cfe16e15e7fd7a6a6c",
+      "lineage_sha256": "c3085ac6b517f1bd344ea038687a5533433d742f6000dac027f75bbb55ffbd08"
+    },
+    {
+      "frame": 3,
+      "csv_sha256": "72db6aab692de20511e52a4d95818bb3ac989a15652c9033761c14a896eb5e42",
+      "lineage_sha256": "fc59e496a20579a7229c873fbd4af8f2310c3e5017eb75b3c6d2cd29e9e325b3"
+    },
+    {
+      "frame": 4,
+      "csv_sha256": "a9605ebca905af28be2677fbe35006bda7b5642475971323ee344ed36fc8621a",
+      "lineage_sha256": "fa1c25b3ed9eb83be3ef15f846639f8e9eb119373dbaaecae3959fa9e4d78952"
+    },
+    {
+      "frame": 5,
+      "csv_sha256": "4afeee198cb6dc12a70e935df70ede64e671778718f9dc92a9ca3c2f9acedb2f",
+      "lineage_sha256": "f387b0c813c8c4c301a6e649ceae95ff49084cbc8435a2941af73aa7c6d7773f"
+    },
+    {
+      "frame": 6,
+      "csv_sha256": "9bfbcd2a6bfadab99a8f00bbd9e591fa4a905f2bed37afab345a749366290914",
+      "lineage_sha256": "a59b77149e4382e0cd599c09f952fb824b4951ec55c3db10a4ce3d1cb945aeb1"
+    },
+    {
+      "frame": 7,
+      "csv_sha256": "c66edccfeb08c8eb86faf54371f202ce5a0c9156ec82d961371bbacfdc0f85c9",
+      "lineage_sha256": "26e906e24292db722202a1ee852e162c88537756fbdb4206fc6d16b9caecc70d"
+    },
+    {
+      "frame": 8,
+      "csv_sha256": "615f167aabb2a51bdfba88f010ad07eb1bb51727eaa7b3fb227175e1b9ed0e3b",
+      "lineage_sha256": "c7aedd2ae90039f8a4b92c84324c42501207c2f74da4e76649ea3deabdab5870"
+    },
+    {
+      "frame": 9,
+      "csv_sha256": "16731a3940041ecb77dfa7369f74aa379691872496e29f2336825cf93df52fbe",
+      "lineage_sha256": "83d8bb20ad0a71071458acf2bb0aeffff141cc22c4fdeb85880db75697f19dca"
+    },
+    {
+      "frame": 10,
+      "csv_sha256": "3374a79750b382a8691e37f0a3a0d6bbc4590d17fe39c4a3d2a23764f2530851",
+      "lineage_sha256": "958c79bffdfe333fdc4ed2979c94a2d5c499defdc42124392f9b232117994a6c"
+    },
+    {
+      "frame": 11,
+      "csv_sha256": "06857ec8d2e2905fe8a2ccd2d02620e0a5e5abdeebe9c400fbc3b8eb7d29019f",
+      "lineage_sha256": "8520e11aaa4b032bbd514057d276ca2b01dee55e305c24ef7b37772832355762"
+    },
+    {
+      "frame": 12,
+      "csv_sha256": "e8febe647dea8ed70cfa6288383e0bd3deab36c9d1f3a0a818a47d12acd1dce2",
+      "lineage_sha256": "2d339a69621e58899d4dc5325c631b03563c6d2df543b66ba5673f9aac97ae2f"
+    },
+    {
+      "frame": 13,
+      "csv_sha256": "8b216a6a43acaa06a01d1778c705b6521c86134e16222763f0a5e7ed8307a3e0",
+      "lineage_sha256": "c598bf716bc436993ddf150af0eaea54f9d044a8d18a80cfa05315f0e40723cb"
+    },
+    {
+      "frame": 14,
+      "csv_sha256": "169d09d1d0d1681841f3c86b2540f90a0111ad33a9ff95d53348f473fe26135d",
+      "lineage_sha256": "9899d10412804a0edba6a5551a13c6412ea5563070fa9f0558e81985d2e85457"
+    },
+    {
+      "frame": 15,
+      "csv_sha256": "cb0e56b423373ef912c429d1875c222e3dad6ab7d24098e3bef42895fa3516c5",
+      "lineage_sha256": "d027f9f35ca37aa70f22865ee2763ada68e1933b6a370c9663f8657ce6946932"
+    },
+    {
+      "frame": 16,
+      "csv_sha256": "17354549f2fe19451ffa153d26fc338b611cf64e31dff40e2e008b07e644ba2f",
+      "lineage_sha256": "e890450d7bcf59d35eaa0996fd5951a82875fa6f5fb26ff199d3a813a7428bbb"
+    },
+    {
+      "frame": 17,
+      "csv_sha256": "681eacfb39004b9812f6ef94897be683cc70c0d9f1e83d9d1290fa33199d54a2",
+      "lineage_sha256": "bb9c2ee7af66359d5f508cbdbb296950cb7612b8e94711c998ac518f7b72b9bf"
+    },
+    {
+      "frame": 18,
+      "csv_sha256": "1d807b18eaa6997261422d5bbfb7f032c595c92410e088d5c84480b5eb1ca271",
+      "lineage_sha256": "7c4fb0ab0498c02f57be9fbab6139a11df0c979f9234eadc411d06dc7ef4926e"
+    },
+    {
+      "frame": 19,
+      "csv_sha256": "236defa49568fc920de7b1b65bb5611b138499593a3758d8afac79379c5c906b",
+      "lineage_sha256": "34f5975e1d3fa7831e8d909a1a7e675457bdf59259af43258c21fbc87a47eb11"
+    },
+    {
+      "frame": 20,
+      "csv_sha256": "b5b3c49ddfeee3e7ca4a809c581250712a48fe1de4c77eb531bbac2b00b8dc38",
+      "lineage_sha256": "ff449fd280783bab1be1d19656025ba68e02c743320b6c1b70f95dabd39f3659"
+    },
+    {
+      "frame": 21,
+      "csv_sha256": "bd9cec2dee98e6eb204cf9a4d1770d5e695b18205f1963882ac51f5000a13d2e",
+      "lineage_sha256": "59cc6ad6837d985e0c8080e61852b33abc76e9558833f995c70e98579192d819"
+    },
+    {
+      "frame": 22,
+      "csv_sha256": "13bd3f4a5ce9ea2101d5d9644e91b835941b65d0946022d2a31ad1d67b224167",
+      "lineage_sha256": "47e672529c741f0948fbe6b26a7ae12e2759b13825ad2c4bb0d8ccc09f06e39a"
+    },
+    {
+      "frame": 23,
+      "csv_sha256": "a1794f72f84178bf7cdf62131c1c13e60d7ac3631f7d0a4d5a7e0736d8dfae74",
+      "lineage_sha256": "2de4a54b8bfdcf6dc1374202ea960639501b6e97b19f35b9191d6b2fdc169011"
+    },
+    {
+      "frame": 24,
+      "csv_sha256": "1bb8a3c3401b5c203cb4d5cb895d767de0c4570c9d9e5138ada7b3a615b3bb8e",
+      "lineage_sha256": "2a4c88a47a3a16b3899a7685799b24d815243775de7c4acd564ecc53ac2e44d7"
+    },
+    {
+      "frame": 25,
+      "csv_sha256": "82f4049b9019310185a528b7df1d5fd3c70fc91463cbea0ff3d3f07a34493d8a",
+      "lineage_sha256": "d4250eee90c128670a3a920eca43011e3ed4c48ba1a7c282c79650607556f3ba"
+    },
+    {
+      "frame": 26,
+      "csv_sha256": "e76cd9016a0d7e8cccfa522c4c60043f43bffcc7ace8c939869e65a1dbac03ef",
+      "lineage_sha256": "7765ad57286294d198d8c8363e4abbb813f55b9fdc99bed89ef31ac3d4cb00d9"
+    },
+    {
+      "frame": 27,
+      "csv_sha256": "2b46d0ba901787487a29a4ce5e7ad850fc3c377923cb3a1e7e69690d62fba4f1",
+      "lineage_sha256": "61162cf6efa74a34bb88898146dbec712210c0023becc99641eec6f4b28785f8"
+    },
+    {
+      "frame": 28,
+      "csv_sha256": "4cb0a86d77020984ae26387bcb2d3ed95cc39ae34326e6f667d68b51d8559768",
+      "lineage_sha256": "7b668f3f90a89fa03a2c0961307e433a45dd2fc1ddd7a1b921a49e81d89385a6"
+    },
+    {
+      "frame": 29,
+      "csv_sha256": "3f0263a9b8b0473cf9fd2247f8ae0c23a8b2c12dc77b51971f1b1eeb52048e3b",
+      "lineage_sha256": "6ab5b965165e9b3e8eae8a75b7d898ebc117185a6509f19a9ebe4594068203e8"
+    },
+    {
+      "frame": 30,
+      "csv_sha256": "7cc4ceb5a484d8f2e4fba598c009ff9423f793fc4a53c4e627fe01ef1266eb86",
+      "lineage_sha256": "8edb3a41ac7a42b8786671fc05ca601c089a13fe2d3f901ee873395a5dbd1a4e"
+    },
+    {
+      "frame": 31,
+      "csv_sha256": "852862e745acf314fb646fc6f3f0e30c6ba3441675f03aee06871a9487f32c34",
+      "lineage_sha256": "6c24ece67aa650f97a083a20002d7387b23ac167882b410ec6e94346399a1185"
+    },
+    {
+      "frame": 32,
+      "csv_sha256": "83d45678bc2ff7f4667233336a642bec083cc9c4829d8399dcaf9577cd6ab5a8",
+      "lineage_sha256": "5976603bc02f3e94ec3d2840b2bcd728dabcbaeb7289f50e979affe0b4240857"
+    },
+    {
+      "frame": 33,
+      "csv_sha256": "92e64385db5d4c0490df6aa6411f3eed9168f595e2a1f97acfe923281088596e",
+      "lineage_sha256": "20c19785adb4bed930636a1e927b04b1339283b38d4f38c14ba8822322e5f8c8"
+    },
+    {
+      "frame": 34,
+      "csv_sha256": "43a57cf0408a52f6ed1f349af088ccc09232b99afd85a4afb6fe9f5811fe9bb4",
+      "lineage_sha256": "2a99326b8a35e39b684b66c1616aa6064dc9e3c6c122a8705e22381aeba0d359"
+    },
+    {
+      "frame": 35,
+      "csv_sha256": "ddaba5e00e1a6379ccae934d627d24b66b39fc2f64fec34cb1dc184b73ef2a41",
+      "lineage_sha256": "be0c9591129a7c3c46c3109282d4986d4377ea658a5b978c6f1b95bf84394c27"
+    },
+    {
+      "frame": 36,
+      "csv_sha256": "637c63e4c030d3c2aabbccee1e5d36f051da949a974ffc058b1d7cfaf0bd6117",
+      "lineage_sha256": "e1d7ae5db437ba2fe581fcaf5ed331c1cd565970be77c392eb6a0b465b03ca5f"
+    },
+    {
+      "frame": 37,
+      "csv_sha256": "743fa3815816aaa95410a45b8e8797e46921b5e662ade6577397f737ad8ce8a3",
+      "lineage_sha256": "c31ec1ba37beb5ff6832818ebff09db8d5feecf6f5a00ead8a7087ea42f70c38"
+    },
+    {
+      "frame": 38,
+      "csv_sha256": "2db4bdb8e8f15e9c64356e32316cf5af9e01c6a2639f43f36ba0487973939ddb",
+      "lineage_sha256": "7ab4d6093ab31ef6a379bf7afee0c7ff2070513f10201c2c8d4c68bfb3d0f518"
+    },
+    {
+      "frame": 39,
+      "csv_sha256": "fb59a7eeb43d56b8ae0dd33f8ceb909b9771f1818414d9b7fe2e1c3a479292d6",
+      "lineage_sha256": "fe66b2ed6dc4b693829733737cf91b0b857dfe65670b17b09c2198cc4df11ef1"
+    },
+    {
+      "frame": 40,
+      "csv_sha256": "772041ce0df9f9ec93ab6dab02db74bd3618c597525c30e88adaf26e8e399b56",
+      "lineage_sha256": "2e979a8568f5eaf5fc92053e2190dc757499da47add2e6a094b99236d398aaac"
+    },
+    {
+      "frame": 41,
+      "csv_sha256": "501ea9099b10ddc39525c71344237d4deda21b034c6fbacaa0a346c8cfe55e1b",
+      "lineage_sha256": "e672409d7639e1d2cdd9bafdee9d09baee5ddd8005ae228b3ebd9eb2486ce1f4"
+    },
+    {
+      "frame": 42,
+      "csv_sha256": "c758bcdc9ae7a15944b4d1d639660ba412cccb31e6f6d0369e46e9609ba5fdbf",
+      "lineage_sha256": "f751f1897d9c443d86b4f406246c6525920b70bb2adccc8120d2281dc5c30663"
+    },
+    {
+      "frame": 43,
+      "csv_sha256": "45f3f4e7560e213ae49bd2e83ebb6447a8f42bb3ed79001c0d226cb3d7ec7503",
+      "lineage_sha256": "8cad7c139c24a24fb95110eaf08463131c3fc50644dc4c4294e25906ed4c7124"
+    },
+    {
+      "frame": 44,
+      "csv_sha256": "9bbd5eb0af1cb9d3c7e4ec3fe32d6cf4c991f354e2b8fc4a71ae7de8d649e543",
+      "lineage_sha256": "5dc1a5961cf0a2602449782063626cda62ab6805395449deaf391b4c5c511156"
+    },
+    {
+      "frame": 45,
+      "csv_sha256": "e0c95276e1ec40236a76689531c090b6279ead20cbb612a75f588714baefbf9a",
+      "lineage_sha256": "652778eeae594111a51b1a659bfadb2f8c02a0ad0d221475f1caa4cc7e9266d3"
+    },
+    {
+      "frame": 46,
+      "csv_sha256": "a0ffede396ae42fbdda2a317b9d36d8ec5594d063ac272837926014de3b9bf59",
+      "lineage_sha256": "d9256428bab892d1f69057f6e85deb615cd6a7e73b00a7ba03cad48b9a1f64fc"
+    },
+    {
+      "frame": 47,
+      "csv_sha256": "e2bc843e4a931ea5dbb2f549522981e0d9eee92336fbdabb75579ab9be36165d",
+      "lineage_sha256": "4f7c03272716ede33317ddb58f5c67b1724a228d2c0cfb16c9df6e8ec6ca7664"
+    },
+    {
+      "frame": 48,
+      "csv_sha256": "84c342838d76576e6bc6a741abfb2fc1fc7c4447815ec9a73a6a74a1b960b74d",
+      "lineage_sha256": "00b10a088da0669ae9a0abc31c6e29f8f2ffbaff72467ef39a3b0714d43e8d93"
+    },
+    {
+      "frame": 49,
+      "csv_sha256": "2cbb2410c9669396ad5cc59b76418580b586e1bdf7c72f44c06e23d30c36558f",
+      "lineage_sha256": "bc01f0c9a6e14d29483aec069082e460f09b5f340a26c050bfa3cb60a79425d6"
+    },
+    {
+      "frame": 50,
+      "csv_sha256": "750babb1714dcf9c5d2b3f1eb9181f781315a740069c2aa13061148b53d0933d",
+      "lineage_sha256": "4834fb748f5b1edcdc41e67dc3c0efdbfb9485b3e0340a6c7ca97d8b60cea67a"
+    },
+    {
+      "frame": 51,
+      "csv_sha256": "5da27ff151d17d011b75eca70384cd86bb8ea6e3dfec4629c2a2092358415947",
+      "lineage_sha256": "3ec2b3a04158ed891e7eb668cafd05f7b0c7c295522b3a5352732515e2142646"
+    },
+    {
+      "frame": 52,
+      "csv_sha256": "906b1c7d80d7ee2ac5f975c33867783a8b15431299a7bc52de59d1c2822b1239",
+      "lineage_sha256": "31e288f706df73df11071f52979bb8140a5223ac93b3c25212bad14c1850b5bb"
+    },
+    {
+      "frame": 53,
+      "csv_sha256": "7f4869bb726c6ba22f04e54969d2886233dc8c3e8529a0fb3039f1707cc35638",
+      "lineage_sha256": "c4666db92f750e0335c8cd875f15f6c49ff2b29fb98559fdd21f76e36b81de78"
+    },
+    {
+      "frame": 54,
+      "csv_sha256": "88eb06c1f8c04721284102ef9a8760b2a717970a5ea3c143948e6a514806acd3",
+      "lineage_sha256": "bbe0f5cd81fb669fac8d83f3080bf9d8e319c0695c6bd255231d85b9f1591c9d"
+    }
+  ]
+}
