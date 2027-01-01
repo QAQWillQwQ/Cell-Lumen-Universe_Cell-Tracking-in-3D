@@ -413,14 +413,9 @@ class AssistedProtocol(unittest.TestCase):
         self.assertLess(time.monotonic() - request_times[0], 2)
         native, group = map(int,(self.root/'native_pid').read_text().split())
         self.assertNotEqual(native, group)
-        for _ in range(100):
-            try:
-                os.killpg(group, 0)
-            except ProcessLookupError:
-                break
-            time.sleep(.02)
-        else:
-            self.fail('Cancelled algorithm process group is still alive')
+        # No grace period after receiving "paused": descendants must be gone.
+        with self.assertRaises(ProcessLookupError):
+            os.killpg(group, 0)
         self.assertEqual(ap.read(self.root/'ledger.json'), ledger)
         status = ap.read(self.root/'status.json')
         self.assertEqual((status['state'], status['frame'], status['accepted_csv']), ('paused', 1, str(seed)))
@@ -430,6 +425,16 @@ class AssistedProtocol(unittest.TestCase):
             self.assertEqual(ap.run(self.root), 0)
         self.assertEqual(frames, [2])
         self.assertEqual(ap.read(self.root/'ledger.json')['accepted_frame'], 2)
+
+    def test_group_still_alive_cannot_publish_paused(self):
+        from unittest.mock import Mock
+        process = Mock(pid=4242)
+        with patch.object(ap.os, 'killpg') as signal_group, \
+                patch.object(ap.time, 'monotonic', side_effect=[0., 6.]):
+            with self.assertRaisesRegex(RuntimeError, 'Cannot verify'):
+                ap.finish_frame_group(process)
+        process.wait.assert_called_once()
+        self.assertEqual(signal_group.call_args.args, (4242, 0))
 
     def test_studio_exit_stops_worker_tree_without_a_heartbeat(self):
         seed, ledger, loc, _, _ = self.prepare_slow_frame()
